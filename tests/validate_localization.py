@@ -11,8 +11,19 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 ROW = re.compile(r' ([\w.-]+):\d* "((?:[^"\\]|\\[n"\\])*)"')
 TAG = re.compile(r'#!|#([A-Za-z_]+) ')
-STYLES = {'bold', 'b', 'v', 'p', 'n', 'r', 'italic', 'lore', 'yellow'}
+BASE_STYLES = {
+    'bold', 'b', 'v', 'V', 'p', 'P', 'n', 'N', 'r', 'G', 'O', 'gold',
+    'U', 'I', 'italic', 'lore', 'yellow', 'header', 'h1', 'grey', 'blue',
+}
+CUSTOM_TEXTFORMATTING = ROOT / 'gui/ffpa_textformatting.gui'
+CUSTOM_STYLES = set(
+    re.findall(r'^\s*name\s*=\s*(ffpa_[\w]+)\s*$', CUSTOM_TEXTFORMATTING.read_text(encoding='utf-8-sig'), re.M)
+) if CUSTOM_TEXTFORMATTING.exists() else set()
+STYLES = BASE_STYLES | CUSTOM_STYLES
+LIGHT_PAPER_WINDOWS = {'com_event_window_letter_paper', 'com_event_window_telegram'}
+LIGHT_UNSAFE_STYLES = {'v', 'V', 'white', 'yellow', 'O', 'gold', 'ffpa_section_header', 'ffpa_gold_header', 'ffpa_epigraph', 'ffpa_sub_note'}
 CONCEPT = re.compile(r'\[(concept_[\w-]+)\]|\[Concept\(\'(concept_[\w-]+)\',')
+ICON = re.compile(r'@([\w-]+)!')
 
 
 def parse(text, language):
@@ -75,17 +86,36 @@ def main():
         for key, value in entries.items():
             for reference in re.findall(r'\$(ffpa_[\w.-]+|je_ffpa_[\w.-]+)\$', value):
                 assert reference in entries, f'{key}: unresolved local reference {reference}'
+    # Guard light-paper CMF windows against washed-out white/gold/yellow text tags.
+    paper_keys = set()
+    for event_file in sorted((ROOT / 'events').glob('ffpa_*.txt')):
+        block_text = event_file.read_text(encoding='utf-8-sig')
+        for chunk in re.split(r'\n(?=[A-Za-z0-9_.]+\s*=\s*\{)', block_text):
+            win = re.search(r'\bgui_window\s*=\s*(\w+)', chunk)
+            if win and win.group(1) in LIGHT_PAPER_WINDOWS:
+                for field_match in re.finditer(r'\b(?:desc|flavor)\s*=\s*([\w.-]+)', chunk):
+                    paper_keys.add(field_match.group(1))
+    for language, entries in catalogs.items():
+        for key in paper_keys & entries.keys():
+            used = {t.group(1) for t in TAG.finditer(entries[key]) if t.group(0) != '#!'}
+            bad_paper = used & LIGHT_UNSAFE_STYLES
+            assert not bad_paper, f'{language}:{key}: light-paper window uses dark-UI tag(s) {sorted(bad_paper)}'
     if args.game_root:
         concepts = set()
+        icons = set()
         for source in [args.game_root, *args.upstream]:
             assert (source / 'common').is_dir(), f'Missing game/mod root: {source}'
             for path in (source / 'common/game_concepts').glob('*.txt'):
                 concepts.update(re.findall(r'^\s*(concept_[\w-]+)\s*=\s*\{', path.read_text(encoding='utf-8-sig'), re.M))
+            for path in (source / 'gui').rglob('*texticons*.gui'):
+                icons.update(re.findall(r'\bicon\s*=\s*([\w-]+)', path.read_text(encoding='utf-8-sig')))
         for entries in catalogs.values():
             for key, value in entries.items():
                 for pair in CONCEPT.findall(value):
                     reference = pair[0] or pair[1]
                     assert reference in concepts, f'{key}: unknown concept {reference}'
+                for icon_name in ICON.findall(value):
+                    assert icon_name in icons, f'{key}: unknown text icon @{icon_name}!'
     print(f'PASS: all localization files, {len(catalogs["english"])} keys per language; encoding, syntax, tags and references')
 
 

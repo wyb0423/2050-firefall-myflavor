@@ -484,3 +484,33 @@ ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active = {
  text = { trigger = { has_modifier = ffpa_byz_supply_veterans_reform_expenses_v2 } localization_key = ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active_text }
  text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
 }
+
+ffpa_tur_porte_charter_cmf_current = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_porte_charter_deliberations_v1 } localization_key = ffpa_tur_porte_charter_deliberations_v1_cmf_current_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_tur_second_foundation_cmf_current = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_republic_foundation_convention_v1 } localization_key = ffpa_tur_second_foundation_cmf_current_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_tur_directorate_cmf_current = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_directorate_reconstruction_mobilization_v1 } localization_key = ffpa_tur_directorate_cmf_current_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_tur_gate_cmf_current = {
+ type = country
+ text = { trigger = { any_scope_state = { state_region = s:STATE_EASTERN_THRACE has_modifier = ffpa_tur_straits_construction_drive } } localization_key = ffpa_tur_gate_cmf_current_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_byz_restore_new_rome_cmf_current = {
+ type = country
+ text = { trigger = { any_scope_state = { state_region = s:STATE_EASTERN_THRACE has_modifier = ffpa_byz_new_rome_construction_drive } } localization_key = ffpa_byz_restore_new_rome_cmf_current_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}

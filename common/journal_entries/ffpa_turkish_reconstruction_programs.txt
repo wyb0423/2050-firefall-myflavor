@@ -3,6 +3,7 @@
 # they do not grant claims or create timed conquest objectives.
 
 je_ffpa_tur_charter_of_the_porte = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_porte_charter_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -37,6 +38,7 @@ je_ffpa_tur_charter_of_the_porte = {
 }
 
 je_ffpa_tur_second_foundation_of_ankara = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_second_foundation_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_election.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -69,6 +71,7 @@ je_ffpa_tur_second_foundation_of_ankara = {
 }
 
 je_ffpa_tur_reconstruction_directorate = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_directorate_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -101,6 +104,7 @@ je_ffpa_tur_reconstruction_directorate = {
 }
 
 je_ffpa_tur_black_sea_lifeline = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_black_sea_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -158,6 +162,7 @@ je_ffpa_tur_black_sea_lifeline = {
 }
 
 je_ffpa_tur_eastern_highlands_survey = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_eastern_highlands_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -217,6 +222,7 @@ je_ffpa_tur_eastern_highlands_survey = {
 }
 
 je_ffpa_tur_cukurova_euphrates_works = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_cukurova_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -275,6 +281,7 @@ je_ffpa_tur_cukurova_euphrates_works = {
 }
 
 je_ffpa_tur_new_straits_convention = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_straits_convention_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_trade.dds"
 	group = je_group_ffpa_turkish_reconstruction
 

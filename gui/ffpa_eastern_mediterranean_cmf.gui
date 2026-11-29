@@ -141,8 +141,137 @@ types ffpa_governance_effect_widgets {
   textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
   textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
  }
+ type ffpa_byz_new_rome_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_byz_new_rome_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_byz_new_rome_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_porte_charter_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_porte_charter_cmf_current')))]" text = ffpa_tur_porte_charter_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_porte_charter_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_porte_charter_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_porte_charter_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_porte_charter_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_rebuild_anatolia_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_tur_rebuild_anatolia_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_rebuild_anatolia_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_commonwealth_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_tur_commonwealth_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_commonwealth_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_gate_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_gate_cmf_current')))]" text = ffpa_tur_gate_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_gate_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_gate_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_gate_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_gate_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_gre_islands_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_gre_islands_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_gre_islands_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_byz_commonwealth_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_byz_commonwealth_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_byz_commonwealth_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_byz_restore_new_rome_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_restore_new_rome_cmf_current')))]" text = ffpa_byz_restore_new_rome_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_restore_new_rome_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_restore_new_rome_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_byz_restore_new_rome_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_byz_restore_new_rome_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_second_foundation_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_second_foundation_cmf_current')))]" text = ffpa_tur_second_foundation_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_second_foundation_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_second_foundation_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_second_foundation_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_second_foundation_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_directorate_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_directorate_cmf_current')))]" text = ffpa_tur_directorate_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_directorate_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_directorate_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_directorate_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_directorate_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_black_sea_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_tur_project_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_black_sea_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_eastern_highlands_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_tur_project_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_eastern_highlands_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_cukurova_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_tur_project_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_cukurova_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_straits_convention_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_tur_straits_convention_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_straits_convention_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_frontier_15y_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_tur_frontier_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_frontier_15y_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_frontier_20y_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_tur_frontier_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_tur_frontier_20y_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_byz_restoration_cmf_outcomes = vbox {
+  spacing = 8
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = { text = ffpa_byz_restoration_cmf_heading autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_byz_restoration_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
 }
 ffpa_tur_register_cmf_summary = { name = "ffpa_tur_register_cmf_summary" }
 ffpa_tur_capital_cmf_summary = { name = "ffpa_tur_capital_cmf_summary" }
 ffpa_byz_public_cmf_summary = { name = "ffpa_byz_public_cmf_summary" }
 ffpa_byz_pressure_cmf_summary = { name = "ffpa_byz_pressure_cmf_summary" }
+ffpa_byz_new_rome_cmf_outcomes = { name = "ffpa_byz_new_rome_cmf_outcomes" }
+ffpa_tur_porte_charter_cmf_outcomes = { name = "ffpa_tur_porte_charter_cmf_outcomes" }
+ffpa_tur_rebuild_anatolia_cmf_outcomes = { name = "ffpa_tur_rebuild_anatolia_cmf_outcomes" }
+ffpa_tur_commonwealth_cmf_outcomes = { name = "ffpa_tur_commonwealth_cmf_outcomes" }
+ffpa_tur_gate_cmf_outcomes = { name = "ffpa_tur_gate_cmf_outcomes" }
+ffpa_gre_islands_cmf_outcomes = { name = "ffpa_gre_islands_cmf_outcomes" }
+ffpa_byz_commonwealth_cmf_outcomes = { name = "ffpa_byz_commonwealth_cmf_outcomes" }
+ffpa_byz_restore_new_rome_cmf_outcomes = { name = "ffpa_byz_restore_new_rome_cmf_outcomes" }
+ffpa_tur_second_foundation_cmf_outcomes = { name = "ffpa_tur_second_foundation_cmf_outcomes" }
+ffpa_tur_directorate_cmf_outcomes = { name = "ffpa_tur_directorate_cmf_outcomes" }
+ffpa_tur_black_sea_cmf_outcomes = { name = "ffpa_tur_black_sea_cmf_outcomes" }
+ffpa_tur_eastern_highlands_cmf_outcomes = { name = "ffpa_tur_eastern_highlands_cmf_outcomes" }
+ffpa_tur_cukurova_cmf_outcomes = { name = "ffpa_tur_cukurova_cmf_outcomes" }
+ffpa_tur_straits_convention_cmf_outcomes = { name = "ffpa_tur_straits_convention_cmf_outcomes" }
+ffpa_tur_frontier_15y_cmf_outcomes = { name = "ffpa_tur_frontier_15y_cmf_outcomes" }
+ffpa_tur_frontier_20y_cmf_outcomes = { name = "ffpa_tur_frontier_20y_cmf_outcomes" }
+ffpa_byz_restoration_cmf_outcomes = { name = "ffpa_byz_restoration_cmf_outcomes" }

@@ -366,7 +366,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 | `formation.3` | 同名事件完整替换 | 保留原版通知与威望流程，以自有查士丁尼宣称白名单替换原版巴尔干/近东广域宣称 | 原版、Firefall |
 | `je_ottoman_empire_collapse` | 同名日志完整替换 | 排除 FFPA 管理的 2050 TUR，并在旧活动实例失效时清理 T&R 崩溃运行状态；其余上游语义保持不变 | Tech & Res |
 | 全球理念兼容清单中的对象与文件 | 生成的同键覆盖／四个同路径副本，详见 `docs/global-ig-compatibility.json` | 保持新旧理念在政党、事件、法律条件、后期转换及旗帜模板中的身份连续性；不新增这些内容 | 原版、CMF、Tech & Res、Firefall |
-| `je_greek_nationalism_reason`、`je_greek_nationalism_lobby`、`greece.1.t/d/f/a/b`、`greece.4.t/d1/d2/f/a/b/c`、`greece.5.t/d/f/a/b` | 同名本地化键替换 | 将原版十九世纪希腊叙事改写为大火后重新拼合国家对旧世界档案的再解释，并按克制、伟大理想与东罗马路线显示不同结局 | 原版及任何后加载的希腊事件/本地化 Mod |
+| `je_greek_nationalism_reason`、`je_greek_nationalism_lobby`、`greece.1.t/d/f/a/b`、`greece.4.t/d1/d2/f/a/b/c`、`greece.5.t/d/f/a/b` | 同名本地化键替换 | 将原版十九世纪希腊叙事改写为核战与大崩溃后新兴希腊国家对旧世界纲领的再解释，并按克制、伟大理想与东罗马路线显示不同结局 | 原版及任何后加载的希腊事件/本地化 Mod |
 | `TUR_ADJ`、`GRE_ADJ` | 同名本地化键替换 | 将 Firefall 英文中误作国名的 `Turkey`、`Greece` 恢复为形容词 `Turkish`、`Greek`；简中同步登记同形词 | 原版、Firefall 及任何后加载的国家本地化 Mod |
 | `party_agrarian`、`party_anarchist`、`party_communist`、`party_conservative`、`party_fascist`、`party_free_trade`、`party_liberal`、`party_military`、`party_radicals`、`party_religious`、`party_christian`、`revolutionary_party_name`、`party_social_democrats` | 同名本地化键替换 | 通过 scripted GUI 为 BYZ 返回专属党名，并为其他国家返回原版通用名称 | 原版及任何后加载的党名/本地化 Mod |
 
@@ -391,9 +391,9 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 
 ## 8. 本地化与文件格式
 
-- 新增或审校风味文本前，阅读 [风味设计工具箱第 7 节](docs/flavor-design-toolkit.md#7-叙事与本地化原则)。国家级、长期性 JE 默认采用“克制的历史现实主义”；具体写法、分层、耐久性与例文见 7.5—7.8，字数和结构为编辑建议，不是硬性模板。
-- 新增或润色 JE、事件及其选项，或调整相关文本排版与内容链时，使用仓库技能 [Victorian Century 风味写作与组织](skills/victoria3-victorian-century-flavor/SKILL.md)。其中源码案例和原创示例供按需借鉴，不强制复制十九世纪剧情、篇幅、修饰密度或整套机制；本项目既有世界观与编辑规范优先。
-- JE 样式、富文本和动态引用改进遵循工具箱第 7.9 节：采用“中等偏丰富、语义明确、接近原版界面”的风格，先核实同版本语法与作用域，再使用强调、颜色、对象、概念和动态态势；遵守其中的修改边界、批量校准与静态/游戏内验证区分。
+- 新增或审校风味文本前，阅读 [风味设计工具箱第 7 节](docs/flavor-design-toolkit.md#7-叙事与本地化原则) 与 [风味文本重铸与 CMF 表现层设计规范](docs/superpowers/specs/2026-11-29-flavor-prose-and-cmf-presentation-design.md)。全面对标 Victoria 3 原版与 Victorian Century 的厚重历史纵深、真实政治博弈与多体裁长风味段；彻底摒弃琐碎的“科员账本风”及“大火/烈火/天火”等中二词汇，配套决议、按钮、修正、特质与理念描述一并保持同等质感。
+- 新增或润色 JE、事件及其选项，或调整相关文本排版与内容链时，使用更新后的仓库技能 [Victorian Century 风味写作与组织](skills/victoria3-victorian-century-flavor/SKILL.md)。
+- 样式、字号、双底色富文本与 CMF 容器遵循工具箱第 7.9 节及 `gui/ffpa_textformatting.gui`：将静态数值区解耦至只读 CMF 容器或提示，严格按窗口底色（深色面板 vs 浅色信纸/电报底板）选用对应高光色板，先核实同版本概念、图标与作用域安全再投入运行文件。
 - 新增任何玩家可见对象时，同步添加英文和简体中文键，并检查两份文件的键集合。
 - 保留现有文件的 BOM、换行符、缩进和编码；不要因小改动重写整份脚本或本地化文件。
 - 技术 ID 用于脚本和日志，显示文本使用本地化键。

@@ -5,6 +5,7 @@ namespace = formation
 # replace the broad region_balkans/region_near_east claim filters with the
 # adapter-owned Justinianic whitelist.
 formation.3 = {
+	gui_window = event_window_superevent_modern
 	type = country_event
 	placement = ROOT
 

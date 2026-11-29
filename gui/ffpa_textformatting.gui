@@ -1,0 +1,57 @@
+# FFPA semantic typography and dual-background highlight palette.
+# Additive textformatting definitions merge with vanilla gui/textformatting.gui
+# and CMF gui/com_textformatting.gui without overwriting upstream styles.
+
+textformatting = {
+	# --- Dark UI Surfaces (Journal Entries, Vanilla/Widescreen/Superevent/Letter-Image Windows) ---
+	format = {
+		name = ffpa_section_header
+		format = "size:19;bold;white;shadow"
+	}
+
+	format = {
+		name = ffpa_gold_header
+		format = "size:19;bold;gold;shadow"
+	}
+
+	format = {
+		name = ffpa_epigraph
+		format = "size:16;italic;darker_white;shadow"
+	}
+
+	format = {
+		name = ffpa_sub_note
+		format = "size:15;grey;shadow"
+	}
+
+	# --- Light Paper & Telegram Surfaces (com_event_window_letter_paper / com_event_window_telegram) ---
+	format = {
+		name = ffpa_ink_header
+		format = "size:19;bold;color:{ 0.12, 0.12, 0.14 }"
+	}
+
+	format = {
+		name = ffpa_ink_bold
+		format = "bold;color:{ 0.10, 0.10, 0.12 }"
+	}
+
+	format = {
+		name = ffpa_ink_navy
+		format = "bold;color:{ 0.11, 0.25, 0.46 }"
+	}
+
+	format = {
+		name = ffpa_ink_bronze
+		format = "bold;color:{ 0.46, 0.28, 0.07 }"
+	}
+
+	format = {
+		name = ffpa_ink_crimson
+		format = "bold;color:{ 0.56, 0.11, 0.11 }"
+	}
+
+	format = {
+		name = ffpa_ink_cite
+		format = "size:15;color:{ 0.34, 0.32, 0.29 }"
+	}
+}

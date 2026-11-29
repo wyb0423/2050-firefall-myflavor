@@ -431,6 +431,7 @@ ffpa_usa_flavor.9 = {
 
 # The completion effect owns the transition; this event only reports it.
 ffpa_usa_flavor.16 = {
+ gui_window = event_window_widescreen_classic
  type = country_event
  placement = ROOT
  title = ffpa_usa_flavor.16.t

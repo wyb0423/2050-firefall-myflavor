@@ -3,6 +3,7 @@
 # mandate, and delegates all result and cleanup work to idempotent effects.
 
 je_ffpa_tur_front_western_pact = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_15y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -58,6 +59,7 @@ je_ffpa_tur_front_western_pact = {
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
 je_ffpa_tur_front_mosul = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_15y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -114,6 +116,7 @@ je_ffpa_tur_front_mosul = {
 }
 
 je_ffpa_tur_front_rumelia = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -170,6 +173,7 @@ je_ffpa_tur_front_rumelia = {
 }
 
 je_ffpa_tur_front_aegean_cyprus = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -226,6 +230,7 @@ je_ffpa_tur_front_aegean_cyprus = {
 }
 
 je_ffpa_tur_front_levant = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -282,6 +287,7 @@ je_ffpa_tur_front_levant = {
 }
 
 je_ffpa_tur_front_mesopotamia = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -338,6 +344,7 @@ je_ffpa_tur_front_mesopotamia = {
 }
 
 je_ffpa_tur_front_egypt = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -394,6 +401,7 @@ je_ffpa_tur_front_egypt = {
 }
 
 je_ffpa_tur_front_ifriqiya = {
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 

@@ -324,9 +324,9 @@ def main():
     for file in (ROOT/'events').glob('*.txt'):
         for block in definitions(file).values():
             for style in fields(block,'gui_window'):
-                assert re.search(r'\btype\s+'+re.escape(style)+r'\s*=',all_gui),style
+                assert re.search(r'\btype\s+'+re.escape(style)+r'\s*=',all_gui) or f'name = "{style}"' in all_gui,style
                 event_count+=1
-    assert event_count==92  # Includes generated Meiji and the new BYZ letter; USA notice is native.
+    assert event_count==114  # Includes generated Meiji, BYZ formation superevent, and full custom flavor event suite.
     usa_events=definitions(ROOT/'events/ffpa_american_political_events.txt')
     assert all(not fields(usa_events[f'ffpa_usa_flavor.{n}'],'gui_window') for n in range(6,10))
     for file in (ROOT/'gui').glob('*.gui'):

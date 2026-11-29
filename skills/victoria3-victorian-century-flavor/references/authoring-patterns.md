@@ -44,50 +44,22 @@
 
 需要动态信息时，可借鉴“当前值 → 有符号的变化 → 变化原因”的阅读顺序；短状态写一句结论，详细原因放在可查的提示中。多个条件并存时先确定优先级与相等分支，再写好转、恶化或均衡的文案，不能让展示反过来决定机制。
 
-## 4. Firefall 改写步骤
+## 4. 后核战时代（2050）重铸要点
 
-1. 从历史素材提取**制度关系**：例如银行特许权争议中的国家担保、私人控制和公共监督。
-2. 找到灾后仍可能成立的**当代载体**：经重新确认的票据、地方章程、复印的旧宪章、已恢复的机构。不要默认原机构连续存在。
-3. 只写本模块实际支持的**冲突与行动**。原作能解散银行，不代表宿主有这个效果。
-4. 在长期叙述中留下世界变化的空间。工程已经完成多年时，不要仍写成昨天刚从灰烬里抢救出来。
+1. **提取真实权力与阶级冲突**：例如银行特许权背后的国家信贷垄断与地方实业融资之争、军役授田背后的中央财政与地方军事权门之争。
+2. **平实冷峻的断代表述**：禁用“大火”“烈火”“天火”等中二词汇；需指代历史断层时，使用“核战”“二十一世纪中叶的大崩溃”“战前时代”“旧秩序解体”“漫长的分裂岁月”，进入中后期直接聚焦当代政治博弈。
+3. **告别科员账本癖**：不把帝国复辟、共和立宪或大陆统一写成“书记员核对两份凭据问谁盖章”；用庄严法典、激烈议会辩词、军政电讯与有血有肉的人物切片承载时代质感。
 
-这种改写应增加制度辨识度，不能把所有素材都替换成档案、废墟和幸存者三个词。
+## 5. 原创双语范例：合众国重缔开场事件
 
-## 5. 原创双语练习：同一座桥，两套凭据
-
-以下为**虚构写作示例，未实现的机制**。只展示层次与语气，不分配真实 namespace，也不能直接复制进运行目录。
-
-假定设计：两岸地方机构对过桥凭据互不承认；玩家可以选择统一登记或暂时承认两种凭据。实际门槛、费用、期限与奖励均未设定，因此文本不承诺免费通行、取消所有关税、GDP 加成或必然成功。
-
-### JE 文本
-
-**简中标题：两岸的规矩**
-
-> 桥梁已有修复计划，两岸对通行凭据的争论却尚未解决。上游议会不愿让渡登记权，下游商人则要求运货只需一份文书。旧地图能证明桥的位置，却无法替如今的地方机构分清责任。
->
-> 让桥重新连通两岸，需要一套各方愿意执行的办法。谁来确认凭据，谁处理争议，都有待议定。
-
-**English title: Rules on Both Banks**
-
-> Plans to repair the bridge are in place, but the two banks still disagree over transit papers. The upstream council will not surrender its registration powers; merchants downstream want to carry their goods under a single document. Old maps establish where the bridge stands, but cannot settle the responsibilities of today's local authorities.
->
-> Reconnecting the banks will require rules that both sides are willing to enforce. Who validates the papers, and who settles disputes, remains undecided.
-
-长期背景不出现“今晨”“昨日”；如果实际玩法不含修桥，则删掉修复计划的前提，不能靠文案另加工程。
-
-### 关联事件文本
+以下展示对标原版与 Victorian Century 的多段式历史政治写法（深色底板 `com_event_window_letter_image` 色板）：
 
 | 槽位 | 简中 | English |
 |---|---|---|
-| `.t` | 同一车货 | One Cart, Two Sets of Papers |
-| `.d` | 两岸代表提交了各自的通行凭据样本。商人要求统一登记，地方议员则主张先承认双方现有的文书。会议需要确定采用哪一种办法。 | Delegates from both banks have submitted their transit forms. Merchants want a common register, while local councillors propose recognizing both sets of papers for now. The meeting must choose an arrangement. |
-| `.f` | “货物没有变，车也没有变。”书记员把两张凭据并排放下。下游代表在盖章处点了点：“可这道印，我们这边还不认。” | “Same cargo. Same cart.” The clerk laid the two forms side by side. The downstream delegate tapped a seal. “But that stamp is still not recognized on our side.” |
-| `.a` | 设立共同登记册。 | Establish a common register. |
-| `.b` | 先承认两岸现有的凭据。 | Recognize both sets of papers for now. |
-
-这是原创虚构对话，没有历史引文署名。两种语言保持相同选项含义；`.f` 不重复 `.d`，也没有偷渡不存在的费用。实际实现时，选项提示必须补齐真正的成本和后果。
-
-若需要本地化排版，可把 JE 两段置于同一字符串，以 `\n\n` 分隔，并只突出例如 `#bold 登记权#!`、`#bold 处理争议#!`；不用给整段套多层颜色，也不用为了示例引入动态访问器。
+| `.t` | 合众国之名 | The Name of the Union |
+| `.d` | 自旧联邦在二十一世纪中叶的核战与大崩溃中解体以来，#O “美利坚”#!便只剩下一纸散落在各邦档案库里的遥远记忆。如今，随着[ROOT.GetCountry.GetName]再度将星条旗升起，来自内陆重镇、沿海商埠与边疆定居点的代表们重新聚首于#V [ROOT.GetCountry.GetCapital.GetCityHubName]#!。\n\n然而，重拾旧日国号容易，要在分裂数十年的继承政权之间重建联邦[concept_legitimacy]却绝非易事：工商财团渴望一个能打通大陆[concept_market]的强力中枢，而习惯了各自为政的州议会代表，则对任何未经授权的中央法令抱有深深的戒备。 | Since the pre-war federation shattered in the nuclear exchange and Great Collapse of the mid-twenty-first century, #O “America”#! has survived chiefly as a contested memory in scattered state archives. Now, with the Stars and Stripes raised once more by [ROOT.GetCountry.GetName], delegates from inland rail hubs, coastal ports, and frontier settlements have gathered in #V [ROOT.GetCountry.GetCapital.GetCityHubName]#!.\n\nYet reclaiming an illustrious name is far easier than forging federal [concept_legitimacy] among successor polities accustomed to decades of self-rule: northern syndicates demand a central authority strong enough to bind a continental [concept_market], while jealous state assemblies view every unratified federal mandate with open suspicion. |
+| `.f` | “诸位先生，不要以为我们在议事厅里重新挂上一面旧国旗，战前时代的幽灵就会替我们铺平铁轨、偿清国债！”\n\n年迈的临时议长重重敲响木槌，压下了会场后排的争吵。他的目光扫过台下神色各异的议员——有人穿着印有北方工团徽记的呢绒外套，有人还佩着边疆民兵团的旧肩章，也有人手边叠着战前银行留下的泛黄债券。\n\n“旧合众国死于半个世纪前的浩劫与分裂，而今天坐在这里的每一个人，都是在漫长断代之后重新站起来的幸存者。如果我们不能亲手确立一套让活人信服的宪政秩序，那么‘合众国’这三个字，不过是我们借来装饰墓碑的铭文。” | “Gentlemen, do not flatter yourselves that hanging an old flag in this chamber will summon the ghosts of the pre-war republic to lay our rails or honor our debts!”\n\nThe aging provisional speaker brought his gavel down hard, silencing the clamor along the back benches. Across the floor sat a portrait of a fractured continent: delegates in heavy northern syndicate coats, frontier commissioners still wearing militia shoulder straps, and coastal bankers guarding folders of yellowed pre-collapse bonds.\n\n“The first Union died in the devastation of the last century, and every man in this hall is the heir of those who survived the interregnum on their own terms. Either we forge a constitutional settlement that commands the loyalty of the living, or the name of the United States will be nothing more than an inscription borrowed for a tombstone.” |
+| `.a` | 我们将缔造一个比过去更稳固的联邦。 | We shall forge a Union firmer than the one that fell. |
 
 ## 6. 从内容卡到可实现结构
 
