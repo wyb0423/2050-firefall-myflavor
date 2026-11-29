@@ -181,6 +181,13 @@ def main():
         country['variables'][P+'industry_baseline_v1']=baseline
         assert value(P+'industry_target_value_v1',country)==target
     assert math.isclose(value(P+'economy_weekly_grant_v1',country),100_000_000*.005/52)
+    assert one(values[P+'economy_weekly_grant_v1'],'value')=='root.gdp'
+    assert math.isclose(value(P+'economy_weekly_grant_v1',{}),100_000_000*.005/52)
+    assert math.isclose(value(P+'economy_weekly_grant_v1',{'gdp':1}),100_000_000*.005/52)
+    for event_id, modifier in (('ffpa_usa_flavor.10', P+'market_grant_v1'), ('ffpa_usa_flavor.13', P+'industry_grant_v1')):
+        paid_option=fields(events[event_id],'option')[0]
+        grant_modifier=next(m for m in fields(one(one(paid_option,'if'),'hidden_effect'),'add_modifier') if one(m,'name')==modifier)
+        assert one(grant_modifier,'multiplier')==P+'economy_weekly_grant_v1'
 
     # Empty factories, wrong geography, non-manufacturing buildings and same-category overcounting.
     reset();s=country['states'][0];s['buildings']=[obj('f',is_building_type='building_furniture_manufactory',level=10,occupancy=.75),obj('g',is_building_type='building_glassworks',level=10,occupancy=.75)]

@@ -1,0 +1,5 @@
+# Read-only filter for the actual state affected by a supply crisis.
+ffpa_tur_capital_cmf_failed_state_visible = {
+ scope = state
+ is_valid = { has_modifier = ffpa_tur_capital_supply_failure_state_v1 }
+}

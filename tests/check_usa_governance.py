@@ -206,6 +206,7 @@ def main():
     for action, rate in [('conference', '0.0025'), ('credit_line', '0.005'), ('relief', '0.0075')]:
         s=Script();s.unlock()
         assert one(s.values[key(action+'_cost')], 'multiply') == rate
+        assert one(s.values[key(action+'_cost')], 'value') == 'root.gdp'
         start=one(s.effects[key('start_'+action)], 'if')
         grant=next(m for m in fields(start, 'add_modifier') if one(m, 'name') == key(action+'_grant'))
         assert one(grant, 'multiplier') == key(action+'_cost')
@@ -213,6 +214,8 @@ def main():
             s=Script();s.unlock();s.country['gdp']=gdp
             expected=gdp*float(rate)/52
             assert math.isclose(s.value(key(action+'_cost'),s.country),expected)
+            assert math.isclose(s.value(key(action+'_cost'),s.scope()),expected)
+            assert math.isclose(s.value(key(action+'_cost'),s.scope(gdp=1)),expected)
             s.run(key('start_'+action))
             assert math.isclose(s.country['variables'][key(action+'_weekly')],expected)
             assert s.country['modifiers'][key(action+'_grant')]==(12,expected)

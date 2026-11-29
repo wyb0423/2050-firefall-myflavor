@@ -1,6 +1,6 @@
 ﻿l_english:
  je_ffpa_na_local_recovery_v1: "Between the State Lines"
- je_ffpa_na_local_recovery_v1_reason: "Farmers need workshops to take their harvests; workshops need tools and regular supplies; carriers want cargo for the return journey. Livelihoods have returned, but separate trades do not yet sustain dependable traffic.\n\nConcentrating limited labor in one project state can establish a reliable center of production or distribution. Connecting #bold production, employment and delivery#! will allow the new buildings to support lasting livelihoods.\n\nChoosing a direction fixes the project state. There is no overall deadline; losing the state cancels the unfinished project."
+ je_ffpa_na_local_recovery_v1_reason: "Farmers need buyers, workshops need tools and supplies, and carriers cannot afford empty return journeys. Separate livelihoods do not yet sustain a reliable exchange.\n\nChoose a project state and connect #bold production, employment and deliveries#!."
  je_ffpa_na_local_recovery_v1_goal: "Maintain qualifying production and market access in the selected state for 12 consecutive months."
  ffpa_na_local_next_state_button_v1: "Inspect the Next Project State"
  ffpa_na_local_next_state_button_v1_desc: "Current project state: [ROOT.GetCountry.GetCustom('ffpa_na_local_target_name_v1')]. Before work begins, cycle through eligible mainland states in population order. States with a completed specialization are excluded."
@@ -68,7 +68,7 @@
  ai_strategy_ffpa_na_union_v1_desc: "Prioritize the neighbouring territory recorded in the current agenda."
 
  je_ffpa_usa_federal_settlement_v1: "Binding the Union Again"
- je_ffpa_usa_federal_settlement_v1_reason: "The name of the United States appears on official papers again, but local works accounts still follow different rules. Communities want a say in #bold execution#!, holders of surviving deeds seek #bold dependable titles#!, and post-Fire newcomers fear that registration will overlook their labor.\n\nThe government must settle funding, property, representation and scrutiny before joint construction can rest on #bold durable arrangements#!."
+ je_ffpa_usa_federal_settlement_v1_reason: "America appears on official papers again, but localities still organise works, recognise property and choose delegates by different rules. Holders of old deeds and post-disaster settlers both want their contributions recognised.\n\nSettle works, titles, representation and oversight into #bold rules that can endure in practice#!."
  ffpa_usa_political_months_bar_v1: "Institutional Stability"
  ffpa_usa_political_months_bar_v1_cmf_value: "$ffpa_usa_political_months_bar_v1$  [JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/12"
  ffpa_usa_political_months_bar_v1_cmf_tooltip: "After all four choices, each month with at least 40 legitimacy and nonnegative bureaucracy counts. Missing either condition resets progress. Current: [JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/12."

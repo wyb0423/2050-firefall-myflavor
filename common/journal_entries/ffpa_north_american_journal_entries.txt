@@ -1,4 +1,5 @@
 je_ffpa_na_local_recovery_v1 = {
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_local_effects" container = "custom_widget_container_2" }
  widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_na_cmf_project" container = "custom_widget_container_4" }
  widget = { gui = "gui/ffpa_cmf_progress_bars.gui" name = "ffpa_cmf_progress_bars" container = "com_custom_widget_container_scripted_progress_bars" }
  icon = "gfx/interface/icons/event_icons/event_trade.dds"
@@ -26,6 +27,7 @@ je_ffpa_na_local_recovery_v1 = {
 # One reusable interface; the ten-year deadline belongs to the active agenda,
 # not to the JE's lifetime. Cooldown/peace-pending states remain visible.
 je_ffpa_na_union_agenda_v1 = {
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_union_effects" container = "custom_widget_container_2" }
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_union" container = "custom_widget_container_3" }
  icon = "gfx/interface/icons/event_icons/event_map.dds"
  group = je_group_historical_content
@@ -49,6 +51,7 @@ je_ffpa_na_union_agenda_v1 = {
 }
 
 je_ffpa_usa_federal_settlement_v1 = {
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_politics_effects" container = "custom_widget_container_2" }
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_politics" container = "custom_widget_container_3" }
  icon = "gfx/interface/icons/event_icons/event_scales.dds"
  group = je_group_historical_content

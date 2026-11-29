@@ -12,3 +12,5 @@ ffpa_usa_ui_union_progress = {
  min = 0
  max = 1
 }
+ffpa_usa_ui_union_market_states = { value = 0 every_scope_state = { limit = { has_modifier = ffpa_na_union_market_v1 } add = 1 } }
+ffpa_usa_ui_union_government_states = { value = 0 every_scope_state = { limit = { has_modifier = ffpa_na_union_government_v1 } add = 1 } }

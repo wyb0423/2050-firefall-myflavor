@@ -53,7 +53,7 @@ ffpa_usa_industry_halfway_v1 = {
  add = var:ffpa_usa_industry_baseline_v1
 }
 # GDP is annual production value; the budget is a weekly amount. Freeze this at choice.
-ffpa_usa_economy_weekly_grant_v1 = { value = gdp multiply = 0.005 divide = 52 }
+ffpa_usa_economy_weekly_grant_v1 = { value = root.gdp multiply = 0.005 divide = 52 }
 ffpa_usa_economy_total_grants_v1 = {
  value = 0
  if = { limit = { has_variable = ffpa_usa_market_grant_weekly_v1 } add = var:ffpa_usa_market_grant_weekly_v1 }

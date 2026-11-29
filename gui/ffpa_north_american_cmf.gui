@@ -16,7 +16,7 @@ types ffpa_na_cmf_project_widgets {
      textbox = { text = "[State.GetName]" autoresize = yes }
     }
     textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_na_cmf_target_details')]" autoresize = yes multiline = yes max_width = 504 }
-    textbox = { text = ffpa_na_cmf_project_note autoresize = yes multiline = yes max_width = 504 }
+    textbox = { text = ffpa_na_cmf_project_note autoresize = yes multiline = yes max_width = 504 tooltip = ffpa_na_cmf_project_note_tt }
     vbox = {
      spacing = 6
      visible = "[GetScriptedGui('ffpa_na_cmf_route_1_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"

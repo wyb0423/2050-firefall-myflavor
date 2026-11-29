@@ -23,7 +23,7 @@ ffpa_usa_flavor.10 = {
    custom_tooltip = ffpa_usa_grant_cost_hover_tt
    hidden_effect = {
     set_variable = { name = ffpa_usa_market_grant_weekly_v1 value = ffpa_usa_economy_weekly_grant_v1 years = 2 }
-    add_modifier = { name = ffpa_usa_market_grant_v1 multiplier = var:ffpa_usa_market_grant_weekly_v1 years = 2 }
+    add_modifier = { name = ffpa_usa_market_grant_v1 multiplier = ffpa_usa_economy_weekly_grant_v1 years = 2 }
    }
    add_modifier = { name = ffpa_usa_market_linkage_v1 years = 2 }
    ffpa_usa_economy_finish_event_v1 = yes
@@ -139,7 +139,7 @@ ffpa_usa_flavor.13 = {
    custom_tooltip = ffpa_usa_grant_cost_hover_tt
    hidden_effect = {
     set_variable = { name = ffpa_usa_industry_grant_weekly_v1 value = ffpa_usa_economy_weekly_grant_v1 years = 2 }
-    add_modifier = { name = ffpa_usa_industry_grant_v1 multiplier = var:ffpa_usa_industry_grant_weekly_v1 years = 2 }
+    add_modifier = { name = ffpa_usa_industry_grant_v1 multiplier = ffpa_usa_economy_weekly_grant_v1 years = 2 }
    }
    add_modifier = { name = ffpa_usa_industry_training_v1 years = 2 }
    ffpa_usa_economy_finish_event_v1 = yes

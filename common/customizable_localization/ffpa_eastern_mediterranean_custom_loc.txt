@@ -64,3 +64,16 @@ ffpa_greek_nationalism_failure_flavor = {
 		localization_key = ffpa_greek_nationalism_failure_flavor_limited
 	}
 }
+
+# Read-only status of the one mobilization shared by all restoration campaigns.
+ffpa_byz_restoration_mobilization_readable = {
+	type = country
+	text = {
+		trigger = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		localization_key = ffpa_byz_restoration_mobilization_active_readable
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = ffpa_byz_restoration_mobilization_absent_readable
+	}
+}

@@ -2139,17 +2139,17 @@ ffpa_apply_byz_balkans_postwar_program_v1 = {
 	if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 1 }
 		add_modifier = { name = ffpa_byz_balkans_postwar_administration_v1 years = 5 multiplier = 0.10 }
-		add_modifier = { name = ffpa_byz_balkans_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_small }
+		add_modifier = { name = ffpa_byz_balkans_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 2 }
 		add_modifier = { name = ffpa_byz_balkans_postwar_administration_v1 years = 5 multiplier = 0.15 }
-		add_modifier = { name = ffpa_byz_balkans_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_medium }
+		add_modifier = { name = ffpa_byz_balkans_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_medium_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 3 }
 		add_modifier = { name = ffpa_byz_balkans_postwar_administration_v1 years = 5 multiplier = 0.20 }
-		add_modifier = { name = ffpa_byz_balkans_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_large }
+		add_modifier = { name = ffpa_byz_balkans_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_large_v1 }
 	}
 	every_scope_state = {
 		limit = {
@@ -2164,17 +2164,17 @@ ffpa_apply_byz_anatolia_postwar_program_v1 = {
 	if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 1 }
 		add_modifier = { name = ffpa_byz_anatolia_postwar_administration_v1 years = 5 multiplier = 0.10 }
-		add_modifier = { name = ffpa_byz_anatolia_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_small }
+		add_modifier = { name = ffpa_byz_anatolia_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 2 }
 		add_modifier = { name = ffpa_byz_anatolia_postwar_administration_v1 years = 5 multiplier = 0.15 }
-		add_modifier = { name = ffpa_byz_anatolia_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_medium }
+		add_modifier = { name = ffpa_byz_anatolia_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_medium_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 3 }
 		add_modifier = { name = ffpa_byz_anatolia_postwar_administration_v1 years = 5 multiplier = 0.20 }
-		add_modifier = { name = ffpa_byz_anatolia_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_large }
+		add_modifier = { name = ffpa_byz_anatolia_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_large_v1 }
 	}
 	every_scope_state = {
 		limit = {
@@ -2189,17 +2189,17 @@ ffpa_apply_byz_oriens_postwar_program_v1 = {
 	if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 1 }
 		add_modifier = { name = ffpa_byz_oriens_postwar_administration_v1 years = 5 multiplier = 0.10 }
-		add_modifier = { name = ffpa_byz_oriens_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_small }
+		add_modifier = { name = ffpa_byz_oriens_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 2 }
 		add_modifier = { name = ffpa_byz_oriens_postwar_administration_v1 years = 5 multiplier = 0.15 }
-		add_modifier = { name = ffpa_byz_oriens_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_medium }
+		add_modifier = { name = ffpa_byz_oriens_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_medium_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 3 }
 		add_modifier = { name = ffpa_byz_oriens_postwar_administration_v1 years = 5 multiplier = 0.20 }
-		add_modifier = { name = ffpa_byz_oriens_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_large }
+		add_modifier = { name = ffpa_byz_oriens_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_large_v1 }
 	}
 	every_scope_state = {
 		limit = {
@@ -2214,17 +2214,17 @@ ffpa_apply_byz_aegyptus_postwar_program_v1 = {
 	if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 1 }
 		add_modifier = { name = ffpa_byz_aegyptus_postwar_administration_v1 years = 5 multiplier = 0.10 }
-		add_modifier = { name = ffpa_byz_aegyptus_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_small }
+		add_modifier = { name = ffpa_byz_aegyptus_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 2 }
 		add_modifier = { name = ffpa_byz_aegyptus_postwar_administration_v1 years = 5 multiplier = 0.15 }
-		add_modifier = { name = ffpa_byz_aegyptus_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_medium }
+		add_modifier = { name = ffpa_byz_aegyptus_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_medium_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 3 }
 		add_modifier = { name = ffpa_byz_aegyptus_postwar_administration_v1 years = 5 multiplier = 0.20 }
-		add_modifier = { name = ffpa_byz_aegyptus_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_large }
+		add_modifier = { name = ffpa_byz_aegyptus_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_large_v1 }
 	}
 	every_scope_state = {
 		limit = {
@@ -2239,17 +2239,17 @@ ffpa_apply_byz_africa_postwar_program_v1 = {
 	if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 1 }
 		add_modifier = { name = ffpa_byz_africa_postwar_administration_v1 years = 5 multiplier = 0.10 }
-		add_modifier = { name = ffpa_byz_africa_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_small }
+		add_modifier = { name = ffpa_byz_africa_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 2 }
 		add_modifier = { name = ffpa_byz_africa_postwar_administration_v1 years = 5 multiplier = 0.15 }
-		add_modifier = { name = ffpa_byz_africa_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_medium }
+		add_modifier = { name = ffpa_byz_africa_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_medium_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 3 }
 		add_modifier = { name = ffpa_byz_africa_postwar_administration_v1 years = 5 multiplier = 0.20 }
-		add_modifier = { name = ffpa_byz_africa_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_large }
+		add_modifier = { name = ffpa_byz_africa_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_large_v1 }
 	}
 	every_scope_state = {
 		limit = {
@@ -2264,17 +2264,17 @@ ffpa_apply_byz_italia_postwar_program_v1 = {
 	if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 1 }
 		add_modifier = { name = ffpa_byz_italia_postwar_administration_v1 years = 5 multiplier = 0.10 }
-		add_modifier = { name = ffpa_byz_italia_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_small }
+		add_modifier = { name = ffpa_byz_italia_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 2 }
 		add_modifier = { name = ffpa_byz_italia_postwar_administration_v1 years = 5 multiplier = 0.15 }
-		add_modifier = { name = ffpa_byz_italia_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_medium }
+		add_modifier = { name = ffpa_byz_italia_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_medium_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 3 }
 		add_modifier = { name = ffpa_byz_italia_postwar_administration_v1 years = 5 multiplier = 0.20 }
-		add_modifier = { name = ffpa_byz_italia_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_large }
+		add_modifier = { name = ffpa_byz_italia_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_large_v1 }
 	}
 	every_scope_state = {
 		limit = {
@@ -2289,17 +2289,17 @@ ffpa_apply_byz_spania_postwar_program_v1 = {
 	if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 1 }
 		add_modifier = { name = ffpa_byz_spania_postwar_administration_v1 years = 5 multiplier = 0.10 }
-		add_modifier = { name = ffpa_byz_spania_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_small }
+		add_modifier = { name = ffpa_byz_spania_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 2 }
 		add_modifier = { name = ffpa_byz_spania_postwar_administration_v1 years = 5 multiplier = 0.15 }
-		add_modifier = { name = ffpa_byz_spania_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_medium }
+		add_modifier = { name = ffpa_byz_spania_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_medium_v1 }
 	}
 	else_if = {
 		limit = { var:ffpa_byz_restoration_postwar_tier_v1 = 3 }
 		add_modifier = { name = ffpa_byz_spania_postwar_administration_v1 years = 5 multiplier = 0.20 }
-		add_modifier = { name = ffpa_byz_spania_postwar_expenses_v1 years = 5 multiplier = money_amount_multiplier_large }
+		add_modifier = { name = ffpa_byz_spania_postwar_expenses_v1 years = 5 multiplier = ffpa_fiscal_weekly_large_v1 }
 	}
 	every_scope_state = {
 		limit = {

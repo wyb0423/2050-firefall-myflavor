@@ -1,0 +1,6 @@
+# Country-root event/button costs: annual GDP share converted to weekly spending.
+# Explicit root also works without a country current scope during modifier evaluation.
+ffpa_fiscal_weekly_small_v1 = { value = root.gdp multiply = 0.0025 divide = 52 }
+ffpa_fiscal_weekly_medium_v1 = { value = root.gdp multiply = 0.005 divide = 52 }
+ffpa_fiscal_weekly_large_v1 = { value = root.gdp multiply = 0.0075 divide = 52 }
+ffpa_fiscal_weekly_double_medium_v1 = { value = ffpa_fiscal_weekly_medium_v1 multiply = 2 }

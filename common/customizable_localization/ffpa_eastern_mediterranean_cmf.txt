@@ -250,3 +250,237 @@ ffpa_byz_cmf_reform_status = {
  text = { trigger = { has_variable = ffpa_byz_military_reform_project_v1 var:ffpa_byz_military_reform_project_v1 = 3 } localization_key = ffpa_byz_cmf_reform_project_3 }
  text = { trigger = { always = yes } localization_key = ffpa_byz_cmf_reform_idle }
 }
+
+# Read-only effect summaries follow actual held modifiers, not indicator estimates.
+ffpa_tur_register_cmf_effects = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_register_local_compacts_v1 } localization_key = ffpa_tur_register_local_compacts_v1_cmf_effect }
+ text = { trigger = { has_modifier = ffpa_tur_register_provincial_balance_v1 } localization_key = ffpa_tur_register_provincial_balance_v1_cmf_effect }
+ text = { trigger = { has_modifier = ffpa_tur_register_mediated_equilibrium_v1 } localization_key = ffpa_tur_register_mediated_equilibrium_v1_cmf_effect }
+ text = { trigger = { has_modifier = ffpa_tur_register_admin_balance_v1 } localization_key = ffpa_tur_register_admin_balance_v1_cmf_effect }
+ text = { trigger = { has_modifier = ffpa_tur_register_direct_admin_v1 } localization_key = ffpa_tur_register_direct_admin_v1_cmf_effect }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_tier_effects }
+}
+ffpa_tur_capital_cmf_effects = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_capital_supply_secure_v1 } localization_key = ffpa_tur_capital_supply_secure_v1_cmf_effect }
+ text = { trigger = { has_modifier = ffpa_tur_capital_supply_serviceable_v1 } localization_key = ffpa_tur_capital_supply_serviceable_v1_cmf_effect }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_tier_effects }
+}
+ffpa_byz_pressure_cmf_effects = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_tier_0_v1 } localization_key = ffpa_byz_dynatoi_tier_0_v1_cmf_effect }
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_tier_1_v1 } localization_key = ffpa_byz_dynatoi_tier_1_v1_cmf_effect }
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_tier_2_v1 } localization_key = ffpa_byz_dynatoi_tier_2_v1_cmf_effect }
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_tier_3_v1 } localization_key = ffpa_byz_dynatoi_tier_3_v1_cmf_effect }
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_tier_4_v1 } localization_key = ffpa_byz_dynatoi_tier_4_v1_cmf_effect }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_tier_effects }
+}
+ffpa_byz_public_law_cmf_effects = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_public_law_intact_v1 } localization_key = ffpa_byz_public_law_intact_v1_cmf_effect }
+ text = { trigger = { always = yes } localization_key = ffpa_byz_public_law_intact_v1_cmf_inactive }
+}
+ffpa_byz_public_welfare_cmf_effects = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_public_welfare_intact_v1 } localization_key = ffpa_byz_public_welfare_intact_v1_cmf_effect }
+ text = { trigger = { always = yes } localization_key = ffpa_byz_public_welfare_intact_v1_cmf_inactive }
+}
+ffpa_byz_public_recognition_cmf_effects = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_public_recognition_intact_v1 } localization_key = ffpa_byz_public_recognition_intact_v1_cmf_effect }
+ text = { trigger = { always = yes } localization_key = ffpa_byz_public_recognition_intact_v1_cmf_inactive }
+}
+ffpa_byz_welfare_cmf_effects = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_supply_veterans_welfare_v1 } localization_key = ffpa_byz_supply_veterans_welfare_v1_cmf_effect }
+ text = { trigger = { always = yes } localization_key = ffpa_byz_welfare_cmf_future }
+}
+ffpa_tur_register_audit_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_register_audit_cost_v1 } localization_key = ffpa_tur_register_audit_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_tur_register_provincial_roll_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_register_provincial_roll_cost_v1 } localization_key = ffpa_tur_register_provincial_roll_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_tur_register_dual_ledgers_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_register_dual_ledgers_cost_v1 } localization_key = ffpa_tur_register_dual_ledgers_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_tur_register_local_capture_failure_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_register_local_capture_failure_v1 } localization_key = ffpa_tur_register_local_capture_failure_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_tur_register_paper_centralism_failure_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_register_paper_centralism_failure_v1 } localization_key = ffpa_tur_register_paper_centralism_failure_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_tur_capital_supply_purchase_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_capital_supply_purchase_cost_v1 } localization_key = ffpa_tur_capital_supply_purchase_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_tur_capital_granary_release_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_capital_granary_release_v1 } localization_key = ffpa_tur_capital_granary_release_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_tur_capital_emergency_rationing_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_capital_emergency_rationing_v1 } localization_key = ffpa_tur_capital_emergency_rationing_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_tur_capital_supply_failure_country_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_capital_supply_failure_country_v1 } localization_key = ffpa_tur_capital_supply_failure_country_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_public_new_decree_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_public_new_decree_cost_v1 } localization_key = ffpa_byz_public_new_decree_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_public_benefaction_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_public_benefaction_cost_v1 } localization_key = ffpa_byz_public_benefaction_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_public_representation_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_public_representation_cost_v1 } localization_key = ffpa_byz_public_representation_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_public_polity_failure_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_public_polity_failure_v1 } localization_key = ffpa_byz_public_polity_failure_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_dynatoi_court_audit_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_court_audit_cost_v1 } localization_key = ffpa_byz_dynatoi_court_audit_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_dynatoi_village_redemption_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_village_redemption_cost_v1 } localization_key = ffpa_byz_dynatoi_village_redemption_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_dynatoi_allelengyon_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_allelengyon_cost_v1 } localization_key = ffpa_byz_dynatoi_allelengyon_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_dynatoi_compact_failure_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_compact_failure_v1 } localization_key = ffpa_byz_dynatoi_compact_failure_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_dynatoi_confiscation_failure_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_confiscation_failure_v1 } localization_key = ffpa_byz_dynatoi_confiscation_failure_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_military_register_professional_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_military_register_professional_cost_v1 } localization_key = ffpa_byz_military_register_professional_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_military_register_mass_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_military_register_mass_cost_v1 } localization_key = ffpa_byz_military_register_mass_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_land_tenure_reform_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_land_tenure_reform_cost_v1 } localization_key = ffpa_byz_land_tenure_reform_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+ffpa_byz_supply_veterans_reform_cost_v1_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_supply_veterans_reform_cost_v1 } localization_key = ffpa_byz_supply_veterans_reform_cost_v1_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_tur_register_cmf_timed_heading = {
+ type = country
+ text = {
+  trigger = { OR = { has_modifier = ffpa_tur_register_audit_cost_v1 has_modifier = ffpa_tur_register_provincial_roll_cost_v1 has_modifier = ffpa_tur_register_dual_ledgers_cost_v1 has_modifier = ffpa_tur_register_local_capture_failure_v1 has_modifier = ffpa_tur_register_paper_centralism_failure_v1 } }
+  localization_key = ffpa_cmf_timed_heading
+ }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_tur_capital_cmf_timed_heading = {
+ type = country
+ text = {
+  trigger = { OR = { has_modifier = ffpa_tur_capital_supply_purchase_cost_v1 has_modifier = ffpa_tur_capital_granary_release_v1 has_modifier = ffpa_tur_capital_emergency_rationing_v1 has_modifier = ffpa_tur_capital_supply_failure_country_v1 } }
+  localization_key = ffpa_cmf_timed_heading
+ }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_byz_public_cmf_timed_heading = {
+ type = country
+ text = {
+  trigger = { OR = { has_modifier = ffpa_byz_public_new_decree_cost_v1 has_modifier = ffpa_byz_public_benefaction_cost_v1 has_modifier = ffpa_byz_public_representation_cost_v1 has_modifier = ffpa_byz_public_polity_failure_v1 } }
+  localization_key = ffpa_cmf_timed_heading
+ }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_byz_pressure_cmf_timed_heading = {
+ type = country
+ text = {
+  trigger = { OR = { has_modifier = ffpa_byz_dynatoi_court_audit_cost_v1 has_modifier = ffpa_byz_dynatoi_village_redemption_cost_v1 has_modifier = ffpa_byz_dynatoi_allelengyon_cost_v1 has_modifier = ffpa_byz_dynatoi_compact_failure_v1 has_modifier = ffpa_byz_dynatoi_confiscation_failure_v1 has_modifier = ffpa_byz_military_register_professional_cost_v1 has_modifier = ffpa_byz_military_register_mass_cost_v1 has_modifier = ffpa_byz_land_tenure_reform_cost_v1 has_modifier = ffpa_byz_supply_veterans_reform_cost_v1 } }
+  localization_key = ffpa_cmf_timed_heading
+ }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_tur_register_audit_expenses_v2_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_register_audit_expenses_v2 } localization_key = ffpa_tur_register_audit_expenses_v2_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_tur_register_provincial_roll_expenses_v2_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_register_provincial_roll_expenses_v2 } localization_key = ffpa_tur_register_provincial_roll_expenses_v2_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_tur_register_dual_ledgers_expenses_v2_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_register_dual_ledgers_expenses_v2 } localization_key = ffpa_tur_register_dual_ledgers_expenses_v2_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_tur_capital_supply_expenses_v2_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_tur_capital_supply_expenses_v2 } localization_key = ffpa_tur_capital_supply_expenses_v2_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_byz_public_benefaction_expenses_v2_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_public_benefaction_expenses_v2 } localization_key = ffpa_byz_public_benefaction_expenses_v2_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_byz_dynatoi_village_redemption_expenses_v2_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_dynatoi_village_redemption_expenses_v2 } localization_key = ffpa_byz_dynatoi_village_redemption_expenses_v2_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active = {
+ type = country
+ text = { trigger = { has_modifier = ffpa_byz_supply_veterans_reform_expenses_v2 } localization_key = ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active_text }
+ text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}

@@ -59,3 +59,90 @@ ffpa_tur_register_cmf_crisis = { name = "ffpa_tur_register_cmf_crisis" }
 ffpa_tur_capital_cmf_crisis = { name = "ffpa_tur_capital_cmf_crisis" }
 ffpa_byz_public_cmf_crisis = { name = "ffpa_byz_public_cmf_crisis" }
 ffpa_byz_pressure_cmf_crisis = { name = "ffpa_byz_pressure_cmf_crisis" }
+
+# Actual country effects; timed tooltips are expanded as text so their values,
+# multipliers, decay and remaining duration do not require a hover.
+types ffpa_governance_effect_widgets {
+ type ffpa_tur_register_cmf_summary = vbox {
+  spacing = 8
+  textbox = { text = ffpa_cmf_effects_heading autoresize = yes }
+  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_cmf_timed_heading')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_cmf_timed_heading')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_audit_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_audit_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_audit_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_audit_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_provincial_roll_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_provincial_roll_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_provincial_roll_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_provincial_roll_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_dual_ledgers_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_dual_ledgers_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_dual_ledgers_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_dual_ledgers_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_local_capture_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_local_capture_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_paper_centralism_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_paper_centralism_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_tur_capital_cmf_summary = vbox {
+  spacing = 8
+  textbox = { text = ffpa_cmf_effects_heading autoresize = yes }
+  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_cmf_timed_heading')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_cmf_timed_heading')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_purchase_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_purchase_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_granary_release_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_granary_release_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_emergency_rationing_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_emergency_rationing_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_failure_country_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_failure_country_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  flowcontainer = {
+   direction = vertical
+   spacing = 6
+   datamodel = "[JournalEntry.GetCountry.AccessStates]"
+   item = {
+    vbox = {
+     visible = "[GetScriptedGui('ffpa_tur_capital_cmf_failed_state_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     textbox = { text = ffpa_tur_capital_cmf_state_failure_heading autoresize = yes multiline = yes max_width = 504 }
+     flowcontainer = {
+      direction = vertical
+      datamodel = "[State.GetTimedModifiers]"
+      item = {
+       textbox = {
+        visible = "[EqualTo_string(TimedModifier.GetName, Localize('ffpa_tur_capital_supply_failure_state_v1'))]"
+        text = "[TimedModifier.GetTooltip]" autoresize = yes multiline = yes max_width = 504
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+ type ffpa_byz_public_cmf_summary = vbox {
+  spacing = 8
+  textbox = { text = ffpa_cmf_effects_heading autoresize = yes }
+  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_law_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_welfare_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_recognition_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_cmf_timed_heading')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_cmf_timed_heading')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_new_decree_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_new_decree_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_benefaction_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_benefaction_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_benefaction_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_benefaction_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_representation_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_representation_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_polity_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_polity_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_byz_pressure_cmf_summary = vbox {
+  spacing = 8
+  textbox = { text = ffpa_cmf_effects_heading autoresize = yes }
+  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_pressure_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_welfare_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_pressure_cmf_timed_heading')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_pressure_cmf_timed_heading')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_court_audit_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_court_audit_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_village_redemption_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_village_redemption_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_village_redemption_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_village_redemption_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_allelengyon_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_allelengyon_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_compact_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_compact_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_confiscation_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_confiscation_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_military_register_professional_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_military_register_professional_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_military_register_mass_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_military_register_mass_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_land_tenure_reform_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_land_tenure_reform_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+ }
+}
+ffpa_tur_register_cmf_summary = { name = "ffpa_tur_register_cmf_summary" }
+ffpa_tur_capital_cmf_summary = { name = "ffpa_tur_capital_cmf_summary" }
+ffpa_byz_public_cmf_summary = { name = "ffpa_byz_public_cmf_summary" }
+ffpa_byz_pressure_cmf_summary = { name = "ffpa_byz_pressure_cmf_summary" }

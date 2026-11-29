@@ -47,7 +47,7 @@ def main():
             'ffpa_usa_charter_draft_tt', 'ffpa_usa_charter_sign_hover_tt', 'ffpa_usa_charter_defer_hover_tt'))
         grant = loc['ffpa_usa_grant_cost_hover_tt']
         assert "ScriptValue('ffpa_usa_economy_weekly_grant_v1')" in grant
-        assert '52' in grant and ('两年' in grant or 'two years' in grant)
+        assert '52' not in grant and ('两年' in grant or 'two years' in grant)
 
     # Compound settlement is explained once; its real effect still executes once.
     for number, helper, tips in [
@@ -66,7 +66,7 @@ def main():
         hidden = one(branch, 'hidden_effect')
         assert one(one(hidden, 'set_variable'), 'value') == 'ffpa_usa_economy_weekly_grant_v1'
         fee = one(hidden, 'add_modifier')
-        assert one(fee, 'multiplier') == f'var:ffpa_usa_{part}_grant_weekly_v1'
+        assert one(fee, 'multiplier') == 'ffpa_usa_economy_weekly_grant_v1'
         assert one(fee, 'years') == '2'
         assert one(one(branch, 'add_modifier'), 'name') == f'ffpa_usa_{part}_{reward}_v1'
     # Future project rewards need explicit hovers: selection only stores a route.
@@ -90,9 +90,10 @@ def main():
         for route in ('market', 'government'):
             assert '$ffpa_na_union_dividend_tt$' in loc[f'ffpa_na_union_{route}_reward_tt']
     gui = (ROOT / 'gui/ffpa_usa_journal_presentation.gui').read_text()
-    for name in ('market', 'industry'):
-        assert f'tooltip = ffpa_usa_ui_{name}_outcomes_tt' in gui
-    print('PASS: 27 bilingual USA/predecessor events, short choices, bound future/settlement/grant hovers, four icon/image themes and journal outcome tooltips.')
+    for key in ('market_reward', 'company_reward'):
+        assert f'text = ffpa_usa_ui_{key}' in gui
+    assert 'tooltip = ffpa_usa_ui_market_outcomes_tt' in gui
+    print('PASS: 27 bilingual USA/predecessor events, short choices, bound future/settlement/grant hovers, four icon/image themes and visible journal outcome summaries.')
     print('NOT TESTED: native effect tooltip rendering, hover scope, line wrapping or image framing in game.')
 
 

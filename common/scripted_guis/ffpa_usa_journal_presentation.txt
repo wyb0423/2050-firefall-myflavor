@@ -10,3 +10,64 @@ ffpa_usa_ui_consumer = { scope = country is_valid = { any_scope_state = { ffpa_n
 ffpa_usa_ui_legitimacy = { scope = country is_valid = { government_legitimacy >= 40 } }
 ffpa_usa_ui_bureaucracy = { scope = country is_valid = { bureaucracy >= 0 } }
 ffpa_usa_ui_union_progress = { scope = country is_valid = { has_variable = ffpa_na_union_status_v1 OR = { var:ffpa_na_union_status_v1 = 1 var:ffpa_na_union_status_v1 = 2 } has_variable = ffpa_na_union_total_v1 var:ffpa_na_union_total_v1 > 0 } }
+ffpa_usa_ui_local_future = { scope = country is_valid = { NOT = { has_variable = ffpa_na_local_complete_v1 } } }
+ffpa_usa_ui_has_ffpa_usa_union_integration_v1 = { scope = country is_valid = { country_definition = cd:USA has_modifier = ffpa_usa_union_integration_v1 } }
+ffpa_usa_ui_has_ffpa_na_union_dividend_v1 = { scope = country is_valid = { has_modifier = ffpa_na_union_dividend_v1 } }
+ffpa_usa_ui_union_future = { scope = country is_valid = { NOT = { has_variable = ffpa_na_union_cooldown_v1 } } }
+ffpa_usa_ui_has_ffpa_usa_national_works_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_national_works_v1 } }
+ffpa_usa_ui_has_ffpa_usa_local_works_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_local_works_v1 } }
+ffpa_usa_ui_has_ffpa_usa_old_titles_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_old_titles_v1 } }
+ffpa_usa_ui_has_ffpa_usa_settlement_titles_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_settlement_titles_v1 } }
+ffpa_usa_ui_has_ffpa_usa_community_delegates_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_community_delegates_v1 } }
+ffpa_usa_ui_has_ffpa_usa_personal_register_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_personal_register_v1 } }
+ffpa_usa_ui_has_ffpa_usa_title_disputes_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_title_disputes_v1 } }
+ffpa_usa_ui_has_ffpa_usa_title_resurvey_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_title_resurvey_v1 } }
+ffpa_usa_ui_has_ffpa_usa_charter_transition_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_charter_transition_v1 } }
+ffpa_usa_ui_has_ffpa_usa_market_registration_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_market_registration_v1 } }
+ffpa_usa_ui_has_ffpa_usa_market_linkage_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_market_linkage_v1 } }
+ffpa_usa_ui_has_ffpa_usa_market_recognition_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_market_recognition_v1 } }
+ffpa_usa_ui_has_ffpa_usa_market_grant_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_market_grant_v1 } }
+ffpa_usa_ui_market_future = { scope = country is_valid = { NOT = { has_variable = ffpa_usa_market_complete_v1 } } }
+ffpa_usa_ui_industry_future = { scope = country is_valid = { NOT = { has_variable = ffpa_usa_industry_complete_v1 } } }
+ffpa_usa_ui_has_ffpa_usa_company_entry_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_company_entry_v1 } }
+ffpa_usa_ui_has_ffpa_usa_company_champions_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_company_champions_v1 } }
+ffpa_usa_ui_has_ffpa_usa_industry_orders_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_industry_orders_v1 } }
+ffpa_usa_ui_has_ffpa_usa_industry_suppliers_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_industry_suppliers_v1 } }
+ffpa_usa_ui_has_ffpa_usa_industry_training_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_industry_training_v1 } }
+ffpa_usa_ui_has_ffpa_usa_industry_rush_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_industry_rush_v1 } }
+ffpa_usa_ui_has_ffpa_usa_industry_strain_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_industry_strain_v1 } }
+ffpa_usa_ui_has_ffpa_usa_industry_grant_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_industry_grant_v1 } }
+ffpa_usa_ui_has_ffpa_usa_industry_construction_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_industry_construction_v1 } }
+ffpa_usa_ui_has_ffpa_usa_industry_infrastructure_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_industry_infrastructure_v1 } }
+ffpa_usa_ui_has_ffpa_usa_company_entry_construction_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_company_entry_construction_v1 } }
+ffpa_usa_ui_has_ffpa_usa_company_champions_construction_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_company_champions_construction_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_credit_good_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_credit_good_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_credit_warning_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_credit_warning_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_risk_good_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_risk_good_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_risk_warning_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_risk_warning_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_credit_penalty_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_credit_penalty_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_risk_penalty_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_risk_penalty_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_review_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_review_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_emergency_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_emergency_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_credit_line_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_credit_line_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_procurement_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_procurement_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_hearing_accountability_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_hearing_accountability_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_hearing_reschedule_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_hearing_reschedule_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_emergency_oversight_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_emergency_oversight_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_conference_grant_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_conference_grant_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_credit_line_grant_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_credit_line_grant_v1 } }
+ffpa_usa_ui_has_ffpa_usa_gov_relief_grant_v1 = { scope = country is_valid = { has_modifier = ffpa_usa_gov_relief_grant_v1 } }
+ffpa_usa_ui_credit_failure_preview = { scope = country is_valid = { ffpa_usa_gov_politics_v1 = yes NOT = { has_variable = ffpa_usa_gov_credit_failed_v1 } } }
+ffpa_usa_ui_risk_failure_preview = { scope = country is_valid = { ffpa_usa_gov_economy_v1 = yes NOT = { has_variable = ffpa_usa_gov_risk_failed_v1 } } }
+ffpa_usa_ui_union_current_visible = { scope = country is_valid = { OR = { AND = { country_definition = cd:USA has_modifier = ffpa_usa_union_integration_v1 } has_modifier = ffpa_na_union_dividend_v1 } } }
+ffpa_usa_ui_politics_permanent_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_national_works_v1 has_modifier = ffpa_usa_local_works_v1 has_modifier = ffpa_usa_old_titles_v1 has_modifier = ffpa_usa_settlement_titles_v1 has_modifier = ffpa_usa_community_delegates_v1 has_modifier = ffpa_usa_personal_register_v1 } } }
+ffpa_usa_ui_politics_temporary_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_title_disputes_v1 has_modifier = ffpa_usa_title_resurvey_v1 has_modifier = ffpa_usa_charter_transition_v1 } } }
+ffpa_usa_ui_market_permanent_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_market_registration_v1 } } }
+ffpa_usa_ui_market_temporary_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_market_linkage_v1 has_modifier = ffpa_usa_market_recognition_v1 has_modifier = ffpa_usa_market_grant_v1 } } }
+ffpa_usa_ui_industry_permanent_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_market_registration_v1 has_modifier = ffpa_usa_company_entry_v1 has_modifier = ffpa_usa_company_champions_v1 } } }
+ffpa_usa_ui_industry_temporary_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_industry_orders_v1 has_modifier = ffpa_usa_industry_suppliers_v1 has_modifier = ffpa_usa_industry_training_v1 has_modifier = ffpa_usa_industry_rush_v1 has_modifier = ffpa_usa_industry_strain_v1 has_modifier = ffpa_usa_industry_grant_v1 has_modifier = ffpa_usa_industry_construction_v1 has_modifier = ffpa_usa_industry_infrastructure_v1 has_modifier = ffpa_usa_company_entry_construction_v1 has_modifier = ffpa_usa_company_champions_construction_v1 } } }
+ffpa_usa_ui_governance_governance_current_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_gov_credit_good_v1 has_modifier = ffpa_usa_gov_credit_warning_v1 has_modifier = ffpa_usa_gov_risk_good_v1 has_modifier = ffpa_usa_gov_risk_warning_v1 } } }
+ffpa_usa_ui_governance_governance_temporary_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_gov_credit_penalty_v1 has_modifier = ffpa_usa_gov_risk_penalty_v1 has_modifier = ffpa_usa_gov_review_v1 has_modifier = ffpa_usa_gov_emergency_v1 has_modifier = ffpa_usa_gov_credit_line_v1 has_modifier = ffpa_usa_gov_procurement_v1 has_modifier = ffpa_usa_gov_hearing_accountability_v1 has_modifier = ffpa_usa_gov_hearing_reschedule_v1 has_modifier = ffpa_usa_gov_emergency_oversight_v1 has_modifier = ffpa_usa_gov_conference_grant_v1 has_modifier = ffpa_usa_gov_credit_line_grant_v1 has_modifier = ffpa_usa_gov_relief_grant_v1 } } }
+ffpa_usa_ui_local_current = { scope = country is_valid = { ffpa_na_local_target_valid_v1 = yes exists = var:ffpa_na_local_target_v1 var:ffpa_na_local_target_v1 = { OR = { has_modifier = ffpa_na_local_public_orders_v1 has_modifier = ffpa_na_local_producer_orders_v1 } } } }
+ffpa_usa_ui_union_market_current = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_na_union_market_v1 } } }
+ffpa_usa_ui_union_government_current = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_na_union_government_v1 } } }

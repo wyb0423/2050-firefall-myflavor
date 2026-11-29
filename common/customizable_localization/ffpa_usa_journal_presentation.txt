@@ -60,3 +60,50 @@ ffpa_usa_ui_union_status = {
  text = { trigger = { ffpa_na_union_can_select_v2 = yes } localization_key = ffpa_na_union_status_select_v2 }
  text = { trigger = { always = yes } localization_key = ffpa_usa_ui_union_empty }
 }
+ffpa_usa_ui_local_outcome = {
+ type = country
+ text = { trigger = { has_variable = ffpa_na_local_route_v1 var:ffpa_na_local_route_v1 = 1 } localization_key = ffpa_usa_ui_local_food }
+ text = { trigger = { has_variable = ffpa_na_local_route_v1 var:ffpa_na_local_route_v1 = 2 } localization_key = ffpa_usa_ui_local_industry }
+ text = { trigger = { has_variable = ffpa_na_local_route_v1 var:ffpa_na_local_route_v1 = 3 } localization_key = ffpa_usa_ui_local_transport }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_ui_local_choose }
+}
+ffpa_usa_ui_market_reward_state = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_market_ready_v1 } localization_key = ffpa_usa_ui_awaiting_reward }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_ui_future }
+}
+ffpa_usa_ui_industry_reward_state = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_industry_ready_v1 } localization_key = ffpa_usa_ui_awaiting_reward }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_ui_future }
+}
+ffpa_usa_ui_industry_reward = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_industry_route_v1 var:ffpa_usa_industry_route_v1 = 1 } localization_key = ffpa_usa_ui_industry_central_reward }
+ text = { trigger = { has_variable = ffpa_usa_industry_route_v1 var:ffpa_usa_industry_route_v1 = 2 } localization_key = ffpa_usa_ui_industry_local_reward }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_ui_industry_pending_reward }
+}
+ffpa_usa_ui_phase_works_choice = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_political_works_v1 var:ffpa_usa_political_works_v1 = 1 } localization_key = ffpa_usa_ui_phase_works_choice_1 }
+ text = { trigger = { has_variable = ffpa_usa_political_works_v1 var:ffpa_usa_political_works_v1 = 2 } localization_key = ffpa_usa_ui_phase_works_choice_2 }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_ui_phase_works }
+}
+ffpa_usa_ui_phase_titles_choice = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_political_titles_v1 var:ffpa_usa_political_titles_v1 = 1 } localization_key = ffpa_usa_ui_phase_titles_choice_1 }
+ text = { trigger = { has_variable = ffpa_usa_political_titles_v1 var:ffpa_usa_political_titles_v1 = 2 } localization_key = ffpa_usa_ui_phase_titles_choice_2 }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_ui_phase_titles }
+}
+ffpa_usa_ui_phase_representation_choice = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_political_representation_v1 var:ffpa_usa_political_representation_v1 = 1 } localization_key = ffpa_usa_ui_phase_representation_choice_1 }
+ text = { trigger = { has_variable = ffpa_usa_political_representation_v1 var:ffpa_usa_political_representation_v1 = 2 } localization_key = ffpa_usa_ui_phase_representation_choice_2 }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_ui_phase_representation }
+}
+ffpa_usa_ui_phase_oversight_choice = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_political_oversight_v1 var:ffpa_usa_political_oversight_v1 = 1 } localization_key = ffpa_usa_ui_phase_oversight_choice_1 }
+ text = { trigger = { has_variable = ffpa_usa_political_oversight_v1 var:ffpa_usa_political_oversight_v1 = 2 } localization_key = ffpa_usa_ui_phase_oversight_choice_2 }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_ui_phase_oversight }
+}

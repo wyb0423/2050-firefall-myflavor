@@ -123,12 +123,13 @@ def outputs():
     # each is evaluated against the live target state, never a cached building.
     loc={lang:{} for lang in ('simp_chinese','english')}
     text('ffpa_na_cmf_project_heading','当前工程与建筑','Current project and buildings')
-    text('ffpa_na_cmf_project_note','只统计已选方向、已建成且就业达到60%的建筑等级；建设队列不计入。每类建筑分别判定就业，再累加合格等级。点击建筑旁的定位图标打开其详情。','Only completed levels in the selected route with at least 60% employment count. Queued construction is excluded. Employment is checked per building before qualifying levels are added. Use the icon beside a building to open its details.')
-    text('ffpa_na_cmf_building_missing','未建成：0级；贡献0级','Not built: 0 levels; contributes 0')
-    text('ffpa_na_cmf_building_empty','当前没有已建成等级；贡献0级','No completed levels; contributes 0')
+    text('ffpa_na_cmf_project_note','就业门槛60%；点击定位图标打开建筑。悬浮查看验收口径。','Employment threshold: 60%. Use the location icon to inspect a building; hover for counting rules.')
+    text('ffpa_na_cmf_project_note_tt','只统计已选方向、已建成且就业达到60%的建筑等级；建设队列不计入。每座建筑分别判定就业，再累加合格等级。','Only completed levels in the selected route with at least 60% employment count. Queued construction is excluded. Employment is checked per building before qualifying levels are added.')
+    text('ffpa_na_cmf_building_missing','未建成：0级；不计入验收','Not built: 0 levels; not counted')
+    text('ffpa_na_cmf_building_empty','当前没有已建成等级；不计入验收','No completed levels; not counted')
     text('ffpa_na_cmf_project_route',"工程方向：[JournalEntry.GetCountry.GetCustom('ffpa_na_local_route_name_v1')]","Route: [JournalEntry.GetCountry.GetCustom('ffpa_na_local_route_name_v1')]")
-    text('ffpa_na_cmf_project_ready',"#p 就业达标#!  已建成[Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0]级；就业[Building.GetEmploymentPercentage|%1]；贡献[Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0]级","#p Employment met#!  [Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0] completed levels; employment [Building.GetEmploymentPercentage|%1]; contributes [Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0] levels")
-    text('ffpa_na_cmf_project_understaffed',"#n 就业不足#!  已建成[Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0]级；就业[Building.GetEmploymentPercentage|%1]；贡献0级","#n Understaffed#!  [Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0] completed levels; employment [Building.GetEmploymentPercentage|%1]; contributes 0")
+    text('ffpa_na_cmf_project_ready',"#p 就业达标#!  已建成[Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0]级；就业[Building.GetEmploymentPercentage|%1]","#p Employment met#!  [Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0] completed levels; employment [Building.GetEmploymentPercentage|%1]")
+    text('ffpa_na_cmf_project_understaffed',"#n 就业不足#!  已建成[Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0]级；就业[Building.GetEmploymentPercentage|%1]；不计入验收","#n Understaffed#!  [Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0] completed levels; employment [Building.GetEmploymentPercentage|%1]; not counted")
     sg=[header,'''ffpa_na_cmf_target_visible = { scope = country is_valid = { ffpa_na_local_target_valid_v1 = yes } }
 ffpa_na_cmf_building_staffed = { scope = building is_valid = { level > 0 occupancy >= 0.60 } }
 ffpa_na_cmf_building_completed = { scope = building is_valid = { level > 0 } }
@@ -150,7 +151,7 @@ ffpa_na_cmf_building_completed = { scope = building is_valid = { level > 0 } }
      textbox = { text = "[State.GetName]" autoresize = yes }
     }
     textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_na_cmf_target_details')]" autoresize = yes multiline = yes max_width = 504 }
-    textbox = { text = ffpa_na_cmf_project_note autoresize = yes multiline = yes max_width = 504 }
+    textbox = { text = ffpa_na_cmf_project_note autoresize = yes multiline = yes max_width = 504 tooltip = ffpa_na_cmf_project_note_tt }
 ''']
     routes=definitions(ROOT/'common/scripted_triggers/ffpa_north_american_triggers.txt')
     for route in range(1,4):

@@ -39,7 +39,8 @@ def main():
     for expression in re.findall(r'"(\[[^"\n]+\])"', gui):
         assert expression.count('(') == expression.count(')'), expression
         assert expression.count('[') == expression.count(']'), expression
-    assert f'visible = "[GetScriptedGui(\'{P}usa\')' in gui
+    # The shared union view serves predecessors too; only the USA terminal goal is gated.
+    assert re.search(r'text = ffpa_usa_ui_union_goal .*GetScriptedGui\(\'ffpa_usa_ui_usa\'\)', gui)
 
     # The metric rows must retain the original simulation predicates, including mix.
     economy = definitions(ROOT / 'common/scripted_triggers/ffpa_north_american_economy.txt')
@@ -69,7 +70,9 @@ def main():
         for key, op, wanted in entries(block):
             if key == 'always': result = wanted == 'yes'
             elif key in ('has_variable', 'exists'): result = wanted.removeprefix('var:') in state
+            elif key == 'has_modifier': result = wanted in state.get('modifiers', set())
             elif key == 'NOT': result = not condition(wanted, state)
+            elif key == 'AND': result = condition(wanted, state)
             elif key == 'OR': result = any(condition([k, o, v], state) for k, o, v in entries(wanted))
             elif wanted in ('yes', 'no'): result = bool(state.get(key, False)) == (wanted == 'yes')
             else: result = comparisons[op](value(key), value(wanted))
@@ -85,6 +88,50 @@ def main():
         assert choose(name + '_status', {stable: True}) == P + 'accumulating'
         assert choose(name + '_status', {stable: True, 'ffpa_usa_economy_pending_v1': 10}) == P + 'reply'
         assert choose(name + '_status', {ready: 1, 'ffpa_usa_economy_pending_v1': 11}) == P + 'settlement'
+        preview = one(guis[P + name + '_future'], 'is_valid')
+        assert condition(preview, {}) and condition(preview, {ready: 1})
+        assert not condition(preview, {ready: 1, f'ffpa_usa_{name}_complete_v1': 1})
+        assert choose(name + '_reward_state', {}) == P + 'future'
+        assert choose(name + '_reward_state', {ready: 1}) == P + 'awaiting_reward'
+    assert choose('industry_reward', {}) == P + 'industry_pending_reward'
+    for number, route in ((1, 'central'), (2, 'local')):
+        assert choose('industry_reward', {'ffpa_usa_industry_route_v1': number}) == P + f'industry_{route}_reward'
+
+    # Actual modifiers, not choice flags, a current GDP estimate, or stale saved fees,
+    # decide what is described as currently active. Native tooltips carry real amounts.
+    modifiers = {}
+    for file in (ROOT / 'common/static_modifiers').glob('ffpa_north_american*.txt'):
+        modifiers.update(definitions(file))
+    native_rows = re.findall(r'text = "\[JournalEntry.GetCountry.GetTimedModifier\(\'([^\']+)\'\).GetTooltip\]"[^\n]+GetScriptedGui\(\'([^\']+)\'\)', gui)
+    assert native_rows
+    for modifier, predicate in native_rows:
+        assert modifier in modifiers
+        guard = one(guis[predicate], 'is_valid')
+        inactive = {'country_definition': 'cd:USA', 'gdp': 10**12,
+                    'ffpa_usa_market_grant_weekly_v1': 99999,
+                    'ffpa_usa_gov_credit_v1': 100}
+        assert not condition(guard, inactive), modifier
+        assert condition(guard, dict(inactive, modifiers={modifier})), modifier
+    integration = one(guis[P + 'has_ffpa_usa_union_integration_v1'], 'is_valid')
+    assert not condition(integration, {'country_definition': 'cd:ZZZGEORGIA', 'modifiers': {'ffpa_usa_union_integration_v1'}})
+    for domain, unlock in (('credit', 'politics'), ('risk', 'economy')):
+        guard = one(guis[P + domain + '_failure_preview'], 'is_valid')
+        assert not condition(guard, {})
+        state = {f'ffpa_usa_gov_{unlock}_v1': True}
+        assert condition(guard, state)
+        assert not condition(guard, dict(state, **{f'ffpa_usa_gov_{domain}_failed_v1': 1}))
+    assert "datamodel = \"[State.GetTimedModifiers]\"" in gui
+    assert 'State.GetTimedModifier(' not in gui
+    assert "Localize('ffpa_na_local_public_orders_v1')" in gui
+    assert "Localize('ffpa_na_local_producer_orders_v1')" in gui
+    for kind in ('market', 'government'):
+        counted = one(values[P + 'union_' + kind + '_states'], 'every_scope_state')
+        assert one(one(counted, 'limit'), 'has_modifier') == f'ffpa_na_union_{kind}_v1'
+        assert one(counted, 'add') == '1'
+    for kind in ('works', 'titles', 'representation', 'oversight'):
+        assert f'text = ffpa_usa_ui_choice_{kind} ' not in gui
+        assert choose('phase_' + kind + '_choice', {}) == P + 'phase_' + kind
+        assert choose('phase_' + kind + '_choice', {f'ffpa_usa_political_{kind}_v1': 2}) == P + 'phase_' + kind + '_choice_2'
     for tag in ('USA', 'CAN', 'ZZZGEORGIA'):
         state = {'country_definition': 'cd:' + tag}
         assert condition(one(guis[P + 'usa'], 'is_valid'), state) == (tag == 'USA')
@@ -131,18 +178,25 @@ def main():
         for block in locs.values():
             for branch in fields(block, 'text'): assert one(branch, 'localization_key') in all_loc
         presentation = (ROOT / f'localization/{lang}/{NAME}_l_{lang}.yml').read_text(encoding='utf-8-sig')
+        # Filtering the native state list uses names because the native GUI exposes no key.
+        for key in ('ffpa_na_local_public_orders_v1', 'ffpa_na_local_producer_orders_v1'):
+            assert list(all_loc.values()).count(all_loc[key]) == 1, key
         for key in re.findall(r"(?:ScriptValue|GetCustom)\('([^']+)'\)", gui + presentation):
             assert key in catalogs, key
     journals = {}
-    for file in ('ffpa_north_american_journal_entries.txt', 'ffpa_north_american_economy.txt'):
+    for file in ('ffpa_north_american_journal_entries.txt', 'ffpa_north_american_economy.txt', 'ffpa_north_american_governance.txt'):
         journals.update(definitions(ROOT / 'common/journal_entries' / file))
     mounts = [w for block in journals.values() for w in fields(block, 'widget') if NAME in one(w, 'gui')]
-    assert len(mounts) == 4
-    for w in mounts: assert one(w, 'container') == '"custom_widget_container_3"'
+    assert len(mounts) == 11
+    for w in mounts:
+        expected = '2' if one(w, 'name').endswith('_effects"') else '3'
+        assert one(w, 'container') == '"custom_widget_container_' + expected + '"'
+    for journal in journals.values():
+        assert sum(one(w, 'container') == '"custom_widget_container_2"' for w in fields(journal, 'widget')) == 1
     for name in ('continental_market', 'industrial_scale'):
         key = f'je_ffpa_usa_{name}_v1'
         assert progress_presentation(key, journals[key]) == 'native'
-    print('PASS: USA display predicates match gameplay; guarded old-save values, state priority, USA-only union view, native bars, CMF blocks/assets and bilingual references.')
+    print('PASS: six effect summaries, actual-modifier costs/benefits, unclaimed reward and failure previews, shared predecessor/USA view, guarded values, native bars, CMF blocks/assets and bilingual references.')
     print('NOT TESTED: engine layout, GUI/localization scope evaluation, tooltip hover, scaling or save reload.')
 
 

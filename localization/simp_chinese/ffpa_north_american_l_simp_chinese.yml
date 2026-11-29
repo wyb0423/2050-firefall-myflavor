@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
  je_ffpa_na_local_recovery_v1: "州界之间"
- je_ffpa_na_local_recovery_v1_reason: "农户需要把收成送进作坊，作坊需要工具和稳定的货源，运输者则不愿让车船空着返程。地方已经恢复了一些生计，各自的买卖却还不足以支撑持续的往来。\n\n把有限的人力投入一处工程州，可以先让一种生产或集散能力可靠地运转。#bold 生产、用工与交货#!接得起来，建起的厂房才能成为持续的生计。\n\n方向议定后固定工程州；没有总期限。失去工程州会取消未完成项目。"
+ je_ffpa_na_local_recovery_v1_reason: "农户需要销路，作坊需要工具与货源，运输者不愿让车船空着返程。各自恢复的生计，还不足以支撑持续的往来。\n\n选定一处工程州，让#bold 生产、用工与交货#!接起来。"
  je_ffpa_na_local_recovery_v1_goal: "在选定州连续12个月维持合格生产与市场接入。"
  ffpa_na_local_next_state_button_v1: "考察下一处工程州"
  ffpa_na_local_next_state_button_v1_desc: "当前工程州：[ROOT.GetCountry.GetCustom('ffpa_na_local_target_name_v1')]。开工前按人口排序轮换本土候选州，已获专精的州不再入选。"
@@ -68,7 +68,7 @@
  ai_strategy_ffpa_na_union_v1_desc: "优先争取当前议程登记的近邻领土。"
 
  je_ffpa_usa_federal_settlement_v1: "重新缔结联邦"
- je_ffpa_usa_federal_settlement_v1_reason: "美国的名字重新出现在公文上，各地的工程账册却仍沿用不同的规矩。地方共同体希望保留#bold 执行权#!，持有旧契据的人要求恢复#bold 信用#!，灾后迁入者则担心登记册把自己的劳动排除在外。\n\n政府需要逐项确定出资、产权、代表与监督的安排，使共同建设有一套#bold 能够持续执行的规则#!。"
+ je_ffpa_usa_federal_settlement_v1_reason: "美国的名字重新出现在公文上，各地却仍以不同规矩组织工程、确认产权和推举代表。旧契据的持有人与灾后迁入者，都希望新的制度承认自己的贡献。\n\n议定出资、产权、代表与监督，使共同建设有一套#bold 能够持续执行的规则#!。"
  ffpa_usa_political_months_bar_v1: "制度稳定期"
  ffpa_usa_political_months_bar_v1_cmf_value: "$ffpa_usa_political_months_bar_v1$  [JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/12"
  ffpa_usa_political_months_bar_v1_cmf_tooltip: "四场选择完成后，合法性至少40且官僚余额非负的月份累计；任一条件不满足归零。当前：[JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/12。"

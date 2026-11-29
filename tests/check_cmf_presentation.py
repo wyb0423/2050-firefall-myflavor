@@ -4,6 +4,7 @@ python3 tests/check_cmf_presentation.py --game-root GAME --cmf-root CMF \
     --upstream TECHRES --upstream FIREFALL
 """
 import argparse
+from collections import Counter
 import itertools
 import json
 from pathlib import Path
@@ -123,6 +124,154 @@ def arithmetic_checks():
     return count
 
 
+def governance_effect_checks(loc):
+    """Compare displayed effects with real modifiers and test absent/held routing.
+
+    This catches stale static numbers, benefits inferred from reset indicators,
+    lost temporary costs, and capital penalties incorrectly following a move.
+    Native tooltip calculation/rendering itself still requires the engine.
+    """
+    modifiers = definitions(ROOT / 'common/static_modifiers/ffpa_permanent_governance_modifiers.txt')
+    custom = definitions(ROOT / 'common/customizable_localization/ffpa_eastern_mediterranean_cmf.txt')
+    gui = (ROOT / 'gui/ffpa_eastern_mediterranean_cmf.gui').read_text(encoding='utf-8-sig')
+    journals = definitions(ROOT / 'common/journal_entries/ffpa_permanent_governance_journals.txt')
+    for journal in journals.values():
+        mounts = [w for w in fields(journal, 'widget')
+                  if one(w, 'container').strip('"') == 'custom_widget_container_2']
+        assert len(mounts) == 1, 'Each governance journal needs one visible effect summary'
+
+    def select(block, held):
+        for row in fields(block, 'text'):
+            trigger = one(row, 'trigger')
+            if fields(trigger, 'has_modifier'):
+                if one(trigger, 'has_modifier') not in held:
+                    continue
+            else:
+                assert one(trigger, 'always') == 'yes'
+            return one(row, 'localization_key')
+        raise AssertionError('Missing localization fallback')
+
+    def script_numbers(mod):
+        flat = {'country_authority_add', 'country_legitimacy_base_add',
+                'country_expenses_add', 'state_standard_of_living_add'}
+        result = []
+        for key, _, value in entries(modifiers[mod]):
+            if key == 'icon':
+                continue
+            factor = 1 if key in flat or key.endswith('_approval_add') else 100
+            result.append((round(float(value) * factor, 6), 'flat' if factor == 1 else 'percent'))
+        return Counter(result)
+
+    def text_numbers(text):
+        # Values are all marked as benefits/costs; headings, durations, state
+        # counters, and modifier technical IDs are deliberately excluded.
+        numbers = []
+        for part in re.findall(r'#(?:p|n) ([^#]+)#!', text):
+            part = re.sub(r'@\w+!', '', part).replace('−', '-')
+            match = re.match(r'([+-]\d+(?:\.\d+)?)', part)
+            if match:
+                unit = 'percent' if any(x in part for x in ('%', 'percentage points', '个百分点')) else 'flat'
+                numbers.append((float(match[1]), unit))
+        return Counter(numbers)
+
+    covered = set()
+    routes = [key for key in custom if key.endswith('_cmf_effects') or key.endswith('_cmf_active')]
+    for route in routes:
+        block = custom[route]
+        assert one(block, 'type') == 'country'
+        fallback = select(block, set())
+        # A reset/forecast value without the modifier must never claim a buff.
+        assert not fallback.endswith('_cmf_effect'), route
+        assert f"text = \"[JournalEntry.GetCountry.GetCustom('{route}')]\"" in gui, route
+        for row in fields(block, 'text'):
+            trigger = one(row, 'trigger')
+            if not fields(trigger, 'has_modifier'):
+                continue
+            mod = one(trigger, 'has_modifier')
+            key = one(row, 'localization_key')
+            assert select(block, {mod}) == key, (route, mod)
+            assert mod in modifiers, mod
+            covered.add(mod)
+            for lang in loc:
+                text = loc[lang][key]
+                if route.endswith('_cmf_active'):
+                    assert text == f"[JournalEntry.GetCountry.GetTimedModifier('{mod}').GetTooltip]", key
+                    assert loc[lang][fallback] == '', fallback
+                    assert f"Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('{route}')))" in gui, route
+                else:
+                    assert text_numbers(text) == script_numbers(mod), (lang, mod, 'stale numeric summary')
+
+    state_mod = 'ffpa_tur_capital_supply_failure_state_v1'
+    state_filter = definitions(ROOT / 'common/scripted_guis/ffpa_permanent_governance_cmf.txt')['ffpa_tur_capital_cmf_failed_state_visible']
+    assert one(state_filter, 'scope') == 'state'
+    assert one(one(state_filter, 'is_valid'), 'has_modifier') == state_mod
+    assert 'JournalEntry.GetCountry.AccessStates' in gui and 'State.GetTimedModifiers' in gui
+    assert f"EqualTo_string(TimedModifier.GetName, Localize('{state_mod}'))" in gui
+    assert 'text = "[TimedModifier.GetTooltip]"' in gui
+    assert 'GetCapital.GetTimedModifier' not in gui and 'State.GetTimedModifier(' not in gui
+    # Name matching is only used where the engine exposes the modifier list;
+    # prove this project's actual static modifier names do not collide.
+    all_modifiers = set()
+    for path in (ROOT / 'common/static_modifiers').glob('*.txt'):
+        all_modifiers.update(definitions(path))
+    for lang in loc:
+        assert [m for m in all_modifiers if loc[lang].get(m) == loc[lang][state_mod]] == [state_mod]
+    covered.add(state_mod)
+    assert covered == set(modifiers), ('Unrepresented governance effects', set(modifiers) - covered)
+
+    # Future penalties are distinct from active rows, and their main numbers
+    # must agree with the same runtime definitions as current modifiers.
+    future = {
+        'ffpa_tur_register_cmf_crisis_rules': ['ffpa_tur_register_local_capture_failure_v1', 'ffpa_tur_register_paper_centralism_failure_v1'],
+        'ffpa_tur_capital_cmf_crisis_rules': [state_mod, 'ffpa_tur_capital_supply_failure_country_v1'],
+        'ffpa_byz_public_cmf_crisis_rules': ['ffpa_byz_public_polity_failure_v1'],
+        'ffpa_byz_pressure_cmf_crisis_rules': ['ffpa_byz_dynatoi_compact_failure_v1', 'ffpa_byz_dynatoi_confiscation_failure_v1'],
+    }
+    for key, mods in future.items():
+        for lang in loc:
+            for mod in mods:
+                outcome = mod + '_cmf_outcome'
+                assert '$' + outcome + '$' in loc[lang][key], (lang, key, mod)
+                assert text_numbers(loc[lang][outcome]) == script_numbers(mod), (lang, key, mod)
+    # The visible result blocks have one numeric effect per line, so mixed
+    # benefits and costs cannot collapse back into a dense paragraph.
+    for lang in loc:
+        for key, text in loc[lang].items():
+            if key.endswith(('_cmf_effect', '_cmf_outcome')):
+                for line in text.split(r'\n'):
+                    assert len(re.findall(r'#[pn] [^#]*[+−-]\d', line)) <= 1, (lang, key, line)
+    for lang in loc:
+        assert text_numbers(loc[lang]['ffpa_tur_capital_granary_button_v1_desc']) == script_numbers('ffpa_tur_capital_granary_release_v1')
+        for key, text in loc[lang].items():
+            if key.endswith('_cmf_tooltip') and key.startswith(('ffpa_tur_', 'ffpa_byz_')):
+                assert 'GetPeriodicProgressBreakdown' not in text and 'GetScriptValueDesc' not in text, key
+        assert '40' in loc[lang]['ffpa_tur_commonwealth_civic_bar_cmf_tooltip']
+        assert '40' in loc[lang]['ffpa_byz_commonwealth_civic_bar_cmf_tooltip']
+    return len(covered)
+
+
+def restoration_effect_checks(loc):
+    """One real mobilization is shared by seven agendas and can expire early."""
+    key = 'ffpa_byz_restoration_mobilization_readable'
+    mod = 'ffpa_byz_restoration_campaign_mobilization_v1'
+    block = definitions(ROOT / 'common/customizable_localization/ffpa_eastern_mediterranean_custom_loc.txt')[key]
+    assert one(block, 'type') == 'country'
+    rows = fields(block, 'text')
+    assert len(rows) == 2
+    assert one(one(rows[0], 'trigger'), 'has_modifier') == mod
+    assert one(one(rows[1], 'trigger'), 'always') == 'yes'
+    active, absent = (one(row, 'localization_key') for row in rows)
+    journals = definitions(ROOT / 'common/journal_entries/ffpa_byzantine_restoration_campaigns.txt')
+    assert len(journals) == 7
+    for journal in journals.values():
+        desc = one(one(one(journal, 'status_desc'), 'triggered_desc'), 'desc')
+        for lang in loc:
+            assert f"GetCustom('{key}')" in loc[lang][desc]
+            assert f"GetTimedModifier('{mod}').GetTooltip" in loc[lang][active]
+            assert 'GetTimedModifier' not in loc[lang][absent]
+    assert not re.search(r'\b(?:set_variable|change_variable|add_modifier|remove_modifier|trigger_event)\b', str(block))
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--game-root',type=Path,required=True)
@@ -201,7 +350,8 @@ def main():
     for file in (ROOT/'common').glob('*/ffpa*cmf*.txt'):
         text=file.read_text();parse(text)
         assert not re.search(r'\b(?:set_variable|change_variable|add_modifier|every_country|every_pop)\s*=',text),file
-    print(f'PASS: {arithmetic_checks()} arithmetic cases; {journal_count} CMF journals / {bar_count} bars, {len(native_journals)} native journals / bars, {event_count} styled events; GUI mounts/assets, localization and read-only adapters.')
+    restoration_effect_checks(loc)
+    print(f'PASS: {arithmetic_checks()} arithmetic cases; {governance_effect_checks(loc)} governance effects matched to runtime modifiers; 7 restoration mobilization bindings; {journal_count} CMF journals / {bar_count} bars, {len(native_journals)} native journals / bars, {event_count} styled events; GUI mounts/assets, localization and read-only adapters.')
     print('NOT TESTED: engine GUI rendering, hover scope, font fallback, save reload, AI and pulse ordering.')
 
 
