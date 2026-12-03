@@ -13,54 +13,71 @@ je_ffpa_byz_restore_balkans = {
 		ffpa_initialize_byz_balkans_predecessor_tracking_v1 = yes
 	}
 
-	complete = {
-		owns_entire_state_region = STATE_SLOVENIA
-		owns_entire_state_region = STATE_CROATIA
-		owns_entire_state_region = STATE_SLAVONIA
-		owns_entire_state_region = STATE_DALMATIA
-		owns_entire_state_region = STATE_BOSNIA
-		owns_entire_state_region = STATE_MONTENEGRO
-		owns_entire_state_region = STATE_ALBANIA
-		owns_entire_state_region = STATE_SKOPIA
-		owns_entire_state_region = STATE_KOSOVO
-		owns_entire_state_region = STATE_NORTHERN_THRACE
-		owns_entire_state_region = STATE_BULGARIA
-		owns_entire_state_region = STATE_EASTERN_SERBIA
-		owns_entire_state_region = STATE_WESTERN_SERBIA
-		owns_entire_state_region = STATE_PELOPONNESE
-		owns_entire_state_region = STATE_IONIAN_ISLANDS
-		owns_entire_state_region = STATE_ATTICA
-		owns_entire_state_region = STATE_THESSALIA
-		owns_entire_state_region = STATE_MACEDONIA
-		owns_entire_state_region = STATE_WESTERN_THRACE
-		owns_entire_state_region = STATE_CRETE
-		owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS
-		owns_entire_state_region = STATE_DOBRUDJA
-		owns_entire_state_region = STATE_EASTERN_THRACE
-	}
-
-	on_complete = {
-		set_variable = ffpa_byz_balkans_restored_complete_v1
-		add_modifier = ffpa_byz_balkans_restored_v1
-		trigger_event = { id = ffpa_flavor.40 days = 1 popup = yes }
-	}
-
-	timeout = 5475 # 15 years
-	on_timeout = {
-		ffpa_cleanup_byz_balkans_predecessor_tracking_v1 = yes
-		set_variable = { name = ffpa_byz_balkans_restoration_retry_cooldown_v1 years = 5 }
-		add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
-		trigger_event = { id = ffpa_flavor.47 popup = yes }
-	}
-
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = {
-		ffpa_cleanup_byz_balkans_predecessor_tracking_v1 = yes
-		if = {
-			limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-			remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = {
+			ffpa_cleanup_byz_balkans_predecessor_tracking_v1 = yes
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+			}
 		}
 	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			owns_entire_state_region = STATE_SLOVENIA
+			owns_entire_state_region = STATE_CROATIA
+			owns_entire_state_region = STATE_SLAVONIA
+			owns_entire_state_region = STATE_DALMATIA
+			owns_entire_state_region = STATE_BOSNIA
+			owns_entire_state_region = STATE_MONTENEGRO
+			owns_entire_state_region = STATE_ALBANIA
+			owns_entire_state_region = STATE_SKOPIA
+			owns_entire_state_region = STATE_KOSOVO
+			owns_entire_state_region = STATE_NORTHERN_THRACE
+			owns_entire_state_region = STATE_BULGARIA
+			owns_entire_state_region = STATE_EASTERN_SERBIA
+			owns_entire_state_region = STATE_WESTERN_SERBIA
+			owns_entire_state_region = STATE_PELOPONNESE
+			owns_entire_state_region = STATE_IONIAN_ISLANDS
+			owns_entire_state_region = STATE_ATTICA
+			owns_entire_state_region = STATE_THESSALIA
+			owns_entire_state_region = STATE_MACEDONIA
+			owns_entire_state_region = STATE_WESTERN_THRACE
+			owns_entire_state_region = STATE_CRETE
+			owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS
+			owns_entire_state_region = STATE_DOBRUDJA
+			owns_entire_state_region = STATE_EASTERN_THRACE
+		}
+		effect = {
+			set_variable = ffpa_byz_balkans_restored_complete_v1
+			add_modifier = ffpa_byz_balkans_restored_v1
+			trigger_event = { id = ffpa_flavor.40 days = 1 popup = yes }
+		}
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { timeout fails_subgoal }
+		effect = {
+			ffpa_cleanup_byz_balkans_predecessor_tracking_v1 = yes
+			set_variable = { name = ffpa_byz_balkans_restoration_retry_cooldown_v1 years = 5 }
+			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
+			trigger_event = { id = ffpa_flavor.47 popup = yes }
+		}
+	}
+
+
+	timeout = 5475 # 15 years
+
 	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
 	progressbar = no
 	weight = 130
@@ -77,42 +94,59 @@ je_ffpa_byz_restore_anatolia = {
 		ffpa_initialize_byz_anatolia_predecessor_tracking_v1 = yes
 	}
 
-	complete = {
-		owns_entire_state_region = STATE_HUDAVENDIGAR
-		owns_entire_state_region = STATE_AYDIN
-		owns_entire_state_region = STATE_KONYA
-		owns_entire_state_region = STATE_ANKARA
-		owns_entire_state_region = STATE_ADANA
-		owns_entire_state_region = STATE_KASTAMONU
-		owns_entire_state_region = STATE_DIYARBAKIR
-		owns_entire_state_region = STATE_TRABZON
-		owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS
-		owns_entire_state_region = STATE_ERZURUM
-		owns_entire_state_region = STATE_KARS
-	}
-
-	on_complete = {
-		set_variable = ffpa_byz_anatolia_restored_complete_v1
-		add_modifier = ffpa_byz_anatolia_restored_v1
-		trigger_event = { id = ffpa_flavor.41 days = 1 popup = yes }
-	}
-
-	timeout = 4380 # 12 years
-	on_timeout = {
-		ffpa_cleanup_byz_anatolia_predecessor_tracking_v1 = yes
-		set_variable = { name = ffpa_byz_anatolia_restoration_retry_cooldown_v1 years = 5 }
-		add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
-		trigger_event = { id = ffpa_flavor.47 popup = yes }
-	}
-
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = {
-		ffpa_cleanup_byz_anatolia_predecessor_tracking_v1 = yes
-		if = {
-			limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-			remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = {
+			ffpa_cleanup_byz_anatolia_predecessor_tracking_v1 = yes
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+			}
 		}
 	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			owns_entire_state_region = STATE_HUDAVENDIGAR
+			owns_entire_state_region = STATE_AYDIN
+			owns_entire_state_region = STATE_KONYA
+			owns_entire_state_region = STATE_ANKARA
+			owns_entire_state_region = STATE_ADANA
+			owns_entire_state_region = STATE_KASTAMONU
+			owns_entire_state_region = STATE_DIYARBAKIR
+			owns_entire_state_region = STATE_TRABZON
+			owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS
+			owns_entire_state_region = STATE_ERZURUM
+			owns_entire_state_region = STATE_KARS
+		}
+		effect = {
+			set_variable = ffpa_byz_anatolia_restored_complete_v1
+			add_modifier = ffpa_byz_anatolia_restored_v1
+			trigger_event = { id = ffpa_flavor.41 days = 1 popup = yes }
+		}
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { timeout fails_subgoal }
+		effect = {
+			ffpa_cleanup_byz_anatolia_predecessor_tracking_v1 = yes
+			set_variable = { name = ffpa_byz_anatolia_restoration_retry_cooldown_v1 years = 5 }
+			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
+			trigger_event = { id = ffpa_flavor.47 popup = yes }
+		}
+	}
+
+
+	timeout = 4380 # 12 years
+
 	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
 	progressbar = no
 	weight = 130
@@ -129,38 +163,55 @@ je_ffpa_byz_restore_oriens = {
 		ffpa_initialize_byz_oriens_predecessor_tracking_v1 = yes
 	}
 
-	complete = {
-		owns_entire_state_region = STATE_CYPRUS
-		owns_entire_state_region = STATE_TRANSJORDAN
-		owns_entire_state_region = STATE_PALESTINE
-		owns_entire_state_region = STATE_LEBANON
-		owns_entire_state_region = STATE_SYRIA
-		owns_entire_state_region = STATE_ALEPPO
-		owns_entire_state_region = STATE_DEIR_EZ_ZOR
-	}
-
-	on_complete = {
-		set_variable = ffpa_byz_oriens_restored_complete_v1
-		add_modifier = ffpa_byz_oriens_restored_v1
-		trigger_event = { id = ffpa_flavor.42 days = 1 popup = yes }
-	}
-
-	timeout = 4380 # 12 years
-	on_timeout = {
-		ffpa_cleanup_byz_oriens_predecessor_tracking_v1 = yes
-		set_variable = { name = ffpa_byz_oriens_restoration_retry_cooldown_v1 years = 5 }
-		add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
-		trigger_event = { id = ffpa_flavor.47 popup = yes }
-	}
-
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = {
-		ffpa_cleanup_byz_oriens_predecessor_tracking_v1 = yes
-		if = {
-			limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-			remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = {
+			ffpa_cleanup_byz_oriens_predecessor_tracking_v1 = yes
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+			}
 		}
 	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			owns_entire_state_region = STATE_CYPRUS
+			owns_entire_state_region = STATE_TRANSJORDAN
+			owns_entire_state_region = STATE_PALESTINE
+			owns_entire_state_region = STATE_LEBANON
+			owns_entire_state_region = STATE_SYRIA
+			owns_entire_state_region = STATE_ALEPPO
+			owns_entire_state_region = STATE_DEIR_EZ_ZOR
+		}
+		effect = {
+			set_variable = ffpa_byz_oriens_restored_complete_v1
+			add_modifier = ffpa_byz_oriens_restored_v1
+			trigger_event = { id = ffpa_flavor.42 days = 1 popup = yes }
+		}
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { timeout fails_subgoal }
+		effect = {
+			ffpa_cleanup_byz_oriens_predecessor_tracking_v1 = yes
+			set_variable = { name = ffpa_byz_oriens_restoration_retry_cooldown_v1 years = 5 }
+			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
+			trigger_event = { id = ffpa_flavor.47 popup = yes }
+		}
+	}
+
+
+	timeout = 4380 # 12 years
+
 	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
 	progressbar = no
 	weight = 125
@@ -177,37 +228,54 @@ je_ffpa_byz_restore_aegyptus = {
 		ffpa_initialize_byz_aegyptus_predecessor_tracking_v1 = yes
 	}
 
-	complete = {
-		owns_entire_state_region = STATE_LOWER_EGYPT
-		owns_entire_state_region = STATE_MIDDLE_EGYPT
-		owns_entire_state_region = STATE_UPPER_EGYPT
-		owns_entire_state_region = STATE_MATRUH
-		owns_entire_state_region = STATE_SINAI
-		owns_entire_state_region = STATE_EGYPTIAN_DESERT
-	}
-
-	on_complete = {
-		set_variable = ffpa_byz_aegyptus_restored_complete_v1
-		add_modifier = ffpa_byz_aegyptus_restored_v1
-		trigger_event = { id = ffpa_flavor.43 days = 1 popup = yes }
-	}
-
-	timeout = 3650 # 10 years
-	on_timeout = {
-		ffpa_cleanup_byz_aegyptus_predecessor_tracking_v1 = yes
-		set_variable = { name = ffpa_byz_aegyptus_restoration_retry_cooldown_v1 years = 5 }
-		add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
-		trigger_event = { id = ffpa_flavor.47 popup = yes }
-	}
-
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = {
-		ffpa_cleanup_byz_aegyptus_predecessor_tracking_v1 = yes
-		if = {
-			limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-			remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = {
+			ffpa_cleanup_byz_aegyptus_predecessor_tracking_v1 = yes
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+			}
 		}
 	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			owns_entire_state_region = STATE_LOWER_EGYPT
+			owns_entire_state_region = STATE_MIDDLE_EGYPT
+			owns_entire_state_region = STATE_UPPER_EGYPT
+			owns_entire_state_region = STATE_MATRUH
+			owns_entire_state_region = STATE_SINAI
+			owns_entire_state_region = STATE_EGYPTIAN_DESERT
+		}
+		effect = {
+			set_variable = ffpa_byz_aegyptus_restored_complete_v1
+			add_modifier = ffpa_byz_aegyptus_restored_v1
+			trigger_event = { id = ffpa_flavor.43 days = 1 popup = yes }
+		}
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { timeout fails_subgoal }
+		effect = {
+			ffpa_cleanup_byz_aegyptus_predecessor_tracking_v1 = yes
+			set_variable = { name = ffpa_byz_aegyptus_restoration_retry_cooldown_v1 years = 5 }
+			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
+			trigger_event = { id = ffpa_flavor.47 popup = yes }
+		}
+	}
+
+
+	timeout = 3650 # 10 years
+
 	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
 	progressbar = no
 	weight = 120
@@ -224,37 +292,54 @@ je_ffpa_byz_restore_africa = {
 		ffpa_initialize_byz_africa_predecessor_tracking_v1 = yes
 	}
 
-	complete = {
-		owns_entire_state_region = STATE_LIBYA
-		owns_entire_state_region = STATE_TRIPOLI
-		owns_entire_state_region = STATE_TUNISIA
-		owns_entire_state_region = STATE_CONSTANTINE
-		owns_entire_state_region = STATE_ALGIERS
-		owns_entire_state_region = STATE_AL_RIF
-	}
-
-	on_complete = {
-		set_variable = ffpa_byz_africa_restored_complete_v1
-		add_modifier = ffpa_byz_africa_restored_v1
-		trigger_event = { id = ffpa_flavor.44 days = 1 popup = yes }
-	}
-
-	timeout = 4380 # 12 years
-	on_timeout = {
-		ffpa_cleanup_byz_africa_predecessor_tracking_v1 = yes
-		set_variable = { name = ffpa_byz_africa_restoration_retry_cooldown_v1 years = 5 }
-		add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
-		trigger_event = { id = ffpa_flavor.47 popup = yes }
-	}
-
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = {
-		ffpa_cleanup_byz_africa_predecessor_tracking_v1 = yes
-		if = {
-			limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-			remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = {
+			ffpa_cleanup_byz_africa_predecessor_tracking_v1 = yes
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+			}
 		}
 	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			owns_entire_state_region = STATE_LIBYA
+			owns_entire_state_region = STATE_TRIPOLI
+			owns_entire_state_region = STATE_TUNISIA
+			owns_entire_state_region = STATE_CONSTANTINE
+			owns_entire_state_region = STATE_ALGIERS
+			owns_entire_state_region = STATE_AL_RIF
+		}
+		effect = {
+			set_variable = ffpa_byz_africa_restored_complete_v1
+			add_modifier = ffpa_byz_africa_restored_v1
+			trigger_event = { id = ffpa_flavor.44 days = 1 popup = yes }
+		}
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { timeout fails_subgoal }
+		effect = {
+			ffpa_cleanup_byz_africa_predecessor_tracking_v1 = yes
+			set_variable = { name = ffpa_byz_africa_restoration_retry_cooldown_v1 years = 5 }
+			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
+			trigger_event = { id = ffpa_flavor.47 popup = yes }
+		}
+	}
+
+
+	timeout = 4380 # 12 years
+
 	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
 	progressbar = no
 	weight = 115
@@ -271,48 +356,65 @@ je_ffpa_byz_restore_italia = {
 		ffpa_initialize_byz_italia_predecessor_tracking_v1 = yes
 	}
 
-	complete = {
-		owns_entire_state_region = STATE_ISTRIA
-		owns_entire_state_region = STATE_PIEDMONT
-		owns_entire_state_region = STATE_LOMBARDY
-		owns_entire_state_region = STATE_VENETIA
-		owns_entire_state_region = STATE_EMILIA
-		owns_entire_state_region = STATE_ROMAGNA
-		owns_entire_state_region = STATE_TUSCANY
-		owns_entire_state_region = STATE_UMBRIA
-		owns_entire_state_region = STATE_LAZIO
-		owns_entire_state_region = STATE_ABRUZZO
-		owns_entire_state_region = STATE_CAMPANIA
-		owns_entire_state_region = STATE_APULIA
-		owns_entire_state_region = STATE_CALABRIA
-		owns_entire_state_region = STATE_SICILY
-		owns_entire_state_region = STATE_SARDINIA
-		owns_entire_state_region = STATE_CORSICA
-		owns_entire_state_region = STATE_MALTA
-	}
-
-	on_complete = {
-		set_variable = ffpa_byz_italia_restored_complete_v1
-		add_modifier = ffpa_byz_italia_restored_v1
-		trigger_event = { id = ffpa_flavor.45 days = 1 popup = yes }
-	}
-
-	timeout = 5475 # 15 years
-	on_timeout = {
-		ffpa_cleanup_byz_italia_predecessor_tracking_v1 = yes
-		set_variable = { name = ffpa_byz_italia_restoration_retry_cooldown_v1 years = 5 }
-		add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
-		trigger_event = { id = ffpa_flavor.47 popup = yes }
-	}
-
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = {
-		ffpa_cleanup_byz_italia_predecessor_tracking_v1 = yes
-		if = {
-			limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-			remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = {
+			ffpa_cleanup_byz_italia_predecessor_tracking_v1 = yes
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+			}
 		}
 	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			owns_entire_state_region = STATE_ISTRIA
+			owns_entire_state_region = STATE_PIEDMONT
+			owns_entire_state_region = STATE_LOMBARDY
+			owns_entire_state_region = STATE_VENETIA
+			owns_entire_state_region = STATE_EMILIA
+			owns_entire_state_region = STATE_ROMAGNA
+			owns_entire_state_region = STATE_TUSCANY
+			owns_entire_state_region = STATE_UMBRIA
+			owns_entire_state_region = STATE_LAZIO
+			owns_entire_state_region = STATE_ABRUZZO
+			owns_entire_state_region = STATE_CAMPANIA
+			owns_entire_state_region = STATE_APULIA
+			owns_entire_state_region = STATE_CALABRIA
+			owns_entire_state_region = STATE_SICILY
+			owns_entire_state_region = STATE_SARDINIA
+			owns_entire_state_region = STATE_CORSICA
+			owns_entire_state_region = STATE_MALTA
+		}
+		effect = {
+			set_variable = ffpa_byz_italia_restored_complete_v1
+			add_modifier = ffpa_byz_italia_restored_v1
+			trigger_event = { id = ffpa_flavor.45 days = 1 popup = yes }
+		}
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { timeout fails_subgoal }
+		effect = {
+			ffpa_cleanup_byz_italia_predecessor_tracking_v1 = yes
+			set_variable = { name = ffpa_byz_italia_restoration_retry_cooldown_v1 years = 5 }
+			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
+			trigger_event = { id = ffpa_flavor.47 popup = yes }
+		}
+	}
+
+
+	timeout = 5475 # 15 years
+
 	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
 	progressbar = no
 	weight = 115
@@ -329,36 +431,53 @@ je_ffpa_byz_restore_spania = {
 		ffpa_initialize_byz_spania_predecessor_tracking_v1 = yes
 	}
 
-	complete = {
-		owns_entire_state_region = STATE_BALEARIC_ISLANDS
-		owns_entire_state_region = STATE_LOWER_ANDALUSIA
-		owns_entire_state_region = STATE_UPPER_ANDALUSIA
-		owns_entire_state_region = STATE_VALENCIA
-		owns_entire_state_region = STATE_MURCIA
-	}
-
-	on_complete = {
-		set_variable = ffpa_byz_spania_restored_complete_v1
-		add_modifier = ffpa_byz_spania_restored_v1
-		trigger_event = { id = ffpa_flavor.46 days = 1 popup = yes }
-	}
-
-	timeout = 3650 # 10 years
-	on_timeout = {
-		ffpa_cleanup_byz_spania_predecessor_tracking_v1 = yes
-		set_variable = { name = ffpa_byz_spania_restoration_retry_cooldown_v1 years = 5 }
-		add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
-		trigger_event = { id = ffpa_flavor.47 popup = yes }
-	}
-
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = {
-		ffpa_cleanup_byz_spania_predecessor_tracking_v1 = yes
-		if = {
-			limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-			remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = {
+			ffpa_cleanup_byz_spania_predecessor_tracking_v1 = yes
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
+			}
 		}
 	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			owns_entire_state_region = STATE_BALEARIC_ISLANDS
+			owns_entire_state_region = STATE_LOWER_ANDALUSIA
+			owns_entire_state_region = STATE_UPPER_ANDALUSIA
+			owns_entire_state_region = STATE_VALENCIA
+			owns_entire_state_region = STATE_MURCIA
+		}
+		effect = {
+			set_variable = ffpa_byz_spania_restored_complete_v1
+			add_modifier = ffpa_byz_spania_restored_v1
+			trigger_event = { id = ffpa_flavor.46 days = 1 popup = yes }
+		}
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { timeout fails_subgoal }
+		effect = {
+			ffpa_cleanup_byz_spania_predecessor_tracking_v1 = yes
+			set_variable = { name = ffpa_byz_spania_restoration_retry_cooldown_v1 years = 5 }
+			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
+			trigger_event = { id = ffpa_flavor.47 popup = yes }
+		}
+	}
+
+
+	timeout = 3650 # 10 years
+
 	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
 	progressbar = no
 	weight = 110

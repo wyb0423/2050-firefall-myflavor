@@ -10,9 +10,9 @@
 
 - 玩家可见名称：`FFPA — Firefall Flavor Pack`
 - Mod ID：`com.wyb.2050-firefall-personal-adapter`（保留既有发布与存档连续性）
-- Victoria 3：`1.13.*`
-- 已声明依赖：`2050: The Fire Falls`、`[1.13] Tech & Res`、`[1.13] Community Mod Framework`
-- README 约定的运行顺序：Community Mod Framework → Tech & Res → Auto-Apply PMs → Auto-Apply Automation PMs → 2050: The Fire Falls → Core Balance Adapter → FFPA Building Pruning → FFPA Building Pruning: Tech & Res Compatibility → FFPA Tech & Res Auto PM Adapter → FFPA Firefall Flavor Pack
+- Victoria 3：`1.15.*`
+- 已声明依赖：`2050: The Fire Falls`、Firefall 1.15 Compatibility、`[1.15] Tech & Res`、`[1.15] Community Mod Framework`
+- README 约定的运行顺序：Community Mod Framework → Kuromi’s AI → Tech & Res → Auto-Apply PMs → Auto-Apply Automation PMs → World Wonder Redux → 2050: The Fire Falls → Firefall 1.15 Compatibility → Core Balance Adapter → Building Pruning → Building Pruning: Tech & Res Compatibility → Tech & Res Auto PM Adapter → Cultural Settlement System → Tech & Res Firefall Setting Adapter → Firefall Flavor Pack
 - Auto-Apply PMs 的 Workshop ID：`3353797125`
 - Auto-Apply Automation PMs 的 Workshop ID：`3344726320`
 - Tech & Res 的 Workshop ID：`3472248460`

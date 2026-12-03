@@ -25,9 +25,9 @@ ztr_russian_revolution.19 = {
 		}
 		# 1 is Bolsheviks, 2 is Mensheviks, 3 is Agro-Socialista
 		var:russia_sovietic_path_var > 25
-		# E dopo la fase preparatoria dei sindacati/bolscevichi
-		ig:ig_trade_unions = {
-			NOT = {
+		# E dopo la fase preparatoria dei sindacati/bolscevichi (IG variabile con le compatch)
+		NOT = {
+			any_interest_group = {
 				has_modifier = ztr_bolsheviks_prepare_the_soviet_congress_modifier
 			}
 		}
@@ -48,8 +48,8 @@ ztr_russian_revolution.19 = {
 			save_scope_as = russia_landowners_scope
 		}
 		remove_variable = ztr_soviet_ideology_var
-		ig:ig_trade_unions = {
-			save_scope_as = russia_bolsheviks_scope
+		ztr_russia_save_soviet_ig_scopes = yes
+		scope:russia_bolsheviks_scope ?= {
 			leader = {
 				save_scope_as = soviet_leader_character_scope
 			}
@@ -59,21 +59,20 @@ ztr_russian_revolution.19 = {
 	option = {
 		name = ztr_first_soviet_congress_bolshevik.option
 		default_option = yes
-		ig:ig_trade_unions = {
+		scope:russia_bolsheviks_scope ?= {
 			if = {
 				limit = {
 					NOT = {
-						has_ideology = ideology:ideology_socialist
+						ffpa_global_ig_has_proletarian = yes
 					}
 				}
-				add_ideology = ideology_socialist
+				ffpa_global_ig_add_proletarian = yes
 			}
 			leader = {
 				set_ideology = ideology:ideology_vanguardist
 			}
 		}
 		ig:ig_armed_forces ?= {
-			ffpa_global_ig_add_patriotic = yes
 			leader = {
 				set_ideology = ideology:ideology_vanguardist
 			}
@@ -111,17 +110,17 @@ ztr_russian_revolution.19 = {
 	# Percorso 2 , Linea Menscevica/Socialdemocratica (Repubblica parlamentare, tutele del lavoro)
 	option = {
 		name = ztr_first_soviet_congress_menshevik.option
-		ig:ig_trade_unions = {
+		scope:russia_mensheviks_scope ?= {
 			if = {
 				limit = {
 					NOT = {
-						has_ideology = ideology:ideology_socialist
+						ffpa_global_ig_has_proletarian = yes
 					}
 				}
-				add_ideology = ideology_socialist
+				ffpa_global_ig_add_proletarian = yes
 			}
 			leader = {
-				set_ideology = ideology:ideology_social_democrat
+				set_ideology = ideology:ideology_state_socialist
 			}
 		}
 		ig:ig_intelligentsia ?= {
@@ -131,7 +130,7 @@ ztr_russian_revolution.19 = {
 			}
 		}
 		custom_tooltip = {
-			text = ztr_russian_socialdemocrat_menshevik_ideology_potential_tt
+			text = ztr_russian_communist_menshevik_ideology_potential_tt
 			# This will enable some aspects only for Menshevik ideology
 			# Hook futuro: svolta "repubblica parlamentare" o "democrazia sovietica"
 			set_variable = ztr_menshevik_ideology_var
@@ -158,35 +157,35 @@ ztr_russian_revolution.19 = {
 	# Percorso 3 , Linea SR di Sinistra / Agro-Socialista (Potere ai Soviet rurali, ridistribuzione agraria)
 	option = {
 		name = ztr_first_soviet_congress_left_sr.option
-		ig:ig_trade_unions = {
+		scope:russia_bolsheviks_scope ?= {
 			if = {
 				limit = {
 					NOT = {
-						has_ideology = ideology:ideology_socialist
+						ffpa_global_ig_has_proletarian = yes
 					}
 				}
-				add_ideology = ideology_socialist
+				ffpa_global_ig_add_proletarian = yes
 			}
 			leader = {
-				set_ideology = ideology:ideology_communist
+				set_ideology = ideology:ideology_communist_leader
 			}
 		}
-		ig:ig_rural_folk = {
+		scope:russia_left_sr_scope ?= {
 			if = {
 				limit = {
 					NOT = {
-						has_ideology = ideology:ideology_socialist
+						ffpa_global_ig_has_proletarian = yes
 					}
 				}
-				add_ideology = ideology_socialist
+				ffpa_global_ig_add_proletarian = yes
 				add_ideology = ideology_agrarian
 			}
 			leader = {
-				set_ideology = ideology:ideology_communist
+				set_ideology = ideology:ideology_communist_leader
 			}
 		}
 		custom_tooltip = {
-			text = ztr_russian_agro_socialist_ideology_potential_tt
+			text = ztr_russian_communist_left_sr_ideology_potential_tt
 			# This will enable some aspects only for Agrarian-Socialist ideology
 			# Hook futuro: svolta "soviet rurali" o "comuni agricole"
 			set_variable = ztr_agro_socialist_ideology_var

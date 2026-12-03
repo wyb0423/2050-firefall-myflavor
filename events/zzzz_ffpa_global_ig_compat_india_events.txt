@@ -42,7 +42,7 @@ india_events.4 = { # Demanding return of the Koh-i-Noor
 
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 
-	cooldown = { days = never_fire_again_modifier_time }
+	fire_only_once = yes
 
 	trigger = {
 		# Triggered by decision
@@ -73,7 +73,10 @@ india_events.4 = { # Demanding return of the Koh-i-Noor
 		}
 		every_interest_group = {
 			limit = {
-				ffpa_global_ig_has_patriotic = yes
+				OR = {
+					ffpa_global_ig_has_patriotic = yes
+					has_ideology = ideology:ideology_militarist
+				}
 			}
 			add_modifier = {
 				name = modifier_refused_to_surrender_diamond
@@ -97,7 +100,10 @@ india_events.4 = { # Demanding return of the Koh-i-Noor
 		}
 		every_interest_group = {
 			limit = {
-				ffpa_global_ig_has_patriotic = yes
+				OR = {
+					ffpa_global_ig_has_patriotic = yes
+					has_ideology = ideology:ideology_militarist
+				}
 			}
 			add_modifier = {
 				name = modifier_surrendered_diamond

@@ -216,5 +216,6 @@ meiji.1 = {
 				type = je_meiji_diplomacy
 			}
 		}
+		je_meiji_restoration_cleanup = yes
 	}
 }

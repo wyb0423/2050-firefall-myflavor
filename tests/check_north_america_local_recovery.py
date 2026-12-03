@@ -1,6 +1,6 @@
 """Static contracts for local recovery; does not simulate engine execution."""
 import re
-from check_north_america_preflight import ROOT, EXPECTED_TAGS, definitions, fields, one
+from check_north_america_preflight import journal_outcome, ROOT, EXPECTED_TAGS, definitions, fields, one
 from validate_localization import parse as parse_localization
 
 
@@ -21,8 +21,8 @@ def main():
     assert len(fields(one(catalog['ffpa_na_is_mainland_state_v1'], 'OR'), 'state_region')) == 49
     je = catalog['je_ffpa_na_local_recovery_v1']
     assert fields(je, 'on_monthly_pulse') and not fields(je, 'timeout')
-    assert one(one(je, 'on_invalid'), 'ffpa_na_local_cleanup_v1') == 'yes'
-    complete = one(je, 'complete')
+    assert one(one(journal_outcome(je, 'invalid'), 'effect'), 'ffpa_na_local_cleanup_v1') == 'yes'
+    complete = one(journal_outcome(je, 'complete'), 'trigger')
     assert one(complete, 'ffpa_na_local_target_valid_v1') == 'yes'
     assert one(complete, 'has_variable') == 'ffpa_na_local_route_v1'
     assert 'var:ffpa_na_local_months_v1 >= 12' in source

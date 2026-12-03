@@ -84,3 +84,45 @@ red_summer_radical_victory_trigger = {
 		}
 	}
 }
+
+# Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_isolationist_ig
+ztrpol_is_isolationist_ig = {
+	OR = {
+		ffpa_global_ig_has_isolationist = yes
+		has_ideology = ideology:ideology_ztrpol_right_wing_populist_rural
+	}
+}
+
+# Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_laissez_faire_ig
+ztrpol_is_laissez_faire_ig = {
+	OR = {
+		ffpa_global_ig_has_laissez_faire = yes
+		has_ideology = ideology:ideology_neoliberism
+	}
+}
+
+# Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_moralist_ig
+ztrpol_is_moralist_ig = {
+	OR = {
+		ffpa_global_ig_has_moralist = yes
+		has_ideology = ideology:ideology_ztrpol_religious_democratic
+		has_ideology = ideology:ideology_ztrpol_clerical_nationalist
+	}
+}
+
+# Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_proletarian_ig
+ztrpol_is_proletarian_ig = {
+	OR = {
+		ffpa_global_ig_has_proletarian = yes
+		has_ideology = ideology:ideology_ztrpol_social_democratic_labor
+		has_ideology = ideology:ideology_ztrpol_democratic_socialist
+	}
+}
+
+# Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_reactionary_ig
+ztrpol_is_reactionary_ig = {
+	OR = {
+		ffpa_global_ig_has_reactionary = yes
+		has_ideology = ideology:ideology_ztrpol_right_wing_populist
+	}
+}

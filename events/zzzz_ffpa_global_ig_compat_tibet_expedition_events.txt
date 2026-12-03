@@ -21,6 +21,7 @@ tibet_expedition_events.4 = { # Yaks cross the border
 	icon = "gfx/interface/icons/event_icons/event_map.dds"
 
 	trigger = {
+		# triggered by journal entry - je_tibet_expedition [on_monthly_pulse]
 		NOT = {
 			any_interest_group = {
 				OR = {
@@ -37,6 +38,7 @@ tibet_expedition_events.4 = { # Yaks cross the border
 		random_scope_character = {
 			limit = { has_variable = expedition_leader_var }
 			save_scope_as = expedition_leader
+			set_temporary_event_immortality = { DURATION = 3 }
 		}
 	}
 
@@ -139,5 +141,9 @@ tibet_expedition_events.4 = { # Yaks cross the border
 				days = normal_modifier_time
 			}
 		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:expedition_leader }
 	}
 }

@@ -1,6 +1,6 @@
 """Static agenda contracts. Does not emulate engine parsing or game callbacks."""
 import re
-from check_north_america_preflight import ROOT, definitions, fields, one
+from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one
 from validate_localization import parse as localization
 
 
@@ -249,19 +249,19 @@ def check_lifecycle(effects, triggers, events, modifiers):
     assert grants==[benefit], 'Recovery must not stack the active modifier'
     variables[P+'cooldown_v1']=1;pulse();assert benefit in mods
     # Native full-region predicates must all pass, even when there are no actionable targets.
-    assert not cond(one(journal,'complete'));owned.update(regions)
+    assert not cond(one(journal_outcome(journal, 'complete'), 'trigger'));owned.update(regions)
     for region in regions:
-        owned.remove(region);assert not cond(one(journal,'complete'));owned.add(region)
+        owned.remove(region);assert not cond(one(journal_outcome(journal, 'complete'), 'trigger'));owned.add(region)
     for status in (1,2,3):
-        variables[P+'status_v1']=status;assert not cond(one(journal,'complete'))
-    variables[P+'status_v1']=0;variables[P+'proposal_v1']=1;assert not cond(one(journal,'complete'))
-    variables.pop(P+'proposal_v1');assert cond(one(journal,'complete'))
-    mods['ffpa_na_union_dividend_v1']=['5'];execute(one(journal,'on_complete'))
+        variables[P+'status_v1']=status;assert not cond(one(journal_outcome(journal, 'complete'), 'trigger'))
+    variables[P+'status_v1']=0;variables[P+'proposal_v1']=1;assert not cond(one(journal_outcome(journal, 'complete'), 'trigger'))
+    variables.pop(P+'proposal_v1');assert cond(one(journal_outcome(journal, 'complete'), 'trigger'))
+    mods['ffpa_na_union_dividend_v1']=['5'];execute(one(journal_outcome(journal, 'complete'), 'effect'))
     assert finished in variables and benefit not in mods and mods['ffpa_na_union_dividend_v1']==['5']
     journals.clear();execute(effects['ffpa_usa_ensure_journals_v2']);assert not journals and benefit not in mods
     reset();facts['country_definition']='cd:CAN';execute(effects['ffpa_usa_ensure_journals_v2']);assert benefit not in mods
-    reset();facts['is_revolutionary']='yes';execute(one(journal,'on_invalid'));assert benefit not in mods
-    reset('ZZZGEORGIA');assert benefit not in mods;owned.update(regions);assert not cond(one(journal,'complete'))
+    reset();facts['is_revolutionary']='yes';execute(one(journal_outcome(journal, 'invalid'), 'effect'));assert benefit not in mods
+    reset('ZZZGEORGIA');assert benefit not in mods;owned.update(regions);assert not cond(one(journal_outcome(journal, 'complete'), 'trigger'))
     print('PASS: actual union control flow for zero/one/multiple/stale targets, stale replies, recovery, deadline/war, lost land, idempotent rewards, USA-only benefit and terminal ownership.')
 
 

@@ -2,22 +2,37 @@
   "sources": [
     {
       "name": "Victoria 3",
-      "version": "1.13.11 (Matcha)"
+      "version": "1.15.3 (Ivan-Chai)"
     },
     {
-      "name": "[1.13] Community Mod Framework",
+      "name": "[1.15] Community Mod Framework",
       "id": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "version": "1.65.0"
+      "version": "1.68.1"
     },
     {
-      "name": "[1.13] Tech & Res",
+      "name": "Kuromi's AI",
+      "id": "kai.kuromi",
+      "version": "8.0"
+    },
+    {
+      "name": "[1.15] Tech & Res",
       "id": "tech.res",
-      "version": "1.6'"
+      "version": "1.7'"
+    },
+    {
+      "name": "World Wonder Redux",
+      "id": "world_wonder_redux",
+      "version": "1.0.1"
     },
     {
       "name": "2050: The Fire Falls",
       "id": "alter_time_2050_fire_falls",
       "version": "0.1.1"
+    },
+    {
+      "name": "2050 Firefall — Victoria 3 1.15 Compatibility",
+      "id": "com.wyb.2050-firefall-v115-compat",
+      "version": "1.0.0"
     }
   ],
   "objects": [
@@ -66,7 +81,7 @@
       "source": "game",
       "file": "common/amendments/00_amendments_enactment_04.txt",
       "key": "amendment_sovereign_of_the_nation",
-      "source_sha256": "783e3a47affb7861f82071297876cf3c19baf9ae3735073ab7be5461336ef06e",
+      "source_sha256": "eb96453d06a8bf8de393b328b99500c857931a3ddc77ac1b5074ca38445f55a5",
       "commands": {
         "has_ideology": 1
       }
@@ -86,7 +101,7 @@
       "source": "game",
       "file": "common/amendments/00_amendments_enactment_04.txt",
       "key": "amendment_veterans_pensions",
-      "source_sha256": "d5a5ee56b6fcffd235f5f1bceef5fbe2e9391415cb009613f9f091df056fedef",
+      "source_sha256": "82217219afb7509658463e268dcd6586bc31b447270cac93de9e42f35c1ed00a",
       "commands": {
         "has_ideology": 1
       }
@@ -106,7 +121,7 @@
       "source": "game",
       "file": "common/journal_entries/00_meiji_restoration.txt",
       "key": "je_meiji_restoration",
-      "source_sha256": "2fa81e6d54cd488c120a9e40858aa4fc34de1c65cf21f7df959f9fe1e9d1f8f6",
+      "source_sha256": "2ece1462cdd0b0fc1a1404fb175efdf402352c3abfb1895839087955bb8ace84",
       "commands": {
         "add_ideology": 1
       }
@@ -116,7 +131,7 @@
       "source": "game",
       "file": "common/journal_entries/00_peoples_springtime_je.txt",
       "key": "je_red_summer",
-      "source_sha256": "74dd3d35b636923a9e658d79a79e1b128e471e9bbd30390d708db71fbf9982ee",
+      "source_sha256": "4787e90cc1cd33cdba3c9217f3570cbc5bd23de74b94a9198b451b0cded7f4cd",
       "commands": {
         "has_ideology": 1
       }
@@ -126,30 +141,10 @@
       "source": "tech.res",
       "file": "common/journal_entries/ztr_je_russia_soviet.txt",
       "key": "ztr_je_russian_absolutism",
-      "source_sha256": "818585cbdc07ec652a94a43da5175aed1bb52fc6df9efdf2faf3850b82ffeae3",
+      "source_sha256": "74a06cd3b090dfd551aa3fd962f8d6cae3fd06906803c361e58caf7eb826a056",
       "commands": {
-        "has_ideology": 2,
-        "add_ideology": 2
-      }
-    },
-    {
-      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
-      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "file": "common/parties/agrarian_party.txt",
-      "key": "agrarian_party",
-      "source_sha256": "b4172ff8069542a7c1eb05f86c04cc36fe091b67b6d1110ed520c27c3244b063",
-      "commands": {
-        "has_ideology": 6
-      }
-    },
-    {
-      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
-      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "file": "common/parties/anarchist_party.txt",
-      "key": "anarchist_party",
-      "source_sha256": "a4645e66dcad5941d9c187e5ff8b170db8f706f0c2a50d521cd6b4fd5e2471dc",
-      "commands": {
-        "has_ideology": 1
+        "has_ideology": 5,
+        "add_ideology": 5
       }
     },
     {
@@ -157,67 +152,7 @@
       "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
       "file": "common/parties/communist_party.txt",
       "key": "communist_party",
-      "source_sha256": "a2518cac6cb6d5c0c3105a7aa7e9c2bebd588348bb4dc37259ae28eea4ff0427",
-      "commands": {
-        "has_ideology": 3
-      }
-    },
-    {
-      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
-      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "file": "common/parties/conservative_party.txt",
-      "key": "conservative_party",
-      "source_sha256": "3b8b9ae13be0deec93a6ab9902cecf054c55827358bbe3e93a2c76ed329149e7",
-      "commands": {
-        "has_ideology": 12
-      }
-    },
-    {
-      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
-      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "file": "common/parties/fascist_party.txt",
-      "key": "fascist_party",
-      "source_sha256": "d82764cfa2e27a8af68887e7e4d172b48cb8d231cbf90ac169487c357d595567",
-      "commands": {
-        "has_ideology": 4
-      }
-    },
-    {
-      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
-      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "file": "common/parties/free_trade_party.txt",
-      "key": "free_trade_party",
-      "source_sha256": "f013cdd9d9400e6d7952ec2032c5b7bdebeae0a0c1c1a7c0af6ac87d39b60f1c",
-      "commands": {
-        "has_ideology": 8
-      }
-    },
-    {
-      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
-      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "file": "common/parties/liberal_party.txt",
-      "key": "liberal_party",
-      "source_sha256": "b2f9fe93cd3e6681f398151ebb1cc05b7f8847590b13f42bb7533a4ca4f6ffaa",
-      "commands": {
-        "has_ideology": 4
-      }
-    },
-    {
-      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
-      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "file": "common/parties/military_party.txt",
-      "key": "military_party",
-      "source_sha256": "acdec85c5ad86a69f3ac0bd62bfa12ba2a44d620c7293270a6acbed945fb9136",
-      "commands": {
-        "has_ideology": 4
-      }
-    },
-    {
-      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
-      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "file": "common/parties/radical_party.txt",
-      "key": "radical_party",
-      "source_sha256": "928af04618057ae101d82de8ae9a43fa1e91c29abd1cc92f6a88db452f685bce",
+      "source_sha256": "759652c8500979a038da0db61c777e3a76de535c3e115a651804c5669eb3a476",
       "commands": {
         "has_ideology": 1
       }
@@ -225,11 +160,41 @@
     {
       "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
       "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
-      "file": "common/parties/social_democrats_party.txt",
-      "key": "social_democrat_party",
-      "source_sha256": "71ed150b09296da99a1ed81916994a6bc40ea08dbceb75181b5dd8a88179c080",
+      "file": "common/parties/conservative_party.txt",
+      "key": "conservative_party",
+      "source_sha256": "52c94258d4594183ca404f54a2964e5e7a745194ea6f23b0edaed6e4319a3315",
       "commands": {
-        "has_ideology": 7
+        "has_ideology": 3
+      }
+    },
+    {
+      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
+      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
+      "file": "common/parties/fascist_party.txt",
+      "key": "fascist_party",
+      "source_sha256": "d94df4186736554a55a6fd3cbfa45e7c0406db8aa69da736d9899385f286034c",
+      "commands": {
+        "has_ideology": 2
+      }
+    },
+    {
+      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
+      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
+      "file": "common/parties/liberal_party.txt",
+      "key": "liberal_party",
+      "source_sha256": "39a7fc1ed6def48004ca59b532f7771d6b494ef0e3ac1a368a3b2006749ee084",
+      "commands": {
+        "has_ideology": 2
+      }
+    },
+    {
+      "output": "common/parties/zzzz_ffpa_global_ig_compat.txt",
+      "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
+      "file": "common/parties/socialist_party.txt",
+      "key": "socialist_party",
+      "source_sha256": "f65f1649ab29172993202d2f0d12199d6d8bbd5f4da1bb6e3c5e6c5c95500a35",
+      "commands": {
+        "has_ideology": 2
       }
     },
     {
@@ -237,7 +202,7 @@
       "source": "game",
       "file": "common/political_lobbies/00_political_lobbies.txt",
       "key": "lobby_anti_country",
-      "source_sha256": "0aa237b234d06fa11a4718417e9fc41ab745b23e3d8296a2f56661134edc93fa",
+      "source_sha256": "40d2f4f1711aa38d9aadd7165ea495539259a87570c8ddab5d5585a55914b97f",
       "commands": {
         "has_ideology": 7
       }
@@ -247,7 +212,7 @@
       "source": "game",
       "file": "common/political_lobbies/00_political_lobbies.txt",
       "key": "lobby_anti_overlord",
-      "source_sha256": "a309861225c3151457aaf593a4d8f7aeaabd642e14960e65bde79ba53dbba252",
+      "source_sha256": "efe6c9445a9c92a41685a028f64394438bc352b5ab4dfbced39356968a1525fa",
       "commands": {
         "has_ideology": 1
       }
@@ -257,7 +222,7 @@
       "source": "game",
       "file": "common/political_lobbies/00_political_lobbies.txt",
       "key": "lobby_pro_country",
-      "source_sha256": "9578aa9ac7e0e5bad8d9490c0ed99509b9b78fbe7ad7bba6474d91a8c15d20ab",
+      "source_sha256": "a44a1edc192a12d4cb9f392498d71eaee1ae0b432c320c12f39af8f621a003be",
       "commands": {
         "has_ideology": 4
       }
@@ -267,7 +232,7 @@
       "source": "game",
       "file": "common/political_lobbies/00_political_lobbies.txt",
       "key": "lobby_pro_overlord",
-      "source_sha256": "120f5ce727755accd54996679ac5442ae43b7778022a5b8af66d75bf9c255af6",
+      "source_sha256": "77f3a7ce391a442d12dfeba9e9ee8177af8685eb1b0a07d857a1df9e6bb7c694",
       "commands": {
         "has_ideology": 1
       }
@@ -277,7 +242,7 @@
       "source": "com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework",
       "file": "common/political_movements/ycom_00_ideological_movements.txt",
       "key": "movement_reactionary",
-      "source_sha256": "3e338ad076d120625c2c85423dfd62f89ab024decefc23619b90df54a1786762",
+      "source_sha256": "e453f3f891c029af3ee13fb138ef6af193a523344a319f8abdf03d0937d4e7e5",
       "commands": {
         "has_ideology": 3
       }
@@ -287,9 +252,29 @@
       "source": "game",
       "file": "common/scripted_effects/00_victoria_scripted_effects.txt",
       "key": "calculate_national_identity_progress",
-      "source_sha256": "db15c24497006ac9c9cc4972add090753c829cd72c931184ab258a7b2bdac316",
+      "source_sha256": "4a50dfe979c2eb47fa4cba0acd6e9b628770244ee419a14850afe8b462a1bbd0",
       "commands": {
         "has_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_effects/zzzz_ffpa_global_ig_compat.txt",
+      "source": "game",
+      "file": "common/scripted_effects/00_victoria_scripted_effects.txt",
+      "key": "dei_become_indonesia_effect",
+      "source_sha256": "9c4af59bceeb8cdb501e8163173585849900dce15e5d64343fa08c211c3dc845",
+      "commands": {
+        "add_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_effects/zzzz_ffpa_global_ig_compat.txt",
+      "source": "game",
+      "file": "common/scripted_effects/00_victoria_scripted_effects.txt",
+      "key": "dei_become_java_effect",
+      "source_sha256": "fb096e18b0ecc8447d58a626f9b9a4ab93bce202a1847cb47e80d346f77fdd64",
+      "commands": {
+        "add_ideology": 1
       }
     },
     {
@@ -306,6 +291,16 @@
     },
     {
       "output": "common/scripted_effects/zzzz_ffpa_global_ig_compat.txt",
+      "source": "game",
+      "file": "common/scripted_effects/00_victoria_on_actions_effects.txt",
+      "key": "on_become_independent_ceylon_effect",
+      "source_sha256": "49030a564932e1528e430255337fec929bf30d45a1c3c2945d8617af82a6736c",
+      "commands": {
+        "remove_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_effects/zzzz_ffpa_global_ig_compat.txt",
       "source": "alter_time_2050_fire_falls",
       "file": "common/scripted_effects/ztr_main_scripts.txt",
       "key": "ztr_apply_late_progressist_ideologies",
@@ -316,11 +311,33 @@
       }
     },
     {
+      "output": "common/scripted_effects/zzzz_ffpa_global_ig_compat.txt",
+      "source": "tech.res",
+      "file": "common/scripted_effects/ztrpol_ig_pole_effects.txt",
+      "key": "ztrpol_apply_ig_transformation",
+      "source_sha256": "81276016b542fc926524b5cb1331710288ba44dc9d7310e1f33b63104896f010",
+      "commands": {
+        "has_ideology": 10,
+        "remove_ideology": 10,
+        "add_ideology": 8
+      }
+    },
+    {
+      "output": "common/scripted_effects/zzzz_ffpa_global_ig_compat.txt",
+      "source": "tech.res",
+      "file": "common/scripted_effects/ztrpol_ig_pole_effects.txt",
+      "key": "ztrpol_ig_find_transformation",
+      "source_sha256": "84441fd6e3454d1945e20b94e3ada5bbe0427343a5c72a36468a099acd341fe7",
+      "commands": {
+        "has_ideology": 10
+      }
+    },
+    {
       "output": "common/scripted_progress_bars/zzzz_ffpa_global_ig_compat.txt",
       "source": "game",
       "file": "common/scripted_progress_bars/00_victoria_progress_bars.txt",
       "key": "fascism_progress_bar",
-      "source_sha256": "4ca542a1132078a4a73decd549a8de20850f6f7d5febab1a35d7ed71237d5677",
+      "source_sha256": "515b199bbd2b61fe1c20f0362371d84ef68ed0689417a282d928ce516ee7fc8f",
       "commands": {
         "has_ideology": 2
       }
@@ -330,7 +347,7 @@
       "source": "game",
       "file": "common/scripted_progress_bars/00_victoria_progress_bars.txt",
       "key": "red_summer_counter_revolution_progress_bar",
-      "source_sha256": "c4c94cf62ec760ed71863947ab5e94bfc6e1d9078770ebcc5087881ea4fab3b7",
+      "source_sha256": "90d703be023ccfadeb98a4b1d6662536a539b756d62414efaffd1a0c55b0417e",
       "commands": {
         "has_ideology": 1
       }
@@ -376,11 +393,61 @@
       }
     },
     {
+      "output": "common/scripted_triggers/zzzz_ffpa_global_ig_compat.txt",
+      "source": "tech.res",
+      "file": "common/scripted_triggers/ztrpol_vanilla_triggers.txt",
+      "key": "ztrpol_is_isolationist_ig",
+      "source_sha256": "288cc8ecad9f9e69f8c43883867ff996f2baef60e3187fb0dd6b1b252a3f2b86",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_triggers/zzzz_ffpa_global_ig_compat.txt",
+      "source": "tech.res",
+      "file": "common/scripted_triggers/ztrpol_vanilla_triggers.txt",
+      "key": "ztrpol_is_laissez_faire_ig",
+      "source_sha256": "fbd5b88053404de767c0b0541c4382a39dec44d2bb2ea3316d8d80329f7519de",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_triggers/zzzz_ffpa_global_ig_compat.txt",
+      "source": "tech.res",
+      "file": "common/scripted_triggers/ztrpol_vanilla_triggers.txt",
+      "key": "ztrpol_is_moralist_ig",
+      "source_sha256": "08b9beaeaae91869a3109e5a52c65ed099b1e6d937fe536dd3b75f0b020ccc2c",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_triggers/zzzz_ffpa_global_ig_compat.txt",
+      "source": "tech.res",
+      "file": "common/scripted_triggers/ztrpol_vanilla_triggers.txt",
+      "key": "ztrpol_is_proletarian_ig",
+      "source_sha256": "3f7fa9b739ac307888dcc29905ebde34f34b50f80881e2f912d3f4ec15bde7cf",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_triggers/zzzz_ffpa_global_ig_compat.txt",
+      "source": "tech.res",
+      "file": "common/scripted_triggers/ztrpol_vanilla_triggers.txt",
+      "key": "ztrpol_is_reactionary_ig",
+      "source_sha256": "32cd68648cb64f72b71fbe5414aeb33d58e3760a4d7d2668f5e015fc4b68cf6a",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
       "output": "events/zzzz_ffpa_global_ig_compat_1848.txt",
       "source": "game",
       "file": "events/1848.txt",
       "key": "1848.2",
-      "source_sha256": "b328652f1fcfcb1234a26e3e2eb07a36ccf2921e1f7580164556ea0559c03b0f",
+      "source_sha256": "211da3f3654782a50c36ecb9f438c2995663e355a865ec491d76ea770b9aed3c",
       "commands": {
         "remove_ideology": 1
       }
@@ -390,19 +457,9 @@
       "source": "game",
       "file": "events/brazil/vargas.txt",
       "key": "BRZ_populism.1",
-      "source_sha256": "16d2a175fe560865e49eba7db9c1b3210538b21fd73a87437705128628465f6e",
+      "source_sha256": "a8d865d890a046dc35a0d91bb1ff94fbff8a772f8808b98afde1611663d945e5",
       "commands": {
         "remove_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_agitators_law_events.txt",
-      "source": "game",
-      "file": "events/agitators_events/agitators_law_events.txt",
-      "key": "agitators_law_events.3",
-      "source_sha256": "efa67f0ae4a931187ca470e87b0038b28e0be294af589032afb039080a9dec57",
-      "commands": {
-        "has_ideology": 4
       }
     },
     {
@@ -410,29 +467,19 @@
       "source": "game",
       "file": "events/dei_breakup.txt",
       "key": "alk_breakup.1",
-      "source_sha256": "2d1772ad2b043a384a94b39243dfed45498ad1505a5a9bd6ae9938b1472c7581",
+      "source_sha256": "fa932281b88479003998cd655a020b3dc1941a6f16974d3dd65fb7b919154806",
       "commands": {
         "add_ideology": 1
       }
     },
     {
       "output": "events/zzzz_ffpa_global_ig_compat_anarchy.txt",
-      "source": "game",
+      "source": "tech.res",
       "file": "events/law_events/anarchy_law.txt",
       "key": "anarchy.1",
-      "source_sha256": "667b7fd0eb7f813ca581ff4a58e672667cda361f61a357e0d97080aa0abe6985",
+      "source_sha256": "765d1b13c923e4a9407f37c5541b2aad2a4f67af5c380070aaed2c3f0a9f4b36",
       "commands": {
-        "has_ideology": 4
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_austria_events.txt",
-      "source": "game",
-      "file": "events/balkans_events/04_ip3_austria_events.txt",
-      "key": "austria_events.40",
-      "source_sha256": "abefa2bfe246bf7b921d09e62f40a850ee801590dd69f9180fc844c111fb1dd3",
-      "commands": {
-        "remove_ideology": 2
+        "has_ideology": 2
       }
     },
     {
@@ -440,7 +487,7 @@
       "source": "game",
       "file": "events/brazil/misc_events.txt",
       "key": "bp1_misc.3",
-      "source_sha256": "56d2dab52ba75271bc5bd8362ef345ef25c2ec07a8e0687f2bb4b3b97ae9d294",
+      "source_sha256": "726b07e585337e528b1aba10a0841faf1d6f3a6935d70142bd74a1bf6aa67b2c",
       "commands": {
         "remove_ideology": 1
       }
@@ -457,41 +504,11 @@
       }
     },
     {
-      "output": "events/zzzz_ffpa_global_ig_compat_communism.txt",
-      "source": "game",
-      "file": "events/communism.txt",
-      "key": "communism.8",
-      "source_sha256": "d95678ebe0911ceacc4f452c20d856e4a3ac41a42ba652c0df3f71b809668ef2",
-      "commands": {
-        "add_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_dei_breakup.txt",
-      "source": "game",
-      "file": "events/dei_breakup.txt",
-      "key": "dei_breakup.1",
-      "source_sha256": "259171663675f062c60c473e79103be93ef183e3ddd1928a137175bd5b3a675d",
-      "commands": {
-        "add_ideology": 2
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_famine_events.txt",
-      "source": "game",
-      "file": "events/major_famine_events.txt",
-      "key": "famine_events.3",
-      "source_sha256": "ba132313da0158e660c244e6c039a89b3cab6f0b6b918d18846b2f4f9b675d44",
-      "commands": {
-        "has_ideology": 1
-      }
-    },
-    {
       "output": "events/zzzz_ffpa_global_ig_compat_fsa_events.txt",
       "source": "game",
       "file": "events/american_civil_war/00_fsa_events.txt",
       "key": "fsa_events.1",
-      "source_sha256": "15491cac30e8831ebce6f9a7bde4af96ff79fecb5f3797b23edbff5de296feff",
+      "source_sha256": "17b56214ebfbbf0afedf53ac32ec5e0fa88ef492766016cfc30a5631a4884a8d",
       "commands": {
         "has_ideology": 2
       }
@@ -501,7 +518,7 @@
       "source": "game",
       "file": "events/hawaii_events.txt",
       "key": "hawaii_events.2",
-      "source_sha256": "5bd35eb638990b88df66188b37313c9ce78a6a81645f8c4c0c2578dc47c0b51f",
+      "source_sha256": "90ee7adb30440c254953fc0752a99cb4e626718b7af83b9f8e41cfdc19e4e602",
       "commands": {
         "remove_ideology": 1
       }
@@ -511,7 +528,7 @@
       "source": "game",
       "file": "events/heavenly_kingdom_events.txt",
       "key": "heavenly.4",
-      "source_sha256": "fa75c69ce2733876c1221c6e4174a20d2565ac848079c7f34d3086a664bb7467",
+      "source_sha256": "11ba80f93358f9ae9f01360205e4af809e62ca8bffd89554ada8fcbf793ab44e",
       "commands": {
         "remove_ideology": 1
       }
@@ -521,7 +538,7 @@
       "source": "game",
       "file": "events/india_events/india_misc_events.txt",
       "key": "india_events.4",
-      "source_sha256": "04023fb810588945f4d3dc76cfb3ae3f73d3bbc005546ce2bc18ec854731de71",
+      "source_sha256": "2216b6479597012f7d5aa500492f01d427179d8402f4019d6471c1abeefb8923",
       "commands": {
         "has_ideology": 2
       }
@@ -531,7 +548,7 @@
       "source": "game",
       "file": "events/india_events/india_home_rule_events.txt",
       "key": "india_home_rule_events.6",
-      "source_sha256": "3ee4ab5c8ab312ff0a5e454d02cc8ab131188d8d5310e70456d99c8c94968f49",
+      "source_sha256": "fc183f34fe4060048f78e1b7af21da91697f537dde17b9fc339d4f83d7088a03",
       "commands": {
         "has_ideology": 1
       }
@@ -541,29 +558,19 @@
       "source": "game",
       "file": "events/italian_unification.txt",
       "key": "italian_unification.10",
-      "source_sha256": "df753280d6862708043b57dd20f26ff80a182e02b1c4838b489473e9dc3316c1",
+      "source_sha256": "2c1003c6fd4e0afd798ef6572b135580d9bca0f95891e7b5c78cbbacaa9cf129",
       "commands": {
         "has_ideology": 1
       }
     },
     {
       "output": "events/zzzz_ffpa_global_ig_compat_lobby_events.txt",
-      "source": "game",
-      "file": "events/soi_events/00_lobbies_events_04.txt",
-      "key": "lobby_events.13",
-      "source_sha256": "39a3d0ec26d143ab62b2ce2e37f9ebfdfd705646040f97db4c756e58d0222a8d",
-      "commands": {
-        "has_ideology": 3
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_lobby_events.txt",
-      "source": "game",
+      "source": "tech.res",
       "file": "events/soi_events/00_lobbies_events_04.txt",
       "key": "lobby_events.15",
-      "source_sha256": "1a6bc603e8660d071d9f88b22b30275cecff5e60f526a54c99b398eb5dc79eab",
+      "source_sha256": "2cc041f86c2add503c4301fd346e60d922266d4f6afe05c7a329d75e74567e39",
       "commands": {
-        "has_ideology": 4
+        "has_ideology": 2
       }
     },
     {
@@ -571,7 +578,7 @@
       "source": "game",
       "file": "events/meiji_restoration.txt",
       "key": "meiji.1",
-      "source_sha256": "bb0615a50b80ceca7f85fd0d9e4434964ce6b7c721bbed65050d362c3d08b16b",
+      "source_sha256": "6979718ffec4f514ec7ffe8e3053c73a82cd2e6efd6a88a25728fff4f1c216b9",
       "commands": {
         "add_ideology": 3
       }
@@ -581,7 +588,7 @@
       "source": "game",
       "file": "events/balkans_events/montenegro_events.txt",
       "key": "mon_state_formation.17",
-      "source_sha256": "48732fb9b1369da80c643a142d85b8ae1a34bf48b98bb170f6004c1bb0e529f9",
+      "source_sha256": "80180395952b99417d7a908b89c76b6b1e8024ae67648867a3dc9f069c935afc",
       "commands": {
         "add_ideology": 1
       }
@@ -591,10 +598,9 @@
       "source": "game",
       "file": "events/agitators_events/paris_commune_events.txt",
       "key": "paris_commune.1",
-      "source_sha256": "7b704fdfadbe9d20bf599648cd9919cef37dc1c1fbb7c649b63c8c215d680d51",
+      "source_sha256": "9670b53d4616a67748b355b3f4d05406baf3884a82834b05414b10b7741ca041",
       "commands": {
-        "add_ideology": 1,
-        "remove_ideology": 1
+        "add_ideology": 1
       }
     },
     {
@@ -602,10 +608,9 @@
       "source": "game",
       "file": "events/agitators_events/paris_commune_events.txt",
       "key": "paris_commune.3",
-      "source_sha256": "9d6a2803e4000f992c539980d22acf70d8c90cc3ef194b86691176b6ae8c78c5",
+      "source_sha256": "c3e240bbaa8016d37011eb3018dd824b777990efba39717b2f5de51fe50d9bb7",
       "commands": {
-        "add_ideology": 2,
-        "remove_ideology": 2
+        "add_ideology": 2
       }
     },
     {
@@ -613,7 +618,7 @@
       "source": "game",
       "file": "events/brazil/pedro_brazil_events.txt",
       "key": "pedro.2",
-      "source_sha256": "5e2a0c04b4f858be351fe36887632b3838e2521101ae7cae2279e92dcf5116b4",
+      "source_sha256": "2f7427eae4f3e09e29351c91a7aa2c5bca47ba383d1f16a421278bb7ba017778",
       "commands": {
         "remove_ideology": 1
       }
@@ -623,7 +628,7 @@
       "source": "game",
       "file": "events/brazil/pedro_brazil_events.txt",
       "key": "pedro.8",
-      "source_sha256": "1bdce0d6bb602d3408e37e76590989fdec63cfff19bc9fae79b43e4f15848b1c",
+      "source_sha256": "c649f7b19b75b0ace309db850177ede225c4106d0eb31723983a4d0764aad43c",
       "commands": {
         "remove_ideology": 1
       }
@@ -633,19 +638,9 @@
       "source": "game",
       "file": "events/peoples_springtime.txt",
       "key": "peoples_springtime.7",
-      "source_sha256": "16409daa15846abf791030ece96da7e05034c23f6cf851a76b85924910b2a334",
+      "source_sha256": "c2460286a9577df623eb3a598777b8755c198d25b1811a3b61748b0ff1ff2124",
       "commands": {
         "has_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_plague.txt",
-      "source": "game",
-      "file": "events/spanish_flu_events.txt",
-      "key": "plague.9",
-      "source_sha256": "f8928c3872e5462c61573ec32ea331b68dc569f94123e46f75173407d9b5980a",
-      "commands": {
-        "has_ideology": 2
       }
     },
     {
@@ -653,29 +648,19 @@
       "source": "game",
       "file": "events/india_events/princely_state_creation.txt",
       "key": "princely_state_creation.4",
-      "source_sha256": "9dd97d88e6c25f8afc4c35a75cab5e5c3e1d93c9af90a0757a4ca85f9287d401",
+      "source_sha256": "587a5fad8506256330607dabae7f847ccede1c23c97b69873461ca48d4c8df71",
       "commands": {
         "remove_ideology": 1
       }
     },
     {
       "output": "events/zzzz_ffpa_global_ig_compat_red_scare.txt",
-      "source": "game",
-      "file": "events/red_scare_events.txt",
-      "key": "red_scare.1",
-      "source_sha256": "21361312bb8447e8980f94a9b9881283d3328faf31738a9164dce9c7aa740238",
-      "commands": {
-        "has_ideology": 2
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_red_scare.txt",
-      "source": "game",
+      "source": "tech.res",
       "file": "events/red_scare_events.txt",
       "key": "red_scare.20",
-      "source_sha256": "74b1fb01f239dd7384c2e839a74b9d3d48b96a2cd016a7ea7ea2e23ab3da3e36",
+      "source_sha256": "3cc35b10bd989ffb921b7f1a548884127dbce8f7a06be51a08284e6154129811",
       "commands": {
-        "has_ideology": 4
+        "has_ideology": 2
       }
     },
     {
@@ -683,7 +668,7 @@
       "source": "game",
       "file": "events/soi_events/00_ep1_kazakh_events.txt",
       "key": "russian_central_asia.2",
-      "source_sha256": "0654f99bda6bdbf569a8bbd559b76e5887fc5cc764c2e0f7df5f0b11cd020bd9",
+      "source_sha256": "7f2bd770903994dc4449428a745fb7399adfc2f31696a2b1ff78cf15472af997",
       "commands": {
         "has_ideology": 2
       }
@@ -693,19 +678,9 @@
       "source": "game",
       "file": "events/tibetan_expedition.txt",
       "key": "tibet_expedition_events.4",
-      "source_sha256": "1b155f63cfe6090efb71a5c75fd55c586c26c412b33b462a0c8bc180fbc50973",
+      "source_sha256": "034aa2c923c65008e064bdc0e2de2c2c84db0545c339e461434dba7619c7cac2",
       "commands": {
         "has_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_two_spains.txt",
-      "source": "game",
-      "file": "events/iberia_events/two_spains_events.txt",
-      "key": "two_spains.2",
-      "source_sha256": "c892177a7711292e07949049ae2c78152e30c9595690ee17968a98933453932e",
-      "commands": {
-        "remove_ideology": 1
       }
     },
     {
@@ -713,9 +688,10 @@
       "source": "tech.res",
       "file": "events/russia/russian_revolution.txt",
       "key": "ztr_russian_revolution.19",
-      "source_sha256": "785b21a1f6e65a80007cace8024a8d348b1211809f06890c66cab818d7e75211",
+      "source_sha256": "eb2da90cb8ea248f8a060086ea42ee504977c242183aa7be1a81da00b53f0613",
       "commands": {
-        "add_ideology": 1
+        "has_ideology": 4,
+        "add_ideology": 4
       }
     },
     {
@@ -723,7 +699,7 @@
       "source": "game",
       "file": "common/coat_of_arms/template_lists/coa_templates.txt",
       "key": "(whole file)",
-      "source_sha256": "71aacc364b4934718e7c54c4107a98399e7355c827d14056d6041ac685494ab8",
+      "source_sha256": "3c8a29c89943a0ca66b819dd4be132ad8c66fbe2516d04391e66b811f5575464",
       "commands": {
         "has_ideology": 1
       }
@@ -733,38 +709,13 @@
       "source": "game",
       "file": "common/coat_of_arms/template_lists/color_lists.txt",
       "key": "(whole file)",
-      "source_sha256": "782e52086baefc47cac538b0460c6fffcc2c139f73cfc6aab082bb51f916b8ab",
+      "source_sha256": "2ee5007f1de61674a47cd2041589acf72b14fa1b5668833673aa40bce0fe2748",
       "commands": {
         "has_ideology": 3
-      }
-    },
-    {
-      "output": "common/on_actions/00_code_on_actions.txt",
-      "source": "game",
-      "file": "common/on_actions/00_code_on_actions.txt",
-      "key": "(whole file)",
-      "source_sha256": "b5c35e9530a03eddce73e33f5b012fdfb9ccb0a6913b744069708af7b2e2c4ed",
-      "commands": {
-        "remove_ideology": 1
-      }
-    },
-    {
-      "output": "common/coat_of_arms/template_lists/ztr_coa_templates.txt",
-      "source": "tech.res",
-      "file": "common/coat_of_arms/template_lists/ztr_coa_templates.txt",
-      "key": "(whole file)",
-      "source_sha256": "6773798edbb443cb2a50287b7f485ae5478abd67abbc606d0d391d746369751c",
-      "commands": {
-        "has_ideology": 1
       }
     }
   ],
   "excluded": [
-    {
-      "source": "game",
-      "file": "common/customizable_localization/99_ru_custom_loc.txt",
-      "reason": "Russian-only grammatical localization"
-    },
     {
       "source": "game",
       "file": "common/interest_groups/00_devout.txt",
@@ -784,6 +735,11 @@
       "source": "game",
       "file": "common/interest_groups/00_petty_bourgeoisie.txt",
       "reason": "native IG bootstrap; no IG overrides"
+    },
+    {
+      "source": "com.wyb.2050-firefall-v115-compat",
+      "file": "common/customizable_localization/99_ru_custom_loc_V3.txt",
+      "reason": "Russian-only grammatical localization"
     }
   ]
 }

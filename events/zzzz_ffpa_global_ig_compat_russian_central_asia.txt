@@ -6,7 +6,7 @@ russian_central_asia.2 = {
 	type = country_event
 	placement = ROOT
 	event_image = {
-		video = "gfx/event_pictures/ep1_octopus.bk2"
+		video = "ep1_octopus"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -17,7 +17,7 @@ russian_central_asia.2 = {
 	desc = russian_central_asia.2.d
 	flavor = russian_central_asia.2.f
 
-	dlc = dlc010
+	dlc = { dlc010 dlc019 }
 
 	duration = 3
 
@@ -98,6 +98,16 @@ russian_central_asia.2 = {
                 save_scope_as = hawkish_ig
             }
         }
+	}
+
+	after = {
+		if = {
+			limit = {
+				has_journal_entry = je_tsarpoints_master
+			}
+			je_tsarpoints_add_med = yes
+		}
+		je_conquest_of_central_asia_cleanup = yes
 	}
 
 	option = {

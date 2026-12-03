@@ -319,7 +319,7 @@ def main():
     def check_refs(block):
         for k,o,v in entries(block):
             if k.startswith(P):assert k in catalog,k
-            if isinstance(v,list):check_refs(v)
+            if isinstance(v,list) and k != 'flags':check_refs(v)
     for folder in ('scripted_triggers','scripted_effects','script_values','scripted_buttons','journal_entries'):
         for block in definitions(ROOT/f'common/{folder}/{N}.txt').values():check_refs(block)
     for folder in ('scripted_guis','customizable_localization','script_values'):

@@ -1,6 +1,6 @@
 """Threshold boundaries and shared-rule contracts; not an engine simulation."""
 from itertools import combinations
-from check_north_america_preflight import ROOT, definitions, one, fields
+from check_north_america_preflight import journal_outcome, ROOT, definitions, one, fields
 from check_cmf_presentation import entries
 
 TR = definitions(ROOT / 'common/scripted_triggers/ffpa_eastern_mediterranean_triggers.txt')
@@ -40,19 +40,19 @@ def main():
                 assert n / len(states) >= float(one(formation, 'required_states_fraction'))
     scalar(one(formation, 'potential'), 'country_definition', '=', 'cd:GRE')
     assert one(one(formation, 'ai_will_do'), 'has_variable') == 'embrace_ambitious_agenda_var'
-    for block in (one(formation, 'possible'), one(JE['je_ffpa_byz_new_rome'], 'complete')):
+    for block in (one(formation, 'possible'), one(journal_outcome(JE['je_ffpa_byz_new_rome'], 'complete'), 'trigger')):
         assert any(fields(tooltip, shared) == ['yes'] for tooltip in fields(block, 'custom_tooltip'))
 
-    rebuild = one(JE['je_ffpa_tur_rebuild_anatolia'], 'complete')
+    rebuild = one(journal_outcome(JE['je_ffpa_tur_rebuild_anatolia'], 'complete'), 'trigger')
     scalar(one(rebuild, 'calc_true_if'), 'amount', '>=', 8)
     scalar(next(v for k, o, v in entries(rebuild) if k == 'gdp'), 'multiply', '=', 1.15)
     scalar(one(rebuild, 'any_scope_state'), 'count', '>=', 6)
-    new_rome = one(JE['je_ffpa_byz_new_rome'], 'complete')
+    new_rome = one(journal_outcome(JE['je_ffpa_byz_new_rome'], 'complete'), 'trigger')
     scalar(new_rome, 'government_legitimacy', '>=', 50)
     scalar(one(new_rome, 'any_scope_state'), 'count', '>=', 7)
     assert one(one(new_rome, 'capital'), 'state_region') == 's:STATE_EASTERN_THRACE'
     for name, levels in [('tur_gate_of_two_continents', [4, 4, 4]), ('byz_restore_new_rome', [6, 6, 6, 4, 4])]:
-        state = one(one(JE['je_ffpa_' + name], 'complete'), 'any_scope_state')
+        state = one(one(journal_outcome(JE['je_ffpa_' + name], 'complete'), 'trigger'), 'any_scope_state')
         buildings = fields(state, 'any_scope_building')
         assert len(buildings) == len(levels)
         for building, level in zip(buildings, levels):

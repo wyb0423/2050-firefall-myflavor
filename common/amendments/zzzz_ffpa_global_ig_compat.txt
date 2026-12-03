@@ -226,6 +226,7 @@ amendment_sovereign_of_the_nation = {
 			}
 			ffpa_global_ig_has_patriotic = yes
 			has_ideology = ideology:ideology_liberal
+			has_ideology = ideology:ideology_universalist
 		}
 	}
 
@@ -305,7 +306,11 @@ amendment_veterans_pensions = {
 	}
 
 	would_sponsor = {
-		ffpa_global_ig_has_patriotic = yes
+		OR = {
+			ffpa_global_ig_has_patriotic = yes
+			has_ideology = ideology:ideology_militarist
+			has_ideology = ideology:ideology_militant
+		}
 	}
 
 	ai_will_revoke = {

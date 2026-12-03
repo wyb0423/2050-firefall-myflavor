@@ -9,9 +9,12 @@ calculate_national_identity_progress = {
 		limit = {
 			OR = {
 				ffpa_global_ig_has_patriotic = yes
+				has_ideology = ideology:ideology_militarist
 				has_ideology = ideology:ideology_military_absolutist
 				has_ideology = ideology:ideology_liberal
+				has_ideology = ideology:ideology_universalist
 				has_ideology = ideology:ideology_liberal_modern
+				has_ideology = ideology:ideology_universalist_modern
 			}
 		}
 		ROOT = {
@@ -34,7 +37,7 @@ calculate_national_identity_progress = {
 	set_variable = { name = national_identity_progress_from_wars value = 0 }
 	every_scope_war = {
 		limit = {
-			has_war_support = { target = root value > 50 }
+			has_war_support = { target = root value > 80 }
 		}
 		ROOT = {
 			change_variable = { name = national_identity_progress_from_wars add = 0.50 }
@@ -42,8 +45,8 @@ calculate_national_identity_progress = {
 	}
 	every_scope_war = {
 		limit = {
-			has_war_support = { target = root value <= 50 }
-			has_war_support = { target = root value > 25 }
+			has_war_support = { target = root value <= 80 }
+			has_war_support = { target = root value > 65 }
 		}
 		ROOT = {
 			change_variable = { name = national_identity_progress_from_wars add = 0.25 }
@@ -51,8 +54,8 @@ calculate_national_identity_progress = {
 	}
 	every_scope_war = {
 		limit = {
-			has_war_support = { target = root value <= 25 }
-			has_war_support = { target = root value > 0 }
+			has_war_support = { target = root value <= 65 }
+			has_war_support = { target = root value > 50 }
 		}
 		ROOT = {
 			change_variable = { name = national_identity_progress_from_wars add = 0.10 }
@@ -104,6 +107,103 @@ calculate_national_identity_progress = {
 	change_variable = { name = national_identity_progress_var_next add = var:national_identity_progress_from_prestige }
 	change_variable = { name = national_identity_progress_var_next add = var:national_identity_progress_from_homelands }
 	change_variable = { name = national_identity_progress_var_next add = var:national_identity_progress_var_add }
+}
+
+# Source: game/common/scripted_effects/00_victoria_scripted_effects.txt :: dei_become_indonesia_effect
+dei_become_indonesia_effect = {
+	if = {
+		limit = {
+			is_subject = yes
+		}
+		make_independent = yes
+	}
+	change_tag = IDN
+	ig:ig_industrialists ?= {
+		remove_ideology = ideology_colonialist
+		ffpa_global_ig_add_laissez_faire = yes
+	}
+	ig:ig_devout ?= {
+		set_interest_group_name = ig_sunni_madrasahs
+		set_ig_trait = ig_trait:ig_trait_pious_fiction
+		set_ig_trait = ig_trait:ig_trait_sharia
+		set_ig_trait = ig_trait:ig_trait_da_wat
+	}
+	hidden_effect = {
+		every_primary_culture = {
+			save_temporary_scope_as = primary_culture_to_remove
+			PREV ?= { # scope:target
+				remove_primary_culture = scope:primary_culture_to_remove
+			}
+		}
+		add_primary_culture = cu:balinese
+		add_primary_culture = cu:batak
+		add_primary_culture = cu:bornean
+		add_primary_culture = cu:dayak
+		add_primary_culture = cu:javan
+		add_primary_culture = cu:malay
+		add_primary_culture = cu:moluccan
+		add_primary_culture = cu:sumatran
+		every_scope_character = {
+			limit = {
+				culture = {
+					has_discrimination_trait_group = heritage_group_european
+				}
+				is_immortal = no
+			}
+			retire_character = yes
+		}
+		set_state_religion = rel:sunni
+		state_religion_switch_effect = yes
+		owning_company ?= {
+			remove_owned_country = PREV
+		}
+	}
+	set_country_type = recognized
+}
+
+# Source: game/common/scripted_effects/00_victoria_scripted_effects.txt :: dei_become_java_effect
+dei_become_java_effect = {
+	if = {
+		limit = {
+			is_subject = yes
+		}
+		make_independent = yes
+	}
+	change_tag = JAV
+	ig:ig_industrialists ?= {
+		remove_ideology = ideology_colonialist
+		ffpa_global_ig_add_laissez_faire = yes
+	}
+	ig:ig_devout ?= {
+		set_interest_group_name = ig_sunni_madrasahs
+		set_ig_trait = ig_trait:ig_trait_pious_fiction
+		set_ig_trait = ig_trait:ig_trait_sharia
+		set_ig_trait = ig_trait:ig_trait_da_wat
+	}
+	hidden_effect = {
+		every_primary_culture = {
+			save_temporary_scope_as = primary_culture_to_remove
+			PREV ?= { # scope:target
+				remove_primary_culture = scope:primary_culture_to_remove
+			}
+		}
+		add_primary_culture = cu:javan
+		every_scope_character = {
+			limit = {
+				culture = {
+					has_discrimination_trait_group = heritage_group_european
+				}
+				is_immortal = no
+			}
+			retire_character = yes
+		}
+		set_state_religion = rel:sunni
+		state_religion_switch_effect = yes
+		owning_company ?= {
+			remove_owned_country = PREV
+		}
+	}
+	set_country_type = unrecognized
 }
 
 # Source: game/common/scripted_effects/00_victoria_scripted_effects.txt :: india_independence_ig_effects
@@ -215,6 +315,38 @@ india_independence_ig_effects = {
 	}
 }
 
+# Source: game/common/scripted_effects/00_victoria_on_actions_effects.txt :: on_become_independent_ceylon_effect
+on_become_independent_ceylon_effect = {
+	change_tag = CEY
+	every_primary_culture = {
+		save_temporary_scope_as = primary_culture_to_remove
+		PREV ?= { # scope:target
+			remove_primary_culture = scope:primary_culture_to_remove
+			every_scope_character = {
+				limit = {
+					scope:primary_culture_to_remove ?= culture
+				}
+				retire_character = yes
+			}
+		}
+	}
+	add_primary_culture = cu:sinhala
+	if = {
+		limit = {
+			NOT = {
+				has_law_or_variant = law_type:law_state_atheism
+			}
+		}
+		set_state_religion = rel:theravada
+		ig:ig_devout ?= {
+			set_interest_group_name = ig_theravada_monks
+			ffpa_global_ig_remove_moralist = yes
+			add_ideology = ideology_buddhist_moralist
+		}
+	}
+	recalculate_pop_ig_support = yes
+}
+
 # Source: alter_time_2050_fire_falls/common/scripted_effects/ztr_main_scripts.txt :: ztr_apply_late_progressist_ideologies
 ztr_apply_late_progressist_ideologies = {
 	# BPM Ideologies
@@ -301,5 +433,1450 @@ ztr_apply_late_progressist_ideologies = {
 		}
 		ffpa_global_ig_remove_laissez_faire = yes
 		add_ideology = ideology_neoliberism
+	}
+}
+
+# Source: tech.res/common/scripted_effects/ztrpol_ig_pole_effects.txt :: ztrpol_apply_ig_transformation
+ztrpol_apply_ig_transformation = {
+	if = {
+		limit = {
+			var:ztrpol_tr_id = 1
+			ffpa_global_ig_has_proletarian = yes
+		}
+		ffpa_global_ig_remove_proletarian = yes
+		add_ideology = ideology_ztrpol_social_democratic_labor
+		set_ig_trait = ig_trait:ig_trait_ztrpol_social_partnership
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 2
+			has_ideology = ideology:ideology_ztrpol_social_democratic_labor
+		}
+		remove_ideology = ideology_ztrpol_social_democratic_labor
+		add_ideology = ideology_ztrpol_democratic_socialist
+		set_ig_trait = ig_trait:ig_trait_industrial_organizers
+		set_ig_trait = ig_trait:ig_trait_ztrpol_universal_welfare
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 3
+			has_ideology = ideology:ideology_anti_clerical
+		}
+		remove_ideology = ideology_anti_clerical
+		add_ideology = ideology_ztrpol_progressive_secular
+		set_ig_trait = ig_trait:ig_trait_ztrpol_lay_schooling
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 4
+			has_ideology = ideology:ideology_agrarian
+		}
+		remove_ideology = ideology_agrarian
+		add_ideology = ideology_ztrpol_cooperativist
+		set_ig_trait = ig_trait:ig_trait_ztrpol_cooperative_credit
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 5
+			ffpa_global_ig_has_isolationist = yes
+		}
+		ffpa_global_ig_remove_isolationist = yes
+		add_ideology = ideology_ztrpol_right_wing_populist_rural
+		set_ig_trait = ig_trait:ig_trait_ztrpol_farmer_blockades
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 6
+			has_ideology = ideology:ideology_corporatist
+		}
+		remove_ideology = ideology_corporatist
+		add_ideology = ideology_ztrpol_social_religious
+		set_ig_trait = ig_trait:ig_trait_ztrpol_charitable_works
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 7
+			ffpa_global_ig_has_moralist = yes
+		}
+		ffpa_global_ig_remove_moralist = yes
+		add_ideology = ideology_ztrpol_religious_democratic
+		set_ig_trait = ig_trait:ig_trait_ztrpol_confessional_democracy
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 8
+			has_ideology = ideology:ideology_plutocratic
+		}
+		remove_ideology = ideology_plutocratic
+		add_ideology = ideology_ztrpol_business_liberal
+		set_ig_trait = ig_trait:ig_trait_ztrpol_managerial_revolution
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 9
+			ffpa_global_ig_has_reactionary = yes
+		}
+		ffpa_global_ig_remove_reactionary = yes
+		add_ideology = ideology_ztrpol_right_wing_populist
+		set_ig_trait = ig_trait:ig_trait_ztrpol_anti_elite_fervor
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 10
+			has_ideology = ideology:ideology_plutocratic
+		}
+		remove_ideology = ideology_plutocratic
+		add_ideology = ideology_ztrpol_business_liberal
+		set_ig_trait = ig_trait:ig_trait_ztrpol_managerial_revolution
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 11
+			has_ideology = ideology:ideology_meritocratic
+		}
+		remove_ideology = ideology_meritocratic
+		add_ideology = ideology_ztrpol_taxpayer
+		set_ig_trait = ig_trait:ig_trait_ztrpol_lean_government
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 12
+			ffpa_global_ig_has_reactionary = yes
+		}
+		ffpa_global_ig_remove_reactionary = yes
+		add_ideology = ideology_ztrpol_right_wing_populist
+		set_ig_trait = ig_trait:ig_trait_ztrpol_anti_elite_fervor
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 13
+			ffpa_global_ig_has_moralist = yes
+		}
+		ffpa_global_ig_remove_moralist = yes
+		add_ideology = ideology_ztrpol_religious_democratic
+		set_ig_trait = ig_trait:ig_trait_ztrpol_confessional_democracy
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 14
+			has_ideology = ideology:ideology_ztrpol_religious_democratic
+		}
+		remove_ideology = ideology_ztrpol_religious_democratic
+		add_ideology = ideology_ztrpol_clerical_nationalist
+		set_ig_trait = ig_trait:ig_trait_divine_right
+		set_ig_trait = ig_trait:ig_trait_ztrpol_national_crusade
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 15
+			has_ideology = ideology:ideology_anti_clerical
+		}
+		remove_ideology = ideology_anti_clerical
+		add_ideology = ideology_ztrpol_progressive_secular
+		set_ig_trait = ig_trait:ig_trait_ztrpol_lay_schooling
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 16
+			ffpa_global_ig_has_proletarian = yes
+		}
+		ffpa_global_ig_remove_proletarian = yes
+		add_ideology = ideology_ztrpol_social_democratic_labor
+		set_ig_trait = ig_trait:ig_trait_ztrpol_social_partnership
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 17
+			ffpa_global_ig_has_isolationist = yes
+		}
+		ffpa_global_ig_remove_isolationist = yes
+		add_ideology = ideology_ztrpol_right_wing_populist_rural
+		set_ig_trait = ig_trait:ig_trait_ztrpol_farmer_blockades
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 18
+			has_ideology = ideology:ideology_populist
+		}
+		remove_ideology = ideology_populist
+		add_ideology = ideology_ztrpol_vanguard_labor
+		set_ig_trait = ig_trait:ig_trait_ztrpol_shock_brigades
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 19
+			has_ideology = ideology:ideology_militarist
+		}
+		remove_ideology = ideology_militarist
+		add_ideology = ideology_ztrpol_party_army
+		set_ig_trait = ig_trait:ig_trait_ztrpol_political_commissars
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 20
+			has_ideology = ideology:ideology_agrarian
+		}
+		remove_ideology = ideology_agrarian
+		add_ideology = ideology_ztrpol_collective_farm
+		set_ig_trait = ig_trait:ig_trait_ztrpol_state_procurement
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 21
+			has_ideology = ideology:ideology_meritocratic
+		}
+		remove_ideology = ideology_meritocratic
+		add_ideology = ideology_ztrpol_nomenklatura
+		set_ig_trait = ig_trait:ig_trait_ztrpol_party_cadres
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 22
+			has_ideology = ideology:ideology_plutocratic
+		}
+		remove_ideology = ideology_plutocratic
+		add_ideology = ideology_ztrpol_business_liberal
+		set_ig_trait = ig_trait:ig_trait_ztrpol_managerial_revolution
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 23
+			has_ideology = ideology:ideology_corporatist
+		}
+		remove_ideology = ideology_corporatist
+		add_ideology = ideology_ztrpol_social_religious
+		set_ig_trait = ig_trait:ig_trait_ztrpol_charitable_works
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 24
+			has_ideology = ideology:ideology_militarist
+		}
+		remove_ideology = ideology_militarist
+		add_ideology = ideology_ztrpol_praetorian
+		set_ig_trait = ig_trait:ig_trait_ztrpol_barracks_plotting
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 25
+			ffpa_global_ig_has_moralist = yes
+		}
+		ffpa_global_ig_remove_moralist = yes
+		add_ideology = ideology_ztrpol_clerical_nationalist
+		set_ig_trait = ig_trait:ig_trait_ztrpol_national_crusade
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 26
+			has_ideology = ideology:ideology_plutocratic
+		}
+		remove_ideology = ideology_plutocratic
+		add_ideology = ideology_ztrpol_national_capitalist
+		set_ig_trait = ig_trait:ig_trait_ztrpol_national_champions
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 27
+			has_ideology = ideology:ideology_meritocratic
+		}
+		remove_ideology = ideology_meritocratic
+		add_ideology = ideology_ztrpol_mass_nationalist
+		set_ig_trait = ig_trait:ig_trait_ztrpol_mass_mobilization
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 28
+			ffpa_global_ig_has_proletarian = yes
+		}
+		ffpa_global_ig_remove_proletarian = yes
+		add_ideology = ideology_ztrpol_social_democratic_labor
+		set_ig_trait = ig_trait:ig_trait_ztrpol_social_partnership
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 29
+			has_ideology = ideology:ideology_anti_clerical
+		}
+		remove_ideology = ideology_anti_clerical
+		add_ideology = ideology_ztrpol_progressive_secular
+		set_ig_trait = ig_trait:ig_trait_ztrpol_lay_schooling
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 30
+			has_ideology = ideology:ideology_ztrpol_clerical_nationalist
+		}
+		remove_ideology = ideology_ztrpol_clerical_nationalist
+		add_ideology = ideology_ztrpol_religious_democratic
+		set_ig_trait = ig_trait:ig_trait_be_fruitful_and_multiply
+		set_ig_trait = ig_trait:ig_trait_ztrpol_confessional_democracy
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 31
+			has_ideology = ideology:ideology_ztrpol_taxpayer
+		}
+		remove_ideology = ideology_ztrpol_taxpayer
+		add_ideology = ideology_meritocratic
+		set_ig_trait = ig_trait:ig_trait_middle_managers
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 32
+			has_ideology = ideology:ideology_ztrpol_vanguard_labor
+		}
+		remove_ideology = ideology_ztrpol_vanguard_labor
+		add_ideology = ideology_populist
+		set_ig_trait = ig_trait:ig_trait_solidarity
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 33
+			has_ideology = ideology:ideology_ztrpol_party_army
+		}
+		remove_ideology = ideology_ztrpol_party_army
+		add_ideology = ideology_militarist
+		set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 34
+			has_ideology = ideology:ideology_ztrpol_collective_farm
+		}
+		remove_ideology = ideology_ztrpol_collective_farm
+		add_ideology = ideology_ztrpol_cooperativist
+		set_ig_trait = ig_trait:ig_trait_honest_work
+		set_ig_trait = ig_trait:ig_trait_ztrpol_cooperative_credit
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 35
+			has_ideology = ideology:ideology_ztrpol_nomenklatura
+		}
+		remove_ideology = ideology_ztrpol_nomenklatura
+		add_ideology = ideology_meritocratic
+		set_ig_trait = ig_trait:ig_trait_middle_managers
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 36
+			has_ideology = ideology:ideology_ztrpol_praetorian
+		}
+		remove_ideology = ideology_ztrpol_praetorian
+		add_ideology = ideology_militarist
+		set_ig_trait = ig_trait:ig_trait_materiel_waste
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 37
+			has_ideology = ideology:ideology_ztrpol_national_capitalist
+		}
+		remove_ideology = ideology_ztrpol_national_capitalist
+		add_ideology = ideology_ztrpol_business_liberal
+		set_ig_trait = ig_trait:ig_trait_job_creators
+		set_ig_trait = ig_trait:ig_trait_ztrpol_managerial_revolution
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 38
+			has_ideology = ideology:ideology_ztrpol_mass_nationalist
+		}
+		remove_ideology = ideology_ztrpol_mass_nationalist
+		add_ideology = ideology_meritocratic
+		set_ig_trait = ig_trait:ig_trait_treasury_bonds
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 39
+			has_ideology = ideology:ideology_ztrpol_democratic_socialist
+		}
+		remove_ideology = ideology_ztrpol_democratic_socialist
+		add_ideology = ideology_ztrpol_social_democratic_labor
+		set_ig_trait = ig_trait:ig_trait_solidarity
+		set_ig_trait = ig_trait:ig_trait_ztrpol_social_partnership
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 40
+			has_ideology = ideology:ideology_ztrpol_cooperativist
+		}
+		remove_ideology = ideology_ztrpol_cooperativist
+		add_ideology = ideology_agrarian
+		set_ig_trait = ig_trait:ig_trait_farmers_markets
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 41
+			has_ideology = ideology:ideology_ztrpol_social_religious
+		}
+		remove_ideology = ideology_ztrpol_social_religious
+		add_ideology = ideology_corporatist
+		set_ig_trait = ig_trait:ig_trait_be_fruitful_and_multiply
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 42
+			has_ideology = ideology:ideology_ztrpol_vanguard_labor
+		}
+		remove_ideology = ideology_ztrpol_vanguard_labor
+		add_ideology = ideology_populist
+		set_ig_trait = ig_trait:ig_trait_solidarity
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 43
+			has_ideology = ideology:ideology_ztrpol_party_army
+		}
+		remove_ideology = ideology_ztrpol_party_army
+		add_ideology = ideology_militarist
+		set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 44
+			has_ideology = ideology:ideology_ztrpol_collective_farm
+		}
+		remove_ideology = ideology_ztrpol_collective_farm
+		add_ideology = ideology_agrarian
+		set_ig_trait = ig_trait:ig_trait_honest_work
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 45
+			has_ideology = ideology:ideology_ztrpol_nomenklatura
+		}
+		remove_ideology = ideology_ztrpol_nomenklatura
+		add_ideology = ideology_ztrpol_taxpayer
+		set_ig_trait = ig_trait:ig_trait_ztrpol_lean_government
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 46
+			has_ideology = ideology:ideology_ztrpol_praetorian
+		}
+		remove_ideology = ideology_ztrpol_praetorian
+		add_ideology = ideology_militarist
+		set_ig_trait = ig_trait:ig_trait_materiel_waste
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 47
+			has_ideology = ideology:ideology_ztrpol_national_capitalist
+		}
+		remove_ideology = ideology_ztrpol_national_capitalist
+		add_ideology = ideology_ztrpol_business_liberal
+		set_ig_trait = ig_trait:ig_trait_job_creators
+		set_ig_trait = ig_trait:ig_trait_ztrpol_managerial_revolution
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 48
+			has_ideology = ideology:ideology_ztrpol_mass_nationalist
+		}
+		remove_ideology = ideology_ztrpol_mass_nationalist
+		add_ideology = ideology_ztrpol_taxpayer
+		set_ig_trait = ig_trait:ig_trait_treasury_bonds
+		set_ig_trait = ig_trait:ig_trait_ztrpol_lean_government
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 49
+			has_ideology = ideology:ideology_ztrpol_social_democratic_labor
+		}
+		remove_ideology = ideology_ztrpol_social_democratic_labor
+		ffpa_global_ig_add_proletarian = yes
+		set_ig_trait = ig_trait:ig_trait_industrial_organizers
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 50
+			has_ideology = ideology:ideology_ztrpol_democratic_socialist
+		}
+		remove_ideology = ideology_ztrpol_democratic_socialist
+		ffpa_global_ig_add_proletarian = yes
+		set_ig_trait = ig_trait:ig_trait_solidarity
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 51
+			has_ideology = ideology:ideology_ztrpol_progressive_secular
+		}
+		remove_ideology = ideology_ztrpol_progressive_secular
+		add_ideology = ideology_anti_clerical
+		set_ig_trait = ig_trait:ig_trait_avant_garde
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 52
+			has_ideology = ideology:ideology_ztrpol_cooperativist
+		}
+		remove_ideology = ideology_ztrpol_cooperativist
+		add_ideology = ideology_ztrpol_collective_farm
+		set_ig_trait = ig_trait:ig_trait_farmers_markets
+		set_ig_trait = ig_trait:ig_trait_ztrpol_state_procurement
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 53
+			has_ideology = ideology:ideology_ztrpol_right_wing_populist_rural
+		}
+		remove_ideology = ideology_ztrpol_right_wing_populist_rural
+		ffpa_global_ig_add_isolationist = yes
+		set_ig_trait = ig_trait:ig_trait_old_ways
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 54
+			has_ideology = ideology:ideology_ztrpol_right_wing_populist
+		}
+		remove_ideology = ideology_ztrpol_right_wing_populist
+		ffpa_global_ig_add_reactionary = yes
+		set_ig_trait = ig_trait:ig_trait_xenophobia
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 55
+			has_ideology = ideology:ideology_ztrpol_religious_democratic
+		}
+		remove_ideology = ideology_ztrpol_religious_democratic
+		ffpa_global_ig_add_moralist = yes
+		set_ig_trait = ig_trait:ig_trait_divine_right
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 56
+			has_ideology = ideology:ideology_ztrpol_clerical_nationalist
+		}
+		remove_ideology = ideology_ztrpol_clerical_nationalist
+		ffpa_global_ig_add_moralist = yes
+		set_ig_trait = ig_trait:ig_trait_be_fruitful_and_multiply
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 57
+			has_ideology = ideology:ideology_ztrpol_taxpayer
+		}
+		remove_ideology = ideology_ztrpol_taxpayer
+		add_ideology = ideology_ztrpol_nomenklatura
+		set_ig_trait = ig_trait:ig_trait_ztrpol_party_cadres
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 58
+			has_ideology = ideology:ideology_ztrpol_praetorian
+		}
+		remove_ideology = ideology_ztrpol_praetorian
+		add_ideology = ideology_ztrpol_party_army
+		set_ig_trait = ig_trait:ig_trait_materiel_waste
+		set_ig_trait = ig_trait:ig_trait_ztrpol_political_commissars
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 59
+			has_ideology = ideology:ideology_ztrpol_national_capitalist
+		}
+		remove_ideology = ideology_ztrpol_national_capitalist
+		add_ideology = ideology_ztrpol_business_liberal
+		set_ig_trait = ig_trait:ig_trait_job_creators
+		set_ig_trait = ig_trait:ig_trait_ztrpol_managerial_revolution
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 60
+			has_ideology = ideology:ideology_ztrpol_mass_nationalist
+		}
+		remove_ideology = ideology_ztrpol_mass_nationalist
+		add_ideology = ideology_ztrpol_nomenklatura
+		set_ig_trait = ig_trait:ig_trait_treasury_bonds
+		set_ig_trait = ig_trait:ig_trait_ztrpol_party_cadres
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 61
+			has_ideology = ideology:ideology_ztrpol_democratic_socialist
+		}
+		remove_ideology = ideology_ztrpol_democratic_socialist
+		add_ideology = ideology_ztrpol_social_democratic_labor
+		set_ig_trait = ig_trait:ig_trait_solidarity
+		set_ig_trait = ig_trait:ig_trait_ztrpol_social_partnership
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 62
+			has_ideology = ideology:ideology_ztrpol_cooperativist
+		}
+		remove_ideology = ideology_ztrpol_cooperativist
+		add_ideology = ideology_agrarian
+		set_ig_trait = ig_trait:ig_trait_farmers_markets
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 63
+			has_ideology = ideology:ideology_ztrpol_right_wing_populist_rural
+		}
+		remove_ideology = ideology_ztrpol_right_wing_populist_rural
+		ffpa_global_ig_add_isolationist = yes
+		set_ig_trait = ig_trait:ig_trait_old_ways
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 64
+			has_ideology = ideology:ideology_ztrpol_right_wing_populist
+		}
+		remove_ideology = ideology_ztrpol_right_wing_populist
+		ffpa_global_ig_add_reactionary = yes
+		set_ig_trait = ig_trait:ig_trait_xenophobia
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 65
+			has_ideology = ideology:ideology_ztrpol_social_religious
+		}
+		remove_ideology = ideology_ztrpol_social_religious
+		add_ideology = ideology_corporatist
+		set_ig_trait = ig_trait:ig_trait_be_fruitful_and_multiply
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 66
+			has_ideology = ideology:ideology_ztrpol_religious_democratic
+		}
+		remove_ideology = ideology_ztrpol_religious_democratic
+		add_ideology = ideology_ztrpol_clerical_nationalist
+		set_ig_trait = ig_trait:ig_trait_divine_right
+		set_ig_trait = ig_trait:ig_trait_ztrpol_national_crusade
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 67
+			has_ideology = ideology:ideology_ztrpol_business_liberal
+		}
+		remove_ideology = ideology_ztrpol_business_liberal
+		add_ideology = ideology_ztrpol_national_capitalist
+		set_ig_trait = ig_trait:ig_trait_engines_of_progress
+		set_ig_trait = ig_trait:ig_trait_ztrpol_national_champions
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 68
+			has_ideology = ideology:ideology_ztrpol_taxpayer
+		}
+		remove_ideology = ideology_ztrpol_taxpayer
+		add_ideology = ideology_ztrpol_mass_nationalist
+		set_ig_trait = ig_trait:ig_trait_middle_managers
+		set_ig_trait = ig_trait:ig_trait_ztrpol_mass_mobilization
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 69
+			has_ideology = ideology:ideology_ztrpol_vanguard_labor
+		}
+		remove_ideology = ideology_ztrpol_vanguard_labor
+		add_ideology = ideology_populist
+		set_ig_trait = ig_trait:ig_trait_solidarity
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 70
+			has_ideology = ideology:ideology_ztrpol_party_army
+		}
+		remove_ideology = ideology_ztrpol_party_army
+		add_ideology = ideology_ztrpol_praetorian
+		set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+		set_ig_trait = ig_trait:ig_trait_ztrpol_barracks_plotting
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 71
+			has_ideology = ideology:ideology_ztrpol_collective_farm
+		}
+		remove_ideology = ideology_ztrpol_collective_farm
+		add_ideology = ideology_agrarian
+		set_ig_trait = ig_trait:ig_trait_honest_work
+	}
+	else_if = {
+		limit = {
+			var:ztrpol_tr_id = 72
+			has_ideology = ideology:ideology_ztrpol_nomenklatura
+		}
+		remove_ideology = ideology_ztrpol_nomenklatura
+		add_ideology = ideology_ztrpol_mass_nationalist
+		set_ig_trait = ig_trait:ig_trait_middle_managers
+		set_ig_trait = ig_trait:ig_trait_ztrpol_mass_mobilization
+	}
+	remove_variable = ztrpol_tr_id
+	remove_variable = ztrpol_tr_chosen
+}
+
+# Source: tech.res/common/scripted_effects/ztrpol_ig_pole_effects.txt :: ztrpol_ig_find_transformation
+ztrpol_ig_find_transformation = {
+	remove_variable = ztrpol_tr_id
+	if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_ztrpol_clerical_nationalist
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 30 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_ztrpol_collective_farm
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 34 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_industrialists
+			has_ideology = ideology:ideology_ztrpol_national_capitalist
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 37 CHANCE = 20 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_ztrpol_democratic_socialist
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 39 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_nomenklatura
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 45 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_industrialists
+			has_ideology = ideology:ideology_ztrpol_national_capitalist
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 47 CHANCE = 20 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_mass_nationalist
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 48 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_ztrpol_cooperativist
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+				ztrpol_is_collectivist_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 52 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_taxpayer
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+				ztrpol_is_collectivist_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 57 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_armed_forces
+			has_ideology = ideology:ideology_ztrpol_praetorian
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 58 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_industrialists
+			has_ideology = ideology:ideology_ztrpol_national_capitalist
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 59 CHANCE = 20 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_mass_nationalist
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+				ztrpol_is_collectivist_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 60 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_ztrpol_democratic_socialist
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 61 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_ztrpol_religious_democratic
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 66 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_industrialists
+			has_ideology = ideology:ideology_ztrpol_business_liberal
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+				ztrpol_is_reactionary_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 67 CHANCE = 20 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_taxpayer
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+				ztrpol_is_reactionary_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 68 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_armed_forces
+			has_ideology = ideology:ideology_ztrpol_party_army
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 70 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_nomenklatura
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+				ztrpol_is_reactionary_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 72 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_ztrpol_social_democratic_labor
+			owner = {
+				ztrpol_is_social_pole = yes
+				ztrpol_is_social_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 2 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			ffpa_global_ig_has_proletarian = yes
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 1 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_intelligentsia
+			has_ideology = ideology:ideology_anti_clerical
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 3 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_agrarian
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 4 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			ffpa_global_ig_has_isolationist = yes
+			owner = {
+				ztrpol_is_social_pole = yes
+				has_technology_researched = right_wing_populism
+			}
+			ztrpol_ig_in_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 5 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_corporatist
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 6 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			ffpa_global_ig_has_moralist = yes
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 7 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_industrialists
+			has_ideology = ideology:ideology_plutocratic
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 8 CHANCE = 20 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			ffpa_global_ig_has_reactionary = yes
+			owner = {
+				ztrpol_is_social_pole = yes
+				has_technology_researched = right_wing_populism
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 9 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_industrialists
+			has_ideology = ideology:ideology_plutocratic
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 10 CHANCE = 20 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_meritocratic
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 11 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			ffpa_global_ig_has_reactionary = yes
+			owner = {
+				ztrpol_is_liberal_pole = yes
+				has_technology_researched = right_wing_populism
+			}
+			ztrpol_ig_in_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 12 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_ztrpol_religious_democratic
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+			ztrpol_ig_in_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 14 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			ffpa_global_ig_has_moralist = yes
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 13 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_intelligentsia
+			has_ideology = ideology:ideology_anti_clerical
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 15 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			ffpa_global_ig_has_proletarian = yes
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+			ztrpol_ig_in_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 16 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			ffpa_global_ig_has_isolationist = yes
+			owner = {
+				ztrpol_is_liberal_pole = yes
+				has_technology_researched = right_wing_populism
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 17 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_populist
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 18 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_armed_forces
+			has_ideology = ideology:ideology_militarist
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 19 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_agrarian
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+				ztrpol_is_collectivist_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 20 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_meritocratic
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+				ztrpol_is_collectivist_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 21 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_industrialists
+			has_ideology = ideology:ideology_plutocratic
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+			ztrpol_ig_in_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 22 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_corporatist
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+			ztrpol_ig_in_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 23 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_armed_forces
+			has_ideology = ideology:ideology_militarist
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 24 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			ffpa_global_ig_has_moralist = yes
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 25 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_industrialists
+			has_ideology = ideology:ideology_plutocratic
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+				ztrpol_is_reactionary_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 26 CHANCE = 20 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_meritocratic
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+				ztrpol_is_reactionary_core = yes
+			}
+		}
+		ztrpol_ig_roll_transformation = { ID = 27 CHANCE = 15 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			ffpa_global_ig_has_proletarian = yes
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+			ztrpol_ig_in_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 28 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_intelligentsia
+			has_ideology = ideology:ideology_anti_clerical
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+			ztrpol_ig_in_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 29 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_taxpayer
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 31 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_ztrpol_vanguard_labor
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 32 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_armed_forces
+			has_ideology = ideology:ideology_ztrpol_party_army
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 33 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_nomenklatura
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 35 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_armed_forces
+			has_ideology = ideology:ideology_ztrpol_praetorian
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 36 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_mass_nationalist
+			owner = {
+				ztrpol_is_social_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 38 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_ztrpol_cooperativist
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 40 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_ztrpol_social_religious
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 41 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_ztrpol_vanguard_labor
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 42 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_armed_forces
+			has_ideology = ideology:ideology_ztrpol_party_army
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 43 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_ztrpol_collective_farm
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 44 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_armed_forces
+			has_ideology = ideology:ideology_ztrpol_praetorian
+			owner = {
+				ztrpol_is_liberal_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 46 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_ztrpol_social_democratic_labor
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 49 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_ztrpol_democratic_socialist
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 50 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_intelligentsia
+			has_ideology = ideology:ideology_ztrpol_progressive_secular
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 51 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_ztrpol_right_wing_populist_rural
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 53 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_right_wing_populist
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 54 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_ztrpol_religious_democratic
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 55 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_ztrpol_clerical_nationalist
+			owner = {
+				ztrpol_is_collectivist_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 56 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_ztrpol_cooperativist
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 62 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_ztrpol_right_wing_populist_rural
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 63 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_petty_bourgeoisie
+			has_ideology = ideology:ideology_ztrpol_right_wing_populist
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 64 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_devout
+			has_ideology = ideology:ideology_ztrpol_social_religious
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 65 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_trade_unions
+			has_ideology = ideology:ideology_ztrpol_vanguard_labor
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 69 CHANCE = 12 }
+	}
+	else_if = {
+		limit = {
+			is_interest_group_type = ig_rural_folk
+			has_ideology = ideology:ideology_ztrpol_collective_farm
+			owner = {
+				ztrpol_is_reactionary_pole = yes
+			}
+			ztrpol_ig_in_revert_difficulty = yes
+		}
+		ztrpol_ig_roll_transformation = { ID = 71 CHANCE = 12 }
 	}
 }

@@ -35,10 +35,20 @@ peoples_springtime.7 = {
 			}
 			save_scope_as = radical_ig
 		}
+		set_variable = peoples_springtime_radical_victory
 	}
 
 	option = {
 		name = peoples_springtime.7.a
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					ai_wants_radicals = yes
+				}
+				add = 10
+			}
+		}
 		add_modifier = {
 			name = post_revolutionary_fervor
 			days = normal_modifier_time
@@ -47,6 +57,15 @@ peoples_springtime.7 = {
 
 	option = {
 		name = peoples_springtime.7.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					ai_avoids_radicals = yes
+				}
+				add = 10
+			}
+		}
 		default_option = yes
 		add_loyalists = {
 			value = 0.1

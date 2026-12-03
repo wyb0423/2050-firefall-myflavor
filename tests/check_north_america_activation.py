@@ -1,5 +1,5 @@
 """Execute the predecessor activation/selection subset; native scope/UI behavior remains unverified."""
-from check_north_america_preflight import ROOT, EXPECTED_TAGS, definitions, fields, one
+from check_north_america_preflight import journal_outcome, ROOT, EXPECTED_TAGS, definitions, fields, one
 from check_cmf_presentation import entries
 
 
@@ -98,14 +98,14 @@ def main():
 
     state = reset(); skip_variable_position = True; execute(recover)
     assert country['variables'][prefix+'target_v1'] is state, 'Literal first-state fallback'
-    assert not condition(one(journals[local], 'invalid'), country)
+    assert not condition(one(journal_outcome(journals[local], 'invalid'), 'trigger'), country)
     state = reset(); scopes['ffpa_na_selected_state'] = state; country['states'].clear()
     country['variables'][prefix+'index_v1'] = 0; execute(effects[prefix+'select_target_v1'])
     assert prefix+'target_v1' not in country['variables'], 'Never reuse an inherited event scope after empty selection'
-    assert condition(one(journals[local], 'invalid'), country)
+    assert condition(one(journal_outcome(journals[local], 'invalid'), 'trigger'), country)
 
     state = reset(); execute(recover); country['variables'].pop(prefix+'target_v1')
-    assert not condition(one(journals[local], 'invalid'), country), 'Missing target alone must not destroy the JE'
+    assert not condition(one(journal_outcome(journals[local], 'invalid'), 'trigger'), country), 'Missing target alone must not destroy the JE'
     country['variables'].update({prefix+'route_v1': 2, prefix+'months_v1': 5, prefix+'choice_pending_v1': 1, prefix+'notice_pending_v1': 1, prefix+'progress_event_v1': 1})
     execute(effects[prefix+'monthly_v1'])
     assert country['variables'][prefix+'target_v1'] is state and country['variables'][prefix+'months_v1'] == 0

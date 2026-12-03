@@ -57,6 +57,20 @@ def one(block, name):
     return values[0]
 
 
+def journal_outcome(block, kind):
+    outcomes = []
+    for outcome in fields(block, "outcome"):
+        flags = next(iter(fields(outcome, "flags")), [])
+        header = next(iter(fields(outcome, "header")), None)
+        actual = ("invalid" if "invalid_outcome" in flags else
+                  "timeout" if "timeout" in flags else
+                  "fail" if header == "je_standard_failure_header" else "complete")
+        if actual == kind:
+            outcomes.append(outcome)
+    assert len(outcomes) == 1, (kind, len(outcomes))
+    return outcomes[0]
+
+
 def definitions(path, *, allow_duplicates=False):
     block = parse(path.read_text(encoding="utf-8-sig"))
     result = {}

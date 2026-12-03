@@ -3,7 +3,7 @@ from copy import deepcopy
 from itertools import product
 import math
 import operator
-from check_north_america_preflight import ROOT, definitions, fields, one
+from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one
 from check_cmf_presentation import entries
 from validate_localization import parse as parse_loc
 
@@ -157,7 +157,7 @@ def main():
         expire();execute(effects[P+'economy_ensure_v1'])
         for j in list(country['journals']):
             execute(one(one(journals[j],'on_monthly_pulse'),'effect'))
-            if cond(one(journals[j],'complete')):country['journals'].remove(j)
+            if cond(one(journal_outcome(journals[j], 'complete'), 'trigger')):country['journals'].remove(j)
     def choose(number=1):
         event=events['ffpa_usa_flavor.'+str(int(country['variables'][P+'economy_pending_v1']))]
         assert cond(one(event,'trigger'));execute(one(event,'immediate'))

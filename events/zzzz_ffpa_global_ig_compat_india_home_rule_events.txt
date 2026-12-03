@@ -46,7 +46,10 @@ india_home_rule_events.6 = { # Dyer's Homecoming
 		else = {
 			every_interest_group = {
 				limit = {
-					ffpa_global_ig_has_patriotic = yes
+					OR = {
+						ffpa_global_ig_has_patriotic = yes
+						has_ideology = ideology:ideology_militarist
+					}
 				}
 				add_modifier = {
 					name = modifier_the_man_who_saved_india
@@ -58,7 +61,7 @@ india_home_rule_events.6 = { # Dyer's Homecoming
 					leader = {
 						OR = {
 							has_ideology = ideology:ideology_pacifist
-							has_ideology = ideology:ideology_communist
+							has_ideology = ideology:ideology_communist_leader
 							has_ideology = ideology:ideology_anarchist
 							has_ideology = ideology:ideology_vanguardist
 						}

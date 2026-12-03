@@ -28,6 +28,19 @@ color_lists = {
 		}
 	}
 
+	rcw_breakaway_colors = {
+		1 = "rcw_breakaway_1_teal"
+		1 = "rcw_breakaway_2_indigo"
+		1 = "rcw_breakaway_3_brown"
+		1 = "rcw_breakaway_4_olive"
+		1 = "rcw_breakaway_5_navy"
+		1 = "rcw_breakaway_6_sand"
+		1 = "rcw_breakaway_7_aquamarine"
+		1 = "rcw_breakaway_8_cerulean"
+		1 = "rcw_breakaway_9_slate"
+		1 = "rcw_breakaway_10_periwinkle"
+	}
+
 	metal_colors = {
 		5 = "white"
 		1 = "yellow"

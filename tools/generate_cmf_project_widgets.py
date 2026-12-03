@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
-from check_north_america_preflight import definitions, fields, one
+from check_north_america_preflight import journal_outcome, definitions, fields, one
 from check_cmf_presentation import entries
 
 
@@ -56,11 +56,11 @@ def outputs():
     text('ffpa_region_cmf_entry_only','仅开工领土；不列入下方施工考核','Activation territory only; not assessed for construction below')
     for journal,block in regional.items():
         name=journal.removeprefix('je_')+'_cmf_project'
-        complete=one(block,'complete');states=fields(complete,'any_scope_state')
+        complete=one(journal_outcome(block, 'complete'), 'trigger');states=fields(complete,'any_scope_state')
         assert len(list(entries(complete)))==len(states)
         regions=[one(s,'state_region') for s in states]
         entry=fields(one(block,'possible'),'owns_entire_state_region')
-        on_complete_loop=one(one(block,'on_complete'),'every_scope_state')
+        on_complete_loop=one(one(journal_outcome(block, 'complete'), 'effect'), 'every_scope_state')
         reward_mod=one(on_complete_loop,'add_modifier')
         reward_regions=[r[2:] for r in fields(one(one(on_complete_loop,'limit'),'OR'),'state_region')]
         zh_stats=[];en_stats=[]

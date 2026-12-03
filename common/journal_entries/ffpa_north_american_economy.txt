@@ -9,9 +9,19 @@ je_ffpa_usa_continental_market_v1 = {
  possible = { ffpa_usa_market_eligible_v1 = yes }
  immediate = { ffpa_usa_market_initialize_v1 = yes }
  on_monthly_pulse = { effect = { ffpa_usa_market_monthly_v1 = yes } }
- complete = { custom_tooltip = { text = ffpa_usa_market_settled_tt has_variable = ffpa_usa_market_complete_v1 } }
- invalid = { NOT = { ffpa_usa_economy_identity_v1 = yes } }
- on_invalid = { ffpa_usa_economy_suspend_v1 = yes }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { ffpa_usa_economy_identity_v1 = yes } }
+  effect = { ffpa_usa_economy_suspend_v1 = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = { custom_tooltip = { text = ffpa_usa_market_settled_tt has_variable = ffpa_usa_market_complete_v1 } }
+ }
  weight = 100
  should_be_pinned_by_default_uninvolved_or_context = yes
 }
@@ -26,9 +36,19 @@ je_ffpa_usa_industrial_scale_v1 = {
  possible = { ffpa_usa_industry_eligible_v1 = yes }
  immediate = { ffpa_usa_industry_initialize_v1 = yes }
  on_monthly_pulse = { effect = { ffpa_usa_industry_monthly_v1 = yes } }
- complete = { custom_tooltip = { text = ffpa_usa_industry_settled_tt has_variable = ffpa_usa_industry_complete_v1 } }
- invalid = { NOT = { ffpa_usa_economy_identity_v1 = yes } }
- on_invalid = { ffpa_usa_economy_suspend_v1 = yes }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { ffpa_usa_economy_identity_v1 = yes } }
+  effect = { ffpa_usa_economy_suspend_v1 = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = { custom_tooltip = { text = ffpa_usa_industry_settled_tt has_variable = ffpa_usa_industry_complete_v1 } }
+ }
  weight = 100
  should_be_pinned_by_default_uninvolved_or_context = yes
 }

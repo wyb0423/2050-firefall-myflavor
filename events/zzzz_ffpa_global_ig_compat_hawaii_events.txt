@@ -130,4 +130,7 @@ hawaii_events.2 = { #JE success
 			}
 		}
 	}
+	after = {
+		je_hawaii_cleanup = yes
+	}
 }

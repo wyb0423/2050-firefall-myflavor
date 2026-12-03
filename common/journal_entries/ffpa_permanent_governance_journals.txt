@@ -30,19 +30,36 @@ je_ffpa_tur_imperial_registers_v1 = {
 		effect = { ffpa_monthly_tur_register_v1 = yes }
 	}
 
-	complete = { always = no }
-
-	fail = {
-		OR = {
-			var:ffpa_tur_register_low_months_v1 >= 24
-			var:ffpa_tur_register_high_months_v1 >= 24
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:TUR } }
+		effect = { ffpa_cleanup_tur_permanent_governance_runtime_v1 = yes }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { always = no }
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { fails_subgoal }
+		trigger = {
+			OR = {
+				var:ffpa_tur_register_low_months_v1 >= 24
+				var:ffpa_tur_register_high_months_v1 >= 24
+			}
 		}
+		effect = { ffpa_on_tur_register_failure_v1 = yes }
 	}
 
-	on_fail = { ffpa_on_tur_register_failure_v1 = yes }
 
-	invalid = { NOT = { country_definition = cd:TUR } }
-	on_invalid = { ffpa_cleanup_tur_permanent_governance_runtime_v1 = yes }
+
 
 	status_desc = {
 		first_valid = {
@@ -90,19 +107,36 @@ je_ffpa_tur_bread_and_capital_v1 = {
 		effect = { ffpa_monthly_tur_capital_supply_v1 = yes }
 	}
 
-	complete = { always = no }
-
-	fail = {
-		OR = {
-			var:ffpa_tur_capital_crisis_months_v1 >= 6
-			var:ffpa_tur_capital_famine_months_v1 >= 3
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:TUR } }
+		effect = { ffpa_cleanup_tur_permanent_governance_runtime_v1 = yes }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { always = no }
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { fails_subgoal }
+		trigger = {
+			OR = {
+				var:ffpa_tur_capital_crisis_months_v1 >= 6
+				var:ffpa_tur_capital_famine_months_v1 >= 3
+			}
 		}
+		effect = { ffpa_on_tur_capital_supply_failure_v1 = yes }
 	}
 
-	on_fail = { ffpa_on_tur_capital_supply_failure_v1 = yes }
 
-	invalid = { NOT = { country_definition = cd:TUR } }
-	on_invalid = { ffpa_cleanup_tur_permanent_governance_runtime_v1 = yes }
+
 
 	status_desc = {
 		first_valid = {
@@ -147,12 +181,29 @@ je_ffpa_byz_public_polity_v1 = {
 		effect = { ffpa_monthly_byz_public_polity_v1 = yes }
 	}
 
-	complete = { always = no }
-	fail = { ffpa_byz_public_polity_failure_v1 = yes }
-	on_fail = { ffpa_on_byz_public_polity_failure_v1 = yes }
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = { ffpa_cleanup_byz_permanent_governance_runtime_v1 = yes }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { always = no }
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { fails_subgoal }
+		trigger = { ffpa_byz_public_polity_failure_v1 = yes }
+		effect = { ffpa_on_byz_public_polity_failure_v1 = yes }
+	}
 
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = { ffpa_cleanup_byz_permanent_governance_runtime_v1 = yes }
 
 	status_desc = {
 		first_valid = {
@@ -199,12 +250,29 @@ je_ffpa_byz_military_households_v1 = {
 		effect = { ffpa_monthly_byz_dynatoi_v1 = yes }
 	}
 
-	complete = { always = no }
-	fail = { ffpa_byz_dynatoi_failure_v1 = yes }
-	on_fail = { ffpa_on_byz_dynatoi_failure_v1 = yes }
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = { ffpa_cleanup_byz_permanent_governance_runtime_v1 = yes }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = { always = no }
+	}
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { fails_subgoal }
+		trigger = { ffpa_byz_dynatoi_failure_v1 = yes }
+		effect = { ffpa_on_byz_dynatoi_failure_v1 = yes }
+	}
 
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = { ffpa_cleanup_byz_permanent_governance_runtime_v1 = yes }
 
 	status_desc = {
 		first_valid = {

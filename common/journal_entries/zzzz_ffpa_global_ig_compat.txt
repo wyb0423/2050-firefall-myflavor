@@ -5,6 +5,10 @@ je_meiji_restoration = {
 
 	group = je_group_meiji_restoration
 
+	activation_description = {
+		always = yes
+	}
+
 	scripted_button = je_meiji_restoration_proclaim_imperial_restoration
 	scripted_button = je_meiji_restoration_decide_shogunate_strategy
 	scripted_button = je_meiji_restoration_imperial_marriage
@@ -97,7 +101,7 @@ je_meiji_restoration = {
 					ig:ig_landowners ?= {
 						leader ?= {
 							NOT = {
-								has_variable = house_tokugawa
+								var:dynasty_var ?= flag:house_tokugawa
 							}
 						}
 					}
@@ -120,239 +124,254 @@ je_meiji_restoration = {
 		}
 	}
 
-	# Imperial Victory
-	custom_completion_header = je_meiji_restoration_imperial_victory_header
-	complete = {
-		custom_tooltip = {
-			text = at_least_six_months_tt
-			has_variable = restoration_timer_var
-			var:restoration_timer_var >= 6
-		}
-		custom_tooltip = {
-			text = ruler_is_japanese_emperor_tt
-			ruler ?= {
-				has_trait = special_character_japanese_emperor
-			}
-		}
-		NOT = {
-			any_civil_war = {
-				civil_war_progress > 0
-			}
-		}
-		NOT = {
-			has_law = law_type:law_bakufu
-		}
-		ig:ig_landowners ?= {
-			custom_tooltip = {
-				text = landowners_leader_is_not_tokugawa_tt
-				leader ?= {
-					NOT = {
-						has_variable = house_tokugawa
-					}
-				}
-			}
-		}
-	}
-
-	custom_on_completion_header = je_meiji_restoration_on_imperial_victory_header
-	on_complete = {
-		trigger_event = {
-			id = meiji.1
-		}
-		set_variable = japan_emperor_restored
-		set_variable = japan_restoration_complete
+	map_color = {
 		if = {
 			limit = {
-				is_player = no
-				c:EZO ?= {
-					is_player = no
-					is_subject_of = ROOT
-					NOT = {
-						has_social_hierarchy = edo_system
-					}
-				}
-			}
-			annex = c:EZO
-		}
-	}
-
-	event_outcome_completed_effect_desc = {
-		effect = {
-			if = {
-				limit = {
-					any_scope_state = {
-						state_region = s:STATE_KANTO
-					}
-				}
-				set_capital = STATE_KANTO
-
-				s:STATE_KANTO = {
-					random_scope_state = {
-						set_hub_name = {
-							type = city
-							name = HUB_NAME_STATE_KANTO_city_meiji
-						}
-					}
-				}
-			}
-			ig:ig_landowners ?= {
-				show_as_tooltip = {
-					remove_ideology = ideology_japan_hierarchic_2
-					ffpa_global_ig_add_hierarchic = yes
-				}
-				set_interest_group_name = ig_kazoku
-			}
-			hidden_effect = { country_clear_daimyo = yes }
-			if = {
-				limit = {
-					NOT = {
-						any_political_movement = {
-							is_political_movement_type = movement_modernizer
-						}
-					}
-				}
-				create_political_movement = { type = movement_modernizer }
-			}
-			japan_display_add_meiji_reforms = yes
-		}
-	}
-
-	event_outcome_completed_effect_desc = {
-        header = meiji.1.a
-        effect = {
-			ig:ig_industrialists ?= {
-				add_modifier = {
-					name = meiji_favored_ig
-					days = very_long_modifier_time
-				}
-			}
-        }
-    }
-
-    event_outcome_completed_effect_desc = {
-        header = meiji.1.b
-        effect = {
-			ig:ig_intelligentsia ?= {
-				add_modifier = {
-					name = meiji_favored_ig
-					days = very_long_modifier_time
-				}
-			}
-        }
-    }
-
-	# Shogunate Victory
-	custom_failure_header = je_meiji_restoration_shogunate_victory_header
-	fail = {
-		trigger_if = {
-			limit = {
-				NOR = {
-					has_variable = kobu_gattai
-					has_variable = kogi_yoron
-				}
-			}
-			custom_tooltip = {
-				text = shogunate_has_a_vision_tt
-				always = no
-			}
-		}
-		trigger_else_if = {
-			limit = {
-				has_variable = kobu_gattai
-			}
-			custom_tooltip = {
-				text = kobu_gattai_trigger_conditions_tt
-				has_law = law_type:law_bakufu
-				has_variable = japan_renewed_bakufu
-				has_variable = japan_completed_imperial_marriage
-			}
-			custom_tooltip = {
-				text = ruler_is_japanese_shogun_tt
-				has_law = law_type:law_bakufu
-			}
-			custom_tooltip = {
-				text = shogun_imperial_marriage_tt
-				has_variable = japan_completed_imperial_marriage
-			}
-			custom_tooltip = {
-				text = shogun_renewed_bakufu_tt
-				has_variable = japan_renewed_bakufu
-			}
-		}
-		trigger_else_if = {
-			limit = {
-				has_variable = kogi_yoron
-			}
-			custom_tooltip = {
-				text = kogi_yoron_trigger_conditions_tt
-				ig:ig_landowners ?= {
-					is_in_government = yes
-					leader ?= {
-						has_variable = house_tokugawa
-					}
-				}
-				country_has_voting_franchise = yes
-				ruler = {
-					has_variable = house_yamato
-				}
-			}
-			country_has_voting_franchise = yes
-			ig:ig_landowners ?= {
-				is_in_government = yes
-				custom_tooltip = {
-					text = landowners_leader_is_tokugawa_tt
-					leader ?= {
-						has_variable = house_tokugawa
-					}
-				}
-			}
-			custom_tooltip = {
-				text = shogun_restored_emperor_tt
-				ruler = {
-					has_variable = house_yamato
-				}
-			}
-		}
-		legitimacy >= 75
-		NOT = {
-			any_civil_war = {
-				civil_war_progress > 0
-			}
-		}
-		trigger_if = {
-			limit = {
-				any_political_movement = {
-					is_political_movement_type = movement_meiji_restorationist
-				}
-			}
-			any_political_movement = {
-				is_political_movement_type = movement_meiji_restorationist
+				is_in_geographic_region = geographic_region_home_islands
 				OR = {
-					political_movement_support < 0.05
-					political_movement_radicalism < 0.5
+					AND = {
+						c:JAP ?= owner
+						state_daimyo_loyalty >= 0.8
+					}
+					AND = {
+						c:EZO ?= owner
+						s:STATE_HOKKAIDO.region_state:JAP ?= {
+							state_daimyo_loyalty >= 0.8
+						}
+					}
 				}
 			}
+			value = "restoration_shogunate_green_3"
 		}
-	}
-
-	custom_on_failure_header = je_meiji_restoration_on_shogunate_victory_header
-	on_fail = {
 		if = {
 			limit = {
-				has_variable = kobu_gattai
+				is_in_geographic_region = geographic_region_home_islands
+				OR = {
+					AND = {
+						c:JAP ?= owner
+						state_daimyo_loyalty >= 0.65
+					}
+					AND = {
+						c:EZO ?= owner
+						s:STATE_HOKKAIDO.region_state:JAP ?= {
+							state_daimyo_loyalty >= 0.65
+						}
+					}
+				}
 			}
-			trigger_event = {
-				id = ep2_meiji.8 popup = yes
-			}
+			value = "restoration_shogunate_green_2"
 		}
 		else_if = {
 			limit = {
-				has_variable = kogi_yoron
+				is_in_geographic_region = geographic_region_home_islands
+				OR = {
+					AND = {
+						c:JAP ?= owner
+						state_daimyo_loyalty >= 0.5
+					}
+					AND = {
+						c:EZO ?= owner
+						s:STATE_HOKKAIDO.region_state:JAP ?= {
+							state_daimyo_loyalty >= 0.5
+						}
+					}
+				}
 			}
+			value = "restoration_shogunate_green_1"
+		}
+		else_if = {
+			limit = {
+				is_in_geographic_region = geographic_region_home_islands
+				OR = {
+					AND = {
+						c:JAP ?= owner
+						state_daimyo_loyalty < 0.2
+					}
+					AND = {
+						c:EZO ?= owner
+						s:STATE_HOKKAIDO.region_state:JAP ?= {
+							state_daimyo_loyalty < 0.2
+						}
+					}
+				}
+			}
+			value = "restoration_imperial_red_3"
+		}
+		else_if = {
+			limit = {
+				is_in_geographic_region = geographic_region_home_islands
+				OR = {
+					AND = {
+						c:JAP ?= owner
+						state_daimyo_loyalty < 0.35
+					}
+					AND = {
+						c:EZO ?= owner
+						s:STATE_HOKKAIDO.region_state:JAP ?= {
+							state_daimyo_loyalty < 0.35
+						}
+					}
+				}
+			}
+			value = "restoration_imperial_red_2"
+		}
+		else_if = {
+			limit = {
+				is_in_geographic_region = geographic_region_home_islands
+				OR = {
+					AND = {
+						c:JAP ?= owner
+						state_daimyo_loyalty < 0.5
+					}
+					AND = {
+						c:EZO ?= owner
+						s:STATE_HOKKAIDO.region_state:JAP ?= {
+							state_daimyo_loyalty < 0.5
+						}
+					}
+				}
+			}
+			value = "restoration_imperial_red_1"
+		}
+	}
+
+	map_tooltip = {
+		state_region ?= {
+			save_scope_as = daimyo_map_state
+		}
+		owner ?= {
+			random_in_list = {
+				variable = daimyos_list
+				limit = {
+					var:daimyo_var ?= scope:daimyo_map_state
+				}
+				save_scope_as = daimyo_map_character
+			}
+		}
+		if = {
+			limit = {
+				is_in_geographic_region = geographic_region_home_islands
+				c:JAP ?= owner
+				exists = scope:daimyo_map_character
+				state_daimyo_loyalty >= 0.5
+			}
+			custom_tooltip_no_bullet = "restoration_map_shogunate_daimyo"
+		}
+		else_if = {
+			limit = {
+				is_in_geographic_region = geographic_region_home_islands
+				c:JAP ?= owner
+				exists = scope:daimyo_map_character
+				state_daimyo_loyalty < 0.5
+			}
+			custom_tooltip_no_bullet = "restoration_map_imperial_daimyo"
+		}
+		else_if = { # Special cases
+			limit = {
+				state_region = s:STATE_RYUKYU_ISLANDS
+				c:JAP ?= owner
+			}
+			custom_tooltip_no_bullet = "restoration_map_satsuma_ryukyu"
+		}
+		else_if = {
+			limit = {
+				state_region = s:STATE_RYUKYU_ISLANDS
+				c:RYU ?= owner
+			}
+			custom_tooltip_no_bullet = "restoration_map_ryukyu"
+		}
+		else_if = {
+			limit = {
+				state_region = s:STATE_HOKKAIDO
+				c:EZO ?= owner
+			}
+			custom_tooltip_no_bullet = "restoration_map_ezochi"
+		}
+		if = {
+			limit = {
+				is_in_geographic_region = geographic_region_home_islands
+				c:JAP ?= owner
+				scope:daimyo_map_character ?= {
+					OR = {
+						has_modifier = modifier_shinpan_daimyo
+						has_modifier = modifier_shinpan_daimyo_restoration
+					}
+				}
+			}
+			custom_tooltip_no_bullet = "restoration_map_shinpan_daimyo"
+		}
+		else_if = {
+			limit = {
+				is_in_geographic_region = geographic_region_home_islands
+				c:JAP ?= owner
+				scope:daimyo_map_character ?= {
+					OR = {
+						has_modifier = modifier_fudai_daimyo
+						has_modifier = modifier_fudai_daimyo_restoration
+					}
+				}
+			}
+			custom_tooltip_no_bullet = "restoration_map_fudai_daimyo"
+		}
+		else_if = {
+			limit = {
+				is_in_geographic_region = geographic_region_home_islands
+				c:JAP ?= owner
+				scope:daimyo_map_character ?= {
+					OR = {
+						has_modifier = modifier_tozama_daimyo
+						has_modifier = modifier_tozama_daimyo_restoration
+					}
+				}
+			}
+			custom_tooltip_no_bullet = "restoration_map_tozama_daimyo"
+		}
+	}
+
+	# Imperial Victory
+	outcome = {
+		header = je_meiji_restoration_imperial_victory_header
+		effect_header = je_meiji_restoration_on_imperial_victory_header
+		color = "gold_positive"
+		conclusion_desc = je_meiji_restoration_imperial_victory_conclusion_desc
+		flags = { historical }
+		trigger = {
+			custom_tooltip = {
+				text = at_least_six_months_tt
+				has_variable = restoration_timer_var
+				var:restoration_timer_var >= 6
+			}
+			custom_tooltip = {
+				text = ruler_is_japanese_emperor_tt
+				ruler ?= {
+					has_trait = special_character_japanese_emperor
+				}
+			}
+			NOT = {
+				any_civil_war = {
+					civil_war_progress > 0
+				}
+			}
+			NOT = {
+				has_law = law_type:law_bakufu
+			}
+			ig:ig_landowners ?= {
+				custom_tooltip = {
+					text = landowners_leader_is_not_tokugawa_tt
+					leader ?= {
+						NOT = {
+							var:dynasty_var ?= flag:house_tokugawa
+						}
+					}
+				}
+			}
+		}
+		effect = {
 			trigger_event = {
-				id = ep2_meiji.9 popup = yes
+				id = meiji.1
 			}
 			set_variable = japan_emperor_restored
+			set_variable = japan_restoration_complete
 			if = {
 				limit = {
 					is_player = no
@@ -367,44 +386,33 @@ je_meiji_restoration = {
 				annex = c:EZO
 			}
 		}
-		else = {
-			custom_tooltip = je_meiji_shogunate_results_unknown_tt
-		}
-		set_variable = japan_restoration_complete
-	}
-
-	event_outcome_failed_effect_desc = {
-        effect = {
-			if = {
-				limit = {
-					has_variable = kobu_gattai
-				}
-				custom_tooltip_no_bullet = ep2_meiji.8.a
-				add_modifier = {
-					name = modifier_court_and_shogunate
-					days = very_long_modifier_time
-					is_decaying = yes
-				}
-				random_scope_character = {
+		event_outcome_effect_desc = {
+			effect = {
+				if = {
 					limit = {
-						has_role = character_role_emperor_of_japan
+						any_scope_state = {
+							state_region = s:STATE_KANTO
+						}
 					}
-					add_trait = literary
-					add_modifier = {
-						name = modifier_veiled_by_awe
-						days = stupidly_long_modifier_time
-					}
-				}
-			}
-        }
-    }
+					set_capital = STATE_KANTO
 
-    event_outcome_failed_effect_desc = {
-        effect = {
-			if = {
-				limit = {
-					has_variable = kogi_yoron
+					s:STATE_KANTO = {
+						random_scope_state = {
+							set_hub_name = {
+								type = city
+								name = HUB_NAME_STATE_KANTO_city_meiji
+							}
+						}
+					}
 				}
+				ig:ig_landowners ?= {
+					show_as_tooltip = {
+						remove_ideology = ideology_japan_hierarchic_2
+						ffpa_global_ig_add_hierarchic = yes
+					}
+					set_interest_group_name = ig_kazoku
+				}
+				hidden_effect = { country_clear_daimyo = yes }
 				if = {
 					limit = {
 						NOT = {
@@ -417,76 +425,281 @@ je_meiji_restoration = {
 				}
 				japan_display_add_meiji_reforms = yes
 			}
-        }
-    }
-
-    event_outcome_failed_effect_desc = {
-        effect = {
-			if = {
-				limit = {
-					has_variable = kogi_yoron
-				}
-				custom_tooltip_no_bullet = ep2_meiji.9.a
-				add_modifier = {
-					name = modifier_continuity_and_enlightenment
-					days = very_long_modifier_time
-					is_decaying = yes
-				}
-			}
-        }
-    }
-
-    event_outcome_failed_effect_desc = {
-        effect = {
-			if = {
-				limit = {
-					has_variable = kogi_yoron
-				}
-				custom_tooltip_no_bullet = ep2_meiji.9.b
-				add_modifier = {
-					name = modifier_taikun_monarchy
-					days = very_long_modifier_time
-					is_decaying = yes
-				}
-				every_scope_character = {
-					limit = {
-						has_variable = house_tokugawa
-					}
-					add_modifier = {
-						name = modifier_taikun_monarchy_character
-						days = stupidly_long_modifier_time
-					}
-				}
-			}
-        }
-    }
-
-	invalid = {
-		NOT = {
-			country_has_monarchy_law = yes
 		}
+		event_outcome_effect_desc = {
+	        header = meiji.1.a
+	        effect = {
+				ig:ig_industrialists ?= {
+					add_modifier = {
+						name = meiji_favored_ig
+						days = very_long_modifier_time
+					}
+				}
+	        }
+	    }
+	    event_outcome_effect_desc = {
+	        header = meiji.1.b
+	        effect = {
+				ig:ig_intelligentsia ?= {
+					add_modifier = {
+						name = meiji_favored_ig
+						days = very_long_modifier_time
+					}
+				}
+	        }
+	    }
 	}
 
-	on_invalid = {
-		set_variable = japan_restoration_complete
-		if = {
-			limit = {
-				has_variable = emperor_var
+	# Shogunate Victory
+	outcome = {
+		header = je_meiji_restoration_shogunate_victory_header
+		effect_header = je_meiji_restoration_on_shogunate_victory_header
+		color = "blue_negative"
+		conclusion_desc = je_meiji_restoration_shogunate_victory_conclusion_desc
+		trigger = {
+			trigger_if = {
+				limit = {
+					NOR = {
+						has_variable = kobu_gattai
+						has_variable = kogi_yoron
+					}
+				}
+				custom_tooltip = {
+					text = shogunate_has_a_vision_tt
+					always = no
+				}
 			}
-			remove_variable = emperor_var
-		}
-		if = {
-			limit = {
-				is_player = no
-				c:EZO ?= {
-					is_player = no
-					is_subject_of = ROOT
-					NOT = {
-						has_social_hierarchy = edo_system
+			trigger_else_if = {
+				limit = {
+					has_variable = kobu_gattai
+				}
+				custom_tooltip = {
+					text = kobu_gattai_trigger_conditions_tt
+					has_law = law_type:law_bakufu
+					has_variable = japan_renewed_bakufu
+					has_variable = japan_completed_imperial_marriage
+				}
+				custom_tooltip = {
+					text = ruler_is_japanese_shogun_tt
+					has_law = law_type:law_bakufu
+				}
+				custom_tooltip = {
+					text = shogun_imperial_marriage_tt
+					has_variable = japan_completed_imperial_marriage
+				}
+				custom_tooltip = {
+					text = shogun_renewed_bakufu_tt
+					has_variable = japan_renewed_bakufu
+				}
+			}
+			trigger_else_if = {
+				limit = {
+					has_variable = kogi_yoron
+				}
+				custom_tooltip = {
+					text = kogi_yoron_trigger_conditions_tt
+					ig:ig_landowners ?= {
+						is_in_government = yes
+						leader ?= {
+							var:dynasty_var ?= flag:house_tokugawa
+						}
+					}
+					country_has_voting_franchise = yes
+					ruler = {
+						var:dynasty_var ?= flag:house_yamato
+					}
+				}
+				country_has_voting_franchise = yes
+				ig:ig_landowners ?= {
+					is_in_government = yes
+					custom_tooltip = {
+						text = landowners_leader_is_tokugawa_tt
+						leader ?= {
+							var:dynasty_var ?= flag:house_tokugawa
+						}
+					}
+				}
+				custom_tooltip = {
+					text = shogun_restored_emperor_tt
+					ruler = {
+						var:dynasty_var ?= flag:house_yamato
 					}
 				}
 			}
-			annex = c:EZO
+			legitimacy >= 75
+			NOT = {
+				any_civil_war = {
+					civil_war_progress > 0
+				}
+			}
+			trigger_if = {
+				limit = {
+					any_political_movement = {
+						is_political_movement_type = movement_meiji_restorationist
+					}
+				}
+				any_political_movement = {
+					is_political_movement_type = movement_meiji_restorationist
+					OR = {
+						political_movement_support < 0.05
+						political_movement_radicalism < 0.5
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_variable = kobu_gattai
+				}
+				trigger_event = {
+					id = ep2_meiji.8 popup = yes
+				}
+			}
+			else_if = {
+				limit = {
+					has_variable = kogi_yoron
+				}
+				trigger_event = {
+					id = ep2_meiji.9 popup = yes
+				}
+				set_variable = japan_emperor_restored
+				if = {
+					limit = {
+						is_player = no
+						c:EZO ?= {
+							is_player = no
+							is_subject_of = ROOT
+							NOT = {
+								has_social_hierarchy = edo_system
+							}
+						}
+					}
+					annex = c:EZO
+				}
+			}
+			else = {
+				custom_tooltip = je_meiji_shogunate_results_unknown_tt
+			}
+			set_variable = japan_restoration_complete
+			je_meiji_restoration_cleanup = yes
+		}
+		event_outcome_effect_desc = {
+	        effect = {
+				if = {
+					limit = {
+						has_variable = kobu_gattai
+					}
+					custom_tooltip_no_bullet = ep2_meiji.8.a
+					add_modifier = {
+						name = modifier_court_and_shogunate
+						days = very_long_modifier_time
+						is_decaying = yes
+					}
+					random_scope_character = {
+						limit = {
+							has_role = character_role_emperor_of_japan
+						}
+						add_trait = literary
+						add_modifier = {
+							name = modifier_veiled_by_awe
+							days = stupidly_long_modifier_time
+						}
+					}
+				}
+	        }
+	    }
+	    event_outcome_effect_desc = {
+	        effect = {
+				if = {
+					limit = {
+						has_variable = kogi_yoron
+					}
+					if = {
+						limit = {
+							NOT = {
+								any_political_movement = {
+									is_political_movement_type = movement_modernizer
+								}
+							}
+						}
+						create_political_movement = { type = movement_modernizer }
+					}
+					japan_display_add_meiji_reforms = yes
+				}
+	        }
+	    }
+	    event_outcome_effect_desc = {
+	        effect = {
+				if = {
+					limit = {
+						has_variable = kogi_yoron
+					}
+					custom_tooltip_no_bullet = ep2_meiji.9.a
+					add_modifier = {
+						name = modifier_continuity_and_enlightenment
+						days = very_long_modifier_time
+						is_decaying = yes
+					}
+				}
+	        }
+	    }
+	    event_outcome_effect_desc = {
+	        effect = {
+				if = {
+					limit = {
+						has_variable = kogi_yoron
+					}
+					custom_tooltip_no_bullet = ep2_meiji.9.b
+					add_modifier = {
+						name = modifier_taikun_monarchy
+						days = very_long_modifier_time
+						is_decaying = yes
+					}
+					every_scope_character = {
+						limit = {
+							var:dynasty_var ?= flag:house_tokugawa
+						}
+						add_modifier = {
+							name = modifier_taikun_monarchy_character
+							days = stupidly_long_modifier_time
+						}
+					}
+				}
+	        }
+	    }
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			NOT = {
+				country_has_monarchy_law = yes
+			}
+		}
+		effect = {
+			set_variable = japan_restoration_complete
+			if = {
+				limit = {
+					has_variable = emperor_var
+				}
+				remove_variable = emperor_var
+			}
+			if = {
+				limit = {
+					is_player = no
+					c:EZO ?= {
+						is_player = no
+						is_subject_of = ROOT
+						NOT = {
+							has_social_hierarchy = edo_system
+						}
+					}
+				}
+				annex = c:EZO
+			}
+			je_meiji_restoration_cleanup = yes
 		}
 	}
 
@@ -500,6 +713,10 @@ je_red_summer = {
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
 
 	group = je_group_crises
+
+	activation_description = {
+		always = yes
+	}
 
 	scripted_progress_bar = red_summer_progress_bar
 	scripted_progress_bar = red_summer_counter_revolution_progress_bar
@@ -527,6 +744,7 @@ je_red_summer = {
 						is_in_government = yes
 						OR = {
 							has_ideology = ideology:ideology_liberal
+							has_ideology = ideology:ideology_universalist
 							ffpa_global_ig_has_proletarian = yes
 							leader = {
 								OR = {
@@ -547,6 +765,7 @@ je_red_summer = {
 							is_in_government = yes
 							OR = {
 								has_ideology = ideology:ideology_liberal
+								has_ideology = ideology:ideology_universalist
 								leader = {
 									OR = {
 										has_liberal_ideology = yes
@@ -562,74 +781,68 @@ je_red_summer = {
 		}
 	}
 
-	custom_completion_header = je_springtime_of_the_peoples_complete_header
-
-	complete = {
-		OR = {
-			custom_tooltip = {
-				text = red_summer_liberal_victory_tt
-				red_summer_liberal_victory_trigger = yes
-			}
-			red_summer_liberal_victory_trigger = yes
-			custom_tooltip = {
-				text = red_summer_radical_victory_tt
-				red_summer_radical_victory_trigger = yes
-			}
+	outcome = {
+		header = red_summer_radical_victory_tt
+		effect_header = red_summer_on_radical_victory_tt
+		color = "pink_outcome"
+		conclusion_desc = red_summer_radical_victory_conclusion_desc
+		trigger = {
 			red_summer_radical_victory_trigger = yes
 		}
-	}
-
-	custom_on_completion_header = je_springtime_of_the_peoples_on_complete_header
-
-	on_complete = {
-		custom_tooltip = {
-			text = on_liberal_victory_tt
-			if = {
-				limit = {
-					red_summer_liberal_victory_trigger = yes
+		effect = {
+			trigger_event = { id = peoples_springtime.7 popup = yes }
+			je_red_summer_cleanup = yes
+		}
+		event_outcome_desc = {
+			first_valid = {
+				triggered_desc = {
+					desc = red_summer_radical_on_complete_tt
 				}
-				trigger_event = { id = peoples_springtime.71 popup = yes }
 			}
 		}
-		custom_tooltip = {
-			text = on_radical_victory_tt
-			if = {
-				limit = {
-					red_summer_radical_victory_trigger = yes
+	}
+
+	outcome = {
+		header = red_summer_liberal_victory_tt
+		effect_header = red_summer_on_liberal_victory_tt
+		color = "gold_positive"
+		conclusion_desc = red_summer_liberal_victory_conclusion_desc
+		trigger = {
+			red_summer_liberal_victory_trigger = yes
+		}
+		effect = {
+			trigger_event = { id = peoples_springtime.71 popup = yes }
+			je_red_summer_cleanup = yes
+		}
+		event_outcome_desc = {
+			first_valid = {
+				triggered_desc = {
+					desc = red_summer_liberal_on_complete_tt
 				}
-				trigger_event = { id = peoples_springtime.7 popup = yes }
 			}
 		}
 	}
 
-	event_outcome_completed_desc = {
-		first_valid = {
-			triggered_desc = {
-				desc = red_summer_on_complete_tt
+	outcome = {
+		header = red_summer_conservative_victory_tt
+		effect_header = red_summer_on_conservative_victory_tt
+		color = "blue_negative"
+		conclusion_desc = red_summer_conservative_victory_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = red_summer_fail_tt
+				scope:journal_entry = { "scripted_bar_progress(red_summer_counter_revolution_progress_bar)" >= 100 }
 			}
 		}
-	}
-
-	custom_failure_header = je_springtime_of_the_peoples_fail_header
-
-	fail = {
-		custom_tooltip = {
-			text = red_summer_fail_tt
-			scope:journal_entry = { "scripted_bar_progress(red_summer_counter_revolution_progress_bar)" >= 100 }
+		effect = {
+			set_variable = red_summer_the_revolution_vanquished
+			trigger_event = { id = peoples_springtime.8 popup = yes }
 		}
-	}
-
-	custom_on_failure_header = je_springtime_of_the_peoples_on_fail_header
-
-	on_fail = {
-		set_variable = red_summer_the_revolution_vanquished
-		trigger_event = { id = peoples_springtime.8 popup = yes }
-	}
-
-	event_outcome_failed_desc = {
-		first_valid = {
-			triggered_desc = {
-				desc = event_effects_peoples_springtime.8_tt
+		event_outcome_desc = {
+			first_valid = {
+				triggered_desc = {
+					desc = event_effects_peoples_springtime.8_tt
+				}
 			}
 		}
 	}
@@ -638,8 +851,15 @@ je_red_summer = {
 
 	}
 
-	invalid = {
-		has_global_variable = peoples_springtime_happened
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			has_global_variable = peoples_springtime_happened
+		}
+		effect = {
+			je_red_summer_cleanup = yes
+		}
 	}
 
 	weight = 9000
@@ -654,6 +874,10 @@ je_red_summer = {
 ztr_je_russian_absolutism = {
 	icon = "gfx/interface/icons/event_icons/russia_group_flag.dds"
 	group = je_group_russian_revolution
+
+	activation_description = {
+		always = yes
+	}
 	is_shown_when_inactive = {
 		has_game_rule = allow_ztr_historical_content
 		year > 1910
@@ -678,7 +902,7 @@ ztr_je_russian_absolutism = {
 	possible = {
 		OR = {
 			ztr_is_not_democratic = yes			# This will trigger Liberal Path
-			ztr_is_individualist = yes			# This will trigger Sovietic Path
+			ztr_is_not_egalitarian = yes			# This will trigger Sovietic Path
 		}
 	}
 	immediate = {
@@ -708,7 +932,7 @@ ztr_je_russian_absolutism = {
 		if = {
 			limit = {
 				OR = {
-					ztr_is_individualist = yes
+					ztr_is_not_egalitarian = yes
 					NOT = {
 						has_variable = russia_liberalist_path_var
 					}
@@ -763,240 +987,242 @@ ztr_je_russian_absolutism = {
 			100 = ztr_russian_revolution.19			# First Soviet Congress (Here will be decided the type of communism that Soviet Union will have)
 		}
 	}
-	complete = {
-		custom_tooltip = {
-			text = ztr_tooltip_russian_order_wins
-			var:russia_order_var >= 100
-		}
-	}
-	on_complete = {
-		trigger_event = ztr_russian_revolution.1		# Status Quo path
-		hidden_effect = {
-			add_loyalists = {
-				value = 0.75
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = ztr_tooltip_russian_order_wins
+				var:russia_order_var >= 100
 			}
-			remove_russian_revolution_variables = yes
 		}
-	}
-	invalid = {
-		# Journal Entry will be invalid if both conditions are met
-		OR = {
-			AND = {
-				ztr_is_democratic = yes
-				ztr_is_socialist = yes
-			}
-			has_law_or_variant = law_type:law_council_republic
-		}
-	}
-	on_invalid = {
-		# This is like a resolution but will trigger an event with description based on what is the problem
-		hidden_effect = {
-			remove_russian_revolution_variables = yes
-			remove_modifier = ztr_russian_proletariat_modifier
-		}
-	}
-	fail = {
-		custom_tooltip = {
-			text = ztr_tooltip_russian_revolution_wins
-			var:russia_revolution_var >= 100
-		}
-	}
-	on_fail = {
-		# Russian perifery will break away, such as Finland, Poland, Baltics, Ukraine, Belarus, Caucasus and Central Asia
-		custom_tooltip = {
-			text = ztr_tooltip_russia_loses_european_periphery
-			add_loyalists = {
-				value = 0.75
-			}
-			russian_collapse_effect = yes
-		}
-		# Political Changes
-		if = {
-			limit = {
-				var:russia_liberalist_path_var_total > var:russia_sovietic_path_var
-			}
-			ig:ig_industrialists ?= {
-				if = {
-					limit = {
-						NOT = {
-							has_ideology = ideology:ideology_liberal
-						}
-					}
-					add_ideology = ideology_liberal
+		effect = {
+			trigger_event = ztr_russian_revolution.1		# Status Quo path
+			hidden_effect = {
+				add_loyalists = {
+					value = 0.75
 				}
-				leader = {
-					set_ideology = ideology:ideology_liberal_leader
-				}
+				remove_russian_revolution_variables = yes
 			}
-			trigger_event = ztr_russian_revolution.2			# Liberal Path -> It will accept Russian Collapse?
 		}
-		else = {
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = ztr_tooltip_russian_revolution_wins
+				var:russia_revolution_var >= 100
+			}
+		}
+		effect = {
+			# Russian perifery will break away, such as Finland, Poland, Baltics, Ukraine, Belarus, Caucasus and Central Asia
+			custom_tooltip = {
+				text = ztr_tooltip_russia_loses_european_periphery
+				add_loyalists = {
+					value = 0.75
+				}
+				russian_collapse_effect = yes
+			}
+			# Political Changes
 			if = {
 				limit = {
-					has_variable = ztr_menshevik_ideology_var
+					var:russia_liberalist_path_var_total > var:russia_sovietic_path_var
 				}
-				hidden_effect = {
-					ig:ig_trade_unions = {
-						if = {
-							limit = {
-								NOT = {
-									has_ideology = ideology:ideology_socialist
-								}
-							}
-							add_ideology = ideology_socialist
-						}
-						leader = {
-							set_ideology = ideology:ideology_social_democrat
-						}
-					}
-				}
-				ig:ig_intelligentsia ?= {
+				ig:ig_industrialists ?= {
 					if = {
 						limit = {
 							NOT = {
-								has_ideology = ideology:ideology_egalitarian_modern
+								has_ideology = ideology:ideology_liberal
 							}
 						}
-						add_ideology = ideology_egalitarian_modern
+						add_ideology = ideology_liberal
 					}
 					leader = {
-						set_ideology = ideology:ideology_reformer
+						set_ideology = ideology:ideology_liberal_leader
 					}
 				}
-				# This one will lead in the renaming of the Russian military to Red Army
-				ig:ig_armed_forces ?= {
-					if = {
-						limit = {
-							NOT = {
-								ffpa_global_ig_has_patriotic = yes
-							}
-						}
-						ffpa_global_ig_add_patriotic = yes
-					}
-					leader = {
-						set_ideology = ideology:ideology_vanguardist
-					}
-				}
-			}
-			else_if = {
-				limit = {
-					has_variable = ztr_agro_socialist_ideology_var
-				}
-				hidden_effect = {
-					# Allineamento ideologico: contadini al centro, socialismo agrario decentrato
-					ig:ig_trade_unions = {
-						if = {
-							limit = {
-								NOT = {
-									has_ideology = ideology:ideology_socialist
-								}
-							}
-							add_ideology = ideology_socialist
-						}
-						leader = {
-							set_ideology = ideology:ideology_communist
-						}
-					}
-				}
-				ig:ig_rural_folk = {
-					if = {
-						limit = {
-							NOT = {
-								has_ideology = ideology:ideology_socialist
-							}
-						}
-						add_ideology = ideology_socialist
-					}
-					if = {
-						limit = {
-							NOT = {
-								has_ideology = ideology:ideology_agrarian
-							}
-						}
-						add_ideology = ideology_agrarian
-					}
-					leader = {
-						set_ideology = ideology:ideology_communist
-					}
-				}
-				ig:ig_trade_unions ?= {
-					# Alleanza tattica ma non vanguardista
-					if = {
-						limit = {
-							NOT = {
-								has_ideology = ideology:ideology_socialist
-							}
-						}
-						add_ideology = ideology_socialist
-					}
-					leader = {
-						set_ideology = ideology:ideology_anarchist
-					}
-					# o social_democrat se preferisci più moderazione
-				}
-				ig:ig_intelligentsia ?= {
-					if = {
-						limit = {
-							NOT = {
-								has_ideology = ideology:ideology_egalitarian
-							}
-						}
-						add_ideology = ideology_egalitarian
-					}
-					leader = {
-						set_ideology = ideology:ideology_anarchist
-					}
-				}
+				trigger_event = ztr_russian_revolution.2			# Liberal Path -> It will accept Russian Collapse?
 			}
 			else = {
-				hidden_effect = {
-					ig:ig_trade_unions = {
+				if = {
+					limit = {
+						has_variable = ztr_menshevik_ideology_var
+					}
+					hidden_effect = {
+						ig:ig_trade_unions = {
+							if = {
+								limit = {
+									NOT = {
+										ffpa_global_ig_has_proletarian = yes
+									}
+								}
+								ffpa_global_ig_add_proletarian = yes
+							}
+							leader = {
+								set_ideology = ideology:ideology_state_socialist
+							}
+						}
+					}
+					ig:ig_intelligentsia ?= {
 						if = {
 							limit = {
 								NOT = {
-									has_ideology = ideology:ideology_socialist
+									has_ideology = ideology:ideology_egalitarian_modern
 								}
 							}
-							add_ideology = ideology_socialist
+							add_ideology = ideology_egalitarian_modern
 						}
+						leader = {
+							set_ideology = ideology:ideology_reformer
+						}
+					}
+					# This one will lead in the renaming of the Russian military to Red Army
+					ig:ig_armed_forces ?= {
 						leader = {
 							set_ideology = ideology:ideology_vanguardist
 						}
 					}
 				}
-				ig:ig_intelligentsia ?= {
-					if = {
-						limit = {
-							NOT = {
-								has_ideology = ideology:ideology_egalitarian
+				else_if = {
+					limit = {
+						has_variable = ztr_agro_socialist_ideology_var
+					}
+					hidden_effect = {
+						# Allineamento ideologico: contadini al centro, socialismo agrario decentrato
+						ig:ig_trade_unions = {
+							if = {
+								limit = {
+									NOT = {
+										ffpa_global_ig_has_proletarian = yes
+									}
+								}
+								ffpa_global_ig_add_proletarian = yes
+							}
+							leader = {
+								set_ideology = ideology:ideology_communist_leader
 							}
 						}
-						add_ideology = ideology_egalitarian
 					}
-					leader = {
-						set_ideology = ideology:ideology_nihilist
+					ig:ig_rural_folk = {
+						if = {
+							limit = {
+								NOT = {
+									ffpa_global_ig_has_proletarian = yes
+								}
+							}
+							ffpa_global_ig_add_proletarian = yes
+						}
+						if = {
+							limit = {
+								NOT = {
+									has_ideology = ideology:ideology_agrarian
+								}
+							}
+							add_ideology = ideology_agrarian
+						}
+						leader = {
+							set_ideology = ideology:ideology_communist_leader
+						}
+					}
+					ig:ig_trade_unions ?= {
+						# Alleanza tattica ma non vanguardista
+						if = {
+							limit = {
+								NOT = {
+									ffpa_global_ig_has_proletarian = yes
+								}
+							}
+							ffpa_global_ig_add_proletarian = yes
+						}
+						leader = {
+							set_ideology = ideology:ideology_anarchist
+						}
+						# o state_socialist se preferisci più moderazione
+					}
+					ig:ig_intelligentsia ?= {
+						if = {
+							limit = {
+								NOT = {
+									has_ideology = ideology:ideology_egalitarian
+								}
+							}
+							add_ideology = ideology_egalitarian
+						}
+						leader = {
+							set_ideology = ideology:ideology_anarchist
+						}
 					}
 				}
-				# This one will lead in the renaming of the Russian military to Red Army
-				ig:ig_armed_forces ?= {
-					if = {
-						limit = {
-							NOT = {
-								ffpa_global_ig_has_patriotic = yes
+				else = {
+					hidden_effect = {
+						ig:ig_trade_unions = {
+							if = {
+								limit = {
+									NOT = {
+										ffpa_global_ig_has_proletarian = yes
+									}
+								}
+								ffpa_global_ig_add_proletarian = yes
+							}
+							leader = {
+								set_ideology = ideology:ideology_vanguardist
 							}
 						}
-						ffpa_global_ig_add_patriotic = yes
 					}
-					leader = {
-						set_ideology = ideology:ideology_vanguardist
+					ig:ig_intelligentsia ?= {
+						if = {
+							limit = {
+								NOT = {
+									has_ideology = ideology:ideology_egalitarian
+								}
+							}
+							add_ideology = ideology_egalitarian
+						}
+						leader = {
+							set_ideology = ideology:ideology_nihilist
+						}
+					}
+					# This one will lead in the renaming of the Russian military to Red Army
+					ig:ig_armed_forces ?= {
+						leader = {
+							set_ideology = ideology:ideology_vanguardist
+						}
 					}
 				}
+				trigger_event = ztr_russian_revolution.3			# Sovietic Path -> It will start a World Revolution to reconquer Russia?
+				# Here Russian Proletariat modifier will not be removed as Soviet Union will keep it
 			}
-			trigger_event = ztr_russian_revolution.3			# Sovietic Path -> It will start a World Revolution to reconquer Russia?
-			# Here Russian Proletariat modifier will not be removed as Soviet Union will keep it
+			hidden_effect = {
+				remove_russian_revolution_variables = yes
+			}
 		}
-		hidden_effect = {
-			remove_russian_revolution_variables = yes
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_standard_failure_conclusion_desc
+		trigger = {
+			# Journal Entry will be invalid if both conditions are met
+			OR = {
+				AND = {
+					ztr_is_democratic = yes
+					ztr_is_not_stratified = yes
+				}
+				has_law_or_variant = law_type:law_council_republic
+			}
+		}
+		effect = {
+			# This is like a resolution but will trigger an event with description based on what is the problem
+			hidden_effect = {
+				remove_russian_revolution_variables = yes
+				remove_modifier = ztr_russian_proletariat_modifier
+			}
 		}
 	}
 	transferable = yes

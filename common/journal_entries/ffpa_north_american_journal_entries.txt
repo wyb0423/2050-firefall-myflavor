@@ -11,15 +11,25 @@ je_ffpa_na_local_recovery_v1 = {
  possible = { ffpa_na_local_eligible_v2 = yes }
  immediate = { ffpa_na_local_initialize_v1 = yes }
  on_monthly_pulse = { effect = { ffpa_na_local_monthly_v1 = yes } }
- complete = {
-  ffpa_na_local_target_valid_v1 = yes
-  has_variable = ffpa_na_local_route_v1
-  var:ffpa_na_local_months_v1 >= 12
-  var:ffpa_na_local_target_v1 = { market_access >= 0.80 ffpa_na_local_qualified_levels_v1 >= 3 }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { ffpa_na_local_eligible_v2 = yes } }
+  effect = { ffpa_na_local_cleanup_v1 = yes }
  }
- on_complete = { ffpa_na_local_complete_v1 = yes }
- invalid = { NOT = { ffpa_na_local_eligible_v2 = yes } }
- on_invalid = { ffpa_na_local_cleanup_v1 = yes }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = {
+   ffpa_na_local_target_valid_v1 = yes
+   has_variable = ffpa_na_local_route_v1
+   var:ffpa_na_local_months_v1 >= 12
+   var:ffpa_na_local_target_v1 = { market_access >= 0.80 ffpa_na_local_qualified_levels_v1 >= 3 }
+  }
+  effect = { ffpa_na_local_complete_v1 = yes }
+ }
  weight = 100
  should_be_pinned_by_default_uninvolved_or_context = yes
 }
@@ -39,12 +49,22 @@ je_ffpa_na_union_agenda_v1 = {
  possible = { ffpa_na_union_eligible_v1 = yes }
  immediate = { ffpa_na_union_initialize_v1 = yes }
  on_monthly_pulse = { effect = { ffpa_na_union_monthly_v1 = yes } }
- complete = { ffpa_usa_union_can_complete_v1 = yes }
- on_complete = { ffpa_usa_union_complete_effect_v1 = yes }
- invalid = { NOT = { ffpa_na_union_eligible_v1 = yes } }
- on_invalid = {
-  ffpa_na_union_cleanup_v1 = yes
-  remove_modifier = ffpa_usa_union_integration_v1
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { ffpa_na_union_eligible_v1 = yes } }
+  effect = {
+   ffpa_na_union_cleanup_v1 = yes
+   remove_modifier = ffpa_usa_union_integration_v1
+  }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = { ffpa_usa_union_can_complete_v1 = yes }
+  effect = { ffpa_usa_union_complete_effect_v1 = yes }
  }
  weight = 100
  should_be_pinned_by_default_uninvolved_or_context = yes
@@ -63,10 +83,20 @@ je_ffpa_usa_federal_settlement_v1 = {
  possible = { ffpa_usa_political_eligible_v1 = yes }
  immediate = { ffpa_usa_political_initialize_v1 = yes ffpa_usa_charter_initialize_v1 = yes }
  on_monthly_pulse = { effect = { ffpa_usa_political_monthly_v1 = yes } }
- complete = { ffpa_usa_political_stable_v1 = yes var:ffpa_usa_political_months_v1 >= 12 }
- on_complete = { ffpa_usa_political_complete_v1 = yes }
- invalid = { NOT = { ffpa_usa_political_eligible_v1 = yes } }
- on_invalid = { ffpa_usa_political_suspend_v1 = yes }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { ffpa_usa_political_eligible_v1 = yes } }
+  effect = { ffpa_usa_political_suspend_v1 = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = { ffpa_usa_political_stable_v1 = yes var:ffpa_usa_political_months_v1 >= 12 }
+  effect = { ffpa_usa_political_complete_v1 = yes }
+ }
  weight = 100
  should_be_pinned_by_default_uninvolved_or_context = yes
 }

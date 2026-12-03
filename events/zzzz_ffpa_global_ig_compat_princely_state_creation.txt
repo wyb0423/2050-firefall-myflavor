@@ -22,6 +22,8 @@ princely_state_creation.4 = {
 	cooldown = { days = normal_modifier_time }
 
 	trigger = {
+		# triggered by on_action - on_monthly_pulse_country
+		is_at_war = no
 		has_dlc_feature = ip2_content
 		c:BIC ?= this
 		is_subject = yes

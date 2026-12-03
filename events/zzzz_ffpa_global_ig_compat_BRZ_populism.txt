@@ -45,6 +45,7 @@ BRZ_populism.1 = {
 			create_character = {
 				template = BRZ_getulio_vargas_character_template
 				on_created = {
+					set_temporary_event_immortality = { DURATION = 3 }
 					set_variable = vargas_variable
 					set_career_length = {
 						years = 100
@@ -66,6 +67,7 @@ BRZ_populism.1 = {
 						ambitious
 					}
 					on_created = {
+						set_temporary_event_immortality = { DURATION = 3 }
 						set_variable = vargas_variable
 						set_career_length = {
 							years = 100
@@ -75,6 +77,10 @@ BRZ_populism.1 = {
 				}
 			}
 		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:vargas_scope }
 	}
 
 	option = {

@@ -6,11 +6,11 @@
 
 ## 固定依赖与推荐加载顺序
 
-本合集固定面向 Victoria 3 1.13.*、`2050: The Fire Falls` 、`[1.13] Tech & Res` 与 `[1.13] Community Mod Framework`。它以一个物理 Mod 发布，当前包括东地中海模块，以及北美本地工程、近邻统一、美国初始政治会议及经济与公司发展。
+本合集固定面向 Victoria 3 1.15.*、`2050: The Fire Falls`、Firefall 1.15 Compatibility、`[1.15] Tech & Res` 与 `[1.15] Community Mod Framework`。它以一个物理 Mod 发布，当前包括东地中海模块，以及北美本地工程、近邻统一、美国初始政治会议及经济与公司发展。
 
 完整加载栈的推荐顺序如下；未使用某个独立功能包时可从顺序中省略该包：
 
-Community Mod Framework → Tech & Res → Auto-Apply PMs → Auto-Apply Automation PMs → 2050: The Fire Falls → Core Balance Adapter → FFPA Building Pruning → FFPA Building Pruning: Tech & Res Compatibility → FFPA Tech & Res Auto PM Adapter → FFPA Firefall Flavor Pack
+Community Mod Framework → Kuromi’s AI → Tech & Res → Auto-Apply PMs → Auto-Apply Automation PMs → World Wonder Redux → 2050: The Fire Falls → Firefall 1.15 Compatibility → Core Balance Adapter → Building Pruning → Building Pruning: Tech & Res Compatibility → Tech & Res Auto PM Adapter → Cultural Settlement System → Tech & Res Firefall Setting Adapter → Firefall Flavor Pack
 
 ## 全球利益集团立场
 
@@ -20,13 +20,13 @@ Community Mod Framework → Tech & Res → Auto-Apply PMs → Auto-Apply Automat
 
 通用替换在开局、国家成立和月度检查中按指定集团及已知源理念补齐；旧档最迟在下次月度检查补挂。TUR/BYZ 专属理念优先，保留原有路线和奖励；上游后期新自由主义与现代个人主义转换继续有效。原版事件、政党等按旧理念判断的入口同步接续，未新增政治事件或思想阶段链。
 
-兼容副本由 `tools/generate_global_ig_compat.py` 从固定上游生成，覆盖来源和摘要登记于 [兼容清单](docs/global-ig-compatibility.json)。上游更新后先运行 `--check`；参数为 `--game-root GAME --upstream CMF --upstream TECHRES --upstream FIREFALL`，使用同样参数运行 `tests/check_global_ig_positions.py`。只接续英文、简中内容，原版俄语语法名称选择器不在兼容范围。
+兼容副本由 `tools/generate_global_ig_compat.py` 从固定上游生成，八项 FFPA 自有理念沿用已批准立场。覆盖来源和摘要登记于 [兼容清单](docs/global-ig-compatibility.json)。上游更新后先运行 `--check`；参数为 `--game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR --upstream FIREFALL --upstream FIREFALL_COMPAT`，使用同样参数运行 `tests/check_global_ig_positions.py`。只接续英文、简中内容，原版俄语语法名称选择器不在兼容范围。
 
 已通过定义差异、兼容副本等价性、分配脚本子集、国家接续及本地化检查。未启动游戏；实际立法支持、领袖优先级、AI、初始化时序和存读档仍待实机验证。
 
 ## CMF 日志与事件表现
 
-需要订阅并启用 CMF（Workshop `3385002128`；本次源码核对版本 1.65.0），在本合集之前加载。
+需要订阅并启用 CMF（Workshop `3385002128`；本次源码核对版本 1.68.1），在本合集之前加载。
 共同体、常驻治理与《州界之间》的进度条显示当前数值；悬浮条身或文字可查看达标条件、增减明细、合计和边界规则。簿册标出35—65平衡区间，粮仓标出储备分档，权门标出压力分档；公共体显示状态与恶化／修复计时。军事改革使用三个阶段格。
 四项常驻治理日志补充危机计时与归零／衰减规则；15项地区工程显示逐州当前值、缺项和定位入口，并区分开工领土与施工州。《州界之间》显示目标州、工程方向、各类建筑的已建成等级、就业与合格贡献，可定位州或打开建筑详情。
 公文、前线通知、公共会议及少数建国终局分别采用 CMF 的信件、电报、宽屏与重大事件窗口；选项与效果不变。大型多选会议入口保留原生布局。
@@ -69,7 +69,7 @@ USA 按现行法律显示七类政府称呼：联邦政府、联邦内阁、总�
 
 成立 USA 后，八个集团分别使用联邦军、工商财团、学院派、城镇公会、地产家族、农场主、教会、劳工大会。军队、实业家、小市民分别将已知通用理念转换为联邦国防主义、大陆市场主义、地方宪政主义；学院派分别以公民共和主义、公民自由主义替换已知共和主义与普通／现代自由主义。其余理念与领袖作用保留，只改变法律偏好，不增加 trait、数值奖励或直接改法。
 
-名称与理念分别一次性初始化，旧 USA 存档最迟在下一次月度检查补发；未知专属来源保留，后续事件改变名称或理念后不会被月度逻辑重置。离开 USA 不再应用，返回时不重放；不主动清除原生国家形成所继承的集团身份。全球理念接续会尊重 USA 的专属经济与小市民理念，上游后期逻辑仍处理其他理念。检查使用 `tests/check_global_ig_positions.py --game-root GAME --upstream CMF --upstream TECHRES --upstream FIREFALL`，涵盖身份转换与政府条件；引擎显示、法律支持合成和存读档仍需实机核对。
+名称与理念分别一次性初始化，旧 USA 存档最迟在下一次月度检查补发；未知专属来源保留，后续事件改变名称或理念后不会被月度逻辑重置。离开 USA 不再应用，返回时不重放；不主动清除原生国家形成所继承的集团身份。全球理念接续会尊重 USA 的专属经济与小市民理念，上游后期逻辑仍处理其他理念。检查使用 `tests/check_global_ig_positions.py --game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR --upstream FIREFALL --upstream FIREFALL_COMPAT`，涵盖身份转换与政府条件；引擎显示、法律支持合成和存读档仍需实机核对。
 
 USA 的《重新缔结联邦》已接入六个风味事件：一次中性开场及工程、产权、代表资格、拨款监督四场会议，以及首次完成时的《议定之后》通知（`ffpa_usa_flavor.16`）。完成通知不发放额外奖励，已完成旧档不补弹。相邻选择至少间隔六个月，延期后可用日志按钮继续；四项议定后，合法性至少40且官僚余额非负连续十二个月完成，中途失稳归零，无总失败期限。工程、产权与代表奖励随选项一次落实；地方工程使用基础设施吞吐量加成。既定选择不会因读档或普通改法重选。
 

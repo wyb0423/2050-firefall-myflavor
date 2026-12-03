@@ -63,7 +63,7 @@ mon_state_formation.17 = {
 					}
 					remove_variable = is_away
 				}
-				set_character_busy_and_immortal = yes
+				set_temporary_event_immortality = { DURATION = 3 }
 			}
 		}
 		if = { # create ali_pasha_rizvanbegovic if he's not too old
@@ -74,6 +74,7 @@ mon_state_formation.17 = {
 				template = mon_ali_pasha_rizvanbegovic
 				save_scope_as = pasha
 				on_created = {
+					set_temporary_event_immortality = { DURATION = 3 }
 					place_character_in_void = 12
 				}
 			}
@@ -86,6 +87,13 @@ mon_state_formation.17 = {
 				has_modifier = modifier_no_minting
 			}
 			remove_modifier = modifier_no_minting
+		}
+		revoke_temporary_event_immortality = { CHARACTER = scope:ruler }
+		if = {
+			limit = {
+				exists = scope:pasha
+			}
+			revoke_temporary_event_immortality = { CHARACTER = scope:pasha }
 		}
 	}
 
@@ -178,10 +186,8 @@ mon_state_formation.17 = {
 			limit = {
 				exists = scope:ruler
 			}
+			revoke_temporary_event_immortality = { CHARACTER = scope:ruler }
 			scope:ruler = {
-				hidden_effect = {
-					set_character_busy_and_immortal = no
-				}
 				kill_character = yes
 			}
 		}

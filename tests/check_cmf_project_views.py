@@ -1,7 +1,7 @@
 """Read-only project-view contracts; does not execute the game GUI."""
 import re
 import sys
-from check_north_america_preflight import ROOT, definitions, fields, one, parse
+from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one, parse
 from check_cmf_presentation import entries
 sys.path.insert(0, str(ROOT / 'tools'))
 from generate_cmf_project_widgets import outputs
@@ -30,7 +30,7 @@ def main():
     count = 0
     for key, journal in journals.items():
         name = key.removeprefix('je_') + '_cmf_project'
-        states = fields(one(journal, 'complete'), 'any_scope_state')
+        states = fields(one(journal_outcome(journal, 'complete'), 'trigger'), 'any_scope_state')
         shown = fields(one(sguis[name + '_details'], 'effect'), 'if')
         assert len(states) == len(shown)
         for original, row in zip(states, shown):

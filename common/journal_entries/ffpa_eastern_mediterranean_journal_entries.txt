@@ -36,56 +36,66 @@ je_ffpa_tur_rebuild_anatolia = {
 		}
 	}
 
-	complete = {
-		calc_true_if = {
-			amount >= 8
-			owns_entire_state_region = STATE_EASTERN_THRACE
-			owns_entire_state_region = STATE_HUDAVENDIGAR
-			owns_entire_state_region = STATE_AYDIN
-			owns_entire_state_region = STATE_ANKARA
-			owns_entire_state_region = STATE_KONYA
-			owns_entire_state_region = STATE_ADANA
-			owns_entire_state_region = STATE_KASTAMONU
-			owns_entire_state_region = STATE_TRABZON
-			owns_entire_state_region = STATE_ERZURUM
-			owns_entire_state_region = STATE_DIYARBAKIR
-			owns_entire_state_region = STATE_KARS
-		}
-		gdp > {
-			value = var:ffpa_tur_rebuild_anatolia_start_gdp
-			multiply = 1.15
-		}
-		government_legitimacy >= 50
-		bureaucracy >= 0
-		ffpa_has_no_insurrectionary_movement = yes
-		any_scope_state = {
-			count >= 6
-			OR = {
-				state_region = s:STATE_EASTERN_THRACE
-				state_region = s:STATE_HUDAVENDIGAR
-				state_region = s:STATE_AYDIN
-				state_region = s:STATE_ANKARA
-				state_region = s:STATE_KONYA
-				state_region = s:STATE_ADANA
-				state_region = s:STATE_KASTAMONU
-				state_region = s:STATE_TRABZON
-				state_region = s:STATE_ERZURUM
-				state_region = s:STATE_DIYARBAKIR
-				state_region = s:STATE_KARS
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:TUR } }
+		effect = { remove_variable = ffpa_tur_rebuild_anatolia_start_gdp }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			calc_true_if = {
+				amount >= 8
+				owns_entire_state_region = STATE_EASTERN_THRACE
+				owns_entire_state_region = STATE_HUDAVENDIGAR
+				owns_entire_state_region = STATE_AYDIN
+				owns_entire_state_region = STATE_ANKARA
+				owns_entire_state_region = STATE_KONYA
+				owns_entire_state_region = STATE_ADANA
+				owns_entire_state_region = STATE_KASTAMONU
+				owns_entire_state_region = STATE_TRABZON
+				owns_entire_state_region = STATE_ERZURUM
+				owns_entire_state_region = STATE_DIYARBAKIR
+				owns_entire_state_region = STATE_KARS
 			}
-			market_access >= 0.70
-			turmoil < 0.20
+			gdp > {
+				value = var:ffpa_tur_rebuild_anatolia_start_gdp
+				multiply = 1.15
+			}
+			government_legitimacy >= 50
+			bureaucracy >= 0
+			ffpa_has_no_insurrectionary_movement = yes
+			any_scope_state = {
+				count >= 6
+				OR = {
+					state_region = s:STATE_EASTERN_THRACE
+					state_region = s:STATE_HUDAVENDIGAR
+					state_region = s:STATE_AYDIN
+					state_region = s:STATE_ANKARA
+					state_region = s:STATE_KONYA
+					state_region = s:STATE_ADANA
+					state_region = s:STATE_KASTAMONU
+					state_region = s:STATE_TRABZON
+					state_region = s:STATE_ERZURUM
+					state_region = s:STATE_DIYARBAKIR
+					state_region = s:STATE_KARS
+				}
+				market_access >= 0.70
+				turmoil < 0.20
+			}
+		}
+		effect = {
+			set_variable = ffpa_tur_rebuild_anatolia_complete
+			remove_variable = ffpa_tur_rebuild_anatolia_start_gdp
+			trigger_event = { id = ffpa_flavor.2 }
 		}
 	}
 
-	on_complete = {
-		set_variable = ffpa_tur_rebuild_anatolia_complete
-		remove_variable = ffpa_tur_rebuild_anatolia_start_gdp
-		trigger_event = { id = ffpa_flavor.2 }
-	}
 
-	invalid = { NOT = { country_definition = cd:TUR } }
-	on_invalid = { remove_variable = ffpa_tur_rebuild_anatolia_start_gdp }
 
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -169,51 +179,61 @@ je_ffpa_tur_ottoman_commonwealth = {
 		}
 	}
 
-	complete = {
-		custom_tooltip = {
-			text = ffpa_tur_commonwealth_administration_complete_tt
-			scope:journal_entry = {
-				"scripted_bar_progress(ffpa_tur_commonwealth_administration_bar)" >= 60
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:TUR } }
+		effect = {
+			remove_variable = ffpa_tur_commonwealth_administration_v2
+			remove_variable = ffpa_tur_commonwealth_civic_v2
+			remove_variable = ffpa_tur_commonwealth_stability_v2
+			remove_variable = ffpa_tur_commonwealth_event_cooldown_v2
+			remove_variable = ffpa_tur_commonwealth_progress_migrated_v3
+			remove_variable = ffpa_tur_language_event_scheduled_v3
+			remove_variable = ffpa_tur_representation_event_scheduled_v3
+			remove_variable = ffpa_tur_military_oath_event_scheduled_v3
+		}
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_tur_commonwealth_administration_complete_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(ffpa_tur_commonwealth_administration_bar)" >= 60
+				}
+			}
+			custom_tooltip = {
+				text = ffpa_tur_commonwealth_civic_complete_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(ffpa_tur_commonwealth_civic_bar)" >= 60
+				}
+			}
+			custom_tooltip = {
+				text = ffpa_tur_commonwealth_stability_complete_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(ffpa_tur_commonwealth_stability_bar)" >= 60
+				}
 			}
 		}
-		custom_tooltip = {
-			text = ffpa_tur_commonwealth_civic_complete_tt
-			scope:journal_entry = {
-				"scripted_bar_progress(ffpa_tur_commonwealth_civic_bar)" >= 60
-			}
-		}
-		custom_tooltip = {
-			text = ffpa_tur_commonwealth_stability_complete_tt
-			scope:journal_entry = {
-				"scripted_bar_progress(ffpa_tur_commonwealth_stability_bar)" >= 60
-			}
+		effect = {
+			set_variable = ffpa_tur_ottoman_commonwealth_complete
+			remove_variable = ffpa_tur_commonwealth_administration_v2
+			remove_variable = ffpa_tur_commonwealth_civic_v2
+			remove_variable = ffpa_tur_commonwealth_stability_v2
+			remove_variable = ffpa_tur_commonwealth_event_cooldown_v2
+			remove_variable = ffpa_tur_commonwealth_progress_migrated_v3
+			remove_variable = ffpa_tur_language_event_scheduled_v3
+			remove_variable = ffpa_tur_representation_event_scheduled_v3
+			remove_variable = ffpa_tur_military_oath_event_scheduled_v3
+			trigger_event = { id = ffpa_flavor.3 }
 		}
 	}
 
-	on_complete = {
-		set_variable = ffpa_tur_ottoman_commonwealth_complete
-		remove_variable = ffpa_tur_commonwealth_administration_v2
-		remove_variable = ffpa_tur_commonwealth_civic_v2
-		remove_variable = ffpa_tur_commonwealth_stability_v2
-		remove_variable = ffpa_tur_commonwealth_event_cooldown_v2
-		remove_variable = ffpa_tur_commonwealth_progress_migrated_v3
-		remove_variable = ffpa_tur_language_event_scheduled_v3
-		remove_variable = ffpa_tur_representation_event_scheduled_v3
-		remove_variable = ffpa_tur_military_oath_event_scheduled_v3
-		trigger_event = { id = ffpa_flavor.3 }
-	}
 
-	invalid = { NOT = { country_definition = cd:TUR } }
-	on_invalid = {
-		remove_variable = ffpa_tur_commonwealth_administration_v2
-		remove_variable = ffpa_tur_commonwealth_civic_v2
-		remove_variable = ffpa_tur_commonwealth_stability_v2
-		remove_variable = ffpa_tur_commonwealth_event_cooldown_v2
-		remove_variable = ffpa_tur_commonwealth_progress_migrated_v3
-		remove_variable = ffpa_tur_language_event_scheduled_v3
-		remove_variable = ffpa_tur_representation_event_scheduled_v3
-		remove_variable = ffpa_tur_military_oath_event_scheduled_v3
-	}
 
 	status_desc = { triggered_desc = { desc = je_ffpa_tur_ottoman_commonwealth_status } }
 	progressbar = no
@@ -270,49 +290,59 @@ je_ffpa_tur_gate_of_two_continents = {
 		}
 	}
 
-	complete = {
-		any_scope_state = {
-			state_region = s:STATE_EASTERN_THRACE
-			market_access >= 0.90
-			turmoil < 0.15
-			devastation < 0.10
-			any_scope_building = {
-				is_building_type = building_port
-				level >= 4
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:TUR } }
+		effect = {
+			every_scope_state = {
+				limit = {
+					state_region = s:STATE_EASTERN_THRACE
+					has_modifier = ffpa_tur_straits_construction_drive
+				}
+				remove_modifier = ffpa_tur_straits_construction_drive
 			}
-			any_scope_building = {
-				is_building_type = building_railway
-				level >= 4
+		}
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_EASTERN_THRACE
+				market_access >= 0.90
+				turmoil < 0.15
+				devastation < 0.10
+				any_scope_building = {
+					is_building_type = building_port
+					level >= 4
+				}
+				any_scope_building = {
+					is_building_type = building_railway
+					level >= 4
+				}
+				any_scope_building = {
+					is_building_type = building_government_administration
+					level >= 4
+				}
 			}
-			any_scope_building = {
-				is_building_type = building_government_administration
-				level >= 4
+		}
+		effect = {
+			set_variable = ffpa_tur_gate_of_two_continents_complete
+			every_scope_state = {
+				limit = {
+					state_region = s:STATE_EASTERN_THRACE
+					has_modifier = ffpa_tur_straits_construction_drive
+				}
+				remove_modifier = ffpa_tur_straits_construction_drive
 			}
+			trigger_event = { id = ffpa_flavor.4 }
 		}
 	}
 
-	on_complete = {
-		set_variable = ffpa_tur_gate_of_two_continents_complete
-		every_scope_state = {
-			limit = {
-				state_region = s:STATE_EASTERN_THRACE
-				has_modifier = ffpa_tur_straits_construction_drive
-			}
-			remove_modifier = ffpa_tur_straits_construction_drive
-		}
-		trigger_event = { id = ffpa_flavor.4 }
-	}
 
-	invalid = { NOT = { country_definition = cd:TUR } }
-	on_invalid = {
-		every_scope_state = {
-			limit = {
-				state_region = s:STATE_EASTERN_THRACE
-				has_modifier = ffpa_tur_straits_construction_drive
-			}
-			remove_modifier = ffpa_tur_straits_construction_drive
-		}
-	}
 	weight = 115
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
@@ -339,57 +369,67 @@ je_ffpa_gre_islands_and_mainland = {
 		}
 	}
 
-	complete = {
-		owns_entire_state_region = STATE_ATTICA
-		owns_entire_state_region = STATE_CRETE
-		owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS
-		owns_entire_state_region = STATE_IONIAN_ISLANDS
-		owns_entire_state_region = STATE_MACEDONIA
-		owns_entire_state_region = STATE_PELOPONNESE
-		owns_entire_state_region = STATE_THESSALIA
-		owns_entire_state_region = STATE_WESTERN_THRACE
-		owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS
-		gdp > {
-			value = var:ffpa_gre_islands_and_mainland_start_gdp
-			multiply = 1.20
-		}
-		bureaucracy >= 0
-		any_scope_state = {
-			state_region = s:STATE_ATTICA
-			any_scope_building = {
-				is_building_type = building_government_administration
-				level >= 5
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:GRE } }
+		effect = { remove_variable = ffpa_gre_islands_and_mainland_start_gdp }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			owns_entire_state_region = STATE_ATTICA
+			owns_entire_state_region = STATE_CRETE
+			owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS
+			owns_entire_state_region = STATE_IONIAN_ISLANDS
+			owns_entire_state_region = STATE_MACEDONIA
+			owns_entire_state_region = STATE_PELOPONNESE
+			owns_entire_state_region = STATE_THESSALIA
+			owns_entire_state_region = STATE_WESTERN_THRACE
+			owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS
+			gdp > {
+				value = var:ffpa_gre_islands_and_mainland_start_gdp
+				multiply = 1.20
 			}
-			any_scope_building = {
-				is_building_type = building_university
-				level >= 3
-			}
-		}
-		any_scope_state = {
-			count >= 7
-			OR = {
+			bureaucracy >= 0
+			any_scope_state = {
 				state_region = s:STATE_ATTICA
-				state_region = s:STATE_CRETE
-				state_region = s:STATE_EAST_AEGEAN_ISLANDS
-				state_region = s:STATE_IONIAN_ISLANDS
-				state_region = s:STATE_MACEDONIA
-				state_region = s:STATE_PELOPONNESE
-				state_region = s:STATE_THESSALIA
-				state_region = s:STATE_WESTERN_THRACE
-				state_region = s:STATE_WEST_AEGEAN_ISLANDS
+				any_scope_building = {
+					is_building_type = building_government_administration
+					level >= 5
+				}
+				any_scope_building = {
+					is_building_type = building_university
+					level >= 3
+				}
 			}
-			market_access >= 0.70
+			any_scope_state = {
+				count >= 7
+				OR = {
+					state_region = s:STATE_ATTICA
+					state_region = s:STATE_CRETE
+					state_region = s:STATE_EAST_AEGEAN_ISLANDS
+					state_region = s:STATE_IONIAN_ISLANDS
+					state_region = s:STATE_MACEDONIA
+					state_region = s:STATE_PELOPONNESE
+					state_region = s:STATE_THESSALIA
+					state_region = s:STATE_WESTERN_THRACE
+					state_region = s:STATE_WEST_AEGEAN_ISLANDS
+				}
+				market_access >= 0.70
+			}
+		}
+		effect = {
+			set_variable = ffpa_gre_islands_and_mainland_complete
+			remove_variable = ffpa_gre_islands_and_mainland_start_gdp
+			trigger_event = { id = ffpa_flavor.5 }
 		}
 	}
 
-	on_complete = {
-		set_variable = ffpa_gre_islands_and_mainland_complete
-		remove_variable = ffpa_gre_islands_and_mainland_start_gdp
-		trigger_event = { id = ffpa_flavor.5 }
-	}
 
-	invalid = { NOT = { country_definition = cd:GRE } }
-	on_invalid = { remove_variable = ffpa_gre_islands_and_mainland_start_gdp }
 
 	weight = 115
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -410,45 +450,55 @@ je_ffpa_byz_new_rome = {
 		NOT = { has_variable = ffpa_byz_new_rome_complete }
 	}
 
-	complete = {
-		custom_tooltip = {
-			text = ffpa_byz_foundation_territory_tt
-			ffpa_byz_foundation_territory_ready_v1 = yes
-		}
-		capital = { state_region = s:STATE_EASTERN_THRACE }
-		government_legitimacy >= 50
-		bureaucracy >= 0
-		gold_reserves > 0
-		ffpa_has_no_insurrectionary_movement = yes
-		any_scope_state = {
-			count >= 7
-			OR = {
-				state_region = s:STATE_EASTERN_THRACE
-				state_region = s:STATE_ATTICA
-				state_region = s:STATE_THESSALIA
-				state_region = s:STATE_MACEDONIA
-				state_region = s:STATE_SKOPIA
-				state_region = s:STATE_WESTERN_THRACE
-				state_region = s:STATE_NORTHERN_THRACE
-				state_region = s:STATE_HUDAVENDIGAR
-				state_region = s:STATE_AYDIN
-				state_region = s:STATE_WEST_AEGEAN_ISLANDS
-				state_region = s:STATE_EAST_AEGEAN_ISLANDS
-				state_region = s:STATE_ALBANIA
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_byz_foundation_territory_tt
+				ffpa_byz_foundation_territory_ready_v1 = yes
 			}
-			market_access >= 0.75
-			turmoil < 0.20
-			devastation < 0.10
+			capital = { state_region = s:STATE_EASTERN_THRACE }
+			government_legitimacy >= 50
+			bureaucracy >= 0
+			gold_reserves > 0
+			ffpa_has_no_insurrectionary_movement = yes
+			any_scope_state = {
+				count >= 7
+				OR = {
+					state_region = s:STATE_EASTERN_THRACE
+					state_region = s:STATE_ATTICA
+					state_region = s:STATE_THESSALIA
+					state_region = s:STATE_MACEDONIA
+					state_region = s:STATE_SKOPIA
+					state_region = s:STATE_WESTERN_THRACE
+					state_region = s:STATE_NORTHERN_THRACE
+					state_region = s:STATE_HUDAVENDIGAR
+					state_region = s:STATE_AYDIN
+					state_region = s:STATE_WEST_AEGEAN_ISLANDS
+					state_region = s:STATE_EAST_AEGEAN_ISLANDS
+					state_region = s:STATE_ALBANIA
+				}
+				market_access >= 0.75
+				turmoil < 0.20
+				devastation < 0.10
+			}
+		}
+		effect = {
+			set_variable = ffpa_byz_new_rome_complete
+			add_journal_entry = { type = je_ffpa_byz_restore_new_rome }
+			trigger_event = { id = ffpa_flavor.6 }
 		}
 	}
 
-	on_complete = {
-		set_variable = ffpa_byz_new_rome_complete
-		add_journal_entry = { type = je_ffpa_byz_restore_new_rome }
-		trigger_event = { id = ffpa_flavor.6 }
-	}
 
-	invalid = { NOT = { country_definition = cd:BYZ } }
 	weight = 130
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
@@ -462,44 +512,48 @@ je_ffpa_byz_rhomaic_commonwealth = {
 	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
 	group = je_group_historical_content
 
-	invalid = {
-		OR = {
-			NOT = { country_definition = cd:BYZ }
-			has_variable = ffpa_byz_commonwealth_journal_rebuild_v4
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = {
+			OR = {
+				NOT = { country_definition = cd:BYZ }
+				has_variable = ffpa_byz_commonwealth_journal_rebuild_v4
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					ROOT = { country_definition = cd:BYZ }
+					has_variable = ffpa_byz_commonwealth_journal_rebuild_v4
+					has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2
+				}
+				set_variable = ffpa_byz_commonwealth_journal_migrated_v4
+				remove_variable = ffpa_byz_commonwealth_journal_rebuild_v4
+			}
+			else_if = {
+				limit = {
+					ROOT = { country_definition = cd:BYZ }
+					has_variable = ffpa_byz_commonwealth_journal_rebuild_v4
+					NOT = { has_variable = ffpa_byz_rhomaic_commonwealth_complete }
+				}
+				# Keep the marker for the country ensure fallback on the next pulse.
+				set_variable = ffpa_byz_commonwealth_journal_rebuild_v4
+			}
+			else = {
+				remove_variable = ffpa_byz_commonwealth_administration_v2
+				remove_variable = ffpa_byz_commonwealth_civic_v2
+				remove_variable = ffpa_byz_commonwealth_stability_v2
+				remove_variable = ffpa_byz_commonwealth_event_cooldown_v2
+				remove_variable = ffpa_byz_commonwealth_progress_migrated_v3
+				remove_variable = ffpa_byz_commonwealth_journal_rebuild_v4
+				remove_variable = ffpa_byz_language_event_scheduled_v3
+				remove_variable = ffpa_byz_representation_event_scheduled_v3
+				remove_variable = ffpa_byz_military_oath_event_scheduled_v3
+			}
 		}
 	}
 
-	on_invalid = {
-		if = {
-			limit = {
-				ROOT = { country_definition = cd:BYZ }
-				has_variable = ffpa_byz_commonwealth_journal_rebuild_v4
-				has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2
-			}
-			set_variable = ffpa_byz_commonwealth_journal_migrated_v4
-			remove_variable = ffpa_byz_commonwealth_journal_rebuild_v4
-		}
-		else_if = {
-			limit = {
-				ROOT = { country_definition = cd:BYZ }
-				has_variable = ffpa_byz_commonwealth_journal_rebuild_v4
-				NOT = { has_variable = ffpa_byz_rhomaic_commonwealth_complete }
-			}
-			# Keep the marker for the country ensure fallback on the next pulse.
-			set_variable = ffpa_byz_commonwealth_journal_rebuild_v4
-		}
-		else = {
-			remove_variable = ffpa_byz_commonwealth_administration_v2
-			remove_variable = ffpa_byz_commonwealth_civic_v2
-			remove_variable = ffpa_byz_commonwealth_stability_v2
-			remove_variable = ffpa_byz_commonwealth_event_cooldown_v2
-			remove_variable = ffpa_byz_commonwealth_progress_migrated_v3
-			remove_variable = ffpa_byz_commonwealth_journal_rebuild_v4
-			remove_variable = ffpa_byz_language_event_scheduled_v3
-			remove_variable = ffpa_byz_representation_event_scheduled_v3
-			remove_variable = ffpa_byz_military_oath_event_scheduled_v3
-		}
-	}
 
 	status_desc = { triggered_desc = { desc = je_ffpa_byz_rhomaic_commonwealth_status } }
 	progressbar = no
@@ -588,53 +642,63 @@ je_ffpa_byz_rhomaic_commonwealth_v2 = {
 		}
 	}
 
-	complete = {
-		custom_tooltip = {
-			text = ffpa_byz_commonwealth_administration_complete_tt
-			scope:journal_entry = {
-				"scripted_bar_progress(ffpa_byz_commonwealth_administration_bar)" >= 60
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = {
+			remove_variable = ffpa_byz_commonwealth_administration_v2
+			remove_variable = ffpa_byz_commonwealth_civic_v2
+			remove_variable = ffpa_byz_commonwealth_stability_v2
+			remove_variable = ffpa_byz_commonwealth_event_cooldown_v2
+			remove_variable = ffpa_byz_commonwealth_progress_migrated_v3
+			remove_variable = ffpa_byz_commonwealth_journal_rebuild_v4
+			remove_variable = ffpa_byz_language_event_scheduled_v3
+			remove_variable = ffpa_byz_representation_event_scheduled_v3
+			remove_variable = ffpa_byz_military_oath_event_scheduled_v3
+		}
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = ffpa_byz_commonwealth_administration_complete_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(ffpa_byz_commonwealth_administration_bar)" >= 60
+				}
+			}
+			custom_tooltip = {
+				text = ffpa_byz_commonwealth_civic_complete_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(ffpa_byz_commonwealth_civic_bar)" >= 60
+				}
+			}
+			custom_tooltip = {
+				text = ffpa_byz_commonwealth_stability_complete_tt
+				scope:journal_entry = {
+					"scripted_bar_progress(ffpa_byz_commonwealth_stability_bar)" >= 60
+				}
 			}
 		}
-		custom_tooltip = {
-			text = ffpa_byz_commonwealth_civic_complete_tt
-			scope:journal_entry = {
-				"scripted_bar_progress(ffpa_byz_commonwealth_civic_bar)" >= 60
-			}
-		}
-		custom_tooltip = {
-			text = ffpa_byz_commonwealth_stability_complete_tt
-			scope:journal_entry = {
-				"scripted_bar_progress(ffpa_byz_commonwealth_stability_bar)" >= 60
-			}
+		effect = {
+			set_variable = ffpa_byz_rhomaic_commonwealth_complete
+			remove_variable = ffpa_byz_commonwealth_administration_v2
+			remove_variable = ffpa_byz_commonwealth_civic_v2
+			remove_variable = ffpa_byz_commonwealth_stability_v2
+			remove_variable = ffpa_byz_commonwealth_event_cooldown_v2
+			remove_variable = ffpa_byz_commonwealth_progress_migrated_v3
+			remove_variable = ffpa_byz_commonwealth_journal_rebuild_v4
+			remove_variable = ffpa_byz_language_event_scheduled_v3
+			remove_variable = ffpa_byz_representation_event_scheduled_v3
+			remove_variable = ffpa_byz_military_oath_event_scheduled_v3
+			trigger_event = { id = ffpa_flavor.7 }
 		}
 	}
 
-	on_complete = {
-		set_variable = ffpa_byz_rhomaic_commonwealth_complete
-		remove_variable = ffpa_byz_commonwealth_administration_v2
-		remove_variable = ffpa_byz_commonwealth_civic_v2
-		remove_variable = ffpa_byz_commonwealth_stability_v2
-		remove_variable = ffpa_byz_commonwealth_event_cooldown_v2
-		remove_variable = ffpa_byz_commonwealth_progress_migrated_v3
-		remove_variable = ffpa_byz_commonwealth_journal_rebuild_v4
-		remove_variable = ffpa_byz_language_event_scheduled_v3
-		remove_variable = ffpa_byz_representation_event_scheduled_v3
-		remove_variable = ffpa_byz_military_oath_event_scheduled_v3
-		trigger_event = { id = ffpa_flavor.7 }
-	}
 
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = {
-		remove_variable = ffpa_byz_commonwealth_administration_v2
-		remove_variable = ffpa_byz_commonwealth_civic_v2
-		remove_variable = ffpa_byz_commonwealth_stability_v2
-		remove_variable = ffpa_byz_commonwealth_event_cooldown_v2
-		remove_variable = ffpa_byz_commonwealth_progress_migrated_v3
-		remove_variable = ffpa_byz_commonwealth_journal_rebuild_v4
-		remove_variable = ffpa_byz_language_event_scheduled_v3
-		remove_variable = ffpa_byz_representation_event_scheduled_v3
-		remove_variable = ffpa_byz_military_oath_event_scheduled_v3
-	}
 
 	status_desc = { triggered_desc = { desc = je_ffpa_byz_rhomaic_commonwealth_status } }
 	progressbar = no
@@ -691,42 +755,52 @@ je_ffpa_byz_restore_new_rome = {
 		}
 	}
 
-	complete = {
-		any_scope_state = {
-			state_region = s:STATE_EASTERN_THRACE
-			market_access >= 0.95
-			turmoil < 0.10
-			devastation < 0.05
-			any_scope_building = { is_building_type = building_port level >= 6 }
-			any_scope_building = { is_building_type = building_railway level >= 6 }
-			any_scope_building = { is_building_type = building_government_administration level >= 6 }
-			any_scope_building = { is_building_type = building_university level >= 4 }
-			any_scope_building = { is_building_type = building_power_plant level >= 4 }
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:BYZ } }
+		effect = {
+			every_scope_state = {
+				limit = {
+					state_region = s:STATE_EASTERN_THRACE
+					has_modifier = ffpa_byz_new_rome_construction_drive
+				}
+				remove_modifier = ffpa_byz_new_rome_construction_drive
+			}
+		}
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_EASTERN_THRACE
+				market_access >= 0.95
+				turmoil < 0.10
+				devastation < 0.05
+				any_scope_building = { is_building_type = building_port level >= 6 }
+				any_scope_building = { is_building_type = building_railway level >= 6 }
+				any_scope_building = { is_building_type = building_government_administration level >= 6 }
+				any_scope_building = { is_building_type = building_university level >= 4 }
+				any_scope_building = { is_building_type = building_power_plant level >= 4 }
+			}
+		}
+		effect = {
+			set_variable = ffpa_byz_restore_new_rome_complete
+			every_scope_state = {
+				limit = {
+					state_region = s:STATE_EASTERN_THRACE
+					has_modifier = ffpa_byz_new_rome_construction_drive
+				}
+				remove_modifier = ffpa_byz_new_rome_construction_drive
+			}
+			trigger_event = { id = ffpa_flavor.20 }
 		}
 	}
 
-	on_complete = {
-		set_variable = ffpa_byz_restore_new_rome_complete
-		every_scope_state = {
-			limit = {
-				state_region = s:STATE_EASTERN_THRACE
-				has_modifier = ffpa_byz_new_rome_construction_drive
-			}
-			remove_modifier = ffpa_byz_new_rome_construction_drive
-		}
-		trigger_event = { id = ffpa_flavor.20 }
-	}
 
-	invalid = { NOT = { country_definition = cd:BYZ } }
-	on_invalid = {
-		every_scope_state = {
-			limit = {
-				state_region = s:STATE_EASTERN_THRACE
-				has_modifier = ffpa_byz_new_rome_construction_drive
-			}
-			remove_modifier = ffpa_byz_new_rome_construction_drive
-		}
-	}
 
 	weight = 125
 	should_be_pinned_by_default_uninvolved_or_context = yes

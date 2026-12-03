@@ -8,7 +8,7 @@ fascism_progress_bar = {
 
    monthly_progress = {
 		### From fascist leaders in government
-		if = {
+		progress_condition = {
 			limit = {
 				any_interest_group = {
 					is_in_government = yes
@@ -27,7 +27,7 @@ fascism_progress_bar = {
 			}
 		}
 
-		if = {
+		progress_condition = {
 			limit = {
 				any_political_movement = {
 					OR = {
@@ -52,7 +52,7 @@ fascism_progress_bar = {
 				}
 			}
 		}
-		if = {
+		progress_condition = {
 			limit = {
 				any_political_movement = {
 					OR = {
@@ -79,7 +79,7 @@ fascism_progress_bar = {
 		}
 
 		### From IGs
-		if = {
+		progress_condition = {
 			limit = {
 				owner = {
 					any_interest_group = {
@@ -115,16 +115,16 @@ fascism_progress_bar = {
 					}
 				}
 			}
-		}
-		else = {
-			subtract = {
-				desc = "no_relevant_reactionary_igs_tt"
-				value = 5
+			else = {
+				subtract = {
+					desc = "no_relevant_reactionary_igs_tt"
+					value = 5
+				}
 			}
 		}
 
 		### From Characters
-		if = {
+		progress_condition = {
 			limit = {
 				owner = {
 					any_scope_character = {
@@ -150,16 +150,16 @@ fascism_progress_bar = {
 					}
 				}
 			}
-		}
-		else = {
-			subtract = {
-				desc = "fascism_progress_no_fascist_characters_tt"
-				value = 5
+			else = {
+				subtract = {
+					desc = "fascism_progress_no_fascist_characters_tt"
+					value = 5
+				}
 			}
 		}
 
 		### From Revanchism
-		if = {
+		progress_condition = {
 			limit = {
 				any_state = {
 					OR = {
@@ -197,10 +197,10 @@ red_summer_counter_revolution_progress_bar = {
 	name = "red_summer_counter_revolution_progress_bar"
 	desc = "red_summer_counter_revolution_progress_bar_desc"
 
-	default_bad = yes
+	default = yes
 
 	monthly_progress = {
-		if = {
+		progress_condition = {
 			limit = {
 				owner = {
 					has_law = law_type:law_monarchy
@@ -211,7 +211,7 @@ red_summer_counter_revolution_progress_bar = {
 				value = 1
 			}
 		}
-		if = {
+		progress_condition = {
 			limit = {
 				ig:ig_landowners ?= {
 					ig_counts_as_marginal = no
@@ -223,7 +223,7 @@ red_summer_counter_revolution_progress_bar = {
 				multiply = 10
 			}
 		}
-		if = {
+		progress_condition = {
 			limit = {
 				ig:ig_armed_forces ?= {
 					ig_counts_as_marginal = no
@@ -242,7 +242,7 @@ red_summer_counter_revolution_progress_bar = {
 				multiply = 10
 			}
 		}
-		if = {
+		progress_condition = {
 			limit = {
 				in_election_campaign = no
 				NOT = {
@@ -250,6 +250,7 @@ red_summer_counter_revolution_progress_bar = {
 						is_in_government = yes
 						OR = {
 							has_ideology = ideology:ideology_liberal
+							has_ideology = ideology:ideology_universalist
 							ffpa_global_ig_has_proletarian = yes
 							leader ?= {
 								OR = {
@@ -267,7 +268,7 @@ red_summer_counter_revolution_progress_bar = {
 				value = 25
 			}
 		}
-		if = {
+		progress_condition = {
 			limit = {
 				any_political_movement = {
 					is_insurrectionary = yes
@@ -282,7 +283,7 @@ red_summer_counter_revolution_progress_bar = {
 				value = 5
 			}
 		}
-		if = {
+		progress_condition = {
 			limit = {
 				any_political_movement = {
 					is_insurrectionary = yes
@@ -294,7 +295,7 @@ red_summer_counter_revolution_progress_bar = {
 				value = -5
 			}
 		}
-		if = {
+		progress_condition = {
 			limit = {
 				any_subject_or_below = {
 					is_diplomatic_play_enemy_of = ROOT
@@ -305,13 +306,22 @@ red_summer_counter_revolution_progress_bar = {
 				value = 5
 			}
 		}
-		if = {
+		progress_condition = {
 			limit = {
 				has_variable = var_counter_revolution_bonus
 			}
 			add = {
 				desc = "red_summer_events_and_effects_tt"
 				value = var:var_counter_revolution_bonus
+			}
+		}
+		progress_condition = {
+			limit = {
+				has_variable = tp_counter_revolution_ukaz_var
+			}
+			add = {
+				desc = "red_summer_counter_revolution_ukaz_tt"
+				value = var:tp_counter_revolution_ukaz_var
 			}
 		}
 	}

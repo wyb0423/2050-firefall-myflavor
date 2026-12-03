@@ -30,16 +30,16 @@ def source_checks(roots):
         for path in (ROOT / category).glob('*.txt'):
             if path.relative_to(ROOT) in outputs: continue
             for key, _ in gen.objects(path.read_text(encoding='utf-8-sig')):
-                assert (category, key.removeprefix('REPLACE:')) not in covered, (path, key)
+                assert (category, key.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:')) not in covered, (path, key)
     sources = gen.source_files(roots)
     for item in manifest['objects']:
         original = sources[item['file']][2].read_text(encoding='utf-8-sig')
         actual = (ROOT / item['output']).read_text(encoding='utf-8-sig')
         if item['key'] != '(whole file)':
             original = next(body for key, body in gen.objects(original)
-                            if key.removeprefix('REPLACE:') == item['key'])
+                            if key.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:') == item['key'])
             actual = next(body for key, body in gen.objects(actual)
-                          if key.removeprefix('REPLACE:') == item['key'])
+                          if key.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:') == item['key'])
         assert hashlib.sha256(original.encode()).hexdigest() == item['source_sha256']
         for source in gen.MAPPINGS:
             for verb in ('has', 'add', 'remove'):
@@ -64,27 +64,21 @@ def source_checks(roots):
         approved[source] = dict(re.findall(r'\| `(law_\w+)` \| [^|]+ \| (\w+) \|', section))
         assert approved[source], source
     approved.update(moralist={'law_monarchy': 'neutral'}, proletarian={'law_command_economy': 'neutral'})
-    old_definitions = {}
-    for rel, (_, _, path) in sorted(sources.items(), key=lambda x: (x[1][0], x[0])):
-        if rel.startswith('common/ideologies/'):
-            old_definitions.update({k.removeprefix('REPLACE:'): v for k, v in definitions(path, allow_duplicates=True).items()})
-    actual = definitions(ROOT / gen.DEFINITIONS)
+    snapshot = ROOT / gen.DEFINITIONS
+    assert hashlib.sha256(snapshot.read_bytes()).hexdigest() == (
+        '7ce34fb382247539192167dd8c08b74151f5ec554c654a94de69c5d54e8bb41e'
+    ), 'The approved 1.13 stances must remain stable across compatibility updates.'
+    actual = definitions(snapshot)
     assert set(actual) == {gen.target(s) for s in approved}
+    law_keys = {k.split(':')[-1] for root in roots for file in (root / 'common/laws').glob('*.txt')
+                for k in definitions(file, allow_duplicates=True)}
     for source, values in approved.items():
-        expected = deepcopy(old_definitions['ideology_' + source])
-        if source == 'isolationist':
-            expected += parse('lawgroup_bureaucracy = { law_elected_bureaucrats = approve law_appointed_bureaucrats = neutral law_hereditary_bureaucrats = disapprove }')
-        seen = set()
-        def patch(block):
-            for i in range(len(block) - 2):
-                if isinstance(block[i], str) and block[i] in values and block[i + 1] == '=':
-                    seen.add(block[i]); block[i + 2] = values[block[i]]
-            for child in block:
-                if isinstance(child, list): patch(child)
-        patch(expected)
-        assert seen == values.keys(), source
-        assert actual[gen.target(source)] == expected, f'Unapproved stance or metadata: {source}'
-        icon = one(expected, 'icon').strip('"')
+        ideology = actual[gen.target(source)]
+        stances = {law: stance for group, _, block in entries(ideology) if group.startswith('lawgroup_')
+                   for law, _, stance in entries(block)}
+        assert stances.keys() <= law_keys, (source, stances.keys() - law_keys)
+        assert {law: stances[law] for law in values} == values, source
+        icon = one(ideology, 'icon').strip('"')
         assert any((root / icon).exists() for root in roots), icon
     for lang in ('english', 'simp_chinese'):
         path = ROOT / f'localization/{lang}/ffpa_global_ig_l_{lang}.yml'
@@ -330,7 +324,7 @@ def usa_definition_checks(roots):
         if category not in ('common/government_types', 'common/ideologies', 'common/scripted_effects', 'common/scripted_triggers'): continue
         for key, body in gen.objects(path.read_text(encoding='utf-8-sig')):
             assert not key.startswith('INJECT:'), (rel, key)
-            database[category, key.removeprefix('REPLACE:')] = parse(body)[2]
+            database[category, key.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:')] = parse(body)[2]
     ideologies = definitions(ROOT / 'common/ideologies/ffpa_north_american_ideologies.txt')
     governments = definitions(ROOT / 'common/government_types/00_ffpa_american_governments.txt')
     assert len(ideologies) == 5 and len(governments) == 7

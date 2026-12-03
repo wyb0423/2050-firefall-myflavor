@@ -37,7 +37,10 @@ pedro.2 = {
 
 	dlc = dlc008
 
+	fire_only_once = yes
+
 	trigger = {
+		 # triggered by journal entry - je_pedro_brazil [on_monthly_pulse]
 		 # triggered by je_pedro_brazil
 		 root.var:pedropoints <= 2
 		 ig:ig_landowners ?= {
@@ -50,16 +53,23 @@ pedro.2 = {
 		set_variable = pedro_landowner_republicans
 		ruler = {
 			save_scope_as = pedro_scope
+			set_temporary_event_immortality = { DURATION = 3 }
 		}
 		ig:ig_landowners ?= {
 			save_scope_as = landowners_scope
 			leader = {
 				save_scope_as = landowner_leader
+				set_temporary_event_immortality = { DURATION = 3 }
 			}
 		}
 		i:ideology_republican_paternalistic = {
 			save_scope_as = elitist_scope
 		}
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:pedro_scope }
+		revoke_temporary_event_immortality = { CHARACTER = scope:landowner_leader }
 	}
 
 	option = {
@@ -106,6 +116,7 @@ pedro.8 = {
 		}
 		ruler = {
 			save_scope_as = pedro_scope
+			set_temporary_event_immortality = { DURATION = 3 }
 		}
 		ROOT = {
 			save_scope_as = brazil_scope
@@ -207,10 +218,11 @@ pedro.8 = {
 			}
 			post_notification = brz_brazil_coup
 		}
-		set_variable = {
-			name = abolishing_monarchy_var
-			value = 0
-		}
-		add_journal_entry = { type = je_abolish_monarchy }
+		country_launch_abolish_monarchy_effect = yes # launch je_abolish_monarchy
+	}
+
+	after = {
+		revoke_temporary_event_immortality = { CHARACTER = scope:pedro_scope }
+		je_pedro_brazil_cleanup = yes
 	}
 }

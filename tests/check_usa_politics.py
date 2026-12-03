@@ -1,6 +1,6 @@
 """Exercise the actual political effect/trigger subset; not an engine simulation."""
 from copy import deepcopy
-from check_north_america_preflight import ROOT, definitions, fields, one
+from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one
 from check_cmf_presentation import entries
 from validate_localization import parse as localization
 
@@ -90,7 +90,7 @@ def main():
             month();assert P+'pending_v1' in state
     assert len(rewards)==4 and rewards[2][1]==['5']
     for _ in range(11):month()
-    assert not condition(one(je,'complete'))
+    assert not condition(one(journal_outcome(je, 'complete'), 'trigger'))
     # Eleven good months cannot compensate for a single unhealthy observation.
     state['government_legitimacy']=39;month();assert state[P+'months_v1']==0
     state['government_legitimacy']=40
@@ -98,9 +98,9 @@ def main():
     state['bureaucracy']=-1;month();assert state[P+'months_v1']==0
     state['bureaucracy']=0
     for _ in range(12):month()
-    assert condition(one(je,'complete'))
+    assert condition(one(journal_outcome(je, 'complete'), 'trigger'))
     before_state=deepcopy(state);before_rewards=deepcopy(rewards);before_expiry=deepcopy(expiry)
-    execute(one(je,'on_complete'))
+    execute(one(journal_outcome(je, 'complete'), 'effect'))
     expected=dict(before_state, **{P+'complete_v1':1})
     expected.pop(P+'pending_v1',None);expected.pop(P+'deferred_v1',None)
     assert state==expected and rewards==before_rewards and expiry==before_expiry
@@ -112,20 +112,20 @@ def main():
     assert {k for k,op,v in entries(option)}=={'name','default_option','custom_tooltip','ai_chance'}
     before=deepcopy((state,expiry,rewards,queue))
     execute(option);execute(option)
-    execute(effects[P+'initialize_v1']);execute(one(je,'on_complete'))
+    execute(effects[P+'initialize_v1']);execute(one(journal_outcome(je, 'complete'), 'effect'))
     assert (state,expiry,rewards,queue)==before
     completion=one(effects[P+'complete_v1'],'if')
     assert one(one(completion,'trigger_event'),'popup')=='yes'
     # Loaded completed institutions never replay the completion notification.
     queue.clear();before=deepcopy((state,expiry,rewards))
-    execute(effects[P+'initialize_v1']);execute(effects[P+'monthly_v1']);execute(one(je,'on_complete'))
+    execute(effects[P+'initialize_v1']);execute(effects[P+'monthly_v1']);execute(one(journal_outcome(je, 'complete'), 'effect'))
     assert (state,expiry,rewards)==before and not queue
     # The existing stable -> eligible chain guards completion and the new notice.
     for tag,revolutionary in [('cd:CAN','no'),('cd:USA','yes')]:
         reset();queue.clear();state.update(country_definition=tag,is_revolutionary=revolutionary)
         state.update({P+'stage_v1':4,P+'months_v1':12})
         before=deepcopy((state,expiry,rewards))
-        execute(one(je,'on_complete'))
+        execute(one(journal_outcome(je, 'complete'), 'effect'))
         assert (state,expiry,rewards)==before and not queue
         state[P+'complete_v1']=1
         assert not condition(one(notice,'trigger'))
