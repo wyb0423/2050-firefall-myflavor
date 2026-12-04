@@ -302,7 +302,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 政治奖励在选项结算时唯一发放，不在完成或初始化时重发。代表资格与监督选择由《联邦的承诺》消费；教育科研尚未实现。修改时另运行 `tests/check_usa_politics.py`；其有限脚本解释不等于引擎测试。
 - `ffpa_usa_charter_*_v1` 为一次性宪章存档接口：stage的0/1/2/3对应治理/权力/经济草案及签署，三组枚举0为保留现法，其余按事件选项固定排序；initialized/requested/submitted/signed/abandoned/closed与serial防重。初始化不重开五年窗口，离开 USA 结束未结算机会。
 - 宪章月度包装只处理 USA；原生立法开始/结束挂钩只追踪已完整提交且窗口内被阻挡的草案。到期后的单次三个月答复期只允许签署既有草案或维持现制，后续立法不能续期。JE 完成后的决议只复用原入口，不新增日志或重置期限。
-- 签署只激活八部白名单中不同于现法的法律，代价一次24个月；先经济、再权力、最后政体，避免共和制回调把新投票法改成独裁制。未解决的属民制等法律依赖及王室领地关系阻止相关签署。`tools/generate_usa_charter_rules.py` 拥有结构 trigger、冲突 custom loc 与双语规则文本；上游变更须重新审阅后生成。运行 `tests/check_usa_charter.py --game-root GAME --upstream CMF --upstream TECHRES --upstream FIREFALL`，静态解释不能证明引擎中的逐次激活与回调顺序。
+- 签署只激活八部白名单中不同于现法的法律，代价一次24个月；先经济、再权力、最后政体，避免共和制回调把新投票法改成独裁制。未解决的属民制等法律依赖及王室领地关系阻止相关签署。`tools/generate_usa_charter_rules.py` 拥有结构 trigger、冲突 custom loc 与双语规则文本；上游变更须重新审阅后生成。运行 `tests/check_usa_charter.py --game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR --upstream FIREFALL --upstream FIREFALL_COMPAT`，静态解释不能证明引擎中的逐次激活与回调顺序。
 - USA 经济独占 `ffpa_usa_market_*_v1`、`ffpa_usa_industry_*_v1`、`ffpa_usa_company_*_v1` 和 `ffpa_usa_economy_*_v1`；两项 JE、六场事件与公司政策均为存档接口。工业 route 的1/2固定为集中/地方，company_policy 的1/2固定为扩大准入/骨干企业；初始化不得重算开工基数与目标，月度恢复不得推进月份。
 - 经济条件仅查询本土49州范围的自有实例；九类制造行业使用明确建筑白名单。市场稳定十二个月、工业十八个月后保存验收州列表；奖励选项只访问列表中仍归本国的州，结算清空列表。后续扩张不补发工程。JE 保持至事件奖励确认，ready 表示已经验收而非已经领奖。
 - 市场永久公司名额 +1；工业互斥方案为永久名额 +2及公司建造 +10 个百分点十年，或永久公司吞吐量 +10 个百分点及公司建造 +20 个百分点十年。公司事件消费实际持股公司，不硬编码品牌、不新增依赖、不创办公司或改写建筑所有权。所有奖励只有选项结算一个发放入口。
@@ -340,7 +340,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - USA 国家身份由北美模块拥有；全球 helper 只登记 `ideology_ffpa_usa_continental_market`、`ideology_ffpa_usa_local_constitutionalism` 的国家优先关系，不负责分配或推断 USA 路线。
 - 生成器按原版 → CMF → Tech & Res → Firefall 解析同路径遮蔽、`replace_paths` 和普通/REPLACE 顶层对象；有关 INJECT 必须先合并审查，不得静默忽略。兼容副本只改三类精确理念读写命令，源摘要与逆向等价检查保护其余字段。
 - 旗帜模板桶及 `00_code_on_actions.txt` 使用同路径文件遮蔽；原生 `_on_actions.md` 禁止同名入口叠加 effect，不得将其改为额外 effect 块。其余生成对象按同键覆盖，保留上游已有 REPLACE。所有覆盖均在 JSON 清单登记，不手改生成结果。
-- 原版 IG 初始化留给原生机制，随后补挂；俄语专用 `99_ru_custom_loc.txt` 不在英中支持范围。上游更新后运行生成器 `--check` 和新检查，参数均为 `--game-root GAME --upstream CMF --upstream TECHRES --upstream FIREFALL`；人工复核后才重新生成。另跑本地化、东地中海可达性及 TUR 路线身份回归。检查不证明引擎合并、理念优先级、AI 或读档。
+- 原版 IG 初始化留给原生机制，随后补挂；俄语专用 `99_ru_custom_loc.txt` 不在英中支持范围。上游更新后运行生成器 `--check` 和新检查，参数均为 `--game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR --upstream FIREFALL --upstream FIREFALL_COMPAT`；人工复核后才重新生成。另跑本地化、东地中海可达性及 TUR 路线身份回归。检查不证明引擎合并、理念优先级、AI 或读档。
 
 ## 5. 共享接缝与唯一所有者规则
 

@@ -1,7 +1,8 @@
 """Static CMF contracts and exhaustive arithmetic cases; no engine/UI simulation.
 
 python3 tests/check_cmf_presentation.py --game-root GAME --cmf-root CMF \
-    --upstream TECHRES --upstream FIREFALL
+    --upstream KAI --upstream TECHRES --upstream WWR \
+    --upstream FIREFALL --upstream FIREFALL_COMPAT
 """
 import argparse
 from collections import Counter

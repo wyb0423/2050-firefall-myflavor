@@ -1,7 +1,8 @@
 """Fixed-stack source and actual-script subset checks; not an engine simulation.
 
 python3 tests/check_global_ig_positions.py --game-root GAME \
-    --upstream CMF --upstream TECHRES --upstream FIREFALL
+    --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR \
+    --upstream FIREFALL --upstream FIREFALL_COMPAT
 """
 import argparse
 from copy import deepcopy

@@ -1,6 +1,7 @@
 """Execute the actual charter script subset and audit its installed-source rule generation.
 
-Requires --game-root GAME --upstream CMF --upstream TECHRES --upstream FIREFALL.
+Requires --game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR
+--upstream FIREFALL --upstream FIREFALL_COMPAT.
 This does not emulate native law activation callbacks or engine event scheduling.
 """
 import argparse
