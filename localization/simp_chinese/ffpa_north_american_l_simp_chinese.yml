@@ -1,4 +1,5 @@
 ﻿l_simp_chinese:
+ je_group_ffpa_north_america: "大陆与联邦"
  je_ffpa_na_local_recovery_v1: "州界之间"
  je_ffpa_na_local_recovery_v1_reason: "#ffpa_epigraph “旧联邦虽已折戟，但大河与铁轨从不因州界上的哨卡而改道；谁能率先重联百业，谁就握住了重塑大陆的基石。”#!\n\n自二十一世纪中叶的核战与大崩溃撕裂旧合众国以来，漫长的州邦割据岁月将北美腹地切碎成一座座各自求生的孤岛。在[ROOT.GetCountry.GetName]治下的城镇与河谷间，农牧场苦于粮畜积压无处外运，幸存的铁工坊与纺织厂缺乏稳定的原料与订单，而舟车商队更不敢在萧条的驿路上空载往返。\n\n零敲碎打的自救已不足以支撑现代国家的财政与民生。政府必须率先选定一处条件成熟的本土州县，集中有限的劳力与信贷打通#V 农产深加工#!、#V 基础制造业#!或#V 水陆交通集散#!的完整链条——唯有让稳定的[concept_throughput]与顺畅的[concept_market_access]重新扎根州县，分裂时代的荒芜才会真正退去。"
  je_ffpa_na_local_recovery_v1_goal: "在选定州连续12个月维持合格生产与市场接入。"

@@ -169,6 +169,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - `common/journal_entries/zzzz_ffpa_techres_ottoman_collapse_override.txt`
 - `common/journal_entry_groups/ffpa_turkish_reconstruction_group.txt`
 - `common/journal_entry_groups/ffpa_permanent_governance_groups.txt`
+- `gfx/interface/illustrations/journal/ffpa_je_group_illu_{tur_reconstruction,tur_frontier_recovery,tur_permanent_governance,byz_permanent_governance}.dds`（上述四个分组的横幅，`themed = yes`）
 - `common/customizable_localization/ffpa_eastern_mediterranean_custom_loc.txt`
 - `common/decisions/ffpa_eastern_mediterranean_decisions.txt`
 - `common/decisions/ffpa_turkish_flavor_decisions.txt`
@@ -236,6 +237,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 **所有文件/切片**
 
 - `common/journal_entry_groups/ffpa_imperial_development_group.txt`
+- `gfx/interface/illustrations/journal/ffpa_je_group_illu_{imperial_development,byz_restoration}.dds`（帝国开发、帝国复归分组横幅，`themed = yes`）
 - `common/journal_entries/ffpa_imperial_regional_development.txt`
 - `common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt` 中的 `ffpa_region_*` 定义
 - `common/scripted_triggers/ffpa_eastern_mediterranean_triggers.txt` 中地区解锁、完成集合和西方整合查询 trigger
@@ -283,6 +285,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 
 - `common/government_types/00_ffpa_american_governments.txt`、`common/ideologies/ffpa_north_american_ideologies.txt`、`common/scripted_effects/ffpa_north_american_identity.txt` 与两份 `ffpa_north_american_identity_l_*.yml` 属于 USA 静态身份和一次性初始化。
 - `common/{journal_entries,scripted_triggers,scripted_effects,script_values,scripted_buttons,scripted_progress_bars,static_modifiers,on_actions,customizable_localization,decisions,scripted_guis}/ffpa_north_american*.txt`（宪章与生成表单独保存，不供东地中海复用）
+- `common/journal_entry_groups/ffpa_north_american_group.txt`：北美与 USA 六个日志所属的 `je_group_ffpa_north_america`（「大陆与联邦」/ Continent and Union，`themed = yes`），横幅为 `gfx/interface/illustrations/journal/ffpa_je_group_illu_na_continent_union.dds`；分组名键在两份 `ffpa_north_american_l_*.yml` 中
 - `events/ffpa_north_american_events.txt`、`events/ffpa_american_political_events.txt`、`events/ffpa_american_economic_events.txt`、`events/ffpa_american_governance_events.txt`
 - `localization/{english,simp_chinese}/ffpa_north_american_l_*.yml`、`ffpa_north_american_economy_l_*.yml`、`ffpa_north_american_governance_l_*.yml` 与 `ffpa_usa_charter_rules_l_*.yml`
 - `tests/check_north_america_local_recovery.py`、`tests/check_north_america_union.py`、`tests/check_north_america_preflight.py` 与独立开发测试包 `tests/probes/north_america/`

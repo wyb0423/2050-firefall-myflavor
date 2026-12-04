@@ -1,11 +1,13 @@
 je_group_ffpa_imperial_development = {
-	illustration = "gfx/interface/illustrations/journal/top_illu_journal_entries.dds"
 	context = country
 	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/ffpa_je_group_illu_imperial_development.dds"
+	themed = yes
 }
 
 je_group_ffpa_byzantine_restoration = {
-	illustration = "gfx/interface/illustrations/journal/top_illu_journal_entries.dds"
 	context = country
 	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/ffpa_je_group_illu_byz_restoration.dds"
+	themed = yes
 }

@@ -2,7 +2,7 @@
 
 - 日期：2026-12-03
 - 资产需求：`docs/superpowers/specs/2026-12-03-ffpa-custom-art-assets-spec.md`
-- 状态：第 0 批已于 2026-12-04 完成，包括转换脚本、逐张裁切配置和 4 项核实；62 件资产已定稿（见资产文档 §10）。下一步是第 1 批
+- 状态：第 0 批、第 1 批已于 2026-12-04 完成；62 件资产已定稿（见资产文档 §10）。下一步是第 2 批
 
 ## 1. 已定决策
 
@@ -48,7 +48,7 @@
 | 本机的 Mod 2893069455（Realism AI Historical Flavor）自带一份 CMF 窗口副本，不是本包依赖。以上结论以 3385002128 为准 | 两个 Workshop 目录对比 |
 | 已有先例：Mod 3585080181 在 `event_window_widescreen_classic` 中用 `event_image = { texture = ... }`，图是 1920×756 DXT5 | 该 Mod 的 `superevents_flavor_events.txt` |
 | Pillow 11.3 能写 DXT1/3/5，但**不会生成 mipmap** | 本机写入测试 |
-| 北美预检测试要求北美日志都在 `je_group_historical_content` | `tests/check_north_america_preflight.py:169` |
+| 北美预检测试原先要求北美日志都在 `je_group_historical_content`；第 1 批起改为检查 `je_group_ffpa_north_america`、`themed = yes`、横幅文件存在且键名不与原版冲突 | `tests/check_north_america_preflight.py:183` |
 
 **核实结论（2026-12-04，第 0 批）**：
 
@@ -74,6 +74,8 @@
 - ~~收到资产文档 §7 的 5 件打样后，转换并出预览拼图，由你确认风格，再通知制作方批量制作。~~ **已完成（2026-12-04）**：制作方一次交付全部 62 件，已确认为风格基准；3 个图标做了结构返工，其中 2 个又调了色。经过见资产文档 §10。
 
 ### 第 1 批：分组横幅 + 北美分组（A 类，7 张）
+
+- **已完成（2026-12-04）**：7 张横幅已转换到 `gfx/interface/illustrations/journal/ffpa_je_group_illu_*.dds`（1108×200、DXT5、11 级 mip）；6 个分组改用自有横幅并设 `themed = yes`；新建 `common/journal_entry_groups/ffpa_north_american_group.txt`；6 个北美日志改组；预检测试、AGENTS 登记已同步。转换脚本修正：只转横幅或图标时不再校验场景裁切框。游戏内显示效果（含北美横幅正中被圆形图标框压住的情况）待确认。
 
 - 6 个分组加 `illustration` 和 `themed = yes`。
 - 新建 `je_group_ffpa_north_america`，`context = country`，带横幅。

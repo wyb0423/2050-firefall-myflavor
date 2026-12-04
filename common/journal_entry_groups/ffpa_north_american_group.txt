@@ -1,0 +1,6 @@
+je_group_ffpa_north_america = {
+	context = country
+	updates_strategic_region_stances = yes
+	illustration = "gfx/interface/illustrations/journal/ffpa_je_group_illu_na_continent_union.dds"
+	themed = yes
+}

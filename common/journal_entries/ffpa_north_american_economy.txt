@@ -2,7 +2,7 @@ je_ffpa_usa_continental_market_v1 = {
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_market_effects" container = "custom_widget_container_2" }
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_market" container = "custom_widget_container_3" }
  icon = "gfx/interface/icons/event_icons/event_trade.dds"
- group = je_group_historical_content
+ group = je_group_ffpa_north_america
  scripted_progress_bar = ffpa_usa_market_months_bar_v1
  scripted_button = ffpa_usa_economy_retry_button_v1
  is_shown_when_inactive = { ffpa_usa_market_eligible_v1 = yes }
@@ -29,7 +29,7 @@ je_ffpa_usa_industrial_scale_v1 = {
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_industry_effects" container = "custom_widget_container_2" }
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_industry" container = "custom_widget_container_3" }
  icon = "gfx/interface/icons/event_icons/event_industry.dds"
- group = je_group_historical_content
+ group = je_group_ffpa_north_america
  scripted_progress_bar = ffpa_usa_industry_months_bar_v1
  scripted_button = ffpa_usa_economy_retry_button_v1
  is_shown_when_inactive = { ffpa_usa_industry_eligible_v1 = yes }

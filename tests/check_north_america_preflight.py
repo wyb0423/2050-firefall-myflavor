@@ -180,9 +180,16 @@ def main():
     for path in (ROOT / "common/journal_entries").glob("ffpa_north_american*.txt"):
         journals.update(definitions(path))
     assert len(journals) == 6
-    assert all(one(entry, "group") == "je_group_historical_content" for entry in journals.values())
-    groups = definitions(args.game_root / "common/journal_entry_groups/00_journal_entries.txt")
-    assert one(groups["je_group_historical_content"], "context") == "country"
+    assert all(one(entry, "group") == "je_group_ffpa_north_america" for entry in journals.values())
+    groups = definitions(ROOT / "common/journal_entry_groups/ffpa_north_american_group.txt")
+    assert set(groups) == {"je_group_ffpa_north_america"}
+    group = groups["je_group_ffpa_north_america"]
+    assert one(group, "context") == "country"
+    assert one(group, "themed") == "yes"
+    banner = one(group, "illustration").strip('"')
+    assert (ROOT / banner).is_file(), f"Missing North America group banner: {banner}"
+    vanilla_groups = definitions(args.game_root / "common/journal_entry_groups/00_journal_entries.txt")
+    assert "je_group_ffpa_north_america" not in vanilla_groups, "North America group key collides with vanilla"
     for path, expected in ((args.firefall_root, "alter_time_2050_fire_falls"),
                            (args.techres_root, "tech.res")):
         meta = json.loads((path / ".metadata/metadata.json").read_text())

@@ -356,7 +356,10 @@ def main(argv=None):
     if unknown:
         ap.error(f'unknown kinds {unknown}')
     found, problems = scan(args.src, kinds)
-    crops, crop_problems = load_crops(CROPS, [f.stem for f in found.get('scenes', [])])
+    # Crop boxes only apply to scenes; checking them on a banners/icons-only run
+    # would flag every configured scene as unknown.
+    crops, crop_problems = (load_crops(CROPS, [f.stem for f in found['scenes']])
+                            if 'scenes' in kinds else ({}, []))
     problems += crop_problems
     if problems:
         print('Source problems, nothing converted:')
