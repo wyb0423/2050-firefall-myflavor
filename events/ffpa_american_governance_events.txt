@@ -1,7 +1,6 @@
 namespace = ffpa_usa_flavor
 
 ffpa_usa_flavor.30 = {
- gui_window = com_event_window_letter_paper
  type = country_event placement = ROOT
  title = ffpa_usa_flavor.30.t desc = ffpa_usa_flavor.30.d flavor = ffpa_usa_flavor.30.f
  event_image = { video = "unspecific_politicians_arguing" }
@@ -52,7 +51,6 @@ ffpa_usa_flavor.30 = {
 }
 
 ffpa_usa_flavor.31 = {
- gui_window = com_event_window_letter_paper
  type = country_event placement = ROOT
  title = ffpa_usa_flavor.31.t desc = ffpa_usa_flavor.31.d flavor = ffpa_usa_flavor.31.f
  event_image = { video = "unspecific_politicians_arguing" }
@@ -90,7 +88,6 @@ ffpa_usa_flavor.31 = {
 }
 
 ffpa_usa_flavor.40 = {
- gui_window = com_event_window_telegram
  type = country_event placement = ROOT
  title = ffpa_usa_flavor.40.t desc = ffpa_usa_flavor.40.d flavor = ffpa_usa_flavor.40.f
  event_image = { video = "unspecific_politicians_arguing" }
@@ -106,7 +103,6 @@ ffpa_usa_flavor.40 = {
 }
 
 ffpa_usa_flavor.41 = {
- gui_window = com_event_window_telegram
  type = country_event placement = ROOT
  title = ffpa_usa_flavor.41.t desc = ffpa_usa_flavor.41.d flavor = ffpa_usa_flavor.41.f
  event_image = { video = "unspecific_gears_pistons" }
@@ -122,7 +118,6 @@ ffpa_usa_flavor.41 = {
 }
 
 ffpa_usa_flavor.43 = {
- gui_window = com_event_window_letter_image
  type = country_event placement = ROOT
  title = ffpa_usa_flavor.43.t desc = ffpa_usa_flavor.43.d flavor = ffpa_usa_flavor.43.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_letter.dds" }
@@ -138,7 +133,6 @@ ffpa_usa_flavor.43 = {
 }
 
 ffpa_usa_flavor.44 = {
- gui_window = com_event_window_letter_image
  type = country_event placement = ROOT
  title = ffpa_usa_flavor.44.t desc = ffpa_usa_flavor.44.d flavor = ffpa_usa_flavor.44.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_letter.dds" }

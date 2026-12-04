@@ -2,13 +2,13 @@
 ffpa_usa_economy_identity_v1 = { country_definition = cd:USA is_revolutionary = no }
 ffpa_usa_market_eligible_v1 = {
  ffpa_usa_economy_identity_v1 = yes
- NOT = { has_variable = ffpa_usa_market_complete_v1 }
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_market_complete_v1 } }
  any_scope_state = { ffpa_na_is_mainland_state_v1 = yes }
 }
 ffpa_usa_industry_eligible_v1 = {
  ffpa_usa_economy_identity_v1 = yes
- has_variable = ffpa_usa_market_complete_v1
- NOT = { has_variable = ffpa_usa_industry_complete_v1 }
+ custom_tooltip = { text = ffpa_ui_usa_market_complete_v1_tt has_variable = ffpa_usa_market_complete_v1 }
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_industry_complete_v1 } }
  any_scope_state = { ffpa_na_is_mainland_state_v1 = yes }
 }
 # Building scope.

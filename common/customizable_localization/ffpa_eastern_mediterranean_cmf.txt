@@ -248,7 +248,12 @@ ffpa_byz_cmf_reform_status = {
  text = { trigger = { has_variable = ffpa_byz_military_reform_project_v1 var:ffpa_byz_military_reform_project_v1 = 1 } localization_key = ffpa_byz_cmf_reform_project_1 }
  text = { trigger = { has_variable = ffpa_byz_military_reform_project_v1 var:ffpa_byz_military_reform_project_v1 = 2 } localization_key = ffpa_byz_cmf_reform_project_2 }
  text = { trigger = { has_variable = ffpa_byz_military_reform_project_v1 var:ffpa_byz_military_reform_project_v1 = 3 } localization_key = ffpa_byz_cmf_reform_project_3 }
- text = { trigger = { always = yes } localization_key = ffpa_byz_cmf_reform_idle }
+ text = { trigger = { ffpa_byz_military_register_reform_ready_v1 = yes } localization_key = ffpa_byz_ui_phase_1_ready }
+ text = { trigger = { var:ffpa_byz_military_reform_stage_v1 = 0 } localization_key = ffpa_byz_ui_phase_1_wait }
+ text = { trigger = { ffpa_byz_land_tenure_ready_v2 = yes } localization_key = ffpa_byz_ui_phase_2_ready }
+ text = { trigger = { var:ffpa_byz_military_reform_stage_v1 = 1 } localization_key = ffpa_byz_ui_phase_2_wait }
+ text = { trigger = { ffpa_byz_general_staff_ready_v2 = yes } localization_key = ffpa_byz_ui_phase_3_ready }
+ text = { trigger = { var:ffpa_byz_military_reform_stage_v1 = 2 } localization_key = ffpa_byz_ui_phase_3_wait }
 }
 
 # Read-only effect summaries follow actual held modifiers, not indicator estimates.

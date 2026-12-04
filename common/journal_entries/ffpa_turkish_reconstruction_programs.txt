@@ -3,7 +3,7 @@
 # they do not grant claims or create timed conquest objectives.
 
 je_ffpa_tur_charter_of_the_porte = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_porte_charter_cmf_outcomes" container = "custom_widget_container_5" }
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_porte_charter_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -15,8 +15,8 @@ je_ffpa_tur_charter_of_the_porte = {
 
 	possible = {
 		ffpa_tur_has_ottoman_state_project_v1 = yes
-		has_variable = ffpa_tur_ottoman_commonwealth_complete
-		NOT = { has_variable = ffpa_tur_porte_charter_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_tur_ottoman_commonwealth_complete_tt has_variable = ffpa_tur_ottoman_commonwealth_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_porte_charter_complete_v1 } }
 	}
 
 	immediate = { ffpa_ensure_tur_route_event_chains_v1 = yes }
@@ -39,16 +39,15 @@ je_ffpa_tur_charter_of_the_porte = {
 			set_variable = ffpa_tur_porte_charter_capstone_scheduled_v1
 			trigger_event = { id = ffpa_tur_flavor.13 days = 1 }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_charter_of_the_porte_completion_preview } } }
 	}
-
-
 
 	weight = 125
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_second_foundation_of_ankara = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_second_foundation_cmf_outcomes" container = "custom_widget_container_5" }
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_second_foundation_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -59,7 +58,7 @@ je_ffpa_tur_second_foundation_of_ankara = {
 
 	possible = {
 		ffpa_tur_has_republican_state_project_v1 = yes
-		NOT = { has_variable = ffpa_tur_second_foundation_complete_v1 }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_second_foundation_complete_v1 } }
 	}
 
 	immediate = { ffpa_ensure_tur_route_event_chains_v1 = yes }
@@ -82,16 +81,15 @@ je_ffpa_tur_second_foundation_of_ankara = {
 			set_variable = ffpa_tur_republic_capstone_scheduled_v1
 			trigger_event = { id = ffpa_tur_flavor.23 days = 1 }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_second_foundation_of_ankara_completion_preview } } }
 	}
-
-
 
 	weight = 125
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_reconstruction_directorate = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_directorate_cmf_outcomes" container = "custom_widget_container_5" }
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_directorate_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -102,7 +100,7 @@ je_ffpa_tur_reconstruction_directorate = {
 
 	possible = {
 		ffpa_tur_has_directorate_state_project_v1 = yes
-		NOT = { has_variable = ffpa_tur_reconstruction_directorate_complete_v1 }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_reconstruction_directorate_complete_v1 } }
 	}
 
 	immediate = { ffpa_ensure_tur_route_event_chains_v1 = yes }
@@ -125,16 +123,14 @@ je_ffpa_tur_reconstruction_directorate = {
 			set_variable = ffpa_tur_directorate_capstone_scheduled_v1
 			trigger_event = { id = ffpa_tur_flavor.33 days = 1 }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_reconstruction_directorate_completion_preview } } }
 	}
-
-
 
 	weight = 125
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_black_sea_lifeline = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_black_sea_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_lifeline.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -146,10 +142,10 @@ je_ffpa_tur_black_sea_lifeline = {
 
 	possible = {
 		country_definition = cd:TUR
-		has_variable = ffpa_tur_rebuild_anatolia_complete
+		custom_tooltip = { text = ffpa_ui_tur_rebuild_anatolia_complete_tt has_variable = ffpa_tur_rebuild_anatolia_complete }
 		owns_entire_state_region = STATE_KASTAMONU
 		owns_entire_state_region = STATE_TRABZON
-		NOT = { has_variable = ffpa_tur_black_sea_lifeline_complete_v1 }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_black_sea_lifeline_complete_v1 } }
 	}
 
 	outcome = {
@@ -194,6 +190,7 @@ je_ffpa_tur_black_sea_lifeline = {
 			}
 			ffpa_check_tur_post_reconstruction_events_v1 = yes
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_black_sea_lifeline_completion_preview } } }
 	}
 
 
@@ -202,7 +199,6 @@ je_ffpa_tur_black_sea_lifeline = {
 }
 
 je_ffpa_tur_eastern_highlands_survey = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_eastern_highlands_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_survey.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -214,10 +210,10 @@ je_ffpa_tur_eastern_highlands_survey = {
 
 	possible = {
 		country_definition = cd:TUR
-		has_variable = ffpa_tur_rebuild_anatolia_complete
+		custom_tooltip = { text = ffpa_ui_tur_rebuild_anatolia_complete_tt has_variable = ffpa_tur_rebuild_anatolia_complete }
 		owns_entire_state_region = STATE_ERZURUM
 		owns_entire_state_region = STATE_KARS
-		NOT = { has_variable = ffpa_tur_eastern_highlands_survey_complete_v1 }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_eastern_highlands_survey_complete_v1 } }
 	}
 
 	outcome = {
@@ -264,6 +260,7 @@ je_ffpa_tur_eastern_highlands_survey = {
 			}
 			ffpa_check_tur_post_reconstruction_events_v1 = yes
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_eastern_highlands_survey_completion_preview } } }
 	}
 
 
@@ -272,7 +269,6 @@ je_ffpa_tur_eastern_highlands_survey = {
 }
 
 je_ffpa_tur_cukurova_euphrates_works = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_cukurova_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_waterworks.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -284,10 +280,10 @@ je_ffpa_tur_cukurova_euphrates_works = {
 
 	possible = {
 		country_definition = cd:TUR
-		has_variable = ffpa_tur_rebuild_anatolia_complete
+		custom_tooltip = { text = ffpa_ui_tur_rebuild_anatolia_complete_tt has_variable = ffpa_tur_rebuild_anatolia_complete }
 		owns_entire_state_region = STATE_ADANA
 		owns_entire_state_region = STATE_DIYARBAKIR
-		NOT = { has_variable = ffpa_tur_cukurova_euphrates_works_complete_v1 }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_cukurova_euphrates_works_complete_v1 } }
 	}
 
 	outcome = {
@@ -333,6 +329,7 @@ je_ffpa_tur_cukurova_euphrates_works = {
 			}
 			ffpa_check_tur_post_reconstruction_events_v1 = yes
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_cukurova_euphrates_works_completion_preview } } }
 	}
 
 
@@ -341,7 +338,6 @@ je_ffpa_tur_cukurova_euphrates_works = {
 }
 
 je_ffpa_tur_new_straits_convention = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_straits_convention_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_straits.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -353,9 +349,9 @@ je_ffpa_tur_new_straits_convention = {
 
 	possible = {
 		country_definition = cd:TUR
-		has_variable = ffpa_tur_gate_of_two_continents_complete
+		custom_tooltip = { text = ffpa_ui_tur_gate_of_two_continents_complete_tt has_variable = ffpa_tur_gate_of_two_continents_complete }
 		owns_entire_state_region = STATE_EASTERN_THRACE
-		NOT = { has_variable = ffpa_tur_new_straits_convention_complete_v1 }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_new_straits_convention_complete_v1 } }
 	}
 
 	outcome = {
@@ -388,6 +384,7 @@ je_ffpa_tur_new_straits_convention = {
 			set_variable = ffpa_tur_straits_convention_event_scheduled_v1
 			trigger_event = { id = ffpa_tur_flavor.41 days = 1 }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_new_straits_convention_completion_preview } } }
 	}
 
 

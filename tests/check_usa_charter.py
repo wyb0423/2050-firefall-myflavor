@@ -56,7 +56,7 @@ def main():
             if k in ('NOT','AND'):result.append(not cond(v) if k=='NOT' else cond(v))
             elif k=='OR':result.append(any(cond([a,b,c]) for a,b,c in entries(v)))
             elif k=='trigger_if':result.append(not cond(one(v,'limit')) or cond([x for a,b,c in entries(v) if a!='limit' for x in (a,b,c)]))
-            elif k=='custom_tooltip':result.append(cond([x for a,b,c in entries(v) if a!='text' for x in (a,b,c)]))
+            elif k in ('hidden_trigger', 'custom_tooltip'):result.append(cond([x for a,b,c in entries(v) if a!='text' for x in (a,b,c)]))
             elif k in triggers:
                 result.append(cond(subst(triggers[k],{a:c for a,b,c in entries(v)})) if isinstance(v,list) else cond(triggers[k])==(v=='yes'))
             elif k=='has_variable':result.append(v in state)

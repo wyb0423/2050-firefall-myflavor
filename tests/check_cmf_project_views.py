@@ -28,6 +28,24 @@ def main():
                 depth += (char == '(') - (char == ')')
                 assert depth >= 0, expression
             assert depth == 0, expression
+    # Every native caption provides a scope-safe second hover with literal zero and a final total.
+    forecasts = definitions(ROOT / 'common/scripted_guis/ffpa_journal_forecasts.txt')
+    values = definitions(ROOT / 'common/script_values/ffpa_journal_forecasts.txt')
+    for path in (ROOT / 'common/scripted_progress_bars').glob('ffpa*.txt'):
+        for bar, block in definitions(path).items():
+            total = bar + '_monthly_total'
+            body = one(forecasts[bar + '_breakdown'], 'effect')
+            assert one(fields(body, 'else')[-1], 'custom_tooltip_no_bullet') == total + '_on'
+            for lang in ('english', 'simp_chinese'):
+                filename = f'localization/{lang}/ffpa_journal_forecasts_l_{lang}.yml'
+                catalog = parse_localization(generated[filename].lstrip('\ufeff'), lang)
+                caption = catalog[one(block, 'desc')]
+                assert bar + '_breakdown' in caption and 'JournalEntry.' not in caption
+                assert 'Country.MakeScope' in catalog[bar + '_breakdown']
+                for factor in [*fields(values[total], 'add'), total]:
+                    assert catalog[factor + '_off'].endswith('  +0')
+                    sign = '-' if fields(block, 'is_inverted') else '+'
+                    assert f'|{sign}=2]' in catalog[factor + '_on']
     journals = definitions(ROOT / 'common/journal_entries/ffpa_imperial_regional_development.txt')
     modifiers = definitions(ROOT/'common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt')
     reward_text = {}
@@ -39,15 +57,9 @@ def main():
         name = key.removeprefix('je_') + '_cmf_project'
         outcome = journal_outcome(journal, 'complete')
         reward = one(one(one(outcome, 'effect'), 'every_scope_state'), 'add_modifier')
-        stats = Counter()
-        for stat, _, value in entries(modifiers[reward]):
-            if stat != 'icon':
-                number = float(value)
-                stats[f'{number:+g}' if stat == 'state_infrastructure_add' else f'{number:+.0%}'] += 1
-        for catalog in reward_text.values():
-            body = catalog[name+'_reward_body']
-            assert '$'+reward+'$' in body
-            assert Counter(re.findall(r'#p ([+]\d+%?)#!', body)) == stats, reward
+        assert reward in modifiers
+        assert all(name+'_reward_body' not in catalog for catalog in reward_text.values())
+        assert 'reward_body' not in generated['gui/ffpa_regional_development_cmf.gui']
         states = fields(one(journal_outcome(journal, 'complete'), 'trigger'), 'any_scope_state')
         shown = fields(one(sguis[name + '_details'], 'effect'), 'if')
         assert len(states) == len(shown)

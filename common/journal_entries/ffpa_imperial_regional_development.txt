@@ -17,7 +17,7 @@ je_ffpa_via_egnatia = {
 		owns_entire_state_region = STATE_MACEDONIA
 		owns_entire_state_region = STATE_WESTERN_THRACE
 		owns_entire_state_region = STATE_EASTERN_THRACE
-		NOT = { has_variable = ffpa_via_egnatia_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_via_egnatia_complete } }
 	}
 
 	outcome = {
@@ -87,7 +87,7 @@ je_ffpa_danube_thrace_corridor = {
 		owns_entire_state_region = STATE_BULGARIA
 		owns_entire_state_region = STATE_DOBRUDJA
 		owns_entire_state_region = STATE_NORTHERN_THRACE
-		NOT = { has_variable = ffpa_danube_thrace_corridor_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_danube_thrace_corridor_complete } }
 	}
 
 	outcome = {
@@ -160,7 +160,7 @@ je_ffpa_aegean_maritime_network = {
 		owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS
 		owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS
 		owns_entire_state_region = STATE_IONIAN_ISLANDS
-		NOT = { has_variable = ffpa_aegean_maritime_network_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_aegean_maritime_network_complete } }
 	}
 
 	outcome = {
@@ -248,7 +248,7 @@ je_ffpa_southern_italian_harbors = {
 		owns_entire_state_region = STATE_APULIA
 		owns_entire_state_region = STATE_CALABRIA
 		owns_entire_state_region = STATE_SICILY
-		NOT = { has_variable = ffpa_southern_italian_harbors_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_southern_italian_harbors_complete } }
 	}
 
 	outcome = {
@@ -328,7 +328,7 @@ je_ffpa_nile_works = {
 		owns_entire_state_region = STATE_LOWER_EGYPT
 		owns_entire_state_region = STATE_MIDDLE_EGYPT
 		owns_entire_state_region = STATE_UPPER_EGYPT
-		NOT = { has_variable = ffpa_nile_works_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_nile_works_complete } }
 	}
 
 	outcome = {
@@ -400,7 +400,7 @@ je_ffpa_ifriqiya_coastal_network = {
 		owns_entire_state_region = STATE_TUNISIA
 		owns_entire_state_region = STATE_TRIPOLI
 		owns_entire_state_region = STATE_LIBYA
-		NOT = { has_variable = ffpa_ifriqiya_coastal_network_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_ifriqiya_coastal_network_complete } }
 	}
 
 	outcome = {
@@ -472,7 +472,7 @@ je_ffpa_anatolian_trunk_lines = {
 		owns_entire_state_region = STATE_ANKARA
 		owns_entire_state_region = STATE_KONYA
 		owns_entire_state_region = STATE_ADANA
-		NOT = { has_variable = ffpa_anatolian_trunk_lines_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_anatolian_trunk_lines_complete } }
 	}
 
 	outcome = {
@@ -551,7 +551,7 @@ je_ffpa_levant_trade_corridor = {
 		owns_entire_state_region = STATE_SYRIA
 		owns_entire_state_region = STATE_LEBANON
 		owns_entire_state_region = STATE_PALESTINE
-		NOT = { has_variable = ffpa_levant_trade_corridor_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_levant_trade_corridor_complete } }
 	}
 
 	outcome = {
@@ -632,7 +632,7 @@ je_ffpa_mesopotamian_waterworks = {
 		owns_entire_state_region = STATE_BAGHDAD
 		owns_entire_state_region = STATE_DEIR_EZ_ZOR
 		owns_entire_state_region = STATE_BASRA
-		NOT = { has_variable = ffpa_mesopotamian_waterworks_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_mesopotamian_waterworks_complete } }
 	}
 
 	outcome = {
@@ -718,7 +718,7 @@ je_ffpa_italian_urban_axis = {
 		owns_entire_state_region = STATE_ROMAGNA
 		owns_entire_state_region = STATE_TUSCANY
 		owns_entire_state_region = STATE_LAZIO
-		NOT = { has_variable = ffpa_italian_urban_axis_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_italian_urban_axis_complete } }
 	}
 
 	outcome = {
@@ -814,7 +814,7 @@ je_ffpa_adriatic_arsenals = {
 		owns_entire_state_region = STATE_VENETIA
 		owns_entire_state_region = STATE_ISTRIA
 		owns_entire_state_region = STATE_DALMATIA
-		NOT = { has_variable = ffpa_adriatic_arsenals_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_adriatic_arsenals_complete } }
 	}
 
 	outcome = {
@@ -890,7 +890,7 @@ je_ffpa_western_mediterranean_sea_lanes = {
 		owns_entire_state_region = STATE_CORSICA
 		owns_entire_state_region = STATE_MALTA
 		owns_entire_state_region = STATE_BALEARIC_ISLANDS
-		NOT = { has_variable = ffpa_western_mediterranean_sea_lanes_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_western_mediterranean_sea_lanes_complete } }
 	}
 
 	outcome = {
@@ -972,7 +972,7 @@ je_ffpa_spanian_littoral = {
 		owns_entire_state_region = STATE_UPPER_ANDALUSIA
 		owns_entire_state_region = STATE_VALENCIA
 		owns_entire_state_region = STATE_MURCIA
-		NOT = { has_variable = ffpa_spanian_littoral_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_spanian_littoral_complete } }
 	}
 
 	outcome = {
@@ -1051,7 +1051,7 @@ je_ffpa_mauretanian_coastal_road = {
 		owns_entire_state_region = STATE_CONSTANTINE
 		owns_entire_state_region = STATE_ALGIERS
 		owns_entire_state_region = STATE_AL_RIF
-		NOT = { has_variable = ffpa_mauretanian_coastal_road_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_mauretanian_coastal_road_complete } }
 	}
 
 	outcome = {
@@ -1123,7 +1123,7 @@ je_ffpa_alexandria_sinai_axis = {
 		owns_entire_state_region = STATE_LOWER_EGYPT
 		owns_entire_state_region = STATE_SINAI
 		owns_entire_state_region = STATE_MATRUH
-		NOT = { has_variable = ffpa_alexandria_sinai_axis_complete }
+		hidden_trigger = { NOT = { has_variable = ffpa_alexandria_sinai_axis_complete } }
 	}
 
 	outcome = {

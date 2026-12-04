@@ -1,4 +1,4 @@
-ffpa_usa_gov_eligible_v1 = { country_definition = cd:USA is_revolutionary = no OR = { has_variable = ffpa_usa_political_complete_v1 has_variable = ffpa_usa_industry_complete_v1 } }
+ffpa_usa_gov_eligible_v1 = { country_definition = cd:USA is_revolutionary = no OR = { custom_tooltip = { text = ffpa_ui_usa_political_complete_v1_tt has_variable = ffpa_usa_political_complete_v1 } custom_tooltip = { text = ffpa_ui_usa_industry_complete_v1_tt has_variable = ffpa_usa_industry_complete_v1 } } }
 ffpa_usa_gov_politics_v1 = { ffpa_usa_gov_eligible_v1 = yes has_variable = ffpa_usa_gov_credit_v1 }
 ffpa_usa_gov_economy_v1 = { ffpa_usa_gov_eligible_v1 = yes has_variable = ffpa_usa_gov_risk_v1 }
 ffpa_usa_gov_accelerate_v1 = {

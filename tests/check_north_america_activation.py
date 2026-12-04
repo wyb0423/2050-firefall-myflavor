@@ -30,6 +30,8 @@ def main():
             if k in ('OR', 'AND', 'NOT'):
                 children = [condition([a, b, c], ctx) for a, b, c in entries(v)]
                 checks.append(any(children) if k == 'OR' else not all(children) if k == 'NOT' else all(children))
+            elif k in ('hidden_trigger', 'custom_tooltip'):
+                checks.append(condition([x for a,b,c in entries(v) if a != 'text' for x in (a,b,c)], ctx))
             elif k in triggers: checks.append(condition(triggers[k], ctx) == (v == 'yes'))
             elif k == 'any_scope_state': checks.append(any(condition(v, s) for s in ctx['states']))
             elif k == 'has_variable': checks.append(v in ctx['variables'])

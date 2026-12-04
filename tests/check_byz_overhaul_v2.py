@@ -235,7 +235,7 @@ def governance():
         assert f'ffpa_byz_restored_at_least_{n}_v2' in str(s.triggers[key])
         count = one(s.triggers[f'ffpa_byz_restored_at_least_{n}_v2'], 'calc_true_if')
         assert next(entries(count)) == ('amount', '>=', str(n))
-        assert set(fields(count, 'has_variable')) == {f'ffpa_byz_{r}_restored_complete_v1' for r in REGIONS}
+        assert {one(tip, 'has_variable') for tip in fields(count, 'custom_tooltip')} == {f'ffpa_byz_{r}_restored_complete_v1' for r in REGIONS}
     assert 'trench_works' in s.triggers[gates[2]]
     assert 'ffpa_byz_armament_levels_v2' in str(s.triggers[gates[2]])
     s.country['journals'].add('je_ffpa_byz_public_polity_v1')
@@ -290,7 +290,7 @@ def governance():
     variables[pressure] = 45
     assert not s.cond(s.triggers[gates[2]])
     journal = read('journal_entries', GOV + '_journals')['je_ffpa_byz_military_households_v1']
-    assert 'ffpa_byz_military_reform_complete_v2' in one(journal_outcome(journal,'complete'),'trigger')
+    assert one(one(one(journal_outcome(journal, 'complete'), 'trigger'), 'custom_tooltip'), 'has_variable') == 'ffpa_byz_military_reform_complete_v2'
 
 
 def western_and_construction():

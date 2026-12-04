@@ -201,11 +201,11 @@ ffpa_imperial_regional_development_unlocked = {
 	OR = {
 		AND = {
 			country_definition = cd:TUR
-			has_variable = ffpa_tur_rebuild_anatolia_complete
+			custom_tooltip = { text = ffpa_ui_tur_rebuild_anatolia_complete_tt has_variable = ffpa_tur_rebuild_anatolia_complete }
 		}
 		AND = {
 			country_definition = cd:BYZ
-			has_variable = ffpa_byz_new_rome_complete
+			custom_tooltip = { text = ffpa_ui_byz_new_rome_complete_tt has_variable = ffpa_byz_new_rome_complete }
 		}
 	}
 }
@@ -524,7 +524,7 @@ ffpa_gre_has_roman_ambition_v2 = {
 ffpa_gre_destiny_eligible_v2 = {
 	country_definition = cd:GRE
 	is_subject = no
-	NOT = { has_variable = ffpa_gre_hellenic_destiny_complete_v1 }
+	hidden_trigger = { NOT = { has_variable = ffpa_gre_hellenic_destiny_complete_v1 } }
 }
 
 ffpa_byz_campaign_peace_v2 = {

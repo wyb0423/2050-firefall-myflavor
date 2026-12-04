@@ -1,5 +1,5 @@
 je_ffpa_usa_continental_market_v1 = {
- widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_market_effects" container = "custom_widget_container_2" }
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_market_effects" container = "custom_widget_container_1" }
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_market" container = "custom_widget_container_3" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
  group = je_group_ffpa_north_america
@@ -21,12 +21,13 @@ je_ffpa_usa_continental_market_v1 = {
   color = "gold_positive"
   conclusion_desc = je_standard_completion_conclusion_desc
   trigger = { custom_tooltip = { text = ffpa_usa_market_settled_tt has_variable = ffpa_usa_market_complete_v1 } }
+  event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_usa_continental_market_v1_completion_preview } } }
  }
  weight = 100
  should_be_pinned_by_default_uninvolved_or_context = yes
 }
 je_ffpa_usa_industrial_scale_v1 = {
- widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_industry_effects" container = "custom_widget_container_2" }
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_industry_effects" container = "custom_widget_container_1" }
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_industry" container = "custom_widget_container_3" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
  group = je_group_ffpa_north_america
@@ -48,6 +49,7 @@ je_ffpa_usa_industrial_scale_v1 = {
   color = "gold_positive"
   conclusion_desc = je_standard_completion_conclusion_desc
   trigger = { custom_tooltip = { text = ffpa_usa_industry_settled_tt has_variable = ffpa_usa_industry_complete_v1 } }
+  event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_usa_industrial_scale_v1_completion_preview } } }
  }
  weight = 100
  should_be_pinned_by_default_uninvolved_or_context = yes

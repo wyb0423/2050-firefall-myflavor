@@ -50,7 +50,7 @@ def main():
 
     rebuild = one(journal_outcome(JE['je_ffpa_tur_rebuild_anatolia'], 'complete'), 'trigger')
     scalar(one(rebuild, 'calc_true_if'), 'amount', '>=', 8)
-    scalar(next(v for k, o, v in entries(rebuild) if k == 'gdp'), 'multiply', '=', 1.15)
+    scalar(next(v for tip in fields(rebuild, 'custom_tooltip') for k, o, v in entries(tip) if k == 'gdp'), 'multiply', '=', 1.15)
     scalar(one(rebuild, 'any_scope_state'), 'count', '>=', 6)
     new_rome = one(journal_outcome(JE['je_ffpa_byz_new_rome'], 'complete'), 'trigger')
     assert shared not in str(new_rome)

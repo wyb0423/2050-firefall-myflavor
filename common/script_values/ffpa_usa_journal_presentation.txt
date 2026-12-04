@@ -6,11 +6,5 @@ ffpa_usa_ui_owned = { value = 0 if = { limit = { has_variable = ffpa_na_union_ow
 ffpa_usa_ui_total = { value = 0 if = { limit = { has_variable = ffpa_na_union_total_v1 } value = var:ffpa_na_union_total_v1 } }
 ffpa_usa_ui_legitimacy = { value = government_legitimacy }
 ffpa_usa_ui_bureaucracy = { value = bureaucracy }
-ffpa_usa_ui_union_progress = {
- value = 0
- if = { limit = { ffpa_usa_ui_total > 0 } value = ffpa_usa_ui_owned divide = ffpa_usa_ui_total }
- min = 0
- max = 1
-}
 ffpa_usa_ui_union_market_states = { value = 0 every_scope_state = { limit = { has_modifier = ffpa_na_union_market_v1 } add = 1 } }
 ffpa_usa_ui_union_government_states = { value = 0 every_scope_state = { limit = { has_modifier = ffpa_na_union_government_v1 } add = 1 } }

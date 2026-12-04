@@ -83,21 +83,21 @@ ffpa_na_local_candidate_state_v1 = {
 # A missing selection is recoverable while an eligible owned state still exists.
 ffpa_na_local_eligible_v2 = {
  ffpa_na_is_predecessor_v1 = yes
- NOT = { has_variable = ffpa_na_local_complete_v1 }
+ hidden_trigger = { NOT = { has_variable = ffpa_na_local_complete_v1 } }
  any_scope_state = { ffpa_na_local_candidate_state_v1 = yes }
 }
 ffpa_na_local_target_valid_v1 = {
  ffpa_na_is_predecessor_v1 = yes
- exists = var:ffpa_na_local_target_v1
- var:ffpa_na_local_target_v1 = {
+ hidden_trigger = { exists = var:ffpa_na_local_target_v1 }
+ custom_tooltip = { text = ffpa_ui_na_local_target_v1_the_project_state_is_an_eligible_state_under_our_control_tt var:ffpa_na_local_target_v1 = {
   owner = root
   ffpa_na_local_candidate_state_v1 = yes
- }
+ } }
 }
 ffpa_na_local_can_choose_v1 = {
  ffpa_na_local_target_valid_v1 = yes
- NOT = { has_variable = ffpa_na_local_route_v1 }
- NOT = { has_variable = ffpa_na_local_complete_v1 }
+ hidden_trigger = { NOT = { has_variable = ffpa_na_local_route_v1 } }
+ hidden_trigger = { NOT = { has_variable = ffpa_na_local_complete_v1 } }
 }
 # Building scope. Direction 1.
 ffpa_na_local_building_1_v1 = {
@@ -113,7 +113,7 @@ ffpa_na_local_building_1_v1 = {
 }
 ffpa_na_local_route_1_available_v1 = {
  ffpa_na_local_can_choose_v1 = yes
- var:ffpa_na_local_target_v1 = {
+ custom_tooltip = { text = ffpa_ui_na_local_target_v1_the_project_state_qualifies_for_agricultural_processing_tt var:ffpa_na_local_target_v1 = {
   OR = {
    ffpa_na_local_existing_levels_1_v1 >= 3
    can_construct_building = building_food_industry
@@ -124,7 +124,7 @@ ffpa_na_local_route_1_available_v1 = {
    can_construct_building = building_millet_farm
    can_construct_building = building_livestock_ranch
   }
- }
+ } }
 }
 # Building scope. Direction 2.
 ffpa_na_local_building_2_v1 = {
@@ -139,7 +139,7 @@ ffpa_na_local_building_2_v1 = {
 }
 ffpa_na_local_route_2_available_v1 = {
  ffpa_na_local_can_choose_v1 = yes
- var:ffpa_na_local_target_v1 = {
+ custom_tooltip = { text = ffpa_ui_na_local_target_v1_the_project_state_qualifies_for_basic_industry_tt var:ffpa_na_local_target_v1 = {
   OR = {
    ffpa_na_local_existing_levels_2_v1 >= 3
    can_construct_building = building_tooling_workshop
@@ -149,7 +149,7 @@ ffpa_na_local_route_2_available_v1 = {
    can_construct_building = building_paper_mill
    can_construct_building = building_steel_mill
   }
- }
+ } }
 }
 # Building scope. Direction 3.
 ffpa_na_local_building_3_v1 = {
@@ -161,20 +161,20 @@ ffpa_na_local_building_3_v1 = {
 }
 ffpa_na_local_route_3_available_v1 = {
  ffpa_na_local_can_choose_v1 = yes
- var:ffpa_na_local_target_v1 = {
+ custom_tooltip = { text = ffpa_ui_na_local_target_v1_the_project_state_qualifies_for_transport_tt var:ffpa_na_local_target_v1 = {
   OR = {
    ffpa_na_local_existing_levels_3_v1 >= 3
    has_building = building_urban_center
    can_construct_building = building_port
    can_construct_building = building_railway
   }
- }
+ } }
 }
 
 # Country scope: the same territorial agenda remains available after USA formation.
 ffpa_na_union_eligible_v1 = {
  is_revolutionary = no
- NOT = { has_variable = ffpa_usa_union_complete_v1 }
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_union_complete_v1 } }
  OR = { ffpa_na_is_predecessor_v1 = yes country_definition = cd:USA }
  any_scope_state = { ffpa_na_is_mainland_state_v1 = yes }
 }
@@ -199,22 +199,22 @@ ffpa_na_union_candidate_v1 = {
 }
 ffpa_na_union_idle_v1 = {
  ffpa_na_union_eligible_v1 = yes
- var:ffpa_na_union_status_v1 = 0
- NOT = { has_variable = ffpa_na_union_cooldown_v1 }
- NOT = { has_variable = ffpa_na_union_proposal_v1 }
+ custom_tooltip = { text = ffpa_ui_na_union_status_0_tt var:ffpa_na_union_status_v1 = 0 }
+ custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_na_union_cooldown_v1 } }
+ hidden_trigger = { NOT = { has_variable = ffpa_na_union_proposal_v1 } }
 }
 ffpa_na_union_can_start_v1 = {
  ffpa_na_union_idle_v1 = yes
  ffpa_na_union_start_conditions_v2 = yes
 }
 ffpa_na_union_target_valid_v2 = {
- exists = var:ffpa_na_union_target_v1
- var:ffpa_na_union_target_v1 = { ffpa_na_union_candidate_v1 = yes }
+ hidden_trigger = { exists = var:ffpa_na_union_target_v1 }
+ custom_tooltip = { text = ffpa_ui_na_union_target_v1_the_selected_neighbor_remains_eligible_tt var:ffpa_na_union_target_v1 = { ffpa_na_union_candidate_v1 = yes } }
 }
 ffpa_na_union_start_conditions_v2 = {
  ffpa_na_union_eligible_v1 = yes
- var:ffpa_na_union_status_v1 = 0
- NOT = { has_variable = ffpa_na_union_cooldown_v1 }
+ custom_tooltip = { text = ffpa_ui_na_union_status_0_tt var:ffpa_na_union_status_v1 = 0 }
+ custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_na_union_cooldown_v1 } }
  ffpa_na_union_peace_v1 = yes
  ffpa_na_union_target_valid_v2 = yes
  OR = {
@@ -247,7 +247,7 @@ ffpa_na_union_proposal_valid_v2 = {
 }
 ffpa_na_union_can_receive_v2 = {
  ffpa_na_union_eligible_v1 = yes
- var:ffpa_na_union_status_v1 = 2
+ custom_tooltip = { text = ffpa_ui_na_union_status_2_tt var:ffpa_na_union_status_v1 = 2 }
  ffpa_na_union_peace_v1 = yes
  custom_tooltip = {
   text = ffpa_na_union_snapshot_owned_tt_v2
@@ -256,7 +256,7 @@ ffpa_na_union_can_receive_v2 = {
 }
 ffpa_na_union_can_reopen_v2 = {
  ffpa_na_union_can_receive_v2 = yes
- NOT = { has_variable = ffpa_na_union_reply_cooldown_v2 }
+ custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_na_union_reply_cooldown_v2 } }
 }
 ffpa_na_union_settlement_valid_v2 = {
  ffpa_na_union_can_receive_v2 = yes
@@ -266,9 +266,9 @@ ffpa_na_union_settlement_valid_v2 = {
 ffpa_usa_union_can_complete_v1 = {
  country_definition = cd:USA
  ffpa_na_union_eligible_v1 = yes
- has_variable = ffpa_na_union_status_v1
- var:ffpa_na_union_status_v1 = 0
- NOT = { has_variable = ffpa_na_union_proposal_v1 }
+ hidden_trigger = { has_variable = ffpa_na_union_status_v1 }
+ custom_tooltip = { text = ffpa_ui_na_union_status_0_tt var:ffpa_na_union_status_v1 = 0 }
+ hidden_trigger = { NOT = { has_variable = ffpa_na_union_proposal_v1 } }
  custom_tooltip = {
   text = ffpa_usa_union_mainland_owned_tt_v1
   ffpa_usa_union_mainland_owned_v1 = yes
@@ -285,18 +285,18 @@ ffpa_na_union_all_owned_v1 = {
 ffpa_usa_political_eligible_v1 = {
  country_definition = cd:USA
  is_revolutionary = no
- NOT = { has_variable = ffpa_usa_political_complete_v1 }
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_political_complete_v1 } }
 }
 ffpa_usa_political_can_convene_v1 = {
  ffpa_usa_political_eligible_v1 = yes
- has_variable = ffpa_usa_political_stage_v1
- var:ffpa_usa_political_stage_v1 < 4
- NOT = { has_variable = ffpa_usa_political_cooldown_v1 }
- NOT = { has_variable = ffpa_usa_political_pending_v1 }
+ hidden_trigger = { has_variable = ffpa_usa_political_stage_v1 }
+ custom_tooltip = { text = ffpa_ui_usa_political_stage_lt_4_tt var:ffpa_usa_political_stage_v1 < 4 }
+ custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_usa_political_cooldown_v1 } }
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_political_pending_v1 } }
 }
 ffpa_usa_political_stable_v1 = {
  ffpa_usa_political_eligible_v1 = yes
- var:ffpa_usa_political_stage_v1 = 4
+ custom_tooltip = { text = ffpa_ui_usa_political_stage_eq_4_tt var:ffpa_usa_political_stage_v1 = 4 }
  government_legitimacy >= 40
  bureaucracy >= 0
 }

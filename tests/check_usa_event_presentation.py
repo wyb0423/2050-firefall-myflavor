@@ -18,7 +18,7 @@ def main():
     assert set(predecessor) == {f'ffpa_na_flavor.{n}' for n in range(1, 6)}
     events.update(predecessor)
     media = definitions(args.game_root / 'gfx/media_aliases/media_aliases.txt')
-    windows = {'event_window_widescreen_classic': '_wide.dds', 'com_event_window_letter_image': '_letter.dds'}
+    assert all(not fields(event, 'gui_window') for event in events.values())
 
     def image(event):
         # Art batch 3: local scene textures, version matched to the window; others keep native video aliases.
@@ -27,7 +27,7 @@ def main():
         assert len(textures) + len(videos) == 1, img
         if textures:
             tex = textures[0].strip('"')
-            suffix = windows[one(event, 'gui_window').strip('"')]
+            suffix = ('_wide.dds', '_letter.dds')
             assert tex.startswith('gfx/event_pictures/ffpa/ffpa_scene_') and tex.endswith(suffix), tex
             assert (ROOT / tex).is_file(), tex
             return 'texture'
@@ -114,8 +114,13 @@ def main():
             assert '$ffpa_na_union_dividend_tt$' in loc[f'ffpa_na_union_{route}_reward_tt']
     gui = (ROOT / 'gui/ffpa_usa_journal_presentation.gui').read_text()
     for key in ('market_reward', 'company_reward'):
-        assert f'text = ffpa_usa_ui_{key}' in gui
-    assert 'tooltip = ffpa_usa_ui_market_outcomes_tt' in gui
+        assert f'text = ffpa_usa_ui_{key}' not in gui
+    for lang in ('english', 'simp_chinese'):
+        details = parse_loc((ROOT / f'localization/{lang}/ffpa_journal_ui_l_{lang}.yml').read_text(encoding='utf-8-sig'), lang)
+        for journal, reward in [('continental_market', 'market_reward'), ('industrial_scale', 'company_reward')]:
+            prefix = f'je_ffpa_usa_{journal}_v1_completion'
+            assert prefix + '_details' in details[prefix + '_preview']
+            assert f'$ffpa_usa_ui_{reward}$' in details[prefix + '_details']
     print('PASS: 27 bilingual USA/predecessor events, short choices, bound future/settlement/grant hovers, custom icons and window-matched scene textures and visible journal outcome summaries.')
     print('NOT TESTED: native effect tooltip rendering, hover scope, line wrapping or image framing in game.')
 

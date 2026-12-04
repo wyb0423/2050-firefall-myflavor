@@ -23,9 +23,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_via_egnatia_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_danube_thrace_corridor_cmf_project = vbox {
   spacing = 8
@@ -50,9 +47,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_danube_thrace_corridor_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_aegean_maritime_network_cmf_project = vbox {
   spacing = 8
@@ -77,9 +71,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_aegean_maritime_network_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_southern_italian_harbors_cmf_project = vbox {
   spacing = 8
@@ -104,9 +95,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_southern_italian_harbors_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_nile_works_cmf_project = vbox {
   spacing = 8
@@ -131,9 +119,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_nile_works_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_ifriqiya_coastal_network_cmf_project = vbox {
   spacing = 8
@@ -158,9 +143,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_ifriqiya_coastal_network_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_anatolian_trunk_lines_cmf_project = vbox {
   spacing = 8
@@ -185,9 +167,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_anatolian_trunk_lines_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_levant_trade_corridor_cmf_project = vbox {
   spacing = 8
@@ -212,9 +191,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_levant_trade_corridor_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_mesopotamian_waterworks_cmf_project = vbox {
   spacing = 8
@@ -239,9 +215,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_mesopotamian_waterworks_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_italian_urban_axis_cmf_project = vbox {
   spacing = 8
@@ -266,9 +239,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_italian_urban_axis_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_adriatic_arsenals_cmf_project = vbox {
   spacing = 8
@@ -293,9 +263,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_adriatic_arsenals_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_western_mediterranean_sea_lanes_cmf_project = vbox {
   spacing = 8
@@ -320,9 +287,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_western_mediterranean_sea_lanes_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_spanian_littoral_cmf_project = vbox {
   spacing = 8
@@ -347,9 +311,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_spanian_littoral_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_mauretanian_coastal_road_cmf_project = vbox {
   spacing = 8
@@ -374,9 +335,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_mauretanian_coastal_road_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_alexandria_sinai_axis_cmf_project = vbox {
   spacing = 8
@@ -401,9 +359,6 @@ types ffpa_regional_cmf_widgets {
     }
    }
   }
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_region_cmf_reward_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_alexandria_sinai_axis_cmf_project_reward_body autoresize = yes multiline = yes max_width = 504 }
  }
 }
 ffpa_via_egnatia_cmf_project = { name = "ffpa_via_egnatia_cmf_project" }

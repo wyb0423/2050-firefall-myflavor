@@ -8,18 +8,21 @@ types ffpa_byz_cmf_widgets {
     blockoverride "current_phase_visibility" { visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)0')]" }
     blockoverride "past_phase_visibility" { visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)1')]" }
     blockoverride "not_reached_phase_visibility" { visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)0')]" }
+    tooltip = ffpa_byz_cmf_phase_1_tt
     blockoverride "phase_name" { text = ffpa_byz_cmf_phase_1 }
    }
    com_journal_entry_enactment_phase = {
     blockoverride "current_phase_visibility" { visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)1')]" }
     blockoverride "past_phase_visibility" { visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)2')]" }
     blockoverride "not_reached_phase_visibility" { visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)1')]" }
+    tooltip = ffpa_byz_cmf_phase_2_tt
     blockoverride "phase_name" { text = ffpa_byz_cmf_phase_2 }
    }
    com_journal_entry_enactment_phase = {
     blockoverride "current_phase_visibility" { visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)2')]" }
     blockoverride "past_phase_visibility" { visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)3')]" }
     blockoverride "not_reached_phase_visibility" { visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)2')]" }
+    tooltip = ffpa_byz_cmf_phase_3_tt
     blockoverride "phase_name" { text = ffpa_byz_cmf_phase_3 }
    }
   }
@@ -28,259 +31,441 @@ types ffpa_byz_cmf_widgets {
 }
 ffpa_byz_cmf_reform_phases = { name = "ffpa_byz_cmf_reform_phases" }
 
-# Crisis counters are settled history, not an estimate of months remaining.
-types ffpa_governance_cmf_widgets {
- type ffpa_tur_register_cmf_crisis = vbox {
-  spacing = 6
-  textbox = { text = ffpa_cmf_crisis_heading autoresize = yes }
-  textbox = { text = ffpa_tur_register_cmf_crisis_counts autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_register_cmf_crisis_rules autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_tur_capital_cmf_crisis = vbox {
-  spacing = 6
-  textbox = { text = ffpa_cmf_crisis_heading autoresize = yes }
-  textbox = { text = ffpa_tur_capital_cmf_crisis_counts autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_capital_cmf_crisis_rules autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_byz_public_cmf_crisis = vbox {
-  spacing = 6
-  textbox = { text = ffpa_cmf_crisis_heading autoresize = yes }
-  textbox = { text = ffpa_byz_public_cmf_crisis_counts autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_byz_public_cmf_crisis_rules autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_byz_pressure_cmf_crisis = vbox {
-  spacing = 6
-  textbox = { text = ffpa_cmf_crisis_heading autoresize = yes }
-  textbox = { text = ffpa_byz_pressure_cmf_crisis_counts autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_byz_pressure_cmf_crisis_rules autoresize = yes multiline = yes max_width = 504 }
- }
-}
-ffpa_tur_register_cmf_crisis = { name = "ffpa_tur_register_cmf_crisis" }
-ffpa_tur_capital_cmf_crisis = { name = "ffpa_tur_capital_cmf_crisis" }
-ffpa_byz_public_cmf_crisis = { name = "ffpa_byz_public_cmf_crisis" }
-ffpa_byz_pressure_cmf_crisis = { name = "ffpa_byz_pressure_cmf_crisis" }
-
-# Actual country effects; timed tooltips are expanded as text so their values,
-# multipliers, decay and remaining duration do not require a hover.
 types ffpa_governance_effect_widgets {
- type ffpa_tur_register_cmf_summary = vbox {
-  spacing = 8
-  textbox = { text = ffpa_cmf_effects_heading autoresize = yes }
-  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_cmf_timed_heading')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_cmf_timed_heading')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_audit_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_audit_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_audit_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_audit_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_provincial_roll_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_provincial_roll_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_provincial_roll_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_provincial_roll_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_dual_ledgers_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_dual_ledgers_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_dual_ledgers_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_dual_ledgers_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_local_capture_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_local_capture_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_register_paper_centralism_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_register_paper_centralism_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_tur_register_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_local_compacts_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_local_compacts_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_local_compacts_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_provincial_balance_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_provincial_balance_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_provincial_balance_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_mediated_equilibrium_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_mediated_equilibrium_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_mediated_equilibrium_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_admin_balance_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_admin_balance_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_admin_balance_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_direct_admin_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_direct_admin_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_direct_admin_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_audit_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_audit_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_audit_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_audit_expenses_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_audit_expenses_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_audit_expenses_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_provincial_roll_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_provincial_roll_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_provincial_roll_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_provincial_roll_expenses_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_provincial_roll_expenses_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_provincial_roll_expenses_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_dual_ledgers_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_dual_ledgers_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_dual_ledgers_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_dual_ledgers_expenses_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_dual_ledgers_expenses_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_dual_ledgers_expenses_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_local_capture_failure_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_local_capture_failure_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_local_capture_failure_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_register_paper_centralism_failure_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_paper_centralism_failure_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_register_paper_centralism_failure_v1').GetTooltip]"
+   }
  }
- type ffpa_tur_capital_cmf_summary = vbox {
-  spacing = 8
-  textbox = { text = ffpa_cmf_effects_heading autoresize = yes }
-  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_cmf_timed_heading')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_cmf_timed_heading')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_purchase_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_purchase_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_granary_release_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_granary_release_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_emergency_rationing_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_emergency_rationing_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_failure_country_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_capital_supply_failure_country_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  flowcontainer = {
-   direction = vertical
-   spacing = 6
-   datamodel = "[JournalEntry.GetCountry.AccessStates]"
-   item = {
-    vbox = {
-     visible = "[GetScriptedGui('ffpa_tur_capital_cmf_failed_state_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
-     spacing = 4
-     textbox = { text = ffpa_tur_capital_cmf_state_failure_heading autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_tur_capital_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_capital_supply_secure_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_secure_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_secure_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_capital_supply_serviceable_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_serviceable_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_serviceable_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_capital_supply_expenses_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_expenses_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_expenses_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_capital_supply_purchase_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_purchase_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_purchase_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_capital_granary_release_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_granary_release_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_granary_release_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_capital_emergency_rationing_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_emergency_rationing_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_emergency_rationing_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_capital_supply_failure_country_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_failure_country_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_capital_supply_failure_country_v1').GetTooltip]"
+   }
+   flowcontainer = {
+    datamodel = "[JournalEntry.GetCountry.AccessStates]"
+    item = {
      flowcontainer = {
-      direction = vertical
       datamodel = "[State.GetTimedModifiers]"
       item = {
-       textbox = {
+       icon = {
         visible = "[EqualTo_string(TimedModifier.GetName, Localize('ffpa_tur_capital_supply_failure_state_v1'))]"
-        text = "[TimedModifier.GetTooltip]" autoresize = yes multiline = yes max_width = 504
+        size = { 35 35 }
+        texture = "[TimedModifier.GetIcon]"
+        tooltip = "[TimedModifier.GetTooltip]"
        }
       }
      }
     }
    }
-  }
  }
- type ffpa_byz_public_cmf_summary = vbox {
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_recognition_proactive_v2_cmf_held')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_recognition_proactive_v2_cmf_held')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_welfare_proactive_v2_cmf_held')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_welfare_proactive_v2_cmf_held')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_law_proactive_v2_cmf_held')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_law_proactive_v2_cmf_held')]" autoresize = yes multiline = yes max_width = 504 }
-  spacing = 8
-  textbox = { text = ffpa_cmf_effects_heading autoresize = yes }
-  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_law_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_welfare_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_recognition_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_cmf_timed_heading')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_cmf_timed_heading')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_new_decree_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_new_decree_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_benefaction_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_benefaction_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_benefaction_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_benefaction_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_representation_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_representation_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_polity_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_polity_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_byz_public_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_recognition_proactive_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_recognition_proactive_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_recognition_proactive_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_welfare_proactive_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_welfare_proactive_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_welfare_proactive_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_law_proactive_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_law_proactive_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_law_proactive_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_law_intact_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_law_intact_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_law_intact_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_welfare_intact_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_welfare_intact_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_welfare_intact_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_recognition_intact_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_recognition_intact_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_recognition_intact_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_new_decree_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_new_decree_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_new_decree_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_benefaction_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_benefaction_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_benefaction_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_benefaction_expenses_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_benefaction_expenses_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_benefaction_expenses_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_representation_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_representation_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_representation_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_public_polity_failure_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_polity_failure_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_public_polity_failure_v1').GetTooltip]"
+   }
  }
- type ffpa_byz_pressure_cmf_summary = vbox {
-  spacing = 8
-  textbox = { text = ffpa_cmf_effects_heading autoresize = yes }
-  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_pressure_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_welfare_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_pressure_cmf_timed_heading')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_pressure_cmf_timed_heading')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_court_audit_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_court_audit_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_village_redemption_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_village_redemption_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_village_redemption_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_village_redemption_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_allelengyon_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_allelengyon_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_compact_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_compact_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_confiscation_failure_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_dynatoi_confiscation_failure_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_military_register_professional_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_military_register_professional_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_military_register_mass_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_military_register_mass_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_land_tenure_reform_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_land_tenure_reform_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_cost_v1_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_cost_v1_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active')]" autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_byz_pressure_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_tier_0_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_0_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_0_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_tier_1_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_1_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_1_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_tier_2_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_2_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_2_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_tier_3_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_3_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_3_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_tier_4_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_4_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_tier_4_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_supply_veterans_welfare_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_supply_veterans_welfare_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_supply_veterans_welfare_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_court_audit_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_court_audit_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_court_audit_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_village_redemption_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_village_redemption_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_village_redemption_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_village_redemption_expenses_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_village_redemption_expenses_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_village_redemption_expenses_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_allelengyon_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_allelengyon_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_allelengyon_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_compact_failure_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_compact_failure_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_compact_failure_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_dynatoi_confiscation_failure_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_confiscation_failure_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_dynatoi_confiscation_failure_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_military_register_professional_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_military_register_professional_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_military_register_professional_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_military_register_mass_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_military_register_mass_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_military_register_mass_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_land_tenure_reform_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_land_tenure_reform_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_land_tenure_reform_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_supply_veterans_reform_cost_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_supply_veterans_reform_cost_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_supply_veterans_reform_cost_v1').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_supply_veterans_reform_expenses_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_supply_veterans_reform_expenses_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_supply_veterans_reform_expenses_v2').GetTooltip]"
+   }
  }
- type ffpa_byz_new_rome_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_byz_new_rome_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_byz_new_rome_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_tur_porte_charter_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_porte_charter_deliberations_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_porte_charter_deliberations_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_porte_charter_deliberations_v1').GetTooltip]"
+   }
  }
- type ffpa_tur_porte_charter_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_porte_charter_cmf_current')))]" text = ffpa_tur_porte_charter_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_porte_charter_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_porte_charter_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_porte_charter_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_porte_charter_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_tur_gate_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   flowcontainer = {
+    datamodel = "[JournalEntry.GetCountry.AccessStates]"
+    item = {
+     flowcontainer = {
+      datamodel = "[State.GetTimedModifiers]"
+      item = {
+       icon = {
+        visible = "[EqualTo_string(TimedModifier.GetName, Localize('ffpa_tur_straits_construction_drive'))]"
+        size = { 35 35 }
+        texture = "[TimedModifier.GetIcon]"
+        tooltip = "[TimedModifier.GetTooltip]"
+       }
+      }
+     }
+    }
+   }
  }
- type ffpa_tur_rebuild_anatolia_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_tur_rebuild_anatolia_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_rebuild_anatolia_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_byz_restore_new_rome_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   flowcontainer = {
+    datamodel = "[JournalEntry.GetCountry.AccessStates]"
+    item = {
+     flowcontainer = {
+      datamodel = "[State.GetTimedModifiers]"
+      item = {
+       icon = {
+        visible = "[EqualTo_string(TimedModifier.GetName, Localize('ffpa_byz_new_rome_construction_drive'))]"
+        size = { 35 35 }
+        texture = "[TimedModifier.GetIcon]"
+        tooltip = "[TimedModifier.GetTooltip]"
+       }
+      }
+     }
+    }
+   }
  }
- type ffpa_tur_commonwealth_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_tur_commonwealth_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_commonwealth_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_tur_second_foundation_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_republic_foundation_convention_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_republic_foundation_convention_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_republic_foundation_convention_v1').GetTooltip]"
+   }
  }
- type ffpa_tur_gate_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_gate_cmf_current')))]" text = ffpa_tur_gate_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_gate_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_gate_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_gate_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_gate_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_tur_directorate_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_directorate_reconstruction_mobilization_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_directorate_reconstruction_mobilization_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_directorate_reconstruction_mobilization_v1').GetTooltip]"
+   }
  }
- type ffpa_gre_destiny_cmf_outcomes = vbox {
-  spacing = 8
-  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_gre_destiny_cmf_outcomes')]" autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_gre_islands_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_gre_islands_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_gre_islands_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_byz_commonwealth_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_byz_commonwealth_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_byz_commonwealth_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_byz_restore_new_rome_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_restore_new_rome_cmf_current')))]" text = ffpa_byz_restore_new_rome_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_restore_new_rome_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_restore_new_rome_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_byz_restore_new_rome_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_byz_restore_new_rome_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_tur_second_foundation_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_second_foundation_cmf_current')))]" text = ffpa_tur_second_foundation_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_second_foundation_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_second_foundation_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_second_foundation_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_second_foundation_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_tur_directorate_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_directorate_cmf_current')))]" text = ffpa_tur_directorate_cmf_current_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_directorate_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_directorate_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_directorate_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_directorate_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_tur_black_sea_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_tur_project_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_black_sea_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_tur_eastern_highlands_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_tur_project_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_eastern_highlands_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_tur_cukurova_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_tur_project_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_cukurova_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_tur_straits_convention_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_tur_straits_convention_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_straits_convention_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_tur_frontier_15y_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_tur_frontier_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_frontier_15y_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_tur_frontier_20y_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_tur_frontier_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_tur_frontier_20y_cmf_body autoresize = yes multiline = yes max_width = 504 }
- }
- type ffpa_byz_restoration_cmf_outcomes = vbox {
-  spacing = 8
-  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
-  textbox = { text = ffpa_byz_restoration_cmf_heading autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = ffpa_byz_restoration_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ type ffpa_byz_restoration_cmf_icons = hbox {
+  minimumsize = { 504 0 }
+  layoutpolicy_horizontal = expanding
+  expand = {}
+  spacing = 3
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_restoration_campaign_mobilization_v2_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_restoration_campaign_mobilization_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_restoration_campaign_mobilization_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_byz_restoration_campaign_mobilization_v1_icon_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_restoration_campaign_mobilization_v1').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_byz_restoration_campaign_mobilization_v1').GetTooltip]"
+   }
  }
 }
-ffpa_tur_register_cmf_summary = { name = "ffpa_tur_register_cmf_summary" }
-ffpa_tur_capital_cmf_summary = { name = "ffpa_tur_capital_cmf_summary" }
-ffpa_byz_public_cmf_summary = { name = "ffpa_byz_public_cmf_summary" }
-ffpa_byz_pressure_cmf_summary = { name = "ffpa_byz_pressure_cmf_summary" }
-ffpa_byz_new_rome_cmf_outcomes = { name = "ffpa_byz_new_rome_cmf_outcomes" }
-ffpa_tur_porte_charter_cmf_outcomes = { name = "ffpa_tur_porte_charter_cmf_outcomes" }
-ffpa_tur_rebuild_anatolia_cmf_outcomes = { name = "ffpa_tur_rebuild_anatolia_cmf_outcomes" }
-ffpa_tur_commonwealth_cmf_outcomes = { name = "ffpa_tur_commonwealth_cmf_outcomes" }
-ffpa_tur_gate_cmf_outcomes = { name = "ffpa_tur_gate_cmf_outcomes" }
-ffpa_gre_islands_cmf_outcomes = { name = "ffpa_gre_islands_cmf_outcomes" }
-ffpa_byz_commonwealth_cmf_outcomes = { name = "ffpa_byz_commonwealth_cmf_outcomes" }
-ffpa_byz_restore_new_rome_cmf_outcomes = { name = "ffpa_byz_restore_new_rome_cmf_outcomes" }
-ffpa_tur_second_foundation_cmf_outcomes = { name = "ffpa_tur_second_foundation_cmf_outcomes" }
-ffpa_tur_directorate_cmf_outcomes = { name = "ffpa_tur_directorate_cmf_outcomes" }
-ffpa_tur_black_sea_cmf_outcomes = { name = "ffpa_tur_black_sea_cmf_outcomes" }
-ffpa_tur_eastern_highlands_cmf_outcomes = { name = "ffpa_tur_eastern_highlands_cmf_outcomes" }
-ffpa_tur_cukurova_cmf_outcomes = { name = "ffpa_tur_cukurova_cmf_outcomes" }
-ffpa_tur_straits_convention_cmf_outcomes = { name = "ffpa_tur_straits_convention_cmf_outcomes" }
-ffpa_tur_frontier_15y_cmf_outcomes = { name = "ffpa_tur_frontier_15y_cmf_outcomes" }
-ffpa_tur_frontier_20y_cmf_outcomes = { name = "ffpa_tur_frontier_20y_cmf_outcomes" }
-ffpa_byz_restoration_cmf_outcomes = { name = "ffpa_byz_restoration_cmf_outcomes" }
-
-ffpa_gre_destiny_cmf_outcomes = { name = "ffpa_gre_destiny_cmf_outcomes" }
+ffpa_tur_register_cmf_icons = { name = "ffpa_tur_register_cmf_icons" }
+ffpa_tur_capital_cmf_icons = { name = "ffpa_tur_capital_cmf_icons" }
+ffpa_byz_public_cmf_icons = { name = "ffpa_byz_public_cmf_icons" }
+ffpa_byz_pressure_cmf_icons = { name = "ffpa_byz_pressure_cmf_icons" }
+ffpa_tur_porte_charter_cmf_icons = { name = "ffpa_tur_porte_charter_cmf_icons" }
+ffpa_tur_gate_cmf_icons = { name = "ffpa_tur_gate_cmf_icons" }
+ffpa_byz_restore_new_rome_cmf_icons = { name = "ffpa_byz_restore_new_rome_cmf_icons" }
+ffpa_tur_second_foundation_cmf_icons = { name = "ffpa_tur_second_foundation_cmf_icons" }
+ffpa_tur_directorate_cmf_icons = { name = "ffpa_tur_directorate_cmf_icons" }
+ffpa_byz_restoration_cmf_icons = { name = "ffpa_byz_restoration_cmf_icons" }

@@ -131,3 +131,11 @@ ffpa_byz_law_deterioration_limit_v2 = {
 	value = 12
 	if = { limit = { var:ffpa_byz_polity_route_v2 = 1 } add = 3 }
 }
+
+ffpa_byz_public_law_state_v1_display = { value = 0 if = { limit = { has_variable = ffpa_byz_public_law_state_v1 } value = var:ffpa_byz_public_law_state_v1 } }
+
+ffpa_byz_public_welfare_state_v1_display = { value = 0 if = { limit = { has_variable = ffpa_byz_public_welfare_state_v1 } value = var:ffpa_byz_public_welfare_state_v1 } }
+
+ffpa_byz_public_recognition_state_v1_display = { value = 0 if = { limit = { has_variable = ffpa_byz_public_recognition_state_v1 } value = var:ffpa_byz_public_recognition_state_v1 } }
+
+ffpa_byz_dynatoi_pressure_v1_display = { value = 0 if = { limit = { has_variable = ffpa_byz_dynatoi_pressure_v1 } value = var:ffpa_byz_dynatoi_pressure_v1 } }

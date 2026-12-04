@@ -1,21 +1,21 @@
 ffpa_usa_charter_eligible_v1 = {
  country_definition = cd:USA
  is_revolutionary = no
- NOT = { has_variable = ffpa_usa_charter_closed_v1 }
- NOT = { has_variable = ffpa_usa_charter_applying_v2 }
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_charter_closed_v1 } }
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_charter_applying_v2 } }
 }
 ffpa_usa_charter_window_v1 = {
  OR = {
-  has_variable = ffpa_usa_charter_deadline_v1
-  has_variable = ffpa_usa_charter_grace_v1
-  AND = { has_variable = ffpa_usa_charter_hold_v1 exists = currently_enacting_law }
+  hidden_trigger = { has_variable = ffpa_usa_charter_deadline_v1 }
+  hidden_trigger = { has_variable = ffpa_usa_charter_grace_v1 }
+  AND = { hidden_trigger = { has_variable = ffpa_usa_charter_hold_v1 } exists = currently_enacting_law }
  }
 }
 ffpa_usa_charter_can_open_v1 = {
  ffpa_usa_charter_eligible_v1 = yes
  ffpa_usa_charter_window_v1 = yes
- NOT = { has_variable = ffpa_usa_charter_pending_v1 }
- NOT = { has_variable = ffpa_usa_charter_cooldown_v1 }
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_charter_pending_v1 } }
+ custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_usa_charter_cooldown_v1 } }
 }
 ffpa_usa_charter_event_valid_v1 = {
  ffpa_usa_charter_eligible_v1 = yes

@@ -10,7 +10,7 @@ ffpa_tur_confirm_reconstruction_legacy = {
 	}
 
 	possible = {
-		NOT = { has_variable = ffpa_tur_state_project_repair_event_scheduled_v1 }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_state_project_repair_event_scheduled_v1 } }
 	}
 
 	when_taken = {
@@ -71,7 +71,7 @@ ffpa_tur_withdraw_frontier_mandate = {
 	possible = {
 		is_at_war = no
 		is_diplomatic_play_committed_participant = no
-		NOT = { has_variable = ffpa_tur_frontier_withdraw_requested_v1 }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_frontier_withdraw_requested_v1 } }
 	}
 
 	when_taken = {

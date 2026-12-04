@@ -31,6 +31,8 @@ def main():
             elif k in triggers:
                 test=condition(subst(triggers[k],dict((a,c) for a,b,c in entries(v)))) if isinstance(v,list) else condition(triggers[k])
                 result.append(test if isinstance(v,list) or v=='yes' else not test)
+            elif k in ('hidden_trigger', 'custom_tooltip'):
+                result.append(condition([x for a,b,c in entries(v) if a != 'text' for x in (a,b,c)]))
             elif k == 'has_variable': result.append(v in state)
             elif k == 'always': result.append(v=='yes')
             else:

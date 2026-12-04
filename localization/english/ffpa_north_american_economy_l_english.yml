@@ -20,7 +20,7 @@
  ffpa_usa_industry_months_bar_v1: "Consecutive Qualifying Months"
  ffpa_usa_industry_months_bar_v1_desc: "[JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/18 months. A failed observation resets the count; reaching the target opens settlement."
  ffpa_usa_economy_retry_button_v1: "Reopen the Pending Agenda"
- ffpa_usa_economy_retry_button_v1_desc: "#lore Summon Commerce secretaries, rail syndicates, and state industrial commissioners back into session to settle the unresolved national economic agenda.#!\n\nReopen an unresolved economic event. Earlier windows become invalid; settled choices, grants and rewards are preserved."
+ ffpa_usa_economy_retry_button_v1_desc: "#lore Summon Commerce secretaries, rail syndicates, and state industrial commissioners back into session to settle the unresolved national economic agenda.#!"
  ffpa_usa_economy_waiting_v1: "An economic agenda awaits a response. Use the journal button if its window is missing."
  ffpa_usa_economy_running_v1: "The project is assessed monthly; ordinary law changes preserve settled choices."
  ffpa_usa_industry_route_central_v1: "#bold Concentrated orders#!\nTarget: at least #v three#! staffed industrial states.\nOn completion: up to three core industrial states selected by qualified manufacturing levels at validation, still owned at settlement, gain #p +15% manufacturing throughput#! permanently; national #p construction efficiency +10%#! for #v five years#!."

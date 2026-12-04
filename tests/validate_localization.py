@@ -10,10 +10,10 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 ROW = re.compile(r' ([\w.-]+):\d* "((?:[^"\\]|\\[n"\\])*)"')
-TAG = re.compile(r'#!|#([A-Za-z_]+) ')
+TAG = re.compile(r'#!|#([A-Za-z_]+)(?:;tooltip:\[(?:ROOT.GetCountry|JournalEntry.GetCountry|Country).GetTooltipTag\],([\w.-]+))? ')
 BASE_STYLES = {
     'bold', 'b', 'v', 'V', 'p', 'P', 'n', 'N', 'r', 'G', 'O', 'gold',
-    'U', 'I', 'italic', 'lore', 'yellow', 'header', 'h1', 'grey', 'blue',
+    'tooltippable', 'U', 'I', 'italic', 'lore', 'yellow', 'header', 'h1', 'grey', 'blue',
 }
 CUSTOM_TEXTFORMATTING = ROOT / 'gui/ffpa_textformatting.gui'
 CUSTOM_STYLES = set(
@@ -43,6 +43,7 @@ def parse(text, language):
                 depth -= 1
                 assert depth >= 0, f'{key}: unmatched closing tag'
             else:
+                assert (tag[1] == 'tooltippable') == bool(tag[2]), f'{key}: malformed named tooltip'
                 assert tag[1] in STYLES, f'{key}: unverified style {tag[1]}'
                 depth += 1
         assert depth == 0, f'{key}: unclosed rich-text tag'
@@ -84,6 +85,8 @@ def main():
             assert entries.keys() == other.keys(), f'{path}: bilingual key mismatch'
     for language, entries in catalogs.items():
         for key, value in entries.items():
+            for tag in TAG.finditer(value):
+                if tag[2]: assert tag[2] in entries, f'{key}: missing tooltip {tag[2]}'
             for reference in re.findall(r'\$(ffpa_[\w.-]+|je_ffpa_[\w.-]+)\$', value):
                 assert reference in entries, f'{key}: unresolved local reference {reference}'
     # Guard light-paper CMF windows against washed-out white/gold/yellow text tags.

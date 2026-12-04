@@ -3,7 +3,6 @@
 # mandate, and delegates all result and cleanup work to idempotent effects.
 
 je_ffpa_tur_front_western_pact = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_15y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -37,6 +36,7 @@ je_ffpa_tur_front_western_pact = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { ffpa_tur_front_western_pact_owned_v1 = yes }
 		effect = { ffpa_complete_tur_front_western_pact_v1 = yes }
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_western_pact_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -62,6 +62,7 @@ je_ffpa_tur_front_western_pact = {
 			}
 			else = { ffpa_fail_tur_front_western_pact_v1 = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_western_pact_failure_preview } } }
 	}
 
 
@@ -76,7 +77,6 @@ je_ffpa_tur_front_western_pact = {
 	should_be_pinned_by_default_uninvolved_or_context = yes
 }
 je_ffpa_tur_front_mosul = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_15y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -110,6 +110,7 @@ je_ffpa_tur_front_mosul = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { ffpa_tur_front_mosul_owned_v1 = yes }
 		effect = { ffpa_complete_tur_front_mosul_v1 = yes }
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mosul_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -135,6 +136,7 @@ je_ffpa_tur_front_mosul = {
 			}
 			else = { ffpa_fail_tur_front_mosul_v1 = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mosul_failure_preview } } }
 	}
 
 
@@ -150,7 +152,6 @@ je_ffpa_tur_front_mosul = {
 }
 
 je_ffpa_tur_front_rumelia = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -184,6 +185,7 @@ je_ffpa_tur_front_rumelia = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { ffpa_tur_front_rumelia_owned_v1 = yes }
 		effect = { ffpa_complete_tur_front_rumelia_v1 = yes }
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_rumelia_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -209,6 +211,7 @@ je_ffpa_tur_front_rumelia = {
 			}
 			else = { ffpa_fail_tur_front_rumelia_v1 = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_rumelia_failure_preview } } }
 	}
 
 
@@ -224,7 +227,6 @@ je_ffpa_tur_front_rumelia = {
 }
 
 je_ffpa_tur_front_aegean_cyprus = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -258,6 +260,7 @@ je_ffpa_tur_front_aegean_cyprus = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { ffpa_tur_front_aegean_cyprus_owned_v1 = yes }
 		effect = { ffpa_complete_tur_front_aegean_cyprus_v1 = yes }
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_aegean_cyprus_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -283,6 +286,7 @@ je_ffpa_tur_front_aegean_cyprus = {
 			}
 			else = { ffpa_fail_tur_front_aegean_cyprus_v1 = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_aegean_cyprus_failure_preview } } }
 	}
 
 
@@ -298,7 +302,6 @@ je_ffpa_tur_front_aegean_cyprus = {
 }
 
 je_ffpa_tur_front_levant = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -332,6 +335,7 @@ je_ffpa_tur_front_levant = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { ffpa_tur_front_levant_owned_v1 = yes }
 		effect = { ffpa_complete_tur_front_levant_v1 = yes }
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_levant_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -357,6 +361,7 @@ je_ffpa_tur_front_levant = {
 			}
 			else = { ffpa_fail_tur_front_levant_v1 = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_levant_failure_preview } } }
 	}
 
 
@@ -372,7 +377,6 @@ je_ffpa_tur_front_levant = {
 }
 
 je_ffpa_tur_front_mesopotamia = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -406,6 +410,7 @@ je_ffpa_tur_front_mesopotamia = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { ffpa_tur_front_mesopotamia_owned_v1 = yes }
 		effect = { ffpa_complete_tur_front_mesopotamia_v1 = yes }
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mesopotamia_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -431,6 +436,7 @@ je_ffpa_tur_front_mesopotamia = {
 			}
 			else = { ffpa_fail_tur_front_mesopotamia_v1 = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mesopotamia_failure_preview } } }
 	}
 
 
@@ -446,7 +452,6 @@ je_ffpa_tur_front_mesopotamia = {
 }
 
 je_ffpa_tur_front_egypt = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -480,6 +485,7 @@ je_ffpa_tur_front_egypt = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { ffpa_tur_front_egypt_owned_v1 = yes }
 		effect = { ffpa_complete_tur_front_egypt_v1 = yes }
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_egypt_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -505,6 +511,7 @@ je_ffpa_tur_front_egypt = {
 			}
 			else = { ffpa_fail_tur_front_egypt_v1 = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_egypt_failure_preview } } }
 	}
 
 
@@ -520,7 +527,6 @@ je_ffpa_tur_front_egypt = {
 }
 
 je_ffpa_tur_front_ifriqiya = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_20y_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	group = je_group_ffpa_turkish_frontier_recovery
 
@@ -554,6 +560,7 @@ je_ffpa_tur_front_ifriqiya = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = { ffpa_tur_front_ifriqiya_owned_v1 = yes }
 		effect = { ffpa_complete_tur_front_ifriqiya_v1 = yes }
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_ifriqiya_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -579,6 +586,7 @@ je_ffpa_tur_front_ifriqiya = {
 			}
 			else = { ffpa_fail_tur_front_ifriqiya_v1 = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_ifriqiya_failure_preview } } }
 	}
 
 

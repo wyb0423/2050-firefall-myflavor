@@ -50,7 +50,7 @@ class Script:
         ops={'=':operator.eq,'>':operator.gt,'<':operator.lt,'>=':operator.ge,'<=':operator.le}
         for k,o,v in entries(block):
             if k=='OR':ok=any(self.cond([a,b,d],c,p) for a,b,d in entries(v))
-            elif k=='AND':ok=self.cond(v,c,p)
+            elif k in ('AND', 'hidden_trigger'):ok=self.cond(v,c,p)
             elif k=='NOT':ok=not self.cond(v,c,p)
             elif k=='always':ok=v=='yes'
             elif k=='custom_tooltip':ok=self.cond(without(v,'text'),c,p)
@@ -328,7 +328,7 @@ def main():
         text=(ROOT/f'common/{folder}/{N}.txt').read_text()
         assert not re.search(r'\b(effect|set_variable|change_variable|remove_variable|trigger_event|on_monthly_pulse)\s*=',text)
     gui=(ROOT/'gui/ffpa_usa_journal_presentation.gui').read_text();parse(gui)
-    assert 'type ffpa_usa_ui_governance = vbox' in gui and 'progressbar_bad.dds' in gui
+    assert 'type ffpa_usa_ui_governance = vbox' in gui and 'ffpa_usa_gov_risk_bar' in (ROOT/'common/journal_entries/ffpa_north_american_governance.txt').read_text()
     assert 'GetPlayer' not in gui and '.Execute(' not in gui
     assert all('add_modifier' not in str(events[f'ffpa_usa_flavor.{n}']) for n in (40,41,43,44))
     actions=definitions(ROOT/'common/on_actions/ffpa_north_american_on_actions.txt')

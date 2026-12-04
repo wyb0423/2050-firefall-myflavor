@@ -2,27 +2,27 @@
 # reconstruction has reached a stable terminal state.
 ffpa_tur_permanent_governance_ready_v1 = {
 	country_definition = cd:TUR
-	has_variable = ffpa_tur_state_project_v1
+	hidden_trigger = { has_variable = ffpa_tur_state_project_v1 }
 	OR = {
 		AND = {
-			var:ffpa_tur_state_project_v1 = 1
-			has_variable = ffpa_tur_porte_charter_choice_v1
+			custom_tooltip = { text = ffpa_ui_tur_state_project_1_tt var:ffpa_tur_state_project_v1 = 1 }
+			hidden_trigger = { has_variable = ffpa_tur_porte_charter_choice_v1 }
 		}
 		AND = {
-			var:ffpa_tur_state_project_v1 = 2
-			has_variable = ffpa_tur_republic_settlement_choice_v1
+			custom_tooltip = { text = ffpa_ui_tur_state_project_2_tt var:ffpa_tur_state_project_v1 = 2 }
+			hidden_trigger = { has_variable = ffpa_tur_republic_settlement_choice_v1 }
 		}
 		AND = {
-			var:ffpa_tur_state_project_v1 = 3
-			has_variable = ffpa_tur_directorate_settlement_choice_v1
+			custom_tooltip = { text = ffpa_ui_tur_state_project_3_tt var:ffpa_tur_state_project_v1 = 3 }
+			hidden_trigger = { has_variable = ffpa_tur_directorate_settlement_choice_v1 }
 		}
 	}
 }
 
 ffpa_byz_permanent_governance_ready_v1 = {
 	country_definition = cd:BYZ
-	has_variable = ffpa_byz_new_rome_complete
-	has_variable = ffpa_byz_rhomaic_commonwealth_complete
+	custom_tooltip = { text = ffpa_ui_byz_new_rome_complete_tt has_variable = ffpa_byz_new_rome_complete }
+	custom_tooltip = { text = ffpa_ui_byz_rhomaic_commonwealth_complete_tt has_variable = ffpa_byz_rhomaic_commonwealth_complete }
 }
 
 ffpa_tur_capital_has_famine_v1 = {
@@ -189,10 +189,10 @@ ffpa_byz_public_all_pillars_healthy_v1 = {
 ffpa_byz_public_polity_failure_v1 = {
 	OR = {
 		AND = {
-			var:ffpa_byz_public_all_broken_months_v1 >= 6
+			custom_tooltip = { text = ffpa_ui_byz_public_all_broken_months_ge_6_tt var:ffpa_byz_public_all_broken_months_v1 >= 6 }
 		}
 		AND = {
-			var:ffpa_byz_public_two_broken_months_v1 >= 12
+			custom_tooltip = { text = ffpa_ui_byz_public_two_broken_months_ge_12_tt var:ffpa_byz_public_two_broken_months_v1 >= 12 }
 		}
 	}
 }
@@ -210,11 +210,11 @@ ffpa_byz_dynatoi_structural_problem_v1 = {
 }
 
 ffpa_byz_dynatoi_failure_v1 = {
-	var:ffpa_byz_military_reform_stage_v1 < 3
+	custom_tooltip = { text = ffpa_ui_byz_military_reform_stage_lt_3_tt var:ffpa_byz_military_reform_stage_v1 < 3 }
 	OR = {
-		var:ffpa_byz_dynatoi_at_max_months_v1 >= 6
+		custom_tooltip = { text = ffpa_ui_byz_dynatoi_at_max_months_ge_6_tt var:ffpa_byz_dynatoi_at_max_months_v1 >= 6 }
 		AND = {
-			var:ffpa_byz_dynatoi_high_months_v1 >= 18
+			custom_tooltip = { text = ffpa_ui_byz_dynatoi_high_months_ge_18_tt var:ffpa_byz_dynatoi_high_months_v1 >= 18 }
 			ffpa_byz_dynatoi_structural_problem_v1 = yes
 		}
 	}
@@ -223,28 +223,28 @@ ffpa_byz_dynatoi_failure_v1 = {
 ffpa_byz_military_reform_common_ready_v1 = {
 	country_definition = cd:BYZ
 	has_journal_entry = je_ffpa_byz_military_households_v1
-	NOT = { has_variable = ffpa_byz_military_reform_complete_v2 }
+	hidden_trigger = { NOT = { has_variable = ffpa_byz_military_reform_complete_v2 } }
 	in_default = no
 	is_not_in_civil_war = yes
 	ffpa_has_no_insurrectionary_movement = yes
-	NOT = { has_variable = ffpa_byz_military_reform_project_v1 }
+	custom_tooltip = { text = ffpa_ui_reform_project_tt NOT = { has_variable = ffpa_byz_military_reform_project_v1 } }
 	OR = {
-		NOT = { has_variable = ffpa_byz_military_reform_fatigue_v1 }
+		custom_tooltip = { text = ffpa_ui_fatigue_tt NOT = { has_variable = ffpa_byz_military_reform_fatigue_v1 } }
 		AND = {
-			var:ffpa_byz_dynatoi_pressure_v1 >= 80
-			NOT = { has_variable = ffpa_byz_military_reform_emergency_used_v1 }
+			custom_tooltip = { text = ffpa_ui_byz_dynatoi_pressure_ge_80_tt var:ffpa_byz_dynatoi_pressure_v1 >= 80 }
+			custom_tooltip = { text = ffpa_ui_emergency_used_tt NOT = { has_variable = ffpa_byz_military_reform_emergency_used_v1 } }
 		}
 	}
 }
 
 ffpa_byz_military_register_reform_ready_v1 = {
 	ffpa_byz_military_reform_common_ready_v1 = yes
-	var:ffpa_byz_military_reform_stage_v1 = 0
+	custom_tooltip = { text = ffpa_ui_byz_military_reform_stage_eq_0_tt var:ffpa_byz_military_reform_stage_v1 = 0 }
 	bureaucracy >= 0
 	has_technology_researched = military_drill
 	has_technology_researched = enlistment_offices
 	enacting_any_law = no
-	OR = { ffpa_byz_restored_at_least_1_v2 = yes army_size >= 60 AND = { var:ffpa_byz_polity_route_v2 = 3 army_size >= 50 } }
+	OR = { ffpa_byz_restored_at_least_1_v2 = yes army_size >= 60 AND = { custom_tooltip = { text = ffpa_ui_byz_polity_route_3_tt var:ffpa_byz_polity_route_v2 = 3 } army_size >= 50 } }
 }
 
 # Shared condition factors for the CMF hover display.
@@ -266,53 +266,53 @@ ffpa_byz_public_recognition_healthy_v1_factor_4 = { var:ffpa_byz_public_turmoil_
 
 ffpa_byz_military_households_ready_v2 = {
 	country_definition = cd:BYZ
-	NOT = { has_variable = ffpa_byz_military_reform_complete_v2 }
-	OR = { has_variable = ffpa_byz_new_rome_complete ffpa_byz_has_any_restoration_campaign_v2 = yes }
+	hidden_trigger = { NOT = { has_variable = ffpa_byz_military_reform_complete_v2 } }
+	OR = { custom_tooltip = { text = ffpa_ui_byz_new_rome_complete_tt has_variable = ffpa_byz_new_rome_complete } ffpa_byz_has_any_restoration_campaign_v2 = yes }
 }
 
 ffpa_byz_restored_at_least_1_v2 = {
 	calc_true_if = {
 		amount >= 1
-		has_variable = ffpa_byz_balkans_restored_complete_v1
-		has_variable = ffpa_byz_anatolia_restored_complete_v1
-		has_variable = ffpa_byz_oriens_restored_complete_v1
-		has_variable = ffpa_byz_aegyptus_restored_complete_v1
-		has_variable = ffpa_byz_africa_restored_complete_v1
-		has_variable = ffpa_byz_italia_restored_complete_v1
-		has_variable = ffpa_byz_spania_restored_complete_v1
+		custom_tooltip = { text = ffpa_ui_byz_balkans_restored_complete_v1_tt has_variable = ffpa_byz_balkans_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_anatolia_restored_complete_v1_tt has_variable = ffpa_byz_anatolia_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_oriens_restored_complete_v1_tt has_variable = ffpa_byz_oriens_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_aegyptus_restored_complete_v1_tt has_variable = ffpa_byz_aegyptus_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_africa_restored_complete_v1_tt has_variable = ffpa_byz_africa_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_italia_restored_complete_v1_tt has_variable = ffpa_byz_italia_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_spania_restored_complete_v1_tt has_variable = ffpa_byz_spania_restored_complete_v1 }
 	}
 }
 
 ffpa_byz_restored_at_least_2_v2 = {
 	calc_true_if = {
 		amount >= 2
-		has_variable = ffpa_byz_balkans_restored_complete_v1
-		has_variable = ffpa_byz_anatolia_restored_complete_v1
-		has_variable = ffpa_byz_oriens_restored_complete_v1
-		has_variable = ffpa_byz_aegyptus_restored_complete_v1
-		has_variable = ffpa_byz_africa_restored_complete_v1
-		has_variable = ffpa_byz_italia_restored_complete_v1
-		has_variable = ffpa_byz_spania_restored_complete_v1
+		custom_tooltip = { text = ffpa_ui_byz_balkans_restored_complete_v1_tt has_variable = ffpa_byz_balkans_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_anatolia_restored_complete_v1_tt has_variable = ffpa_byz_anatolia_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_oriens_restored_complete_v1_tt has_variable = ffpa_byz_oriens_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_aegyptus_restored_complete_v1_tt has_variable = ffpa_byz_aegyptus_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_africa_restored_complete_v1_tt has_variable = ffpa_byz_africa_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_italia_restored_complete_v1_tt has_variable = ffpa_byz_italia_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_spania_restored_complete_v1_tt has_variable = ffpa_byz_spania_restored_complete_v1 }
 	}
 }
 
 ffpa_byz_restored_at_least_3_v2 = {
 	calc_true_if = {
 		amount >= 3
-		has_variable = ffpa_byz_balkans_restored_complete_v1
-		has_variable = ffpa_byz_anatolia_restored_complete_v1
-		has_variable = ffpa_byz_oriens_restored_complete_v1
-		has_variable = ffpa_byz_aegyptus_restored_complete_v1
-		has_variable = ffpa_byz_africa_restored_complete_v1
-		has_variable = ffpa_byz_italia_restored_complete_v1
-		has_variable = ffpa_byz_spania_restored_complete_v1
+		custom_tooltip = { text = ffpa_ui_byz_balkans_restored_complete_v1_tt has_variable = ffpa_byz_balkans_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_anatolia_restored_complete_v1_tt has_variable = ffpa_byz_anatolia_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_oriens_restored_complete_v1_tt has_variable = ffpa_byz_oriens_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_aegyptus_restored_complete_v1_tt has_variable = ffpa_byz_aegyptus_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_africa_restored_complete_v1_tt has_variable = ffpa_byz_africa_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_italia_restored_complete_v1_tt has_variable = ffpa_byz_italia_restored_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_byz_spania_restored_complete_v1_tt has_variable = ffpa_byz_spania_restored_complete_v1 }
 	}
 }
 
 ffpa_byz_land_tenure_ready_v2 = {
 	ffpa_byz_military_reform_common_ready_v1 = yes
-	var:ffpa_byz_military_reform_stage_v1 = 1
-	var:ffpa_byz_dynatoi_pressure_v1 < 60
+	custom_tooltip = { text = ffpa_ui_byz_military_reform_stage_eq_1_tt var:ffpa_byz_military_reform_stage_v1 = 1 }
+	custom_tooltip = { text = ffpa_ui_byz_dynatoi_pressure_lt_60_tt var:ffpa_byz_dynatoi_pressure_v1 < 60 }
 	bureaucracy >= 0
 	any_scope_state = { count >= 15 is_incorporated = yes }
 	OR = {
@@ -323,8 +323,8 @@ ffpa_byz_land_tenure_ready_v2 = {
 
 ffpa_byz_general_staff_ready_v2 = {
 	ffpa_byz_military_reform_common_ready_v1 = yes
-	var:ffpa_byz_military_reform_stage_v1 = 2
-	var:ffpa_byz_dynatoi_pressure_v1 < 45
+	custom_tooltip = { text = ffpa_ui_byz_military_reform_stage_eq_2_tt var:ffpa_byz_military_reform_stage_v1 = 2 }
+	custom_tooltip = { text = ffpa_ui_byz_dynatoi_pressure_lt_45_tt var:ffpa_byz_dynatoi_pressure_v1 < 45 }
 	ffpa_byz_restored_at_least_3_v2 = yes
 	OR = { army_size >= 120 ffpa_byz_armament_levels_v2 >= 15 }
 	has_technology_researched = trench_works

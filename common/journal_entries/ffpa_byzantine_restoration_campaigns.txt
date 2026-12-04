@@ -3,7 +3,7 @@
 # deliberately accepts a frontier. Peripheral claims last for the campaign.
 
 je_ffpa_byz_restore_balkans = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
@@ -33,7 +33,7 @@ je_ffpa_byz_restore_balkans = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			country_definition = cd:BYZ
-			NOT = { has_variable = ffpa_byz_balkans_withdrawn_v2 }
+			hidden_trigger = { NOT = { has_variable = ffpa_byz_balkans_withdrawn_v2 } }
 			ffpa_byz_balkans_recovered_v2 = yes
 		}
 		effect = {
@@ -44,6 +44,7 @@ je_ffpa_byz_restore_balkans = {
 			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.40 days = 1 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_balkans_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -51,7 +52,7 @@ je_ffpa_byz_restore_balkans = {
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { fails_subgoal }
-		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_balkans_withdrawn_v2 } var:ffpa_byz_balkans_campaign_months_v2 >= 180 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_balkans_recovered_v2 = no }
+		trigger = { country_definition = cd:BYZ hidden_trigger = { NOT = { has_variable = ffpa_byz_balkans_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_byz_balkans_campaign_months_ge_180_tt var:ffpa_byz_balkans_campaign_months_v2 >= 180 } ffpa_byz_campaign_peace_v2 = yes ffpa_byz_balkans_recovered_v2 = no }
 		effect = {
 			remove_variable = ffpa_byz_balkans_campaign_months_v2
 			remove_variable = ffpa_byz_balkans_withdrawn_v2
@@ -60,6 +61,7 @@ je_ffpa_byz_restore_balkans = {
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
 			trigger_event = { id = ffpa_flavor.47 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_balkans_failure_preview } } }
 	}
 
 
@@ -88,7 +90,7 @@ je_ffpa_byz_restore_balkans = {
 }
 
 je_ffpa_byz_restore_anatolia = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
@@ -118,7 +120,7 @@ je_ffpa_byz_restore_anatolia = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			country_definition = cd:BYZ
-			NOT = { has_variable = ffpa_byz_anatolia_withdrawn_v2 }
+			hidden_trigger = { NOT = { has_variable = ffpa_byz_anatolia_withdrawn_v2 } }
 			ffpa_byz_anatolia_recovered_v2 = yes
 		}
 		effect = {
@@ -129,6 +131,7 @@ je_ffpa_byz_restore_anatolia = {
 			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.41 days = 1 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_anatolia_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -136,7 +139,7 @@ je_ffpa_byz_restore_anatolia = {
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { fails_subgoal }
-		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_anatolia_withdrawn_v2 } var:ffpa_byz_anatolia_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_anatolia_recovered_v2 = no }
+		trigger = { country_definition = cd:BYZ hidden_trigger = { NOT = { has_variable = ffpa_byz_anatolia_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_byz_anatolia_campaign_months_ge_144_tt var:ffpa_byz_anatolia_campaign_months_v2 >= 144 } ffpa_byz_campaign_peace_v2 = yes ffpa_byz_anatolia_recovered_v2 = no }
 		effect = {
 			remove_variable = ffpa_byz_anatolia_campaign_months_v2
 			remove_variable = ffpa_byz_anatolia_withdrawn_v2
@@ -145,6 +148,7 @@ je_ffpa_byz_restore_anatolia = {
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
 			trigger_event = { id = ffpa_flavor.47 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_anatolia_failure_preview } } }
 	}
 
 
@@ -173,7 +177,7 @@ je_ffpa_byz_restore_anatolia = {
 }
 
 je_ffpa_byz_restore_oriens = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
@@ -205,7 +209,7 @@ je_ffpa_byz_restore_oriens = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			country_definition = cd:BYZ
-			NOT = { has_variable = ffpa_byz_oriens_withdrawn_v2 }
+			hidden_trigger = { NOT = { has_variable = ffpa_byz_oriens_withdrawn_v2 } }
 			ffpa_byz_oriens_recovered_v2 = yes
 		}
 		effect = {
@@ -217,6 +221,7 @@ je_ffpa_byz_restore_oriens = {
 			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.42 days = 1 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_oriens_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -224,7 +229,7 @@ je_ffpa_byz_restore_oriens = {
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { fails_subgoal }
-		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_oriens_withdrawn_v2 } var:ffpa_byz_oriens_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_oriens_recovered_v2 = no }
+		trigger = { country_definition = cd:BYZ hidden_trigger = { NOT = { has_variable = ffpa_byz_oriens_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_byz_oriens_campaign_months_ge_144_tt var:ffpa_byz_oriens_campaign_months_v2 >= 144 } ffpa_byz_campaign_peace_v2 = yes ffpa_byz_oriens_recovered_v2 = no }
 		effect = {
 			ffpa_byz_oriens_release_campaign_claims_v2 = yes
 			remove_variable = ffpa_byz_oriens_campaign_months_v2
@@ -234,6 +239,7 @@ je_ffpa_byz_restore_oriens = {
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
 			trigger_event = { id = ffpa_flavor.47 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_oriens_failure_preview } } }
 	}
 
 
@@ -263,7 +269,7 @@ je_ffpa_byz_restore_oriens = {
 }
 
 je_ffpa_byz_restore_aegyptus = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
@@ -295,7 +301,7 @@ je_ffpa_byz_restore_aegyptus = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			country_definition = cd:BYZ
-			NOT = { has_variable = ffpa_byz_aegyptus_withdrawn_v2 }
+			hidden_trigger = { NOT = { has_variable = ffpa_byz_aegyptus_withdrawn_v2 } }
 			ffpa_byz_aegyptus_recovered_v2 = yes
 		}
 		effect = {
@@ -307,6 +313,7 @@ je_ffpa_byz_restore_aegyptus = {
 			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.43 days = 1 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_aegyptus_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -314,7 +321,7 @@ je_ffpa_byz_restore_aegyptus = {
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { fails_subgoal }
-		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_aegyptus_withdrawn_v2 } var:ffpa_byz_aegyptus_campaign_months_v2 >= 120 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_aegyptus_recovered_v2 = no }
+		trigger = { country_definition = cd:BYZ hidden_trigger = { NOT = { has_variable = ffpa_byz_aegyptus_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_byz_aegyptus_campaign_months_ge_120_tt var:ffpa_byz_aegyptus_campaign_months_v2 >= 120 } ffpa_byz_campaign_peace_v2 = yes ffpa_byz_aegyptus_recovered_v2 = no }
 		effect = {
 			ffpa_byz_aegyptus_release_campaign_claims_v2 = yes
 			remove_variable = ffpa_byz_aegyptus_campaign_months_v2
@@ -324,6 +331,7 @@ je_ffpa_byz_restore_aegyptus = {
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
 			trigger_event = { id = ffpa_flavor.47 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_aegyptus_failure_preview } } }
 	}
 
 
@@ -353,7 +361,7 @@ je_ffpa_byz_restore_aegyptus = {
 }
 
 je_ffpa_byz_restore_africa = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
@@ -385,7 +393,7 @@ je_ffpa_byz_restore_africa = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			country_definition = cd:BYZ
-			NOT = { has_variable = ffpa_byz_africa_withdrawn_v2 }
+			hidden_trigger = { NOT = { has_variable = ffpa_byz_africa_withdrawn_v2 } }
 			ffpa_byz_africa_recovered_v2 = yes
 		}
 		effect = {
@@ -397,6 +405,7 @@ je_ffpa_byz_restore_africa = {
 			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.44 days = 1 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_africa_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -404,7 +413,7 @@ je_ffpa_byz_restore_africa = {
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { fails_subgoal }
-		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_africa_withdrawn_v2 } var:ffpa_byz_africa_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_africa_recovered_v2 = no }
+		trigger = { country_definition = cd:BYZ hidden_trigger = { NOT = { has_variable = ffpa_byz_africa_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_byz_africa_campaign_months_ge_144_tt var:ffpa_byz_africa_campaign_months_v2 >= 144 } ffpa_byz_campaign_peace_v2 = yes ffpa_byz_africa_recovered_v2 = no }
 		effect = {
 			ffpa_byz_africa_release_campaign_claims_v2 = yes
 			remove_variable = ffpa_byz_africa_campaign_months_v2
@@ -414,6 +423,7 @@ je_ffpa_byz_restore_africa = {
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
 			trigger_event = { id = ffpa_flavor.47 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_africa_failure_preview } } }
 	}
 
 
@@ -443,7 +453,7 @@ je_ffpa_byz_restore_africa = {
 }
 
 je_ffpa_byz_restore_italia = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
@@ -475,7 +485,7 @@ je_ffpa_byz_restore_italia = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			country_definition = cd:BYZ
-			NOT = { has_variable = ffpa_byz_italia_withdrawn_v2 }
+			hidden_trigger = { NOT = { has_variable = ffpa_byz_italia_withdrawn_v2 } }
 			ffpa_byz_italia_recovered_v2 = yes
 		}
 		effect = {
@@ -487,6 +497,7 @@ je_ffpa_byz_restore_italia = {
 			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.45 days = 1 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_italia_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -494,7 +505,7 @@ je_ffpa_byz_restore_italia = {
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { fails_subgoal }
-		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_italia_withdrawn_v2 } var:ffpa_byz_italia_campaign_months_v2 >= 180 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_italia_recovered_v2 = no }
+		trigger = { country_definition = cd:BYZ hidden_trigger = { NOT = { has_variable = ffpa_byz_italia_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_byz_italia_campaign_months_ge_180_tt var:ffpa_byz_italia_campaign_months_v2 >= 180 } ffpa_byz_campaign_peace_v2 = yes ffpa_byz_italia_recovered_v2 = no }
 		effect = {
 			ffpa_byz_italia_release_campaign_claims_v2 = yes
 			remove_variable = ffpa_byz_italia_campaign_months_v2
@@ -504,6 +515,7 @@ je_ffpa_byz_restore_italia = {
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
 			trigger_event = { id = ffpa_flavor.47 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_italia_failure_preview } } }
 	}
 
 
@@ -533,7 +545,7 @@ je_ffpa_byz_restore_italia = {
 }
 
 je_ffpa_byz_restore_spania = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
@@ -565,7 +577,7 @@ je_ffpa_byz_restore_spania = {
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
 			country_definition = cd:BYZ
-			NOT = { has_variable = ffpa_byz_spania_withdrawn_v2 }
+			hidden_trigger = { NOT = { has_variable = ffpa_byz_spania_withdrawn_v2 } }
 			ffpa_byz_spania_recovered_v2 = yes
 		}
 		effect = {
@@ -577,6 +589,7 @@ je_ffpa_byz_restore_spania = {
 			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.46 days = 1 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_spania_completion_preview } } }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -584,7 +597,7 @@ je_ffpa_byz_restore_spania = {
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { fails_subgoal }
-		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_spania_withdrawn_v2 } var:ffpa_byz_spania_campaign_months_v2 >= 120 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_spania_recovered_v2 = no }
+		trigger = { country_definition = cd:BYZ hidden_trigger = { NOT = { has_variable = ffpa_byz_spania_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_byz_spania_campaign_months_ge_120_tt var:ffpa_byz_spania_campaign_months_v2 >= 120 } ffpa_byz_campaign_peace_v2 = yes ffpa_byz_spania_recovered_v2 = no }
 		effect = {
 			ffpa_byz_spania_release_campaign_claims_v2 = yes
 			remove_variable = ffpa_byz_spania_campaign_months_v2
@@ -594,6 +607,7 @@ je_ffpa_byz_restore_spania = {
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
 			trigger_event = { id = ffpa_flavor.47 popup = yes }
 		}
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_spania_failure_preview } } }
 	}
 
 

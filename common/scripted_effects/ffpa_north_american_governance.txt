@@ -353,3 +353,12 @@ ffpa_usa_gov_suspend_v1 = {
  }
  ffpa_usa_gov_refresh_v1 = yes
 }
+
+ffpa_usa_gov_sync_bars_v1 = {
+ je:je_ffpa_usa_federal_promise_v1 ?= {
+  set_bar_progress = { name = ffpa_usa_gov_credit_bar value = root.ffpa_usa_gov_credit_display_v1 }
+  set_bar_progress = { name = ffpa_usa_gov_risk_bar value = root.ffpa_usa_gov_risk_display_v1 }
+  set_bar_progress = { name = ffpa_usa_gov_credit_crisis_bar value = root.ffpa_usa_gov_credit_crisis_display_v1 }
+  set_bar_progress = { name = ffpa_usa_gov_risk_crisis_bar value = root.ffpa_usa_gov_risk_crisis_display_v1 }
+ }
+}

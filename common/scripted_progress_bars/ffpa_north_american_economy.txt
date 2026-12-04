@@ -1,16 +1,42 @@
+# Native periodic changes execute before the journal pulse mirrors the authoritative country state.
 ffpa_usa_market_months_bar_v1 = {
- name = ffpa_usa_market_months_bar_v1
- desc = ffpa_usa_market_months_bar_v1_desc
- default_green = yes
- start_value = 0
- min_value = 0
- max_value = 12
+	name = ffpa_usa_market_months_bar_v1
+	desc = ffpa_usa_market_months_bar_v1_caption
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 12
+	monthly_progress = {
+		progress_condition = {
+			limit = { NOT = { has_variable = ffpa_usa_market_ready_v1 } ffpa_usa_market_stable_v1 = yes }
+			add = { desc = ffpa_ui_observation value = 1 }
+			else = { add = { desc = ffpa_ui_observation value = 0 } }
+		}
+		progress_condition = {
+			limit = { NOT = { has_variable = ffpa_usa_market_ready_v1 } NOT = { ffpa_usa_market_stable_v1 = yes } has_variable = ffpa_usa_market_months_v1 }
+			subtract = { desc = ffpa_ui_reset value = var:ffpa_usa_market_months_v1 }
+			else = { add = { desc = ffpa_ui_reset value = 0 } }
+		}
+	}
 }
+
 ffpa_usa_industry_months_bar_v1 = {
- name = ffpa_usa_industry_months_bar_v1
- desc = ffpa_usa_industry_months_bar_v1_desc
- default_green = yes
- start_value = 0
- min_value = 0
- max_value = 18
+	name = ffpa_usa_industry_months_bar_v1
+	desc = ffpa_usa_industry_months_bar_v1_caption
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 18
+	monthly_progress = {
+		progress_condition = {
+			limit = { NOT = { has_variable = ffpa_usa_industry_ready_v1 } ffpa_usa_industry_stable_v1 = yes }
+			add = { desc = ffpa_ui_observation value = 1 }
+			else = { add = { desc = ffpa_ui_observation value = 0 } }
+		}
+		progress_condition = {
+			limit = { NOT = { has_variable = ffpa_usa_industry_ready_v1 } NOT = { ffpa_usa_industry_stable_v1 = yes } has_variable = ffpa_usa_industry_months_v1 }
+			subtract = { desc = ffpa_ui_reset value = var:ffpa_usa_industry_months_v1 }
+			else = { add = { desc = ffpa_ui_reset value = 0 } }
+		}
+	}
 }

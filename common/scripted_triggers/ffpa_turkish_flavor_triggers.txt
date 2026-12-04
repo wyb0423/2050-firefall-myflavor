@@ -4,20 +4,20 @@
 
 ffpa_tur_has_ottoman_state_project_v1 = {
 	country_definition = cd:TUR
-	has_variable = ffpa_tur_state_project_v1
-	var:ffpa_tur_state_project_v1 = 1
+	hidden_trigger = { has_variable = ffpa_tur_state_project_v1 }
+	custom_tooltip = { text = ffpa_ui_tur_state_project_1_tt var:ffpa_tur_state_project_v1 = 1 }
 }
 
 ffpa_tur_has_republican_state_project_v1 = {
 	country_definition = cd:TUR
-	has_variable = ffpa_tur_state_project_v1
-	var:ffpa_tur_state_project_v1 = 2
+	hidden_trigger = { has_variable = ffpa_tur_state_project_v1 }
+	custom_tooltip = { text = ffpa_ui_tur_state_project_2_tt var:ffpa_tur_state_project_v1 = 2 }
 }
 
 ffpa_tur_has_directorate_state_project_v1 = {
 	country_definition = cd:TUR
-	has_variable = ffpa_tur_state_project_v1
-	var:ffpa_tur_state_project_v1 = 3
+	hidden_trigger = { has_variable = ffpa_tur_state_project_v1 }
+	custom_tooltip = { text = ffpa_ui_tur_state_project_3_tt var:ffpa_tur_state_project_v1 = 3 }
 }
 
 # State scope. Firefall's final TUR formation list contains exactly these
@@ -40,7 +40,7 @@ ffpa_is_tur_reconstruction_core_state_v1 = {
 
 ffpa_tur_porte_charter_completion_conditions_v1 = {
 	ffpa_tur_has_ottoman_state_project_v1 = yes
-	has_variable = ffpa_tur_porte_waqf_event_fired_v1
+	custom_tooltip = { text = ffpa_ui_waqf_tt has_variable = ffpa_tur_porte_waqf_event_fired_v1 }
 	country_has_monarchy_law = yes
 	government_legitimacy >= 50
 	bureaucracy >= 0
@@ -56,7 +56,7 @@ ffpa_tur_porte_charter_completion_conditions_v1 = {
 
 ffpa_tur_second_foundation_completion_conditions_v1 = {
 	ffpa_tur_has_republican_state_project_v1 = yes
-	has_variable = ffpa_tur_republic_civil_military_event_fired_v1
+	custom_tooltip = { text = ffpa_ui_civil_military_tt has_variable = ffpa_tur_republic_civil_military_event_fired_v1 }
 	NOT = { country_has_monarchy_law = yes }
 	country_has_voting_franchise = yes
 	government_legitimacy >= 50
@@ -74,7 +74,7 @@ ffpa_tur_second_foundation_completion_conditions_v1 = {
 
 ffpa_tur_directorate_completion_conditions_v1 = {
 	ffpa_tur_has_directorate_state_project_v1 = yes
-	has_variable = ffpa_tur_directorate_technical_corps_event_fired_v1
+	custom_tooltip = { text = ffpa_ui_technical_corps_tt has_variable = ffpa_tur_directorate_technical_corps_event_fired_v1 }
 	government_legitimacy >= 50
 	bureaucracy >= 0
 	literacy_rate >= 0.25
@@ -140,17 +140,17 @@ ffpa_tur_african_settlement_ready_v1 = {
 ffpa_tur_is_ffpa_managed_v1 = {
 	country_definition = cd:TUR
 	OR = {
-		has_variable = ffpa_tur_flavor_initialized_v1
-		has_variable = ffpa_tur_state_project_v1
-		has_variable = ffpa_tur_porte_charter_choice_v1
-		has_variable = ffpa_tur_republic_settlement_choice_v1
-		has_variable = ffpa_tur_directorate_settlement_choice_v1
+		hidden_trigger = { has_variable = ffpa_tur_flavor_initialized_v1 }
+		hidden_trigger = { has_variable = ffpa_tur_state_project_v1 }
+		hidden_trigger = { has_variable = ffpa_tur_porte_charter_choice_v1 }
+		hidden_trigger = { has_variable = ffpa_tur_republic_settlement_choice_v1 }
+		hidden_trigger = { has_variable = ffpa_tur_directorate_settlement_choice_v1 }
 		has_journal_entry = je_ffpa_tur_charter_of_the_porte
 		has_journal_entry = je_ffpa_tur_second_foundation_of_ankara
 		has_journal_entry = je_ffpa_tur_reconstruction_directorate
-		has_variable = ffpa_tur_porte_charter_complete_v1
-		has_variable = ffpa_tur_second_foundation_complete_v1
-		has_variable = ffpa_tur_reconstruction_directorate_complete_v1
+		hidden_trigger = { has_variable = ffpa_tur_porte_charter_complete_v1 }
+		hidden_trigger = { has_variable = ffpa_tur_second_foundation_complete_v1 }
+		custom_tooltip = { text = ffpa_ui_tur_reconstruction_directorate_complete_v1_tt has_variable = ffpa_tur_reconstruction_directorate_complete_v1 }
 	}
 }
 

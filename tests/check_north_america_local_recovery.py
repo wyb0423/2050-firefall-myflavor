@@ -24,7 +24,7 @@ def main():
     assert one(one(journal_outcome(je, 'invalid'), 'effect'), 'ffpa_na_local_cleanup_v1') == 'yes'
     complete = one(journal_outcome(je, 'complete'), 'trigger')
     assert one(complete, 'ffpa_na_local_target_valid_v1') == 'yes'
-    assert one(complete, 'has_variable') == 'ffpa_na_local_route_v1'
+    assert one(one(complete, 'hidden_trigger'), 'has_variable') == 'ffpa_na_local_route_v1'
     assert 'var:ffpa_na_local_months_v1 >= 12' in source
     values_source = (ROOT / 'common/script_values/ffpa_north_american_values.txt').read_text()
     assert values_source.count('occupancy >= 0.60') == 3

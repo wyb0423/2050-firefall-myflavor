@@ -3,7 +3,7 @@ namespace = ffpa_flavor
 # Rebuilding Anatolia: a monarchy may choose the Ottoman civic project, while
 # a republic receives a narrower Anatolian citizenship settlement.
 ffpa_flavor.2 = {
- gui_window = event_window_superevent_modern
+	gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 
@@ -58,7 +58,6 @@ ffpa_flavor.2 = {
 # Sustained progress in administration, citizenship, and political stability
 # creates an imperial civic identity without changing existing cultures or homelands.
 ffpa_flavor.3 = {
- gui_window = event_window_superevent_modern
 	type = country_event
 	placement = ROOT
 
@@ -88,7 +87,6 @@ ffpa_flavor.3 = {
 }
 
 ffpa_flavor.4 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 
@@ -128,7 +126,6 @@ ffpa_flavor.4 = {
 }
 
 ffpa_flavor.5 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 
@@ -155,7 +152,6 @@ ffpa_flavor.5 = {
 }
 
 ffpa_flavor.6 = {
-	gui_window = event_window_superevent_modern
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.6.t
@@ -203,7 +199,6 @@ ffpa_flavor.6 = {
 }
 
 ffpa_flavor.7 = {
- gui_window = event_window_superevent_modern
 	type = country_event
 	placement = ROOT
 
@@ -234,7 +229,6 @@ ffpa_flavor.7 = {
 # plausible-formables rule gate, and supports a decision-based recovery entry
 # after the Greek Nationalism journal has already completed.
 ffpa_flavor.8 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 
@@ -416,7 +410,6 @@ ffpa_flavor.8 = {
 # --- Finite Turkish political-economy events ---
 
 ffpa_flavor.10 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.10.t
@@ -445,7 +438,6 @@ ffpa_flavor.10 = {
 }
 
 ffpa_flavor.11 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.11.t
@@ -509,7 +501,6 @@ ffpa_flavor.11 = {
 }
 
 ffpa_flavor.12 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.12.t
@@ -585,7 +576,6 @@ ffpa_flavor.12 = {
 }
 
 ffpa_flavor.13 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.13.t
@@ -633,7 +623,6 @@ ffpa_flavor.13 = {
 }
 
 ffpa_flavor.14 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.14.t
@@ -680,7 +669,6 @@ ffpa_flavor.14 = {
 }
 
 ffpa_flavor.15 = {
- gui_window = com_event_window_letter_image
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.15.t
@@ -729,7 +717,6 @@ ffpa_flavor.15 = {
 # --- Byzantine metropolis and political-economy events ---
 
 ffpa_flavor.20 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.20.t
@@ -768,7 +755,6 @@ ffpa_flavor.20 = {
 }
 
 ffpa_flavor.21 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.21.t
@@ -831,7 +817,6 @@ ffpa_flavor.21 = {
 }
 
 ffpa_flavor.22 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.22.t
@@ -905,7 +890,6 @@ ffpa_flavor.22 = {
 }
 
 ffpa_flavor.23 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.23.t
@@ -953,7 +937,6 @@ ffpa_flavor.23 = {
 }
 
 ffpa_flavor.24 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.24.t
@@ -1000,7 +983,6 @@ ffpa_flavor.24 = {
 }
 
 ffpa_flavor.25 = {
- gui_window = com_event_window_letter_image
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.25.t
@@ -1049,7 +1031,7 @@ ffpa_flavor.25 = {
 # --- Permanent Byzantine western-integration settlements ---
 
 ffpa_flavor.30 = {
- gui_window = event_window_widescreen_classic
+	gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.30.t
@@ -1175,7 +1157,7 @@ ffpa_flavor.30 = {
 }
 
 ffpa_flavor.31 = {
- gui_window = event_window_widescreen_classic
+	gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.31.t
@@ -1312,7 +1294,7 @@ ffpa_flavor.31 = {
 }
 
 ffpa_flavor.32 = {
- gui_window = event_window_widescreen_classic
+	gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.32.t
@@ -1449,7 +1431,7 @@ ffpa_flavor.32 = {
 }
 
 ffpa_flavor.33 = {
- gui_window = event_window_widescreen_classic
+	gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.33.t
@@ -1593,7 +1575,7 @@ ffpa_flavor.33 = {
 # --- Optional Byzantine restoration campaigns ---
 
 ffpa_flavor.39 = {
- gui_window = event_window_widescreen_classic
+	gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.39.t
@@ -1709,7 +1691,6 @@ ffpa_flavor.39 = {
 }
 
 ffpa_flavor.40 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.40.t
@@ -1777,7 +1758,6 @@ ffpa_flavor.40 = {
 }
 
 ffpa_flavor.41 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.41.t
@@ -1845,7 +1825,6 @@ ffpa_flavor.41 = {
 }
 
 ffpa_flavor.42 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.42.t
@@ -1913,7 +1892,6 @@ ffpa_flavor.42 = {
 }
 
 ffpa_flavor.43 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.43.t
@@ -1981,7 +1959,6 @@ ffpa_flavor.43 = {
 }
 
 ffpa_flavor.44 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.44.t
@@ -2049,7 +2026,7 @@ ffpa_flavor.44 = {
 }
 
 ffpa_flavor.45 = {
- gui_window = event_window_superevent_modern
+	gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.45.t
@@ -2117,7 +2094,6 @@ ffpa_flavor.45 = {
 }
 
 ffpa_flavor.46 = {
- gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.46.t
@@ -2185,7 +2161,6 @@ ffpa_flavor.46 = {
 }
 
 ffpa_flavor.47 = {
- gui_window = com_event_window_telegram
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.47.t
@@ -2207,7 +2182,6 @@ ffpa_flavor.47 = {
 # each event consumes only its campaign's state markers and cleanup path.
 
 ffpa_flavor.100 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
@@ -2253,7 +2227,6 @@ ffpa_flavor.100 = {
 }
 
 ffpa_flavor.101 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
@@ -2299,7 +2272,6 @@ ffpa_flavor.101 = {
 }
 
 ffpa_flavor.102 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
@@ -2345,7 +2317,6 @@ ffpa_flavor.102 = {
 }
 
 ffpa_flavor.103 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
@@ -2391,7 +2362,6 @@ ffpa_flavor.103 = {
 }
 
 ffpa_flavor.104 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
@@ -2437,7 +2407,6 @@ ffpa_flavor.104 = {
 }
 
 ffpa_flavor.105 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
@@ -2483,7 +2452,6 @@ ffpa_flavor.105 = {
 }
 
 ffpa_flavor.106 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
@@ -2529,7 +2497,6 @@ ffpa_flavor.106 = {
 }
 
 ffpa_flavor.60 = {
-	gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.60.t
@@ -2554,7 +2521,6 @@ ffpa_flavor.60 = {
 }
 
 ffpa_flavor.61 = {
-	gui_window = event_window_superevent_modern
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.61.t
@@ -2572,7 +2538,6 @@ ffpa_flavor.61 = {
 }
 
 ffpa_flavor.64 = {
-	gui_window = com_event_window_telegram
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.64.t

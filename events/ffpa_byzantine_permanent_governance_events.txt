@@ -4,7 +4,6 @@ namespace = ffpa_flavor
 # namespace without changing or renumbering any earlier event.
 
 ffpa_flavor.50 = {
- gui_window = com_event_window_telegram
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.50.t
@@ -33,7 +32,6 @@ ffpa_flavor.50 = {
 }
 
 ffpa_flavor.51 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.51.t
@@ -83,7 +81,6 @@ ffpa_flavor.51 = {
 }
 
 ffpa_flavor.52 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.52.t
@@ -114,7 +111,6 @@ ffpa_flavor.52 = {
 }
 # The completed reform is settled by its effect; this event only acknowledges it.
 ffpa_flavor.53 = {
- gui_window = com_event_window_letter_paper
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.53.t
@@ -138,7 +134,6 @@ ffpa_flavor.53 = {
 }
 
 ffpa_flavor.66 = {
-	gui_window = event_window_superevent_modern
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.66.t

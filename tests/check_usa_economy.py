@@ -49,7 +49,7 @@ def main():
         for k,o,v in entries(block):
             if k=='OR': ok=any(cond([a,b,c],ctx) for a,b,c in entries(v))
             elif k=='NOT': ok=not cond(v,ctx)
-            elif k=='AND': ok=cond(v,ctx)
+            elif k in ('AND', 'hidden_trigger'): ok=cond(v,ctx)
             elif k=='custom_tooltip': ok=cond(body(v,'text'),ctx)
             elif k in triggers:
                 ok=cond(subst(triggers[k],{a:c for a,b,c in entries(v)}),ctx) if isinstance(v,list) else cond(triggers[k],ctx)==(v=='yes')

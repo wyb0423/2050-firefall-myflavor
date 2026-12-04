@@ -102,9 +102,10 @@ def main():
     modifiers = {}
     for file in (ROOT / 'common/static_modifiers').glob('ffpa_north_american*.txt'):
         modifiers.update(definitions(file))
-    native_rows = re.findall(r'text = "\[JournalEntry.GetCountry.GetTimedModifier\(\'([^\']+)\'\).GetTooltip\]"[^\n]+GetScriptedGui\(\'([^\']+)\'\)', gui)
+    native_rows = re.findall(r"visible = \"\[GetScriptedGui\('([^']+)'\).*?\n    size = \{ 35 35 \}\n    texture = \"\[JournalEntry.GetCountry.GetTimedModifier\('([^']+)'\).GetIcon", gui)
     assert native_rows
-    for modifier, predicate in native_rows:
+    for predicate, modifier in native_rows:
+        assert f"GetTimedModifier('{modifier}').GetTooltip" in gui
         assert modifier in modifiers
         guard = one(guis[predicate], 'is_valid')
         inactive = {'country_definition': 'cd:USA', 'gdp': 10**12,
@@ -160,10 +161,7 @@ def main():
         assert one(block, 'value') == '0'
         branch = one(block, 'if')
         assert one(branch, 'value') == 'var:' + one(one(branch, 'limit'), 'has_variable')
-    progress = values[P + 'union_progress']
-    assert one(one(progress, 'if'), 'divide') == P + 'total'
-    assert one(one(progress, 'if'), 'limit') == [P + 'total', '>', '0']
-    assert one(progress, 'min') == '0' and one(progress, 'max') == '1'
+    assert 'progressbar =' not in (ROOT/'gui/ffpa_usa_journal_presentation.gui').read_text(), 'Keep the live owned/required totals in the union locator.'
 
     # GUI value/condition/state references resolve against the live local catalog.
     catalogs = {}
@@ -189,14 +187,14 @@ def main():
     mounts = [w for block in journals.values() for w in fields(block, 'widget') if NAME in one(w, 'gui')]
     assert len(mounts) == 11
     for w in mounts:
-        expected = '2' if one(w, 'name').endswith('_effects"') else '3'
+        expected = '1' if one(w, 'name').endswith('_effects"') else '2' if one(w, 'name') == '"ffpa_usa_ui_politics"' else '3'
         assert one(w, 'container') == '"custom_widget_container_' + expected + '"'
     for journal in journals.values():
-        assert sum(one(w, 'container') == '"custom_widget_container_2"' for w in fields(journal, 'widget')) == 1
+        assert sum(one(w, 'container') == '"custom_widget_container_1"' for w in fields(journal, 'widget')) == 1
     for name in ('continental_market', 'industrial_scale'):
         key = f'je_ffpa_usa_{name}_v1'
         assert progress_presentation(key, journals[key]) == 'native'
-    print('PASS: six effect summaries, actual-modifier costs/benefits, unclaimed reward and failure previews, shared predecessor/USA view, guarded values, native bars, CMF blocks/assets and bilingual references.')
+    print('PASS: six icon rows, held-modifier tooltips, shared predecessor/USA view, guarded values, native bars, CMF blocks/assets and bilingual references.')
     print('NOT TESTED: engine layout, GUI/localization scope evaluation, tooltip hover, scaling or save reload.')
 
 

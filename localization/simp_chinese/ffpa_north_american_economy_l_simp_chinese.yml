@@ -20,7 +20,7 @@
  ffpa_usa_industry_months_bar_v1: "连续达标月份"
  ffpa_usa_industry_months_bar_v1_desc: "[JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/18个月。低于条件时归零；达到目标后等待结算。"
  ffpa_usa_economy_retry_button_v1: "重开待处理议程"
- ffpa_usa_economy_retry_button_v1_desc: "#lore 重新传召商务部、铁道辛迪加与各州实业代表回到议事桌前，对悬而未决的全国经济议程作出最终裁断。#!\n\n重新打开尚未结算的经济事件。旧窗口失效，已有选择、拨款和奖励不会重发。"
+ ffpa_usa_economy_retry_button_v1_desc: "#lore 重新传召商务部、铁道辛迪加与各州实业代表回到议事桌前，对悬而未决的全国经济议程作出最终裁断。#!"
  ffpa_usa_economy_waiting_v1: "有一项经济议程等待答复；如窗口遗失，可用日志按钮重开。"
  ffpa_usa_economy_running_v1: "工程按月核验；已完成的制度选择不会因普通改法重置。"
  ffpa_usa_industry_route_central_v1: "#bold 集中订单路线#!\n目标：至少 #v 三个#! 就业达标工业州。\n完成时：验收时按合格制造业等级选定的最多三个核心工业州，且结算时仍属本国，永久获得 #p 制造业吞吐量 +15%#!；全国 #p 建造效率 +10%#!，持续 #v 五年#!。"
