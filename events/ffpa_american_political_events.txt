@@ -8,7 +8,7 @@ ffpa_usa_flavor.1 = {
  desc = ffpa_usa_flavor.1.d
  flavor = ffpa_usa_flavor.1.f
  event_image = { video = "unspecific_politicians_arguing" }
- icon = "gfx/interface/icons/event_icons/event_scales.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_political_eligible_v1 = yes }
@@ -24,7 +24,7 @@ ffpa_usa_flavor.2 = {
  desc = ffpa_usa_flavor.2.d
  flavor = ffpa_usa_flavor.2.f
  event_image = { video = "unspecific_gears_pistons" }
- icon = "gfx/interface/icons/event_icons/event_industry.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_political_eligible_v1 = yes has_variable = ffpa_usa_political_pending_v1 var:ffpa_usa_political_stage_v1 = 0 }
@@ -72,7 +72,7 @@ ffpa_usa_flavor.3 = {
  desc = ffpa_usa_flavor.3.d
  flavor = ffpa_usa_flavor.3.f
  event_image = { video = "unspecific_signed_contract" }
- icon = "gfx/interface/icons/event_icons/event_scales.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_political_eligible_v1 = yes has_variable = ffpa_usa_political_pending_v1 var:ffpa_usa_political_stage_v1 = 1 }
@@ -122,7 +122,7 @@ ffpa_usa_flavor.4 = {
  desc = ffpa_usa_flavor.4.d
  flavor = ffpa_usa_flavor.4.f
  event_image = { video = "unspecific_politicians_arguing" }
- icon = "gfx/interface/icons/event_icons/event_election.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_political_eligible_v1 = yes has_variable = ffpa_usa_political_pending_v1 var:ffpa_usa_political_stage_v1 = 2 }
@@ -170,7 +170,7 @@ ffpa_usa_flavor.5 = {
  desc = ffpa_usa_flavor.5.d
  flavor = ffpa_usa_flavor.5.f
  event_image = { video = "unspecific_politicians_arguing" }
- icon = "gfx/interface/icons/event_icons/event_scales.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_political_eligible_v1 = yes has_variable = ffpa_usa_political_pending_v1 var:ffpa_usa_political_stage_v1 = 3 }
@@ -215,7 +215,7 @@ ffpa_usa_flavor.6 = {
  desc = ffpa_usa_flavor.6.d
  flavor = ffpa_usa_flavor.6.f
  event_image = { video = "unspecific_signed_contract" }
- icon = "gfx/interface/icons/event_icons/event_scales.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_charter_eligible_v1 = yes ffpa_usa_charter_window_v1 = yes has_variable = ffpa_usa_charter_pending_v1 var:ffpa_usa_charter_stage_v1 = 0 }
@@ -265,7 +265,7 @@ ffpa_usa_flavor.7 = {
  desc = ffpa_usa_flavor.7.d
  flavor = ffpa_usa_flavor.7.f
  event_image = { video = "unspecific_politicians_arguing" }
- icon = "gfx/interface/icons/event_icons/event_election.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_charter_eligible_v1 = yes ffpa_usa_charter_window_v1 = yes has_variable = ffpa_usa_charter_pending_v1 var:ffpa_usa_charter_stage_v1 = 1 }
@@ -325,7 +325,7 @@ ffpa_usa_flavor.8 = {
  desc = ffpa_usa_flavor.8.d
  flavor = ffpa_usa_flavor.8.f
  event_image = { video = "unspecific_signed_contract" }
- icon = "gfx/interface/icons/event_icons/event_trade.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_charter_eligible_v1 = yes ffpa_usa_charter_window_v1 = yes has_variable = ffpa_usa_charter_pending_v1 var:ffpa_usa_charter_stage_v1 = 2 }
@@ -385,7 +385,7 @@ ffpa_usa_flavor.9 = {
  desc = ffpa_usa_flavor.9.d
  flavor = ffpa_usa_flavor.9.f
  event_image = { video = "unspecific_signed_contract" }
- icon = "gfx/interface/icons/event_icons/event_scales.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_charter_eligible_v1 = yes ffpa_usa_charter_window_v1 = yes has_variable = ffpa_usa_charter_pending_v1 var:ffpa_usa_charter_stage_v1 = 3 }
@@ -438,7 +438,7 @@ ffpa_usa_flavor.16 = {
  desc = ffpa_usa_flavor.16.d
  flavor = ffpa_usa_flavor.16.f
  event_image = { video = "unspecific_politicians_arguing" }
- icon = "gfx/interface/icons/event_icons/event_scales.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = {

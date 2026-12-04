@@ -5,7 +5,7 @@
 
 je_ffpa_byz_restore_balkans = {
 	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
 	immediate = {
@@ -86,7 +86,7 @@ je_ffpa_byz_restore_balkans = {
 
 je_ffpa_byz_restore_anatolia = {
 	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
 	immediate = {
@@ -155,7 +155,7 @@ je_ffpa_byz_restore_anatolia = {
 
 je_ffpa_byz_restore_oriens = {
 	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
 	immediate = {
@@ -220,7 +220,7 @@ je_ffpa_byz_restore_oriens = {
 
 je_ffpa_byz_restore_aegyptus = {
 	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
 	immediate = {
@@ -284,7 +284,7 @@ je_ffpa_byz_restore_aegyptus = {
 
 je_ffpa_byz_restore_africa = {
 	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
 	immediate = {
@@ -348,7 +348,7 @@ je_ffpa_byz_restore_africa = {
 
 je_ffpa_byz_restore_italia = {
 	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
 	immediate = {
@@ -423,7 +423,7 @@ je_ffpa_byz_restore_italia = {
 
 je_ffpa_byz_restore_spania = {
 	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
 	immediate = {

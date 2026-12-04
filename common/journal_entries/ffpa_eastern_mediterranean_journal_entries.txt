@@ -1,6 +1,6 @@
 je_ffpa_tur_rebuild_anatolia = {
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_rebuild_anatolia_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	group = je_group_historical_content
 
 	is_shown_when_inactive = {
@@ -104,7 +104,7 @@ je_ffpa_tur_rebuild_anatolia = {
 je_ffpa_tur_ottoman_commonwealth = {
  widget = { gui = "gui/ffpa_cmf_progress_bars.gui" name = "ffpa_cmf_progress_bars" container = "com_custom_widget_container_scripted_progress_bars" }
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_commonwealth_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_ottoman_commonwealth.dds"
 	group = je_group_historical_content
 	scripted_progress_bar = ffpa_tur_commonwealth_administration_bar
 	scripted_progress_bar = ffpa_tur_commonwealth_civic_bar
@@ -244,7 +244,7 @@ je_ffpa_tur_ottoman_commonwealth = {
 
 je_ffpa_tur_gate_of_two_continents = {
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_gate_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_straits.dds"
 	group = je_group_historical_content
 
 	is_shown_when_inactive = {
@@ -349,7 +349,7 @@ je_ffpa_tur_gate_of_two_continents = {
 
 je_ffpa_gre_islands_and_mainland = {
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_gre_islands_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_islands_mainland.dds"
 	group = je_group_historical_content
 
 	is_shown_when_inactive = {
@@ -437,7 +437,7 @@ je_ffpa_gre_islands_and_mainland = {
 
 je_ffpa_byz_new_rome = {
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_new_rome_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	group = je_group_historical_content
 
 	is_shown_when_inactive = {
@@ -509,7 +509,7 @@ je_ffpa_byz_rhomaic_commonwealth = {
 	# introduced cannot acquire them from a changed definition. The monthly
 	# country ensure marks this instance for invalidation, then this branch
 	# replaces it with the versioned journal without clearing country progress.
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_rhomaic_commonwealth.dds"
 	group = je_group_historical_content
 
 	outcome = {
@@ -564,7 +564,7 @@ je_ffpa_byz_rhomaic_commonwealth = {
 je_ffpa_byz_rhomaic_commonwealth_v2 = {
  widget = { gui = "gui/ffpa_cmf_progress_bars.gui" name = "ffpa_cmf_progress_bars" container = "com_custom_widget_container_scripted_progress_bars" }
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_commonwealth_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_rhomaic_commonwealth.dds"
 	group = je_group_historical_content
 	scripted_progress_bar = ffpa_byz_commonwealth_administration_bar
 	scripted_progress_bar = ffpa_byz_commonwealth_civic_bar
@@ -709,7 +709,7 @@ je_ffpa_byz_rhomaic_commonwealth_v2 = {
 
 je_ffpa_byz_restore_new_rome = {
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restore_new_rome_cmf_outcomes" container = "custom_widget_container_5" }
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	group = je_group_historical_content
 
 	is_shown_when_inactive = {

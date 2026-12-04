@@ -2,7 +2,7 @@
 
 - 日期：2026-12-03
 - 资产需求：`docs/superpowers/specs/2026-12-03-ffpa-custom-art-assets-spec.md`
-- 状态：第 0 批、第 1 批已于 2026-12-04 完成；62 件资产已定稿（见资产文档 §10）。下一步是第 2 批
+- 状态：第 0–2 批已于 2026-12-04 完成；62 件资产已定稿（见资产文档 §10）。下一步是第 3 批
 
 ## 1. 已定决策
 
@@ -83,6 +83,8 @@
 - 6 个北美日志改 `group`，同步修改预检测试第 169–171 行。
 
 ### 第 2 批：图标（B 类，35 个）
+
+- **已完成（2026-12-04）**：35 个图标转换到 `gfx/interface/icons/ffpa_icons/`（150×150、BGRA32、8 级 mip），全部被引用。55 个自有日志按附录 A 换图标；117 个自有事件中 110 个换成自制图标，其中包括全部 19 个 `timed_modifier_icons` 事件。对应规则：事件跟随所属日志的图标；选举、议会类事件用 `assembly`；地籍、税册类事件用 `treasury_census`；法令、宪章类事件用 `charter`；24 个边疆事件和边疆议事会都用 `frontier_front`。保留原版图标的 7 个：`ffpa_usa_flavor.40/.41`（联邦危机）、`ffpa_flavor.15/.25`（军团誓约）、`ffpa_flavor.30`（地中海投资大会）、`ffpa_flavor.47`（复归期限届满）、`ffpa_tur_flavor.22`（总参谋部入议会），都没有对应题材的自制图标。`check_usa_event_presentation`、`check_usa_governance` 的图标存在性检查改为同时查本仓库；前者原先要求“正好 4 种图标”，现改为只有 .40/.41 保留原版图标、且不得使用 `timed_modifier_icons`。图标在 24–30 px 下是否易认，待游戏内确认。
 
 - 55 个自有日志按附录 A 换图标。
 - 19 个用了 `timed_modifier_icons` 的事件全部换成自制图标。

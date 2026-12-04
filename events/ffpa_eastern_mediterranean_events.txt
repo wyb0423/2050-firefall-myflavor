@@ -12,7 +12,7 @@ ffpa_flavor.2 = {
 	flavor = ffpa_flavor.2.f
 
 	event_image = { video = "unspecific_gears_pistons" }
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -67,7 +67,7 @@ ffpa_flavor.3 = {
 	flavor = ffpa_flavor.3.f
 
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_ottoman_commonwealth.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -97,7 +97,7 @@ ffpa_flavor.4 = {
 	flavor = ffpa_flavor.4.f
 
 	event_image = { video = "unspecific_trains" }
-	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_straits.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -137,7 +137,7 @@ ffpa_flavor.5 = {
 	flavor = ffpa_flavor.5.f
 
 	event_image = { video = "unspecific_world_fair" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_islands_mainland.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -164,7 +164,7 @@ ffpa_flavor.6 = {
 	flavor = ffpa_flavor.6.f
 
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -215,7 +215,7 @@ ffpa_flavor.7 = {
 	flavor = ffpa_flavor.7.f
 
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_rhomaic_commonwealth.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -257,7 +257,7 @@ ffpa_flavor.8 = {
 	flavor = ffpa_flavor.8.f
 
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -425,7 +425,7 @@ ffpa_flavor.10 = {
 	desc = ffpa_flavor.10.d
 	flavor = ffpa_flavor.10.f
 	event_image = { video = "unspecific_trains" }
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:TUR }
@@ -454,7 +454,7 @@ ffpa_flavor.11 = {
 	desc = ffpa_flavor.11.d
 	flavor = ffpa_flavor.11.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_treasury_census.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:TUR has_variable = ffpa_tur_rebuild_anatolia_complete }
@@ -518,7 +518,7 @@ ffpa_flavor.12 = {
 	desc = ffpa_flavor.12.d
 	flavor = ffpa_flavor.12.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -594,7 +594,7 @@ ffpa_flavor.13 = {
 	desc = ffpa_flavor.13.d
 	flavor = ffpa_flavor.13.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_registers.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
@@ -642,7 +642,7 @@ ffpa_flavor.14 = {
 	desc = ffpa_flavor.14.d
 	flavor = ffpa_flavor.14.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
@@ -738,7 +738,7 @@ ffpa_flavor.20 = {
 	desc = ffpa_flavor.20.d
 	flavor = ffpa_flavor.20.f
 	event_image = { video = "unspecific_world_fair" }
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ owns_entire_state_region = STATE_EASTERN_THRACE }
@@ -777,7 +777,7 @@ ffpa_flavor.21 = {
 	desc = ffpa_flavor.21.d
 	flavor = ffpa_flavor.21.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_treasury_census.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ has_variable = ffpa_byz_new_rome_complete }
@@ -840,7 +840,7 @@ ffpa_flavor.22 = {
 	desc = ffpa_flavor.22.d
 	flavor = ffpa_flavor.22.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -914,7 +914,7 @@ ffpa_flavor.23 = {
 	desc = ffpa_flavor.23.d
 	flavor = ffpa_flavor.23.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_registers.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ ffpa_byz_has_active_rhomaic_commonwealth_v2 = yes }
@@ -962,7 +962,7 @@ ffpa_flavor.24 = {
 	desc = ffpa_flavor.24.d
 	flavor = ffpa_flavor.24.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ ffpa_byz_has_active_rhomaic_commonwealth_v2 = yes }
@@ -1195,7 +1195,7 @@ ffpa_flavor.31 = {
 	}
 	flavor = ffpa_flavor.31.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_treasury_census.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1332,7 +1332,7 @@ ffpa_flavor.32 = {
 	}
 	flavor = ffpa_flavor.32.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1469,7 +1469,7 @@ ffpa_flavor.33 = {
 	}
 	flavor = ffpa_flavor.33.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1602,7 +1602,7 @@ ffpa_flavor.39 = {
 	desc = ffpa_flavor.39.d
 	flavor = ffpa_flavor.39.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1714,7 +1714,7 @@ ffpa_flavor.40 = {
 	}
 	flavor = ffpa_flavor.40.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -1777,7 +1777,7 @@ ffpa_flavor.41 = {
 	}
 	flavor = ffpa_flavor.41.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -1840,7 +1840,7 @@ ffpa_flavor.42 = {
 	}
 	flavor = ffpa_flavor.42.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -1903,7 +1903,7 @@ ffpa_flavor.43 = {
 	}
 	flavor = ffpa_flavor.43.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -1966,7 +1966,7 @@ ffpa_flavor.44 = {
 	}
 	flavor = ffpa_flavor.44.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -2029,7 +2029,7 @@ ffpa_flavor.45 = {
 	}
 	flavor = ffpa_flavor.45.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -2092,7 +2092,7 @@ ffpa_flavor.46 = {
 	}
 	flavor = ffpa_flavor.46.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -2160,7 +2160,7 @@ ffpa_flavor.100 = {
 	desc = ffpa_byz_restoration_postwar_event_d
 	flavor = ffpa_byz_restoration_postwar_event_f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -2204,7 +2204,7 @@ ffpa_flavor.101 = {
 	desc = ffpa_byz_restoration_postwar_event_d
 	flavor = ffpa_byz_restoration_postwar_event_f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -2248,7 +2248,7 @@ ffpa_flavor.102 = {
 	desc = ffpa_byz_restoration_postwar_event_d
 	flavor = ffpa_byz_restoration_postwar_event_f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -2292,7 +2292,7 @@ ffpa_flavor.103 = {
 	desc = ffpa_byz_restoration_postwar_event_d
 	flavor = ffpa_byz_restoration_postwar_event_f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -2336,7 +2336,7 @@ ffpa_flavor.104 = {
 	desc = ffpa_byz_restoration_postwar_event_d
 	flavor = ffpa_byz_restoration_postwar_event_f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -2380,7 +2380,7 @@ ffpa_flavor.105 = {
 	desc = ffpa_byz_restoration_postwar_event_d
 	flavor = ffpa_byz_restoration_postwar_event_f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }
@@ -2424,7 +2424,7 @@ ffpa_flavor.106 = {
 	desc = ffpa_byz_restoration_postwar_event_d
 	flavor = ffpa_byz_restoration_postwar_event_f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { country_definition = cd:BYZ }

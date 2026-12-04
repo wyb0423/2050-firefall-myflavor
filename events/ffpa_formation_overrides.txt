@@ -19,7 +19,7 @@ formation.3 = {
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 
-	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 
 	duration = 3
 

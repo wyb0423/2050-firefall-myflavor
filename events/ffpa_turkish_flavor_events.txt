@@ -10,7 +10,7 @@ ffpa_tur_flavor.1 = {
 	desc = ffpa_tur_flavor.1.d
 	flavor = ffpa_tur_flavor.1.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_registers.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -75,7 +75,7 @@ ffpa_tur_flavor.60 = {
 	desc = ffpa_tur_flavor.60.d
 	flavor = ffpa_tur_flavor.60.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -571,7 +571,7 @@ ffpa_tur_flavor.61 = {
 	}
 	flavor = ffpa_tur_flavor.61.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -594,7 +594,7 @@ ffpa_tur_flavor.69 = {
 	desc = ffpa_tur_flavor.69.d
 	flavor = ffpa_tur_flavor.69.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -616,7 +616,7 @@ ffpa_tur_flavor.77 = {
 	desc = ffpa_tur_flavor.77.d
 	flavor = ffpa_tur_flavor.77.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -655,7 +655,7 @@ ffpa_tur_flavor.62 = {
 	}
 	flavor = ffpa_tur_flavor.62.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -678,7 +678,7 @@ ffpa_tur_flavor.70 = {
 	desc = ffpa_tur_flavor.70.d
 	flavor = ffpa_tur_flavor.70.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -700,7 +700,7 @@ ffpa_tur_flavor.78 = {
 	desc = ffpa_tur_flavor.78.d
 	flavor = ffpa_tur_flavor.78.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -739,7 +739,7 @@ ffpa_tur_flavor.63 = {
 	}
 	flavor = ffpa_tur_flavor.63.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -762,7 +762,7 @@ ffpa_tur_flavor.71 = {
 	desc = ffpa_tur_flavor.71.d
 	flavor = ffpa_tur_flavor.71.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -784,7 +784,7 @@ ffpa_tur_flavor.79 = {
 	desc = ffpa_tur_flavor.79.d
 	flavor = ffpa_tur_flavor.79.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -823,7 +823,7 @@ ffpa_tur_flavor.64 = {
 	}
 	flavor = ffpa_tur_flavor.64.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -846,7 +846,7 @@ ffpa_tur_flavor.72 = {
 	desc = ffpa_tur_flavor.72.d
 	flavor = ffpa_tur_flavor.72.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -868,7 +868,7 @@ ffpa_tur_flavor.80 = {
 	desc = ffpa_tur_flavor.80.d
 	flavor = ffpa_tur_flavor.80.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -907,7 +907,7 @@ ffpa_tur_flavor.65 = {
 	}
 	flavor = ffpa_tur_flavor.65.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -930,7 +930,7 @@ ffpa_tur_flavor.73 = {
 	desc = ffpa_tur_flavor.73.d
 	flavor = ffpa_tur_flavor.73.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -952,7 +952,7 @@ ffpa_tur_flavor.81 = {
 	desc = ffpa_tur_flavor.81.d
 	flavor = ffpa_tur_flavor.81.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -991,7 +991,7 @@ ffpa_tur_flavor.66 = {
 	}
 	flavor = ffpa_tur_flavor.66.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1014,7 +1014,7 @@ ffpa_tur_flavor.74 = {
 	desc = ffpa_tur_flavor.74.d
 	flavor = ffpa_tur_flavor.74.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1036,7 +1036,7 @@ ffpa_tur_flavor.82 = {
 	desc = ffpa_tur_flavor.82.d
 	flavor = ffpa_tur_flavor.82.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1075,7 +1075,7 @@ ffpa_tur_flavor.67 = {
 	}
 	flavor = ffpa_tur_flavor.67.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1098,7 +1098,7 @@ ffpa_tur_flavor.75 = {
 	desc = ffpa_tur_flavor.75.d
 	flavor = ffpa_tur_flavor.75.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1120,7 +1120,7 @@ ffpa_tur_flavor.83 = {
 	desc = ffpa_tur_flavor.83.d
 	flavor = ffpa_tur_flavor.83.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1159,7 +1159,7 @@ ffpa_tur_flavor.68 = {
 	}
 	flavor = ffpa_tur_flavor.68.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1182,7 +1182,7 @@ ffpa_tur_flavor.76 = {
 	desc = ffpa_tur_flavor.76.d
 	flavor = ffpa_tur_flavor.76.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1204,7 +1204,7 @@ ffpa_tur_flavor.84 = {
 	desc = ffpa_tur_flavor.84.d
 	flavor = ffpa_tur_flavor.84.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1229,7 +1229,7 @@ ffpa_tur_flavor.10 = {
 	desc = ffpa_tur_flavor.10.d
 	flavor = ffpa_tur_flavor.10.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1281,7 +1281,7 @@ ffpa_tur_flavor.11 = {
 	desc = ffpa_tur_flavor.11.d
 	flavor = ffpa_tur_flavor.11.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1345,7 +1345,7 @@ ffpa_tur_flavor.12 = {
 	desc = ffpa_tur_flavor.12.d
 	flavor = ffpa_tur_flavor.12.f
 	event_image = { video = "unspecific_world_fair" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_treasury_census.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1403,7 +1403,7 @@ ffpa_tur_flavor.13 = {
 	desc = ffpa_tur_flavor.13.d
 	flavor = ffpa_tur_flavor.13.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1481,7 +1481,7 @@ ffpa_tur_flavor.20 = {
 	desc = ffpa_tur_flavor.20.d
 	flavor = ffpa_tur_flavor.20.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1532,7 +1532,7 @@ ffpa_tur_flavor.21 = {
 	desc = ffpa_tur_flavor.21.d
 	flavor = ffpa_tur_flavor.21.f
 	event_image = { video = "unspecific_gears_pistons" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_village_school.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1634,7 +1634,7 @@ ffpa_tur_flavor.23 = {
 	desc = ffpa_tur_flavor.23.d
 	flavor = ffpa_tur_flavor.23.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/event_icons/event_election.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1703,7 +1703,7 @@ ffpa_tur_flavor.30 = {
 	desc = ffpa_tur_flavor.30.d
 	flavor = ffpa_tur_flavor.30.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_survey.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1754,7 +1754,7 @@ ffpa_tur_flavor.31 = {
 	desc = ffpa_tur_flavor.31.d
 	flavor = ffpa_tur_flavor.31.f
 	event_image = { video = "unspecific_gears_pistons" }
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1818,7 +1818,7 @@ ffpa_tur_flavor.32 = {
 	desc = ffpa_tur_flavor.32.d
 	flavor = ffpa_tur_flavor.32.f
 	event_image = { video = "unspecific_trains" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1876,7 +1876,7 @@ ffpa_tur_flavor.33 = {
 	desc = ffpa_tur_flavor.33.d
 	flavor = ffpa_tur_flavor.33.f
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -1951,7 +1951,7 @@ ffpa_tur_flavor.40 = {
 	desc = ffpa_tur_flavor.40.d
 	flavor = ffpa_tur_flavor.40.f
 	event_image = { video = "unspecific_trains" }
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -2018,7 +2018,7 @@ ffpa_tur_flavor.41 = {
 	desc = ffpa_tur_flavor.41.d
 	flavor = ffpa_tur_flavor.41.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_straits.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -2078,7 +2078,7 @@ ffpa_tur_flavor.50 = {
 	desc = ffpa_tur_flavor.50.d
 	flavor = ffpa_tur_flavor.50.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -2187,7 +2187,7 @@ ffpa_tur_flavor.51 = {
 	desc = ffpa_tur_flavor.51.d
 	flavor = ffpa_tur_flavor.51.f
 	event_image = { video = "unspecific_gears_pistons" }
-	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_waterworks.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {
@@ -2284,7 +2284,7 @@ ffpa_tur_flavor.52 = {
 	desc = ffpa_tur_flavor.52.d
 	flavor = ffpa_tur_flavor.52.f
 	event_image = { video = "unspecific_world_fair" }
-	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_harbor.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = {

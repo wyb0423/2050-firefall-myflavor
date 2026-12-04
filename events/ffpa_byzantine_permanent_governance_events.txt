@@ -11,7 +11,7 @@ ffpa_flavor.50 = {
 	desc = ffpa_flavor.50.d
 	flavor = ffpa_flavor.50.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_polity_fracture.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -40,7 +40,7 @@ ffpa_flavor.51 = {
 	desc = ffpa_flavor.51.d
 	flavor = ffpa_flavor.51.f
 	event_image = { video = "unspecific_military_parade" }
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_military_households.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -90,7 +90,7 @@ ffpa_flavor.52 = {
 	desc = ffpa_flavor.52.d
 	flavor = ffpa_flavor.52.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_military_households.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -121,7 +121,7 @@ ffpa_flavor.53 = {
 	desc = ffpa_flavor.53.d
 	flavor = ffpa_flavor.53.f
 	event_image = { video = "unspecific_signed_contract" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_military_households.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 

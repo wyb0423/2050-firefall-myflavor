@@ -19,11 +19,15 @@ def main():
     events.update(predecessor)
     media = definitions(args.game_root / 'gfx/media_aliases/media_aliases.txt')
     for event in events.values():
-        assert (args.game_root / one(event, 'icon').strip('"')).is_file()
+        icon = one(event, 'icon').strip('"')
+        assert (ROOT / icon).is_file() or (args.game_root / icon).is_file(), icon
         alias = one(one(event, 'event_image'), 'video').strip('"')
         assert alias in media
         assert (args.game_root / one(media[alias], 'video').strip('"')).is_file()
-    assert len({one(e, 'icon') for e in events.values()}) == 4
+    # Custom icons (art batch 2); only the two crisis events keep vanilla icons.
+    vanilla = {k for k, e in events.items() if not one(e, 'icon').strip('"').startswith('gfx/interface/icons/ffpa_icons/')}
+    assert vanilla == {'ffpa_usa_flavor.40', 'ffpa_usa_flavor.41'}, sorted(vanilla)
+    assert not any('timed_modifier_icons' in one(e, 'icon') for e in events.values())
     assert len({one(one(e, 'event_image'), 'video') for e in events.values()}) == 4
     for lang in ('english', 'simp_chinese'):
         loc = {}

@@ -12,7 +12,7 @@ ffpa_tur_flavor.90 = {
 	desc = ffpa_tur_flavor.90.d
 	flavor = ffpa_tur_flavor.90.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_registers_disorder.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -33,7 +33,7 @@ ffpa_tur_flavor.91 = {
 	desc = ffpa_tur_flavor.91.d
 	flavor = ffpa_tur_flavor.91.f
 	event_image = { video = "unspecific_politicians_arguing" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_registers_disorder.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 
@@ -54,7 +54,7 @@ ffpa_tur_flavor.92 = {
 	desc = ffpa_tur_flavor.92.d
 	flavor = ffpa_tur_flavor.92.f
 	event_image = { video = "unspecific_trains" }
-	icon = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_granary_empty.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 

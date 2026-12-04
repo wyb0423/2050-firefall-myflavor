@@ -274,7 +274,7 @@ def main():
     for lang in ['english','simp_chinese']:
         loc=parse_loc((ROOT/f'localization/{lang}/{N}_l_{lang}.yml').read_text(encoding='utf-8-sig'),lang)
         for e in events.values():
-            assert (args.game_root/one(e,'icon').strip('"')).exists()
+            icon=one(e,'icon').strip('"');assert (ROOT/icon).exists() or (args.game_root/icon).exists(),icon
             assert one(one(e,'event_image'),'video').strip('"') in media
             assert loc[one(e,'desc')].strip() and loc[one(e,'flavor')].strip()
             for option in fields(e,'option'):assert not re.search(r'\d',loc[one(option,'name')])

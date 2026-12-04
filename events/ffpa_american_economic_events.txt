@@ -8,7 +8,7 @@ ffpa_usa_flavor.10 = {
  desc = ffpa_usa_flavor.10.d
  flavor = ffpa_usa_flavor.10.f
  event_image = { video = "unspecific_trains" }
- icon = "gfx/interface/icons/event_icons/event_trade.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_economy_identity_v1 = yes var:ffpa_usa_economy_pending_v1 = 10 }
@@ -51,7 +51,7 @@ ffpa_usa_flavor.11 = {
  desc = ffpa_usa_flavor.11.d
  flavor = ffpa_usa_flavor.11.f
  event_image = { video = "unspecific_trains" }
- icon = "gfx/interface/icons/event_icons/event_trade.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_rail_corridor.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_economy_identity_v1 = yes var:ffpa_usa_economy_pending_v1 = 11 }
@@ -87,7 +87,7 @@ ffpa_usa_flavor.12 = {
  desc = ffpa_usa_flavor.12.d
  flavor = ffpa_usa_flavor.12.f
  event_image = { video = "unspecific_gears_pistons" }
- icon = "gfx/interface/icons/event_icons/event_industry.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_economy_identity_v1 = yes var:ffpa_usa_economy_pending_v1 = 12 }
@@ -127,7 +127,7 @@ ffpa_usa_flavor.13 = {
  desc = ffpa_usa_flavor.13.d
  flavor = ffpa_usa_flavor.13.f
  event_image = { video = "unspecific_gears_pistons" }
- icon = "gfx/interface/icons/event_icons/event_industry.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_economy_identity_v1 = yes var:ffpa_usa_economy_pending_v1 = 13 }
@@ -171,7 +171,7 @@ ffpa_usa_flavor.14 = {
  desc = ffpa_usa_flavor.14.d
  flavor = ffpa_usa_flavor.14.f
  event_image = { video = "unspecific_gears_pistons" }
- icon = "gfx/interface/icons/event_icons/event_industry.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_economy_identity_v1 = yes var:ffpa_usa_economy_pending_v1 = 14 }
@@ -207,7 +207,7 @@ ffpa_usa_flavor.15 = {
  desc = ffpa_usa_flavor.15.d
  flavor = ffpa_usa_flavor.15.f
  event_image = { video = "unspecific_signed_contract" }
- icon = "gfx/interface/icons/event_icons/event_trade.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_economy_identity_v1 = yes var:ffpa_usa_economy_pending_v1 = 15 }

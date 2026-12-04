@@ -353,6 +353,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 | `events/ffpa_turkish_flavor_events.txt` | TUR 三路线、工程与地区治理 | 独占 `ffpa_tur_flavor` namespace；不向未来地区模块开放，也不覆盖上游事件。 |
 | `localization/english/ffpa_l_english.yml` | 东地中海与未来地区模块 | 每组键归明确地区所有；改玩家可见技术对象时同步更新。 |
 | `localization/simp_chinese/ffpa_l_simp_chinese.yml` | 东地中海与未来地区模块 | 与英文保持键集合一致，不得只补一种语言。 |
+| `gfx/interface/icons/ffpa_icons/*.dds`、`gfx/interface/illustrations/journal/ffpa_je_group_illu_*.dds` | 自制美术表现层（各地区共用资产，引用归各地区） | 由 `tools/ffpa_png_to_dds.py` 从 `../ffpa-art-src/` 生成，不手改；改母图后运行转换并用 `--check` 确认。日志、事件与图标的对应见美术计划附录 A 与第 2 批记录；不得再用 `timed_modifier_icons` 作事件或日志图标。 |
 | 两份 `ffpa_turkish_flavor_l_*.yml` | TUR 三路线、路线利益集团身份、工程与治理会议 | 两种语言保持完全相同的键集合与 UTF-8 BOM；不得把 TUR 新键回填为上游覆盖。 |
 | `.metadata/metadata.json` | 风味合集发布外壳 | 只有发布身份或依赖变化才改；不得因内部模块增加而更换既有 Mod ID。 |
 
