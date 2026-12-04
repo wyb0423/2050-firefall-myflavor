@@ -18,17 +18,36 @@ def main():
     assert set(predecessor) == {f'ffpa_na_flavor.{n}' for n in range(1, 6)}
     events.update(predecessor)
     media = definitions(args.game_root / 'gfx/media_aliases/media_aliases.txt')
+    windows = {'event_window_widescreen_classic': '_wide.dds', 'com_event_window_letter_image': '_letter.dds'}
+
+    def image(event):
+        # Art batch 3: local scene textures, version matched to the window; others keep native video aliases.
+        img = one(event, 'event_image')
+        textures, videos = fields(img, 'texture'), fields(img, 'video')
+        assert len(textures) + len(videos) == 1, img
+        if textures:
+            tex = textures[0].strip('"')
+            suffix = windows[one(event, 'gui_window').strip('"')]
+            assert tex.startswith('gfx/event_pictures/ffpa/ffpa_scene_') and tex.endswith(suffix), tex
+            assert (ROOT / tex).is_file(), tex
+            return 'texture'
+        alias = videos[0].strip('"')
+        assert alias in media, alias
+        assert (args.game_root / one(media[alias], 'video').strip('"')).is_file(), alias
+        return 'video'
+
     for event in events.values():
         icon = one(event, 'icon').strip('"')
         assert (ROOT / icon).is_file() or (args.game_root / icon).is_file(), icon
-        alias = one(one(event, 'event_image'), 'video').strip('"')
-        assert alias in media
-        assert (args.game_root / one(media[alias], 'video').strip('"')).is_file()
+        image(event)
     # Custom icons (art batch 2); only the two crisis events keep vanilla icons.
     vanilla = {k for k, e in events.items() if not one(e, 'icon').strip('"').startswith('gfx/interface/icons/ffpa_icons/')}
     assert vanilla == {'ffpa_usa_flavor.40', 'ffpa_usa_flavor.41'}, sorted(vanilla)
     assert not any('timed_modifier_icons' in one(e, 'icon') for e in events.values())
-    assert len({one(one(e, 'event_image'), 'video') for e in events.values()}) == 4
+    still_video = {k for k, e in events.items() if image(e) == 'video'}
+    # Still on native video: .30/.31 (letter paper) and .40/.41 (telegram) have no image area;
+    # .6-.9 use the default window and were outside art batch 3.
+    assert still_video == {f'ffpa_usa_flavor.{n}' for n in (6, 7, 8, 9, 30, 31, 40, 41)}, sorted(still_video)
     for lang in ('english', 'simp_chinese'):
         loc = {}
         for path in (ROOT / 'localization' / lang).glob('*.yml'):
@@ -97,7 +116,7 @@ def main():
     for key in ('market_reward', 'company_reward'):
         assert f'text = ffpa_usa_ui_{key}' in gui
     assert 'tooltip = ffpa_usa_ui_market_outcomes_tt' in gui
-    print('PASS: 27 bilingual USA/predecessor events, short choices, bound future/settlement/grant hovers, four icon/image themes and visible journal outcome summaries.')
+    print('PASS: 27 bilingual USA/predecessor events, short choices, bound future/settlement/grant hovers, custom icons and window-matched scene textures and visible journal outcome summaries.')
     print('NOT TESTED: native effect tooltip rendering, hover scope, line wrapping or image framing in game.')
 
 

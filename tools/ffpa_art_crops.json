@@ -12,9 +12,12 @@
     "ffpa_scene_roman_assembly": { "wide": { "x": 360, "w": 2200 }, "letter": { "x": 1040, "y": 0, "w": 900 } },
     "ffpa_scene_straits_passage": { "letter": { "x": 1270, "y": 0, "w": 900 } },
     "ffpa_scene_veterans_homestead": { "wide": { "x": 360, "w": 2200 } },
-    "ffpa_scene_village_school": { "wide": { "x": 360, "w": 2200 }, "letter": { "x": 1010, "y": 0, "w": 900 } },
-    "ffpa_scene_frontier_stalled": {
-      "skip": "备用：对应事件只用电报窗口，没有图片区（2026-12-04）"
+    "ffpa_scene_village_school": {
+      "wide": { "x": 360, "w": 2200 }, "letter": { "x": 1010, "y": 0, "w": 900 },
+      "skip": "备用：暂无带图片区的事件可用，保留精调裁切以待后用（2026-12-04）"
+    },
+    "ffpa_scene_archive_registry": {
+      "skip": "备用：暂无带图片区的事件可用（2026-12-04）"
     },
     "ffpa_scene_mandate_revoked": {
       "skip": "备用：对应事件只用电报窗口，没有图片区（2026-12-04）"

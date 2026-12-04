@@ -7,7 +7,7 @@ ffpa_na_flavor.1 = {
  title = ffpa_na_flavor.1.t
  desc = ffpa_na_flavor.1.d
  flavor = ffpa_na_flavor.1.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_state_lines.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -64,7 +64,7 @@ ffpa_na_flavor.2 = {
  title = ffpa_na_flavor.2.t
  desc = ffpa_na_flavor.2.d
  flavor = ffpa_na_flavor.2.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_state_lines.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -96,7 +96,7 @@ ffpa_na_flavor.3 = {
  title = ffpa_na_flavor.3.t
  desc = ffpa_na_flavor.3.d
  flavor = ffpa_na_flavor.3.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_public_address_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -134,7 +134,7 @@ ffpa_na_flavor.4 = {
  title = ffpa_na_flavor.4.t
  desc = ffpa_na_flavor.4.d
  flavor = ffpa_na_flavor.4.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -180,7 +180,7 @@ ffpa_na_flavor.5 = {
  title = ffpa_na_flavor.5.t
  desc = ffpa_na_flavor.5.d
  flavor = ffpa_na_flavor.5.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_stalled_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3

@@ -275,7 +275,9 @@ def main():
         loc=parse_loc((ROOT/f'localization/{lang}/{N}_l_{lang}.yml').read_text(encoding='utf-8-sig'),lang)
         for e in events.values():
             icon=one(e,'icon').strip('"');assert (ROOT/icon).exists() or (args.game_root/icon).exists(),icon
-            assert one(one(e,'event_image'),'video').strip('"') in media
+            img=one(e,'event_image');tex=fields(img,'texture')
+            if tex:assert not fields(img,'video') and (ROOT/tex[0].strip('"')).is_file(),tex
+            else:assert one(img,'video').strip('"') in media
             assert loc[one(e,'desc')].strip() and loc[one(e,'flavor')].strip()
             for option in fields(e,'option'):assert not re.search(r'\d',loc[one(option,'name')])
     s=Script();s.unlock();d=s.country['variables'];d[key('hearing_due')]=1;s.run(key('dispatch'))

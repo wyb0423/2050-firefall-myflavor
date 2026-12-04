@@ -7,7 +7,7 @@ ffpa_usa_flavor.1 = {
  title = ffpa_usa_flavor.1.t
  desc = ffpa_usa_flavor.1.d
  flavor = ffpa_usa_flavor.1.f
- event_image = { video = "unspecific_politicians_arguing" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_public_address_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -23,7 +23,7 @@ ffpa_usa_flavor.2 = {
  title = ffpa_usa_flavor.2.t
  desc = ffpa_usa_flavor.2.d
  flavor = ffpa_usa_flavor.2.f
- event_image = { video = "unspecific_gears_pistons" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -71,7 +71,7 @@ ffpa_usa_flavor.3 = {
  title = ffpa_usa_flavor.3.t
  desc = ffpa_usa_flavor.3.d
  flavor = ffpa_usa_flavor.3.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_land_survey_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -121,7 +121,7 @@ ffpa_usa_flavor.4 = {
  title = ffpa_usa_flavor.4.t
  desc = ffpa_usa_flavor.4.d
  flavor = ffpa_usa_flavor.4.f
- event_image = { video = "unspecific_politicians_arguing" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -169,7 +169,7 @@ ffpa_usa_flavor.5 = {
  title = ffpa_usa_flavor.5.t
  desc = ffpa_usa_flavor.5.d
  flavor = ffpa_usa_flavor.5.f
- event_image = { video = "unspecific_politicians_arguing" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -437,7 +437,7 @@ ffpa_usa_flavor.16 = {
  title = ffpa_usa_flavor.16.t
  desc = ffpa_usa_flavor.16.d
  flavor = ffpa_usa_flavor.16.f
- event_image = { video = "unspecific_politicians_arguing" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_wide.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3

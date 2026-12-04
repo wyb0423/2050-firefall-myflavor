@@ -7,7 +7,7 @@ ffpa_usa_flavor.10 = {
  title = ffpa_usa_flavor.10.t
  desc = ffpa_usa_flavor.10.d
  flavor = ffpa_usa_flavor.10.f
- event_image = { video = "unspecific_trains" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -50,7 +50,7 @@ ffpa_usa_flavor.11 = {
  title = ffpa_usa_flavor.11.t
  desc = ffpa_usa_flavor.11.d
  flavor = ffpa_usa_flavor.11.f
- event_image = { video = "unspecific_trains" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_wide.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_rail_corridor.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -86,7 +86,7 @@ ffpa_usa_flavor.12 = {
  title = ffpa_usa_flavor.12.t
  desc = ffpa_usa_flavor.12.d
  flavor = ffpa_usa_flavor.12.f
- event_image = { video = "unspecific_gears_pistons" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -126,7 +126,7 @@ ffpa_usa_flavor.13 = {
  title = ffpa_usa_flavor.13.t
  desc = ffpa_usa_flavor.13.d
  flavor = ffpa_usa_flavor.13.f
- event_image = { video = "unspecific_gears_pistons" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_bread_and_capital_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -170,7 +170,7 @@ ffpa_usa_flavor.14 = {
  title = ffpa_usa_flavor.14.t
  desc = ffpa_usa_flavor.14.d
  flavor = ffpa_usa_flavor.14.f
- event_image = { video = "unspecific_gears_pistons" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_wide.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -206,7 +206,7 @@ ffpa_usa_flavor.15 = {
  title = ffpa_usa_flavor.15.t
  desc = ffpa_usa_flavor.15.d
  flavor = ffpa_usa_flavor.15.f
- event_image = { video = "unspecific_signed_contract" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_letter.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
