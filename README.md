@@ -10,7 +10,7 @@
 
 完整加载栈的推荐顺序如下；未使用某个独立功能包时可从顺序中省略该包：
 
-Community Mod Framework → Kuromi’s AI → Tech & Res → Auto-Apply PMs → Auto-Apply Automation PMs → World Wonder Redux → 2050: The Fire Falls → Firefall 1.15 Compatibility → Core Balance Adapter → Building Pruning → Building Pruning: Tech & Res Compatibility → Tech & Res Auto PM Adapter → Cultural Settlement System → Tech & Res Firefall Setting Adapter → Firefall Flavor Pack
+Community Mod Framework → Kuromi’s AI → Tech & Res → Auto-Apply PMs → Auto-Apply Automation PMs → World Wonder Redux → 2050: The Fire Falls → Firefall 1.15 Compatibility → Core Balance Adapter → Building Pruning → Building Pruning: Tech & Res Compatibility → Tech & Res Auto PM Adapter → Cultural Settlement System → Firefall Flavor Pack → Tech & Res Firefall Setting Adapter
 
 ## 全球利益集团立场
 
