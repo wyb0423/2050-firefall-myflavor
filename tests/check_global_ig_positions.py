@@ -66,28 +66,52 @@ def source_checks(roots):
         assert approved[source], source
     approved.update(moralist={'law_monarchy': 'neutral'}, proletarian={'law_command_economy': 'neutral'})
     snapshot = ROOT / gen.DEFINITIONS
-    assert hashlib.sha256(snapshot.read_bytes()).hexdigest() == (
-        '7ce34fb382247539192167dd8c08b74151f5ec554c654a94de69c5d54e8bb41e'
-    ), 'The approved 1.13 stances must remain stable across compatibility updates.'
     actual = definitions(snapshot)
+    landowner_governance = one(actual[gen.target('paternalistic')], 'lawgroup_governance_principles')
+    assert one(landowner_governance, 'law_monarchy') == 'strongly_approve', 'Landowners must prefer monarchy'
+    assert one(landowner_governance, 'law_presidential_republic') == 'approve'
+
+    vanilla = definitions(roots[0] / 'common/ideologies/00_ig_ideologies.txt')
+    inherited = {
+        'paternalistic': ('law_labour_suffrage', 'law_military_bureaucrats', 'law_communal_administration'),
+        'hierarchic': ('law_revolutionary_guard',),
+        'patriotic': ('law_extraordinary_commission',),
+        'isolationist': ('law_internal_colonization',),
+        'proletarian': ('law_no_workers_rights', 'law_regulatory_bodies', 'law_worker_protections'),
+    }
     assert set(actual) == {gen.target(s) for s in approved}
     law_keys = {k.split(':')[-1] for root in roots for file in (root / 'common/laws').glob('*.txt')
                 for k in definitions(file, allow_duplicates=True)}
     for source, values in approved.items():
         ideology = actual[gen.target(source)]
+        checked = set()
+        for group, _, laws in entries(vanilla['ideology_' + source]):
+            if not group.startswith('lawgroup_'):
+                continue
+            target_laws = one(ideology, group)
+            for law, _, vanilla_stance in entries(laws):
+                stance = one(target_laws, law)
+                if law in inherited.get(source, ()):
+                    assert stance == vanilla_stance, (source, group, law, stance, vanilla_stance)
+                    checked.add(law)
+        assert checked == set(inherited.get(source, ())), (source, checked)
         stances = {law: stance for group, _, block in entries(ideology) if group.startswith('lawgroup_')
                    for law, _, stance in entries(block)}
         assert stances.keys() <= law_keys, (source, stances.keys() - law_keys)
         assert {law: stances[law] for law in values} == values, source
         icon = one(ideology, 'icon').strip('"')
         assert any((root / icon).exists() for root in roots), icon
+    assert hashlib.sha256(snapshot.read_bytes()).hexdigest() == (
+        '68f8fbe9b3cf5af95edd3456449ba360452ae69b8bd010cc87b4088a9c432eb6'
+    ), 'Review changes to the approved 1.15.3 ideology definitions.'
     for lang in ('english', 'simp_chinese'):
         path = ROOT / f'localization/{lang}/ffpa_global_ig_l_{lang}.yml'
         assert path.read_bytes().startswith(b'\xef\xbb\xbf')
         keys = re.findall(r'^ (\w+):', path.read_text(encoding='utf-8-sig'), re.M)
         assert len(keys) == 16 and set(keys) == {key + suffix for key in actual for suffix in ('', '_desc')}
     assert not list((ROOT / 'common/interest_groups').glob('*global*'))
-    print(f'PASS: eight approved definitions, bilingual keys/icons, {len(manifest["objects"])} source-equivalent compatibility copies.')
+    print(f'PASS: eight definitions, landowner monarchy preference, nine inherited law stances, '
+          f'bilingual keys/icons, {len(manifest["objects"])} source-equivalent compatibility copies.')
 
 
 def script_checks():

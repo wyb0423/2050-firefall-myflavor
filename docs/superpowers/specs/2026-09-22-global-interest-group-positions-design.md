@@ -16,7 +16,7 @@
 
 ## 2. 调研基准与限制
 
-- 当前本地游戏：Victoria 3 1.13.11；Firefall 0.1.1；Tech & Res 1.6'；CMF 1.65.0。
+- 初版调研使用 Victoria 3 1.13.11、Firefall 0.1.1、Tech & Res 1.6' 和 CMF 1.65.0。2026-12-04 按 Victoria 3 1.15.3 复核并补齐下文九项原版立场。
 - 目标栈遵循 README 的推荐顺序。本机最近保存的加载清单不是 Firefall 配置，未将其视为目标栈实机证据。
 - 原版 `common/interest_groups/00_*.txt` 提供八个基础集团、人口条件及初始化。Tech & Res 与 Firefall 未提供独立的八集团重构。
 - 原版 `common/ideologies/00_ig_ideologies.txt` 提供下表的通用基础立场。Firefall 的 `common/ideologies/ztr_ideologies.txt` 与当前 Tech & Res 对应文件相同。
@@ -44,11 +44,11 @@
 
 ### 4.1 地产保守主义
 
-基于 `ideology_paternalistic`，仅修改下列值：
+基于 `ideology_paternalistic`，各项设计取值见下表。
 
 | 法律键 | 原值 | 新值 |
 |---|---|---|
-| `law_monarchy` | strongly_approve | approve |
+| `law_monarchy` | strongly_approve | strongly_approve |
 | `law_presidential_republic` | neutral | approve |
 | `law_theocracy` | approve | neutral |
 | `law_oligarchy` | approve | strongly_approve |
@@ -63,7 +63,7 @@
 | `law_isolationism` | approve | neutral |
 | `law_protectionism` | neutral | approve |
 
-仍支持地产投票，反对普选和削弱精英控制的制度。君主制与总统共和制同为支持，不由该理念单独推动两者相互切换；议会共和制保持中立。
+地主强烈支持君主制，支持总统共和制，对议会共和制中立。在总统共和制下，地产保守主义偏向改立君主制。地主仍支持地产投票，反对普选和削弱精英控制的制度。
 
 ### 4.2 地主阶序主义变体
 
@@ -148,6 +148,16 @@
 - 虔信者道德主义变体：基于 `ideology_moralist`，仅将 `law_monarchy` 从 strongly_approve 改为 neutral。神权制、其他政体和政教关系原值保留。
 - 工会无产阶级主义变体：基于 `ideology_proletarian`，仅将 `law_command_economy` 从 approve 改为 neutral。合作所有制、公共福利、劳动保障、税收与组织权原值保留。
 - 知识分子、军队的基础理念不改。上述变体只替换指定集团中的通用原型，不覆盖宗教、文化或国家已有专属变体。
+
+### 1.15.3 补齐的原版立场
+
+| 集团与理念 | 按原版继承的立场 |
+|---|---|
+| 地主 · 地产保守主义 | 强烈反对劳工普选和集体参政，对军事官僚中立 |
+| 地主 · 阶序主义 | 强烈反对革命卫队 |
+| 小市民 · 爱国主义 | 强烈反对非常委员会 |
+| 乡村民众 · 乡村自治主义 | 支持内向殖民 |
+| 工会 · 无产阶级主义 | 对无劳动者权利中立，支持监管机构，强烈支持劳动者保障 |
 
 ## 9. 分配、国家接续与迁移
 

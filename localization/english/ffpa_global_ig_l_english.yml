@@ -1,6 +1,6 @@
 ﻿l_english:
  ideology_ffpa_global_ig_property_conservatism: "Propertied Conservatism"
- ideology_ffpa_global_ig_property_conservatism_desc: "#lore This group regards the inviolability of landed revenue and the political weight of property holders as the bedrock of civilized order. Crown, presidency, and commercial capital alike make welcome partners so long as deeds and rents stand untouched—whereas mass suffrage and land redistribution strike at the foundations of society.#!"
+ ideology_ffpa_global_ig_property_conservatism_desc: "#lore This group regards the inviolability of landed revenue and the political weight of property holders as the bedrock of civilized order. Landowners see a hereditary crown as the surest guardian of their estates. Presidents and commercial cabinets can also count on their support so long as deeds and rents stand untouched. Mass suffrage and land redistribution strike at the foundations of their world.#!"
  ideology_ffpa_global_ig_hierarchic: "$ideology_hierarchic$"
  ideology_ffpa_global_ig_hierarchic_desc: "#lore This group upholds a stratified social order anchored by great landholding houses and provincial notables. Having long outgrown reliance on archaic serfdom, it preserves patrician dominance through commercial estates and tenant contracts while resisting land breakups, graduated taxes, and expansive public welfare.#!"
  ideology_ffpa_global_ig_developmentalism: "Developmentalism"

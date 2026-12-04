@@ -19,7 +19,7 @@ from check_north_america_preflight import TOKEN
 # Source suffix -> (target IG, target suffix, approved changes).
 MAPPINGS = {
     'paternalistic': ('landowners', 'property_conservatism', {
-        'law_monarchy': 'approve', 'law_presidential_republic': 'approve',
+        'law_monarchy': 'strongly_approve', 'law_presidential_republic': 'approve',
         'law_theocracy': 'neutral', 'law_oligarchy': 'strongly_approve',
         'law_autocracy': 'approve', 'law_wealth_voting': 'approve',
         'law_census_voting': 'neutral', 'law_hereditary_bureaucrats': 'neutral',

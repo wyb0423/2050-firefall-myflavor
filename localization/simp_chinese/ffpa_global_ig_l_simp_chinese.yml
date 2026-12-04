@@ -1,6 +1,6 @@
 ﻿l_simp_chinese:
  ideology_ffpa_global_ig_property_conservatism: "地产保守主义"
- ideology_ffpa_global_ig_property_conservatism_desc: "#lore 该集团将稳固的地产收益与有产阶层的政治话语权奉为一切文明秩序的压舱石。无论执掌中枢的是世袭王室、民选总统还是商业内阁，只要不动摇地契与地租根基便皆可结盟；唯有均分田产与底层大众夺权的浪潮，是他们誓死抵御的大敌。#!"
+ ideology_ffpa_global_ig_property_conservatism_desc: "#lore 该集团将稳固的地产收益与有产阶层的政治话语权奉为一切文明秩序的压舱石。在地主眼中，世袭王室最能保全祖传田产。民选总统或商业内阁若肯维护地契与地租，也能得到他们的拥护。均分田产与底层大众夺权的浪潮，仍是他们誓死抵御的大敌。#!"
  ideology_ffpa_global_ig_hierarchic: "$ideology_hierarchic$"
  ideology_ffpa_global_ig_hierarchic_desc: "#lore 该集团笃信唯有依靠大地产家族与地方名门的世代威望，社会方能维持尊卑有序的稳定格局。他们早已不再执着于古老的人身依附，而是娴熟地借商业农庄与契约佃租延续门第权势，并坚决抵制土地拆分、累进重税与普惠福利对传统等级的侵蚀。#!"
  ideology_ffpa_global_ig_developmentalism: "发展主义"
