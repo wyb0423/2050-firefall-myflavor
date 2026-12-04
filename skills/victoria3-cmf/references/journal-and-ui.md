@@ -32,6 +32,10 @@ immediate 中要有 `scope:journal_entry`；保留外层所属 scope，effect �
 
 验收：进度初值和变化正确，目标线/趋势与数值一致；结束后缓存与 struct 对象得到清理；重新创建、新开局和旧档不会重复对象。静态存在性检查不等于这些运行结果。
 
+> **实测避坑（2026-12-05 FFPA 实机教训）**：
+> - **不要自行覆写 `com_custom_widget_container_scripted_progress_bars` 替代原生进度条**：外层 `blockoverride` 难以穿透 `item` 内部，会导致 `default_bad = yes` 红色条错显为蓝条；优先直接使用 V3/CMF 原生进度条（`default_green` / `default_bad` / 双边条）。
+> - **`ScriptedProgressBar.GetDesc` 作用域限制**：在进度条 `desc` 悬浮中 `[JournalEntry...]` GUI 上下文无法正常求值，容易导致数值缺失与大片空白。月度因子预测应采用原版 `russian_alignment_shares` 风格，在 **country scope** 通过条名悬浮（`script_value` + `scripted_gui` / 本地化）展示，条身保留原生 `GetPeriodicProgressBreakdown`。
+
 ## 仿立法阶段组件
 
 最小集合：自己的 JE、阶段/提示本地化、驱动阶段的业务 effect/on_action；配套 `gui/com_journal_injects/enactment.gui` 与 `injects.gui`。入口 `common/scripted_effects/com_enactment_journal_effects.txt`。

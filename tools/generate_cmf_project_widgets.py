@@ -207,7 +207,8 @@ def progress_tooltips(result, header):
         color = '-' if inverted else '+'
         number = f"[ROOT.GetCountry.MakeScope.ScriptValue('{key}')|{color}=2]"
         strings[key + '_on'] = '$' + label + '$  ' + number
-        strings[key + '_off'] = '$' + label + '$  +0'
+        # Inactive rows stay legible but muted beside the colored active amounts.
+        strings[key + '_off'] = '#grey $' + label + '$  +0#!'
         effect.append(f' if = {{ limit = {{ {key} = 0 }} custom_tooltip_no_bullet = {key}_off }}')
         if balanced:
             # When local influence is weak, further centralization moves away from equilibrium.
@@ -277,8 +278,8 @@ def progress_tooltips(result, header):
     result['common/scripted_guis/ffpa_journal_forecasts.txt'] = ''.join(guis)
     result['common/script_values/ffpa_journal_forecasts.txt'] = ''.join(values)
     for lang, total, halved, unscaled in (
-        ('english', 'Monthly total', 'Land survey halves accumulated pressure ×0.5', 'Land survey adjustment  +0'),
-        ('simp_chinese', '每月合计', '田产清丈使此前累计压力减半 ×0.5', '田产清丈调整  +0'),
+        ('english', 'Monthly total', 'Land survey halves the sources above ×0.5', '#grey Land survey: not yet in effect#!'),
+        ('simp_chinese', '每月合计', '田产清丈：以上来源减半 ×0.5', '#grey 田产清丈：尚未生效#!'),
     ):
         catalog = dict(strings, ffpa_ui_monthly_total=total, ffpa_ui_halved=halved, ffpa_ui_unscaled=unscaled)
         result[f'localization/{lang}/ffpa_journal_forecasts_l_{lang}.yml'] = '\ufeffl_' + lang + ':\n' + ''.join(

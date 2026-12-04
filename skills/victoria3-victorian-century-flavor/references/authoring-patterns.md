@@ -52,7 +52,7 @@
 
 ## 5. 原创双语范例：合众国重缔开场事件
 
-以下展示对标原版与 Victorian Century 的多段式历史政治写法（深色底板 `com_event_window_letter_image` 色板）：
+以下展示对标原版与 Victorian Century 的多段式历史政治写法（原版默认事件窗深色色板）：
 
 | 槽位 | 简中 | English |
 |---|---|---|

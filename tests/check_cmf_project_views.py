@@ -43,7 +43,7 @@ def main():
                 assert bar + '_breakdown' in caption and 'JournalEntry.' not in caption
                 assert 'Country.MakeScope' in catalog[bar + '_breakdown']
                 for factor in [*fields(values[total], 'add'), total]:
-                    assert catalog[factor + '_off'].endswith('  +0')
+                    assert catalog[factor + '_off'].removesuffix('#!').endswith('  +0')
                     sign = '-' if fields(block, 'is_inverted') else '+'
                     assert f'|{sign}=2]' in catalog[factor + '_on']
     journals = definitions(ROOT / 'common/journal_entries/ffpa_imperial_regional_development.txt')

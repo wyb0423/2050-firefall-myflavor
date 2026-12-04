@@ -180,4 +180,4 @@
 - 检查中英本地化、BOM、图标存在性、顶层键唯一性及引用。理念文本要与实际态度一致，不暗示未实现的地方自治或制度。
 - 静态/脚本子集验证不能证明原生理念优先级、领袖覆盖、立法支持、AI、初始化时序或存读档；这些属于后续实机验收，本轮没有启动游戏。
 
-对应实施计划：[`../plans/2026-09-22-global-interest-group-positions-implementation-plan.md`](../plans/2026-09-22-global-interest-group-positions-implementation-plan.md)。
+该方案已实施完毕（对应一次性实施计划 `2026-09-22-global-interest-group-positions-implementation-plan.md` 已于完成后从工作树归档至 Git 历史）。
