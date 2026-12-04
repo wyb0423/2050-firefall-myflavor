@@ -40,17 +40,23 @@
 | 横幅出现在两处：列表分组标题（`frame_small_mask_top`，左侧有组名），以及详情页顶部（alpha 0.65，中间叠 120×120 圆形图标框） | `journal.gui` 626–639；`journal_entry.gui` 167–186 |
 | 日志图标的显示尺寸为 100（详情）、30、26、24、27（大纲栏）；原版事件图标是 150×150 RGB32、mips=8 | `journal.gui` 1013/1286/1343；`outliner_ongoing_types.gui` 1597 |
 | 事件图标框 80×80，贴图显示 55×55 | 原版 `eventwindow.gui` 5–26 |
-| 静态事件图可用：窗口里有 `Event.HasTexture` / `GetTexture` 分支；`event_window_widescreen_classic`、`com_event_window_letter_image`、`com_event_window_telegram`（440×292）都有这个分支 | CMF 的 `com_widescreen` / `com_letter` / `com_telegram_event_windows.gui` |
+| 静态事件图分支只在 3 种窗口里有：`event_window_widescreen_classic`、`event_window_superevent_modern`、`com_event_window_letter_image`。超事件 modern 继承 `event_window_com_base`，只覆盖 `event_image_size`（1280×800）、`event_inner_shading`、`event_title_text_options` 三个块，基础模板 `event_image_content` 里的 `HasTexture` / `GetTexture` 分支保留 | CMF 3385002128 的 `com_widescreen_event_windows.gui`、`com_superevent_event_windows.gui`、`zz_com_base_game_event_windows.gui` |
+| 宽屏窗口的图片区占屏幕 100%×70%，1920×1080 下为 1920×756，上下边缘渐隐。文字面板靠右、垂直居中，实色背景，宽约 600 px，盖住右侧约 31%（全宽裁切时对应母图 x ≈ 1760–2560） | `com_widescreen_event_windows.gui` |
+| 超事件 modern 的文字面板靠右，宽约 550 px，盖住 1280 宽画面的右侧约 43% | `com_superevent_event_windows.gui` |
+| 信纸配图窗口没有独立画框。静态图是文字列的第二层背景：alpha 0.5，横竖两向中心渐隐，`Corneredtiled` 且 `spriteborder = { 0 0 }`，即从左上角按原始像素平铺、不缩放。文字列约 630 px 宽（正文最宽 520，外层 margin 40×50，背景外扩 15×20），高度随正文和按钮数变化。90%×85% 的子组件只在 `Event.HasVideo` 时显示，只用于视频 | `com_letter_event_windows.gui` 8–372 |
+| 电报窗口（`com_event_window_telegram`，10–199 行）和 `com_event_window_letter_paper` 都没有图片区。同文件 342 行的 `HasTexture` 属于 `com_event_window_newspaper` | `com_telegram_event_windows.gui`、`com_letter_event_windows.gui` |
+| 本机的 Mod 2893069455（Realism AI Historical Flavor）自带一份 CMF 窗口副本，不是本包依赖。以上结论以 3385002128 为准 | 两个 Workshop 目录对比 |
 | 已有先例：Mod 3585080181 在 `event_window_widescreen_classic` 中用 `event_image = { texture = ... }`，图是 1920×756 DXT5 | 该 Mod 的 `superevents_flavor_events.txt` |
 | Pillow 11.3 能写 DXT1/3/5，但**不会生成 mipmap** | 本机写入测试 |
 | 北美预检测试要求北美日志都在 `je_group_historical_content` | `tests/check_north_america_preflight.py:169` |
 
-**待核实**（放在第 0 批）：
+**核实结论（2026-12-04，第 0 批）**：
 
-1. CMF 的 `com_superevent_event_windows.gui` 里没找到 `GetTexture`，`event_window_superevent_modern` 是否支持静态图还不确定。这决定 D 类资产做不做。
-2. `com_event_window_letter_paper` 有没有图片区。如果没有，这 34 个事件只换图标，不换配图。
-3. 宽屏窗口里文字面板压在图上的哪个位置，据此修正 C 类的安全框。
-4. 从 `gui/ffpa_textformatting.gui` 读出实际色值，用来校准资产文档 §2.3 的色板。
+1. 超事件 modern 支持静态图，D 类可以做。现有 8 个事件，分布在 3 个文件（4 + 3 + 1）。清单另补。
+2. 信纸 paper 没有图片区，34 个事件只换图标。电报窗口也没有图片区，21 个事件只换图标，`_tele` 版取消。
+3. 宽屏窗口右侧约 31% 被实色文字面板盖住。已定稿的 20 张场景图不返工，由转换脚本逐张调整裁切框（见资产文档 §5.1），裁切框在预览拼图上逐张确认。
+4. 界面文字色值已登记到资产文档 §2.3。已定稿资产不因此改色。
+5. 信纸配图窗口另裁竖版 `_letter`（640×1024），规格见资产文档 §5.1。
 
 ## 4. 分批
 
@@ -60,11 +66,11 @@
   - 校验输入 PNG 的尺寸和模式；
   - 横幅和场景图输出 DXT5，图标输出未压缩 BGRA32；
   - 自己生成完整 mip 链：逐级缩小，每级单独编码后拼接，并写入 DDS 头的 `mipMapCount` 和 `DDSCAPS_MIPMAP` 标志；
-  - 场景图按资产文档 §5.1 自动裁出 `_wide`（1920×756）和 `_tele`（880×584）两种；
+  - 场景图按资产文档 §5.1 裁出 `_wide`（1920×756，支持逐张裁切框）和 `_letter`（640×1024）两种，裁切框参数放在一份逐张配置表里；
   - 图标中 alpha ≥ 240 的像素统一改为 255，边缘抗锯齿保留；
   - 跳过 `ffpa-art-src/previews/`；
-  - 输出一张界面尺寸的预览拼图（PNG），用来对照检查。
-- 完成 §3 的 4 项核实。
+  - 输出一张界面尺寸的预览拼图（PNG），用来对照检查。宽屏和超事件预览上画出文字面板的遮挡框。
+- ~~完成 §3 的 4 项核实。~~ **已完成（2026-12-04）**，结论见 §3。
 - ~~收到资产文档 §7 的 5 件打样后，转换并出预览拼图，由你确认风格，再通知制作方批量制作。~~ **已完成（2026-12-04）**：制作方一次交付全部 62 件，已确认为风格基准；3 个图标做了结构返工，其中 2 个又调了色。经过见资产文档 §10。
 
 ### 第 1 批：分组横幅 + 北美分组（A 类，7 张）
@@ -82,13 +88,14 @@
 
 ### 第 3 批：事件场景图（C 类，20 张）
 
-- 只处理有图片区的窗口：宽屏 32 个、电报 21 个、信纸配图 18 个。信纸是否处理，取决于第 0 批第 2 项的结果。
+- 只处理有图片区的窗口：宽屏 32 个用 `_wide`，信纸配图 18 个用 `_letter`。电报 21 个、信纸 paper 34 个没有图片区，只换图标。
+- S03 `frontier_stalled`、S04 `mandate_revoked` 原本只对应电报事件，本批暂不转换，留作备用（2026-12-04 决定）。母图保留在 `ffpa-art-src/`，转换脚本的逐张配置表里标为跳过；以后有宽屏或信纸配图事件用到时再加。
 - `event_image = { video = ... }` 改为 `event_image = { texture = "gfx/event_pictures/ffpa/..." }`。按附录 B 的题材映射，用脚本生成逐事件对照表，先给你审阅，再落盘。
-- `com_event_window_letter_image` 的图片区是比例尺寸（90%×85%），第 0 批确认实际像素后，再决定沿用 `_tele` 版还是另裁 `_letter` 版。
+- 信纸配图窗口的静态图是文字列底图、按原始像素平铺（见 §3），所以另裁 `_letter` 版。
 
 ### 第 4 批：里程碑大图（D 类，有条件）
 
-- 只有在第 0 批第 1 项确认可用后才做。到时补充资产清单，再交给制作方。
+- 第 0 批已确认该窗口支持静态图。先补资产清单（最多 8 张，主体避开右侧约 43% 的文字面板），再交给制作方。
 
 ### 第 5 批：校验测试与登记
 
@@ -112,7 +119,7 @@
 1. 横幅在列表分组标题和详情页的显示效果：标题是否清晰，圆形图标是否挡住主体。
 2. `themed` 分组在日志列表里的排序。
 3. 图标在 24 px 和 100 px 下是否都清晰。
-4. 静态场景图在宽屏、电报、信纸配图窗口里的裁切与文字遮挡。
+4. 静态场景图在宽屏窗口（逐张裁切框）和信纸配图窗口（`_letter` 平铺、只露上段）里的裁切与文字遮挡。
 5. 自制 mip 链在不同 UI 缩放下有没有闪烁或发糊。
 6. 北美横幅（已接受的例外）的远景穹顶，在详情页 65% 不透明度下是否显眼。
 7. `federal_promise` 在 24–30 px 的日志列表里能否看出天平。
@@ -169,8 +176,8 @@
 | 事件族 | 窗口 | 场景 |
 |---|---|---|
 | `ffpa_tur_flavor.60–.68`（收复完成） | 宽屏 | `frontier_reclaimed` |
-| `ffpa_tur_flavor.69–.76`（逾期） | 电报 | `frontier_stalled` |
-| `ffpa_tur_flavor.77–.84`（撤回授权） | 电报 | `mandate_revoked` |
+| `ffpa_tur_flavor.69–.76`（逾期） | 电报（无图片区，只换图标） | `frontier_stalled`：暂不转换，留作备用 |
+| `ffpa_tur_flavor.77–.84`（撤回授权） | 电报（无图片区，只换图标） | `mandate_revoked`：暂不转换，留作备用 |
 | `ffpa_tur_flavor.40`、`.32` | 宽屏 / 信纸 | `railway_construction` |
 | `ffpa_tur_flavor.41` | 宽屏 | `straits_passage` |
 | `ffpa_tur_flavor.50`、`.60` 一类治理会议 | 宽屏 | `council_debate` |
