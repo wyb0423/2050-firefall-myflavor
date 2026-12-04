@@ -20,8 +20,7 @@ BYZ = {
 	required_states_fraction = 0.83 # The shared trigger below enforces at least 10 of 12 whole regions.
 
 	ai_will_do = {
-		country_has_monarchy_law = yes
-		has_variable = embrace_ambitious_agenda_var
+		ffpa_gre_has_roman_ambition_v2 = yes
 	}
 
 	potential = {
@@ -37,10 +36,9 @@ BYZ = {
 			text = ffpa_byzantium_only_greece_tt
 			country_definition = cd:GRE
 		}
-		country_has_monarchy_law = yes
 		custom_tooltip = {
-			text = byzantium_button_check_tt
-			has_variable = embrace_ambitious_agenda_var
+			text = ffpa_gre_roman_ambition_tt
+			ffpa_gre_has_roman_ambition_v2 = yes
 		}
 	}
 }

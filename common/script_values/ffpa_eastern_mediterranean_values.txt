@@ -1,0 +1,23 @@
+ffpa_byz_commonwealth_administration_rate_v2 = {
+	value = 1
+	if = {
+		limit = { OR = { var:ffpa_byz_polity_route_v2 = 2 AND = { bureaucracy >= 250 government_legitimacy >= 75 } } }
+		add = 0.5
+	}
+}
+
+ffpa_byz_commonwealth_civic_rate_v2 = {
+	value = 1
+	if = {
+		limit = { OR = { var:ffpa_byz_polity_route_v2 = 2 has_law_or_variant = law_type:law_multicultural } }
+		add = 0.5
+	}
+}
+
+ffpa_byz_commonwealth_stability_rate_v2 = {
+	value = 1
+	if = {
+		limit = { OR = { AND = { government_legitimacy >= 75 var:ffpa_byz_polity_route_v2 = 1 } AND = { is_at_war = no NOT = { any_political_movement = { political_movement_radicalism >= 65 } } } } }
+		add = 0.5
+	}
+}

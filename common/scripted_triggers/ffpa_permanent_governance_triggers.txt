@@ -91,10 +91,7 @@ ffpa_byz_public_law_all_bad_v1 = {
 ffpa_byz_public_welfare_condition_count_v1 = {
 	calc_true_if = {
 		amount >= 2
-		average_sol >= {
-			value = var:ffpa_byz_public_sol_baseline_v1
-			subtract = 1
-		}
+		ffpa_byz_public_welfare_healthy_v1_factor_1 = yes
 		AND = {
 			var:ffpa_byz_public_incorporated_states_v1 > 0
 			var:ffpa_byz_public_access_states_v1 >= {
@@ -123,10 +120,7 @@ ffpa_byz_public_welfare_two_or_more_bad_v1 = {
 ffpa_byz_public_welfare_all_bad_v1 = {
 	NOT = {
 		OR = {
-			average_sol >= {
-				value = var:ffpa_byz_public_sol_baseline_v1
-				subtract = 1
-			}
+			ffpa_byz_public_welfare_healthy_v1_factor_1 = yes
 			AND = {
 				var:ffpa_byz_public_incorporated_states_v1 > 0
 				var:ffpa_byz_public_access_states_v1 >= {
@@ -154,10 +148,7 @@ ffpa_byz_public_recognition_condition_count_v1 = {
 				political_movement_radicalism >= 65
 			}
 		}
-		var:ffpa_byz_public_turmoil_states_v1 <= {
-			value = var:ffpa_byz_public_incorporated_states_v1
-			multiply = 0.15
-		}
+		ffpa_byz_public_recognition_healthy_v1_factor_4 = yes
 	}
 }
 
@@ -184,10 +175,7 @@ ffpa_byz_public_recognition_all_bad_v1 = {
 					political_movement_radicalism >= 65
 				}
 			}
-			var:ffpa_byz_public_turmoil_states_v1 <= {
-				value = var:ffpa_byz_public_incorporated_states_v1
-				multiply = 0.15
-			}
+			ffpa_byz_public_recognition_healthy_v1_factor_4 = yes
 		}
 	}
 }
@@ -211,6 +199,9 @@ ffpa_byz_public_polity_failure_v1 = {
 
 ffpa_byz_dynatoi_structural_problem_v1 = {
 	OR = {
+		ffpa_byz_has_any_restoration_campaign_v2 = yes
+		infamy >= 50
+		ig:ig_armed_forces = { is_powerful = yes }
 		ig:ig_landowners = { is_powerful = yes }
 		has_law_or_variant = law_type:law_serfdom
 		has_law_or_variant = law_type:law_tenant_farmers
@@ -219,6 +210,7 @@ ffpa_byz_dynatoi_structural_problem_v1 = {
 }
 
 ffpa_byz_dynatoi_failure_v1 = {
+	var:ffpa_byz_military_reform_stage_v1 < 3
 	OR = {
 		var:ffpa_byz_dynatoi_at_max_months_v1 >= 6
 		AND = {
@@ -230,6 +222,8 @@ ffpa_byz_dynatoi_failure_v1 = {
 
 ffpa_byz_military_reform_common_ready_v1 = {
 	country_definition = cd:BYZ
+	has_journal_entry = je_ffpa_byz_military_households_v1
+	NOT = { has_variable = ffpa_byz_military_reform_complete_v2 }
 	in_default = no
 	is_not_in_civil_war = yes
 	ffpa_has_no_insurrectionary_movement = yes
@@ -250,6 +244,7 @@ ffpa_byz_military_register_reform_ready_v1 = {
 	has_technology_researched = military_drill
 	has_technology_researched = enlistment_offices
 	enacting_any_law = no
+	OR = { ffpa_byz_restored_at_least_1_v2 = yes army_size >= 60 AND = { var:ffpa_byz_polity_route_v2 = 3 army_size >= 50 } }
 }
 
 # Shared condition factors for the CMF hover display.
@@ -258,7 +253,7 @@ ffpa_byz_public_law_healthy_v1_factor_2 = { bureaucracy >= 0 }
 ffpa_byz_public_law_healthy_v1_factor_3 = { in_default = no }
 
 # Shared condition factors for the CMF hover display.
-ffpa_byz_public_welfare_healthy_v1_factor_1 = { average_sol >= { value = var:ffpa_byz_public_sol_baseline_v1 subtract = 1 } }
+ffpa_byz_public_welfare_healthy_v1_factor_1 = { var:ffpa_byz_public_incorporated_population_v2 > 0 var:ffpa_byz_public_incorporated_sol_v2 >= { value = var:ffpa_byz_public_sol_baseline_v1 subtract = 1.5 if = { limit = { var:ffpa_byz_polity_route_v2 = 3 is_at_war = yes } add = 0.5 } } }
 ffpa_byz_public_welfare_healthy_v1_factor_2 = { var:ffpa_byz_public_incorporated_states_v1 > 0 }
 ffpa_byz_public_welfare_healthy_v1_factor_3 = { var:ffpa_byz_public_access_states_v1 >= { value = var:ffpa_byz_public_incorporated_states_v1 multiply = 0.80 } }
 ffpa_byz_public_welfare_healthy_v1_factor_4 = { var:ffpa_byz_public_famine_states_v1 <= { value = var:ffpa_byz_public_incorporated_states_v1 multiply = 0.05 } }
@@ -267,4 +262,73 @@ ffpa_byz_public_welfare_healthy_v1_factor_4 = { var:ffpa_byz_public_famine_state
 ffpa_byz_public_recognition_healthy_v1_factor_1 = { is_not_in_civil_war = yes }
 ffpa_byz_public_recognition_healthy_v1_factor_2 = { ffpa_has_no_insurrectionary_movement = yes }
 ffpa_byz_public_recognition_healthy_v1_factor_3 = { NOT = { any_political_movement = { political_movement_radicalism >= 65 } } }
-ffpa_byz_public_recognition_healthy_v1_factor_4 = { var:ffpa_byz_public_turmoil_states_v1 <= { value = var:ffpa_byz_public_incorporated_states_v1 multiply = 0.15 } }
+ffpa_byz_public_recognition_healthy_v1_factor_4 = { var:ffpa_byz_public_turmoil_states_v1 <= { value = var:ffpa_byz_public_incorporated_states_v1 multiply = 0.15 if = { limit = { has_variable = ffpa_byz_renovatio_imperii_complete_v1 } multiply = 2 } if = { limit = { var:ffpa_byz_polity_route_v2 = 3 is_at_war = yes } multiply = 0.67 } } }
+
+ffpa_byz_military_households_ready_v2 = {
+	country_definition = cd:BYZ
+	NOT = { has_variable = ffpa_byz_military_reform_complete_v2 }
+	OR = { has_variable = ffpa_byz_new_rome_complete ffpa_byz_has_any_restoration_campaign_v2 = yes }
+}
+
+ffpa_byz_restored_at_least_1_v2 = {
+	calc_true_if = {
+		amount >= 1
+		has_variable = ffpa_byz_balkans_restored_complete_v1
+		has_variable = ffpa_byz_anatolia_restored_complete_v1
+		has_variable = ffpa_byz_oriens_restored_complete_v1
+		has_variable = ffpa_byz_aegyptus_restored_complete_v1
+		has_variable = ffpa_byz_africa_restored_complete_v1
+		has_variable = ffpa_byz_italia_restored_complete_v1
+		has_variable = ffpa_byz_spania_restored_complete_v1
+	}
+}
+
+ffpa_byz_restored_at_least_2_v2 = {
+	calc_true_if = {
+		amount >= 2
+		has_variable = ffpa_byz_balkans_restored_complete_v1
+		has_variable = ffpa_byz_anatolia_restored_complete_v1
+		has_variable = ffpa_byz_oriens_restored_complete_v1
+		has_variable = ffpa_byz_aegyptus_restored_complete_v1
+		has_variable = ffpa_byz_africa_restored_complete_v1
+		has_variable = ffpa_byz_italia_restored_complete_v1
+		has_variable = ffpa_byz_spania_restored_complete_v1
+	}
+}
+
+ffpa_byz_restored_at_least_3_v2 = {
+	calc_true_if = {
+		amount >= 3
+		has_variable = ffpa_byz_balkans_restored_complete_v1
+		has_variable = ffpa_byz_anatolia_restored_complete_v1
+		has_variable = ffpa_byz_oriens_restored_complete_v1
+		has_variable = ffpa_byz_aegyptus_restored_complete_v1
+		has_variable = ffpa_byz_africa_restored_complete_v1
+		has_variable = ffpa_byz_italia_restored_complete_v1
+		has_variable = ffpa_byz_spania_restored_complete_v1
+	}
+}
+
+ffpa_byz_land_tenure_ready_v2 = {
+	ffpa_byz_military_reform_common_ready_v1 = yes
+	var:ffpa_byz_military_reform_stage_v1 = 1
+	var:ffpa_byz_dynatoi_pressure_v1 < 60
+	bureaucracy >= 0
+	any_scope_state = { count >= 15 is_incorporated = yes }
+	OR = {
+		AND = { NOT = { has_law_or_variant = law_type:law_serfdom } ig:ig_landowners = { is_powerful = no } }
+		AND = { ffpa_byz_restored_at_least_2_v2 = yes government_legitimacy >= 60 }
+	}
+}
+
+ffpa_byz_general_staff_ready_v2 = {
+	ffpa_byz_military_reform_common_ready_v1 = yes
+	var:ffpa_byz_military_reform_stage_v1 = 2
+	var:ffpa_byz_dynatoi_pressure_v1 < 45
+	ffpa_byz_restored_at_least_3_v2 = yes
+	OR = { army_size >= 120 ffpa_byz_armament_levels_v2 >= 15 }
+	has_technology_researched = trench_works
+	government_legitimacy >= 60
+	gold_reserves > 0
+	bureaucracy >= 0
+}

@@ -1,0 +1,118 @@
+ffpa_byz_balkans_withdraw_button_v2 = {
+	name = "ffpa_byz_balkans_withdraw_button_v2"
+	desc = "ffpa_byz_balkans_withdraw_button_v2_desc"
+	visible = { country_definition = cd:BYZ }
+	possible = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_balkans ffpa_byz_campaign_peace_v2 = yes ffpa_byz_balkans_recovered_v2 = no NOT = { has_variable = ffpa_byz_balkans_withdrawn_v2 } }
+	ai_chance = { value = 0 }
+	effect = {
+		if = {
+			limit = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_balkans ffpa_byz_campaign_peace_v2 = yes ffpa_byz_balkans_recovered_v2 = no NOT = { has_variable = ffpa_byz_balkans_withdrawn_v2 } }
+			set_variable = ffpa_byz_balkans_withdrawn_v2
+			set_variable = { name = ffpa_byz_balkans_restoration_retry_cooldown_v1 years = 3 }
+			add_modifier = { name = ffpa_byz_restoration_withdrawal_v2 years = 3 }
+			trigger_event = { id = ffpa_flavor.64 popup = yes }
+		}
+	}
+}
+
+ffpa_byz_anatolia_withdraw_button_v2 = {
+	name = "ffpa_byz_anatolia_withdraw_button_v2"
+	desc = "ffpa_byz_anatolia_withdraw_button_v2_desc"
+	visible = { country_definition = cd:BYZ }
+	possible = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_anatolia ffpa_byz_campaign_peace_v2 = yes ffpa_byz_anatolia_recovered_v2 = no NOT = { has_variable = ffpa_byz_anatolia_withdrawn_v2 } }
+	ai_chance = { value = 0 }
+	effect = {
+		if = {
+			limit = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_anatolia ffpa_byz_campaign_peace_v2 = yes ffpa_byz_anatolia_recovered_v2 = no NOT = { has_variable = ffpa_byz_anatolia_withdrawn_v2 } }
+			set_variable = ffpa_byz_anatolia_withdrawn_v2
+			set_variable = { name = ffpa_byz_anatolia_restoration_retry_cooldown_v1 years = 3 }
+			add_modifier = { name = ffpa_byz_restoration_withdrawal_v2 years = 3 }
+			trigger_event = { id = ffpa_flavor.64 popup = yes }
+		}
+	}
+}
+
+ffpa_byz_oriens_withdraw_button_v2 = {
+	name = "ffpa_byz_oriens_withdraw_button_v2"
+	desc = "ffpa_byz_oriens_withdraw_button_v2_desc"
+	visible = { country_definition = cd:BYZ }
+	possible = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_oriens ffpa_byz_campaign_peace_v2 = yes ffpa_byz_oriens_recovered_v2 = no NOT = { has_variable = ffpa_byz_oriens_withdrawn_v2 } }
+	ai_chance = { value = 0 }
+	effect = {
+		if = {
+			limit = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_oriens ffpa_byz_campaign_peace_v2 = yes ffpa_byz_oriens_recovered_v2 = no NOT = { has_variable = ffpa_byz_oriens_withdrawn_v2 } }
+			set_variable = ffpa_byz_oriens_withdrawn_v2
+			set_variable = { name = ffpa_byz_oriens_restoration_retry_cooldown_v1 years = 3 }
+			add_modifier = { name = ffpa_byz_restoration_withdrawal_v2 years = 3 }
+			trigger_event = { id = ffpa_flavor.64 popup = yes }
+		}
+	}
+}
+
+ffpa_byz_aegyptus_withdraw_button_v2 = {
+	name = "ffpa_byz_aegyptus_withdraw_button_v2"
+	desc = "ffpa_byz_aegyptus_withdraw_button_v2_desc"
+	visible = { country_definition = cd:BYZ }
+	possible = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_aegyptus ffpa_byz_campaign_peace_v2 = yes ffpa_byz_aegyptus_recovered_v2 = no NOT = { has_variable = ffpa_byz_aegyptus_withdrawn_v2 } }
+	ai_chance = { value = 0 }
+	effect = {
+		if = {
+			limit = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_aegyptus ffpa_byz_campaign_peace_v2 = yes ffpa_byz_aegyptus_recovered_v2 = no NOT = { has_variable = ffpa_byz_aegyptus_withdrawn_v2 } }
+			set_variable = ffpa_byz_aegyptus_withdrawn_v2
+			set_variable = { name = ffpa_byz_aegyptus_restoration_retry_cooldown_v1 years = 3 }
+			add_modifier = { name = ffpa_byz_restoration_withdrawal_v2 years = 3 }
+			trigger_event = { id = ffpa_flavor.64 popup = yes }
+		}
+	}
+}
+
+ffpa_byz_africa_withdraw_button_v2 = {
+	name = "ffpa_byz_africa_withdraw_button_v2"
+	desc = "ffpa_byz_africa_withdraw_button_v2_desc"
+	visible = { country_definition = cd:BYZ }
+	possible = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_africa ffpa_byz_campaign_peace_v2 = yes ffpa_byz_africa_recovered_v2 = no NOT = { has_variable = ffpa_byz_africa_withdrawn_v2 } }
+	ai_chance = { value = 0 }
+	effect = {
+		if = {
+			limit = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_africa ffpa_byz_campaign_peace_v2 = yes ffpa_byz_africa_recovered_v2 = no NOT = { has_variable = ffpa_byz_africa_withdrawn_v2 } }
+			set_variable = ffpa_byz_africa_withdrawn_v2
+			set_variable = { name = ffpa_byz_africa_restoration_retry_cooldown_v1 years = 3 }
+			add_modifier = { name = ffpa_byz_restoration_withdrawal_v2 years = 3 }
+			trigger_event = { id = ffpa_flavor.64 popup = yes }
+		}
+	}
+}
+
+ffpa_byz_italia_withdraw_button_v2 = {
+	name = "ffpa_byz_italia_withdraw_button_v2"
+	desc = "ffpa_byz_italia_withdraw_button_v2_desc"
+	visible = { country_definition = cd:BYZ }
+	possible = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_italia ffpa_byz_campaign_peace_v2 = yes ffpa_byz_italia_recovered_v2 = no NOT = { has_variable = ffpa_byz_italia_withdrawn_v2 } }
+	ai_chance = { value = 0 }
+	effect = {
+		if = {
+			limit = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_italia ffpa_byz_campaign_peace_v2 = yes ffpa_byz_italia_recovered_v2 = no NOT = { has_variable = ffpa_byz_italia_withdrawn_v2 } }
+			set_variable = ffpa_byz_italia_withdrawn_v2
+			set_variable = { name = ffpa_byz_italia_restoration_retry_cooldown_v1 years = 3 }
+			add_modifier = { name = ffpa_byz_restoration_withdrawal_v2 years = 3 }
+			trigger_event = { id = ffpa_flavor.64 popup = yes }
+		}
+	}
+}
+
+ffpa_byz_spania_withdraw_button_v2 = {
+	name = "ffpa_byz_spania_withdraw_button_v2"
+	desc = "ffpa_byz_spania_withdraw_button_v2_desc"
+	visible = { country_definition = cd:BYZ }
+	possible = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_spania ffpa_byz_campaign_peace_v2 = yes ffpa_byz_spania_recovered_v2 = no NOT = { has_variable = ffpa_byz_spania_withdrawn_v2 } }
+	ai_chance = { value = 0 }
+	effect = {
+		if = {
+			limit = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_restore_spania ffpa_byz_campaign_peace_v2 = yes ffpa_byz_spania_recovered_v2 = no NOT = { has_variable = ffpa_byz_spania_withdrawn_v2 } }
+			set_variable = ffpa_byz_spania_withdrawn_v2
+			set_variable = { name = ffpa_byz_spania_restoration_retry_cooldown_v1 years = 3 }
+			add_modifier = { name = ffpa_byz_restoration_withdrawal_v2 years = 3 }
+			trigger_event = { id = ffpa_flavor.64 popup = yes }
+		}
+	}
+}

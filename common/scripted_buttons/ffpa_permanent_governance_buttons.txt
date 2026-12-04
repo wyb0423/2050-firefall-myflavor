@@ -125,7 +125,10 @@ ffpa_byz_public_new_decree_button_v1 = {
 	desc = "ffpa_byz_public_new_decree_button_v1_desc"
 	visible = { always = yes }
 	possible = {
+		country_definition = cd:BYZ
+		has_journal_entry = je_ffpa_byz_public_polity_v1
 		OR = {
+			var:ffpa_byz_public_law_state_v1 = 0
 			var:ffpa_byz_public_law_state_v1 = 1
 			var:ffpa_byz_public_law_state_v1 = 2
 		}
@@ -146,7 +149,10 @@ ffpa_byz_public_benefaction_button_v1 = {
 	desc = "ffpa_byz_public_benefaction_button_v1_desc"
 	visible = { always = yes }
 	possible = {
+		country_definition = cd:BYZ
+		has_journal_entry = je_ffpa_byz_public_polity_v1
 		OR = {
+			var:ffpa_byz_public_welfare_state_v1 = 0
 			var:ffpa_byz_public_welfare_state_v1 = 1
 			var:ffpa_byz_public_welfare_state_v1 = 2
 		}
@@ -167,7 +173,10 @@ ffpa_byz_public_representation_button_v1 = {
 	desc = "ffpa_byz_public_representation_button_v1_desc"
 	visible = { always = yes }
 	possible = {
+		country_definition = cd:BYZ
+		has_journal_entry = je_ffpa_byz_public_polity_v1
 		OR = {
+			var:ffpa_byz_public_recognition_state_v1 = 0
 			var:ffpa_byz_public_recognition_state_v1 = 1
 			var:ffpa_byz_public_recognition_state_v1 = 2
 		}
@@ -244,7 +253,7 @@ ffpa_byz_land_tenure_reform_button_v1 = {
 	name = "ffpa_byz_land_tenure_reform_button_v1"
 	desc = "ffpa_byz_land_tenure_reform_button_v1_desc"
 	visible = { var:ffpa_byz_military_reform_stage_v1 = 1 }
-	possible = { ffpa_byz_military_reform_common_ready_v1 = yes }
+	possible = { ffpa_byz_land_tenure_ready_v2 = yes }
 	ai_chance = { value = 35 }
 	effect = { ffpa_start_byz_land_tenure_reform_v1 = yes }
 }
@@ -253,10 +262,7 @@ ffpa_byz_supply_veterans_reform_button_v1 = {
 	name = "ffpa_byz_supply_veterans_reform_button_v1"
 	desc = "ffpa_byz_supply_veterans_reform_button_v1_desc"
 	visible = { var:ffpa_byz_military_reform_stage_v1 = 2 }
-	possible = {
-		ffpa_byz_military_reform_common_ready_v1 = yes
-		gold_reserves > 0
-	}
+	possible = { ffpa_byz_general_staff_ready_v2 = yes }
 	ai_chance = { value = 35 }
 	effect = { ffpa_start_byz_supply_veterans_reform_v1 = yes }
 }

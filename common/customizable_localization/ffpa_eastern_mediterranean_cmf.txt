@@ -158,7 +158,7 @@ ffpa_byz_cmf_law_state = {
 ffpa_byz_cmf_law_forecast = {
  type = country
  text = { trigger = { has_variable = ffpa_byz_public_law_protection_v1 } localization_key = ffpa_byz_cmf_protected }
- text = { trigger = { var:ffpa_byz_public_law_state_v1 = 3 ffpa_byz_public_all_pillars_healthy_v1 = yes } localization_key = ffpa_byz_cmf_repair_advances }
+ text = { trigger = { var:ffpa_byz_public_law_state_v1 = 3 ffpa_byz_public_law_healthy_v1 = yes } localization_key = ffpa_byz_cmf_repair_advances }
  text = { trigger = { var:ffpa_byz_public_law_state_v1 = 3 } localization_key = ffpa_byz_cmf_repair_resets }
  text = { trigger = { var:ffpa_byz_public_law_state_v1 = 2 } localization_key = ffpa_byz_cmf_broken }
  text = { trigger = { ffpa_byz_public_law_healthy_v1 = yes } localization_key = ffpa_byz_cmf_healthy }
@@ -196,7 +196,7 @@ ffpa_byz_cmf_welfare_state = {
 ffpa_byz_cmf_welfare_forecast = {
  type = country
  text = { trigger = { has_variable = ffpa_byz_public_welfare_protection_v1 } localization_key = ffpa_byz_cmf_protected }
- text = { trigger = { var:ffpa_byz_public_welfare_state_v1 = 3 ffpa_byz_public_all_pillars_healthy_v1 = yes } localization_key = ffpa_byz_cmf_repair_advances }
+ text = { trigger = { var:ffpa_byz_public_welfare_state_v1 = 3 ffpa_byz_public_welfare_healthy_v1 = yes } localization_key = ffpa_byz_cmf_repair_advances }
  text = { trigger = { var:ffpa_byz_public_welfare_state_v1 = 3 } localization_key = ffpa_byz_cmf_repair_resets }
  text = { trigger = { var:ffpa_byz_public_welfare_state_v1 = 2 } localization_key = ffpa_byz_cmf_broken }
  text = { trigger = { ffpa_byz_public_welfare_healthy_v1 = yes } localization_key = ffpa_byz_cmf_healthy }
@@ -234,7 +234,7 @@ ffpa_byz_cmf_recognition_state = {
 ffpa_byz_cmf_recognition_forecast = {
  type = country
  text = { trigger = { has_variable = ffpa_byz_public_recognition_protection_v1 } localization_key = ffpa_byz_cmf_protected }
- text = { trigger = { var:ffpa_byz_public_recognition_state_v1 = 3 ffpa_byz_public_all_pillars_healthy_v1 = yes } localization_key = ffpa_byz_cmf_repair_advances }
+ text = { trigger = { var:ffpa_byz_public_recognition_state_v1 = 3 ffpa_byz_public_recognition_healthy_v1 = yes } localization_key = ffpa_byz_cmf_repair_advances }
  text = { trigger = { var:ffpa_byz_public_recognition_state_v1 = 3 } localization_key = ffpa_byz_cmf_repair_resets }
  text = { trigger = { var:ffpa_byz_public_recognition_state_v1 = 2 } localization_key = ffpa_byz_cmf_broken }
  text = { trigger = { ffpa_byz_public_recognition_healthy_v1 = yes } localization_key = ffpa_byz_cmf_healthy }
@@ -513,4 +513,29 @@ ffpa_byz_restore_new_rome_cmf_current = {
  type = country
  text = { trigger = { any_scope_state = { state_region = s:STATE_EASTERN_THRACE has_modifier = ffpa_byz_new_rome_construction_drive } } localization_key = ffpa_byz_restore_new_rome_cmf_current_text }
  text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_byz_public_law_proactive_v2_cmf_held = {
+	type = country
+	text = { trigger = { has_modifier = ffpa_byz_public_law_proactive_v2 } localization_key = ffpa_byz_public_law_proactive_v2_cmf_held_text }
+	text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_byz_public_welfare_proactive_v2_cmf_held = {
+	type = country
+	text = { trigger = { has_modifier = ffpa_byz_public_welfare_proactive_v2 } localization_key = ffpa_byz_public_welfare_proactive_v2_cmf_held_text }
+	text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_byz_public_recognition_proactive_v2_cmf_held = {
+	type = country
+	text = { trigger = { has_modifier = ffpa_byz_public_recognition_proactive_v2 } localization_key = ffpa_byz_public_recognition_proactive_v2_cmf_held_text }
+	text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
+}
+
+ffpa_gre_destiny_cmf_outcomes = {
+	type = country
+	text = { trigger = { var:ffpa_gre_path_v1 = 1 } localization_key = ffpa_gre_destiny_modern_cmf }
+	text = { trigger = { var:ffpa_gre_path_v1 = 2 } localization_key = ffpa_gre_destiny_ambition_cmf }
+	text = { trigger = { always = yes } localization_key = ffpa_gre_destiny_assembly_cmf }
 }

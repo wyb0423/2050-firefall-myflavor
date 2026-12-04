@@ -53,7 +53,7 @@ ffpa_flavor.51 = {
 	option = {
 		name = ffpa_flavor.51.a
 		default_option = yes
-		ffpa_start_byz_military_register_professional_v1 = yes
+		if = { limit = { ffpa_byz_military_register_reform_ready_v1 = yes } ffpa_start_byz_military_register_professional_v1 = yes }
 		ai_chance = {
 			factor = 1
 			modifier = {
@@ -65,7 +65,7 @@ ffpa_flavor.51 = {
 
 	option = {
 		name = ffpa_flavor.51.b
-		ffpa_start_byz_military_register_mass_v1 = yes
+		if = { limit = { ffpa_byz_military_register_reform_ready_v1 = yes } ffpa_start_byz_military_register_mass_v1 = yes }
 		ai_chance = {
 			factor = 1
 			modifier = {
@@ -134,5 +134,40 @@ ffpa_flavor.53 = {
 	option = {
 		name = ffpa_flavor.53.a
 		default_option = yes
+	}
+}
+
+ffpa_flavor.66 = {
+	gui_window = event_window_superevent_modern
+	type = country_event
+	placement = ROOT
+	title = ffpa_flavor.66.t
+	desc = ffpa_flavor.66.d
+	flavor = ffpa_flavor.66.f
+	event_image = { video = "unspecific_signed_contract" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:BYZ var:ffpa_byz_military_reform_stage_v1 >= 3 NOT = { has_variable = ffpa_byz_military_reform_complete_v2 } }
+	option = {
+		name = ffpa_flavor.66.a
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:BYZ var:ffpa_byz_military_reform_stage_v1 >= 3 NOT = { has_variable = ffpa_byz_military_reform_complete_v2 } }
+			set_variable = ffpa_byz_military_reform_complete_v2
+			remove_variable = ffpa_byz_legacy_offered_v2
+			add_modifier = ffpa_byz_legacy_imperial_guard_v2
+			ffpa_clear_byz_dynatoi_tier_modifiers_v1 = yes
+		}
+	}
+	option = {
+		name = ffpa_flavor.66.b
+		if = {
+			limit = { country_definition = cd:BYZ var:ffpa_byz_military_reform_stage_v1 >= 3 NOT = { has_variable = ffpa_byz_military_reform_complete_v2 } }
+			set_variable = ffpa_byz_military_reform_complete_v2
+			remove_variable = ffpa_byz_legacy_offered_v2
+			add_modifier = ffpa_byz_legacy_modern_themes_v2
+			ffpa_clear_byz_dynatoi_tier_modifiers_v1 = yes
+		}
 	}
 }

@@ -1,28 +1,29 @@
 # Optional Byzantine restoration campaigns. They are added only through the
 # restoration-council decision, so their 10-15 year clocks begin when the player
-# deliberately accepts a frontier. Claims are supplied by the formation module;
-# these JEs only observe direct ownership and never alter war-goal definitions.
+# deliberately accepts a frontier. Peripheral claims last for the campaign.
 
 je_ffpa_byz_restore_balkans = {
 	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_outcomes" container = "custom_widget_container_5" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_button = ffpa_byz_balkans_withdraw_button_v2
 	immediate = {
-		add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		set_variable = { name = ffpa_byz_balkans_campaign_months_v2 value = 0 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
+		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
 		ffpa_initialize_byz_balkans_predecessor_tracking_v1 = yes
 	}
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
-		trigger = { NOT = { country_definition = cd:BYZ } }
+		trigger = { OR = { NOT = { country_definition = cd:BYZ } has_variable = ffpa_byz_balkans_withdrawn_v2 } }
 		effect = {
+			remove_variable = ffpa_byz_balkans_campaign_months_v2
+			remove_variable = ffpa_byz_balkans_withdrawn_v2
 			ffpa_cleanup_byz_balkans_predecessor_tracking_v1 = yes
-			if = {
-				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
-			}
 		}
 	}
 	outcome = {
@@ -31,33 +32,16 @@ je_ffpa_byz_restore_balkans = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			owns_entire_state_region = STATE_SLOVENIA
-			owns_entire_state_region = STATE_CROATIA
-			owns_entire_state_region = STATE_SLAVONIA
-			owns_entire_state_region = STATE_DALMATIA
-			owns_entire_state_region = STATE_BOSNIA
-			owns_entire_state_region = STATE_MONTENEGRO
-			owns_entire_state_region = STATE_ALBANIA
-			owns_entire_state_region = STATE_SKOPIA
-			owns_entire_state_region = STATE_KOSOVO
-			owns_entire_state_region = STATE_NORTHERN_THRACE
-			owns_entire_state_region = STATE_BULGARIA
-			owns_entire_state_region = STATE_EASTERN_SERBIA
-			owns_entire_state_region = STATE_WESTERN_SERBIA
-			owns_entire_state_region = STATE_PELOPONNESE
-			owns_entire_state_region = STATE_IONIAN_ISLANDS
-			owns_entire_state_region = STATE_ATTICA
-			owns_entire_state_region = STATE_THESSALIA
-			owns_entire_state_region = STATE_MACEDONIA
-			owns_entire_state_region = STATE_WESTERN_THRACE
-			owns_entire_state_region = STATE_CRETE
-			owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS
-			owns_entire_state_region = STATE_DOBRUDJA
-			owns_entire_state_region = STATE_EASTERN_THRACE
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_balkans_withdrawn_v2 }
+			ffpa_byz_balkans_recovered_v2 = yes
 		}
 		effect = {
 			set_variable = ffpa_byz_balkans_restored_complete_v1
-			add_modifier = ffpa_byz_balkans_restored_v1
+			remove_variable = ffpa_byz_balkans_campaign_months_v2
+			remove_variable = ffpa_byz_balkans_withdrawn_v2
+			ffpa_byz_balkans_restore_provinces_v2 = yes
+			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.40 days = 1 popup = yes }
 		}
 	}
@@ -66,8 +50,11 @@ je_ffpa_byz_restore_balkans = {
 		effect_header = je_standard_on_failure_header
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
+		flags = { fails_subgoal }
+		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_balkans_withdrawn_v2 } var:ffpa_byz_balkans_campaign_months_v2 >= 180 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_balkans_recovered_v2 = no }
 		effect = {
+			remove_variable = ffpa_byz_balkans_campaign_months_v2
+			remove_variable = ffpa_byz_balkans_withdrawn_v2
 			ffpa_cleanup_byz_balkans_predecessor_tracking_v1 = yes
 			set_variable = { name = ffpa_byz_balkans_restoration_retry_cooldown_v1 years = 5 }
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
@@ -76,9 +63,25 @@ je_ffpa_byz_restore_balkans = {
 	}
 
 
-	timeout = 5475 # 15 years
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { country_definition = cd:BYZ }
+				if = {
+					limit = { NOT = { has_variable = ffpa_byz_balkans_campaign_months_v2 } }
+					# Old active journal: recover elapsed time from its native age in days.
+					set_variable = { name = ffpa_byz_balkans_campaign_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } }
+				}
+				else = { change_variable = { name = ffpa_byz_balkans_campaign_months_v2 add = 1 } }
+				clamp_variable = { name = ffpa_byz_balkans_campaign_months_v2 min = 0 max = 180 }
+			}
+		}
+	}
 
-	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
+	status_desc = { first_valid = {
+		triggered_desc = { trigger = { var:ffpa_byz_balkans_campaign_months_v2 >= 180 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
+		desc = ffpa_byz_balkans_campaign_status_v2
+	} }
 	progressbar = no
 	weight = 130
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -89,21 +92,23 @@ je_ffpa_byz_restore_anatolia = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_button = ffpa_byz_anatolia_withdraw_button_v2
 	immediate = {
-		add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		set_variable = { name = ffpa_byz_anatolia_campaign_months_v2 value = 0 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
+		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
 		ffpa_initialize_byz_anatolia_predecessor_tracking_v1 = yes
 	}
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
-		trigger = { NOT = { country_definition = cd:BYZ } }
+		trigger = { OR = { NOT = { country_definition = cd:BYZ } has_variable = ffpa_byz_anatolia_withdrawn_v2 } }
 		effect = {
+			remove_variable = ffpa_byz_anatolia_campaign_months_v2
+			remove_variable = ffpa_byz_anatolia_withdrawn_v2
 			ffpa_cleanup_byz_anatolia_predecessor_tracking_v1 = yes
-			if = {
-				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
-			}
 		}
 	}
 	outcome = {
@@ -112,21 +117,16 @@ je_ffpa_byz_restore_anatolia = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			owns_entire_state_region = STATE_HUDAVENDIGAR
-			owns_entire_state_region = STATE_AYDIN
-			owns_entire_state_region = STATE_KONYA
-			owns_entire_state_region = STATE_ANKARA
-			owns_entire_state_region = STATE_ADANA
-			owns_entire_state_region = STATE_KASTAMONU
-			owns_entire_state_region = STATE_DIYARBAKIR
-			owns_entire_state_region = STATE_TRABZON
-			owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS
-			owns_entire_state_region = STATE_ERZURUM
-			owns_entire_state_region = STATE_KARS
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_anatolia_withdrawn_v2 }
+			ffpa_byz_anatolia_recovered_v2 = yes
 		}
 		effect = {
 			set_variable = ffpa_byz_anatolia_restored_complete_v1
-			add_modifier = ffpa_byz_anatolia_restored_v1
+			remove_variable = ffpa_byz_anatolia_campaign_months_v2
+			remove_variable = ffpa_byz_anatolia_withdrawn_v2
+			ffpa_byz_anatolia_restore_provinces_v2 = yes
+			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.41 days = 1 popup = yes }
 		}
 	}
@@ -135,8 +135,11 @@ je_ffpa_byz_restore_anatolia = {
 		effect_header = je_standard_on_failure_header
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
+		flags = { fails_subgoal }
+		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_anatolia_withdrawn_v2 } var:ffpa_byz_anatolia_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_anatolia_recovered_v2 = no }
 		effect = {
+			remove_variable = ffpa_byz_anatolia_campaign_months_v2
+			remove_variable = ffpa_byz_anatolia_withdrawn_v2
 			ffpa_cleanup_byz_anatolia_predecessor_tracking_v1 = yes
 			set_variable = { name = ffpa_byz_anatolia_restoration_retry_cooldown_v1 years = 5 }
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
@@ -145,9 +148,25 @@ je_ffpa_byz_restore_anatolia = {
 	}
 
 
-	timeout = 4380 # 12 years
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { country_definition = cd:BYZ }
+				if = {
+					limit = { NOT = { has_variable = ffpa_byz_anatolia_campaign_months_v2 } }
+					# Old active journal: recover elapsed time from its native age in days.
+					set_variable = { name = ffpa_byz_anatolia_campaign_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } }
+				}
+				else = { change_variable = { name = ffpa_byz_anatolia_campaign_months_v2 add = 1 } }
+				clamp_variable = { name = ffpa_byz_anatolia_campaign_months_v2 min = 0 max = 144 }
+			}
+		}
+	}
 
-	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
+	status_desc = { first_valid = {
+		triggered_desc = { trigger = { var:ffpa_byz_anatolia_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
+		desc = ffpa_byz_anatolia_campaign_status_v2
+	} }
 	progressbar = no
 	weight = 130
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -158,21 +177,25 @@ je_ffpa_byz_restore_oriens = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_button = ffpa_byz_oriens_withdraw_button_v2
 	immediate = {
-		add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		set_variable = { name = ffpa_byz_oriens_campaign_months_v2 value = 0 }
+		ffpa_byz_oriens_grant_campaign_claims_v2 = yes
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
+		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
 		ffpa_initialize_byz_oriens_predecessor_tracking_v1 = yes
 	}
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
-		trigger = { NOT = { country_definition = cd:BYZ } }
+		trigger = { OR = { NOT = { country_definition = cd:BYZ } has_variable = ffpa_byz_oriens_withdrawn_v2 } }
 		effect = {
+			ffpa_byz_oriens_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_oriens_campaign_months_v2
+			remove_variable = ffpa_byz_oriens_withdrawn_v2
 			ffpa_cleanup_byz_oriens_predecessor_tracking_v1 = yes
-			if = {
-				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
-			}
 		}
 	}
 	outcome = {
@@ -181,17 +204,17 @@ je_ffpa_byz_restore_oriens = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			owns_entire_state_region = STATE_CYPRUS
-			owns_entire_state_region = STATE_TRANSJORDAN
-			owns_entire_state_region = STATE_PALESTINE
-			owns_entire_state_region = STATE_LEBANON
-			owns_entire_state_region = STATE_SYRIA
-			owns_entire_state_region = STATE_ALEPPO
-			owns_entire_state_region = STATE_DEIR_EZ_ZOR
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_oriens_withdrawn_v2 }
+			ffpa_byz_oriens_recovered_v2 = yes
 		}
 		effect = {
 			set_variable = ffpa_byz_oriens_restored_complete_v1
-			add_modifier = ffpa_byz_oriens_restored_v1
+			ffpa_byz_oriens_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_oriens_campaign_months_v2
+			remove_variable = ffpa_byz_oriens_withdrawn_v2
+			ffpa_byz_oriens_restore_provinces_v2 = yes
+			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.42 days = 1 popup = yes }
 		}
 	}
@@ -200,8 +223,12 @@ je_ffpa_byz_restore_oriens = {
 		effect_header = je_standard_on_failure_header
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
+		flags = { fails_subgoal }
+		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_oriens_withdrawn_v2 } var:ffpa_byz_oriens_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_oriens_recovered_v2 = no }
 		effect = {
+			ffpa_byz_oriens_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_oriens_campaign_months_v2
+			remove_variable = ffpa_byz_oriens_withdrawn_v2
 			ffpa_cleanup_byz_oriens_predecessor_tracking_v1 = yes
 			set_variable = { name = ffpa_byz_oriens_restoration_retry_cooldown_v1 years = 5 }
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
@@ -210,9 +237,26 @@ je_ffpa_byz_restore_oriens = {
 	}
 
 
-	timeout = 4380 # 12 years
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { country_definition = cd:BYZ }
+				if = {
+					limit = { NOT = { has_variable = ffpa_byz_oriens_campaign_months_v2 } }
+					ffpa_byz_oriens_grant_campaign_claims_v2 = yes
+					# Old active journal: recover elapsed time from its native age in days.
+					set_variable = { name = ffpa_byz_oriens_campaign_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } }
+				}
+				else = { change_variable = { name = ffpa_byz_oriens_campaign_months_v2 add = 1 } }
+				clamp_variable = { name = ffpa_byz_oriens_campaign_months_v2 min = 0 max = 144 }
+			}
+		}
+	}
 
-	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
+	status_desc = { first_valid = {
+		triggered_desc = { trigger = { var:ffpa_byz_oriens_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
+		desc = ffpa_byz_oriens_campaign_status_v2
+	} }
 	progressbar = no
 	weight = 125
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -223,21 +267,25 @@ je_ffpa_byz_restore_aegyptus = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_button = ffpa_byz_aegyptus_withdraw_button_v2
 	immediate = {
-		add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		set_variable = { name = ffpa_byz_aegyptus_campaign_months_v2 value = 0 }
+		ffpa_byz_aegyptus_grant_campaign_claims_v2 = yes
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
+		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
 		ffpa_initialize_byz_aegyptus_predecessor_tracking_v1 = yes
 	}
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
-		trigger = { NOT = { country_definition = cd:BYZ } }
+		trigger = { OR = { NOT = { country_definition = cd:BYZ } has_variable = ffpa_byz_aegyptus_withdrawn_v2 } }
 		effect = {
+			ffpa_byz_aegyptus_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_aegyptus_campaign_months_v2
+			remove_variable = ffpa_byz_aegyptus_withdrawn_v2
 			ffpa_cleanup_byz_aegyptus_predecessor_tracking_v1 = yes
-			if = {
-				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
-			}
 		}
 	}
 	outcome = {
@@ -246,16 +294,17 @@ je_ffpa_byz_restore_aegyptus = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			owns_entire_state_region = STATE_LOWER_EGYPT
-			owns_entire_state_region = STATE_MIDDLE_EGYPT
-			owns_entire_state_region = STATE_UPPER_EGYPT
-			owns_entire_state_region = STATE_MATRUH
-			owns_entire_state_region = STATE_SINAI
-			owns_entire_state_region = STATE_EGYPTIAN_DESERT
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_aegyptus_withdrawn_v2 }
+			ffpa_byz_aegyptus_recovered_v2 = yes
 		}
 		effect = {
 			set_variable = ffpa_byz_aegyptus_restored_complete_v1
-			add_modifier = ffpa_byz_aegyptus_restored_v1
+			ffpa_byz_aegyptus_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_aegyptus_campaign_months_v2
+			remove_variable = ffpa_byz_aegyptus_withdrawn_v2
+			ffpa_byz_aegyptus_restore_provinces_v2 = yes
+			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.43 days = 1 popup = yes }
 		}
 	}
@@ -264,8 +313,12 @@ je_ffpa_byz_restore_aegyptus = {
 		effect_header = je_standard_on_failure_header
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
+		flags = { fails_subgoal }
+		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_aegyptus_withdrawn_v2 } var:ffpa_byz_aegyptus_campaign_months_v2 >= 120 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_aegyptus_recovered_v2 = no }
 		effect = {
+			ffpa_byz_aegyptus_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_aegyptus_campaign_months_v2
+			remove_variable = ffpa_byz_aegyptus_withdrawn_v2
 			ffpa_cleanup_byz_aegyptus_predecessor_tracking_v1 = yes
 			set_variable = { name = ffpa_byz_aegyptus_restoration_retry_cooldown_v1 years = 5 }
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
@@ -274,9 +327,26 @@ je_ffpa_byz_restore_aegyptus = {
 	}
 
 
-	timeout = 3650 # 10 years
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { country_definition = cd:BYZ }
+				if = {
+					limit = { NOT = { has_variable = ffpa_byz_aegyptus_campaign_months_v2 } }
+					ffpa_byz_aegyptus_grant_campaign_claims_v2 = yes
+					# Old active journal: recover elapsed time from its native age in days.
+					set_variable = { name = ffpa_byz_aegyptus_campaign_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } }
+				}
+				else = { change_variable = { name = ffpa_byz_aegyptus_campaign_months_v2 add = 1 } }
+				clamp_variable = { name = ffpa_byz_aegyptus_campaign_months_v2 min = 0 max = 120 }
+			}
+		}
+	}
 
-	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
+	status_desc = { first_valid = {
+		triggered_desc = { trigger = { var:ffpa_byz_aegyptus_campaign_months_v2 >= 120 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
+		desc = ffpa_byz_aegyptus_campaign_status_v2
+	} }
 	progressbar = no
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -287,21 +357,25 @@ je_ffpa_byz_restore_africa = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_button = ffpa_byz_africa_withdraw_button_v2
 	immediate = {
-		add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		set_variable = { name = ffpa_byz_africa_campaign_months_v2 value = 0 }
+		ffpa_byz_africa_grant_campaign_claims_v2 = yes
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
+		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
 		ffpa_initialize_byz_africa_predecessor_tracking_v1 = yes
 	}
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
-		trigger = { NOT = { country_definition = cd:BYZ } }
+		trigger = { OR = { NOT = { country_definition = cd:BYZ } has_variable = ffpa_byz_africa_withdrawn_v2 } }
 		effect = {
+			ffpa_byz_africa_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_africa_campaign_months_v2
+			remove_variable = ffpa_byz_africa_withdrawn_v2
 			ffpa_cleanup_byz_africa_predecessor_tracking_v1 = yes
-			if = {
-				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
-			}
 		}
 	}
 	outcome = {
@@ -310,16 +384,17 @@ je_ffpa_byz_restore_africa = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			owns_entire_state_region = STATE_LIBYA
-			owns_entire_state_region = STATE_TRIPOLI
-			owns_entire_state_region = STATE_TUNISIA
-			owns_entire_state_region = STATE_CONSTANTINE
-			owns_entire_state_region = STATE_ALGIERS
-			owns_entire_state_region = STATE_AL_RIF
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_africa_withdrawn_v2 }
+			ffpa_byz_africa_recovered_v2 = yes
 		}
 		effect = {
 			set_variable = ffpa_byz_africa_restored_complete_v1
-			add_modifier = ffpa_byz_africa_restored_v1
+			ffpa_byz_africa_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_africa_campaign_months_v2
+			remove_variable = ffpa_byz_africa_withdrawn_v2
+			ffpa_byz_africa_restore_provinces_v2 = yes
+			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.44 days = 1 popup = yes }
 		}
 	}
@@ -328,8 +403,12 @@ je_ffpa_byz_restore_africa = {
 		effect_header = je_standard_on_failure_header
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
+		flags = { fails_subgoal }
+		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_africa_withdrawn_v2 } var:ffpa_byz_africa_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_africa_recovered_v2 = no }
 		effect = {
+			ffpa_byz_africa_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_africa_campaign_months_v2
+			remove_variable = ffpa_byz_africa_withdrawn_v2
 			ffpa_cleanup_byz_africa_predecessor_tracking_v1 = yes
 			set_variable = { name = ffpa_byz_africa_restoration_retry_cooldown_v1 years = 5 }
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
@@ -338,9 +417,26 @@ je_ffpa_byz_restore_africa = {
 	}
 
 
-	timeout = 4380 # 12 years
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { country_definition = cd:BYZ }
+				if = {
+					limit = { NOT = { has_variable = ffpa_byz_africa_campaign_months_v2 } }
+					ffpa_byz_africa_grant_campaign_claims_v2 = yes
+					# Old active journal: recover elapsed time from its native age in days.
+					set_variable = { name = ffpa_byz_africa_campaign_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } }
+				}
+				else = { change_variable = { name = ffpa_byz_africa_campaign_months_v2 add = 1 } }
+				clamp_variable = { name = ffpa_byz_africa_campaign_months_v2 min = 0 max = 144 }
+			}
+		}
+	}
 
-	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
+	status_desc = { first_valid = {
+		triggered_desc = { trigger = { var:ffpa_byz_africa_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
+		desc = ffpa_byz_africa_campaign_status_v2
+	} }
 	progressbar = no
 	weight = 115
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -351,21 +447,25 @@ je_ffpa_byz_restore_italia = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_button = ffpa_byz_italia_withdraw_button_v2
 	immediate = {
-		add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		set_variable = { name = ffpa_byz_italia_campaign_months_v2 value = 0 }
+		ffpa_byz_italia_grant_campaign_claims_v2 = yes
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
+		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
 		ffpa_initialize_byz_italia_predecessor_tracking_v1 = yes
 	}
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
-		trigger = { NOT = { country_definition = cd:BYZ } }
+		trigger = { OR = { NOT = { country_definition = cd:BYZ } has_variable = ffpa_byz_italia_withdrawn_v2 } }
 		effect = {
+			ffpa_byz_italia_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_italia_campaign_months_v2
+			remove_variable = ffpa_byz_italia_withdrawn_v2
 			ffpa_cleanup_byz_italia_predecessor_tracking_v1 = yes
-			if = {
-				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
-			}
 		}
 	}
 	outcome = {
@@ -374,27 +474,17 @@ je_ffpa_byz_restore_italia = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			owns_entire_state_region = STATE_ISTRIA
-			owns_entire_state_region = STATE_PIEDMONT
-			owns_entire_state_region = STATE_LOMBARDY
-			owns_entire_state_region = STATE_VENETIA
-			owns_entire_state_region = STATE_EMILIA
-			owns_entire_state_region = STATE_ROMAGNA
-			owns_entire_state_region = STATE_TUSCANY
-			owns_entire_state_region = STATE_UMBRIA
-			owns_entire_state_region = STATE_LAZIO
-			owns_entire_state_region = STATE_ABRUZZO
-			owns_entire_state_region = STATE_CAMPANIA
-			owns_entire_state_region = STATE_APULIA
-			owns_entire_state_region = STATE_CALABRIA
-			owns_entire_state_region = STATE_SICILY
-			owns_entire_state_region = STATE_SARDINIA
-			owns_entire_state_region = STATE_CORSICA
-			owns_entire_state_region = STATE_MALTA
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_italia_withdrawn_v2 }
+			ffpa_byz_italia_recovered_v2 = yes
 		}
 		effect = {
 			set_variable = ffpa_byz_italia_restored_complete_v1
-			add_modifier = ffpa_byz_italia_restored_v1
+			ffpa_byz_italia_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_italia_campaign_months_v2
+			remove_variable = ffpa_byz_italia_withdrawn_v2
+			ffpa_byz_italia_restore_provinces_v2 = yes
+			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.45 days = 1 popup = yes }
 		}
 	}
@@ -403,8 +493,12 @@ je_ffpa_byz_restore_italia = {
 		effect_header = je_standard_on_failure_header
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
+		flags = { fails_subgoal }
+		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_italia_withdrawn_v2 } var:ffpa_byz_italia_campaign_months_v2 >= 180 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_italia_recovered_v2 = no }
 		effect = {
+			ffpa_byz_italia_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_italia_campaign_months_v2
+			remove_variable = ffpa_byz_italia_withdrawn_v2
 			ffpa_cleanup_byz_italia_predecessor_tracking_v1 = yes
 			set_variable = { name = ffpa_byz_italia_restoration_retry_cooldown_v1 years = 5 }
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
@@ -413,9 +507,26 @@ je_ffpa_byz_restore_italia = {
 	}
 
 
-	timeout = 5475 # 15 years
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { country_definition = cd:BYZ }
+				if = {
+					limit = { NOT = { has_variable = ffpa_byz_italia_campaign_months_v2 } }
+					ffpa_byz_italia_grant_campaign_claims_v2 = yes
+					# Old active journal: recover elapsed time from its native age in days.
+					set_variable = { name = ffpa_byz_italia_campaign_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } }
+				}
+				else = { change_variable = { name = ffpa_byz_italia_campaign_months_v2 add = 1 } }
+				clamp_variable = { name = ffpa_byz_italia_campaign_months_v2 min = 0 max = 180 }
+			}
+		}
+	}
 
-	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
+	status_desc = { first_valid = {
+		triggered_desc = { trigger = { var:ffpa_byz_italia_campaign_months_v2 >= 180 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
+		desc = ffpa_byz_italia_campaign_status_v2
+	} }
 	progressbar = no
 	weight = 115
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -426,21 +537,25 @@ je_ffpa_byz_restore_spania = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_button = ffpa_byz_spania_withdraw_button_v2
 	immediate = {
-		add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		set_variable = { name = ffpa_byz_spania_campaign_months_v2 value = 0 }
+		ffpa_byz_spania_grant_campaign_claims_v2 = yes
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
+		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
 		ffpa_initialize_byz_spania_predecessor_tracking_v1 = yes
 	}
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
-		trigger = { NOT = { country_definition = cd:BYZ } }
+		trigger = { OR = { NOT = { country_definition = cd:BYZ } has_variable = ffpa_byz_spania_withdrawn_v2 } }
 		effect = {
+			ffpa_byz_spania_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_spania_campaign_months_v2
+			remove_variable = ffpa_byz_spania_withdrawn_v2
 			ffpa_cleanup_byz_spania_predecessor_tracking_v1 = yes
-			if = {
-				limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
-				remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1
-			}
 		}
 	}
 	outcome = {
@@ -449,15 +564,17 @@ je_ffpa_byz_restore_spania = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			owns_entire_state_region = STATE_BALEARIC_ISLANDS
-			owns_entire_state_region = STATE_LOWER_ANDALUSIA
-			owns_entire_state_region = STATE_UPPER_ANDALUSIA
-			owns_entire_state_region = STATE_VALENCIA
-			owns_entire_state_region = STATE_MURCIA
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_spania_withdrawn_v2 }
+			ffpa_byz_spania_recovered_v2 = yes
 		}
 		effect = {
 			set_variable = ffpa_byz_spania_restored_complete_v1
-			add_modifier = ffpa_byz_spania_restored_v1
+			ffpa_byz_spania_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_spania_campaign_months_v2
+			remove_variable = ffpa_byz_spania_withdrawn_v2
+			ffpa_byz_spania_restore_provinces_v2 = yes
+			ffpa_byz_check_renovatio_v2 = yes
 			trigger_event = { id = ffpa_flavor.46 days = 1 popup = yes }
 		}
 	}
@@ -466,8 +583,12 @@ je_ffpa_byz_restore_spania = {
 		effect_header = je_standard_on_failure_header
 		color = "blue_negative"
 		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
+		flags = { fails_subgoal }
+		trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_spania_withdrawn_v2 } var:ffpa_byz_spania_campaign_months_v2 >= 120 ffpa_byz_campaign_peace_v2 = yes ffpa_byz_spania_recovered_v2 = no }
 		effect = {
+			ffpa_byz_spania_release_campaign_claims_v2 = yes
+			remove_variable = ffpa_byz_spania_campaign_months_v2
+			remove_variable = ffpa_byz_spania_withdrawn_v2
 			ffpa_cleanup_byz_spania_predecessor_tracking_v1 = yes
 			set_variable = { name = ffpa_byz_spania_restoration_retry_cooldown_v1 years = 5 }
 			add_modifier = { name = ffpa_byz_restoration_failure_v1 years = 8 }
@@ -476,9 +597,26 @@ je_ffpa_byz_restore_spania = {
 	}
 
 
-	timeout = 3650 # 10 years
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { country_definition = cd:BYZ }
+				if = {
+					limit = { NOT = { has_variable = ffpa_byz_spania_campaign_months_v2 } }
+					ffpa_byz_spania_grant_campaign_claims_v2 = yes
+					# Old active journal: recover elapsed time from its native age in days.
+					set_variable = { name = ffpa_byz_spania_campaign_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } }
+				}
+				else = { change_variable = { name = ffpa_byz_spania_campaign_months_v2 add = 1 } }
+				clamp_variable = { name = ffpa_byz_spania_campaign_months_v2 min = 0 max = 120 }
+			}
+		}
+	}
 
-	status_desc = { triggered_desc = { desc = je_ffpa_byz_restoration_campaign_status } }
+	status_desc = { first_valid = {
+		triggered_desc = { trigger = { var:ffpa_byz_spania_campaign_months_v2 >= 120 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
+		desc = ffpa_byz_spania_campaign_status_v2
+	} }
 	progressbar = no
 	weight = 110
 	should_be_pinned_by_default_uninvolved_or_context = yes

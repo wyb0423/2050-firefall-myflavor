@@ -1,9 +1,9 @@
 namespace = formation
 
-# Full override of vanilla Victoria 3 1.13.* formation.3.
+# Full override of vanilla formation.3.
 # Difference from upstream: preserve the notification and prestige flow, but
 # replace the broad region_balkans/region_near_east claim filters with the
-# adapter-owned Justinianic whitelist.
+# Balkan and Anatolian campaign heartlands.
 formation.3 = {
 	gui_window = event_window_superevent_modern
 	type = country_event
@@ -46,9 +46,8 @@ formation.3 = {
 			name = unification_prestige
 			days = very_long_modifier_time
 		}
-		ffpa_grant_byzantine_justinianic_claims_v2 = yes
-		set_variable = ffpa_byzantine_justinianic_claims_v1
-		set_variable = ffpa_byzantine_justinianic_claims_v2
+		ffpa_grant_byzantine_core_claims_v3 = yes
+		set_variable = ffpa_byz_core_claims_granted_v3
 		ai_chance = {
 			factor = 1
 		}

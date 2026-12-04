@@ -39,17 +39,25 @@ def main():
             if expected:
                 assert n / len(states) >= float(one(formation, 'required_states_fraction'))
     scalar(one(formation, 'potential'), 'country_definition', '=', 'cd:GRE')
-    assert one(one(formation, 'ai_will_do'), 'has_variable') == 'embrace_ambitious_agenda_var'
-    for block in (one(formation, 'possible'), one(journal_outcome(JE['je_ffpa_byz_new_rome'], 'complete'), 'trigger')):
-        assert any(fields(tooltip, shared) == ['yes'] for tooltip in fields(block, 'custom_tooltip'))
+    ambition = 'ffpa_gre_has_roman_ambition_v2'
+    assert one(one(formation, 'ai_will_do'), ambition) == 'yes'
+    assert set(fields(one(TR[ambition], 'OR'), 'has_variable')) == {
+        'ffpa_gre_new_rome_ambition_v2', 'embrace_ambitious_agenda_var'}
+    assert 'country_has_monarchy_law' not in str(formation)
+    possible = fields(one(formation, 'possible'), 'custom_tooltip')
+    assert any(fields(t, shared) == ['yes'] for t in possible)
+    assert any(fields(t, ambition) == ['yes'] for t in possible)
 
     rebuild = one(journal_outcome(JE['je_ffpa_tur_rebuild_anatolia'], 'complete'), 'trigger')
     scalar(one(rebuild, 'calc_true_if'), 'amount', '>=', 8)
     scalar(next(v for k, o, v in entries(rebuild) if k == 'gdp'), 'multiply', '=', 1.15)
     scalar(one(rebuild, 'any_scope_state'), 'count', '>=', 6)
     new_rome = one(journal_outcome(JE['je_ffpa_byz_new_rome'], 'complete'), 'trigger')
-    scalar(new_rome, 'government_legitimacy', '>=', 50)
-    scalar(one(new_rome, 'any_scope_state'), 'count', '>=', 7)
+    assert shared not in str(new_rome)
+    scalar(new_rome, 'government_legitimacy', '>=', 55)
+    scalar(one(new_rome, 'any_scope_state'), 'count', '>=', 6)
+    scalar(one(new_rome, 'any_scope_state'), 'market_access', '>=', '0.80')
+    scalar(one(new_rome, 'any_scope_state'), 'turmoil', '<', '0.15')
     assert one(one(new_rome, 'capital'), 'state_region') == 's:STATE_EASTERN_THRACE'
     for name, levels in [('tur_gate_of_two_continents', [4, 4, 4]), ('byz_restore_new_rome', [6, 6, 6, 4, 4])]:
         state = one(one(journal_outcome(JE['je_ffpa_' + name], 'complete'), 'trigger'), 'any_scope_state')

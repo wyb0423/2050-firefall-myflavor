@@ -215,6 +215,7 @@ ffpa_imperial_regional_development_unlocked = {
 # variable counter and remains stable for old saves.
 ffpa_has_two_western_development_projects = {
 	OR = {
+		AND = { has_variable = ffpa_ifriqiya_coastal_network_complete OR = { ffpa_has_italian_development_project = yes ffpa_has_outer_western_development_project = yes } }
 		AND = {
 			has_variable = ffpa_southern_italian_harbors_complete
 			OR = {
@@ -314,18 +315,19 @@ ffpa_is_byzantine_outer_western_integration_state = {
 }
 
 ffpa_western_tax_settlement_ready = {
-	has_variable = ffpa_italian_urban_axis_complete
 	OR = {
+		any_scope_state = { count >= 8 ffpa_is_byzantine_western_integration_state = yes }
+		ffpa_has_italian_development_project = yes
 		has_variable = ffpa_spanian_littoral_complete
 		has_variable = ffpa_mauretanian_coastal_road_complete
+		has_variable = ffpa_ifriqiya_coastal_network_complete
 		has_variable = ffpa_alexandria_sinai_axis_complete
 	}
 }
 
 ffpa_western_civic_extension_ready = {
 	country_has_primary_culture = cu:ffpa_rhomaic
-	ffpa_has_italian_development_project = yes
-	ffpa_has_outer_western_development_project = yes
+	any_scope_state = { count >= 3 ffpa_is_byzantine_western_integration_state = yes }
 }
 
 # State scope. This is the complete supplemental Justinianic claim pool plus
@@ -513,4 +515,139 @@ ffpa_byz_foundation_territory_ready_v1 = {
 		owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS
 		owns_entire_state_region = STATE_ALBANIA
 	}
+}
+
+ffpa_gre_has_roman_ambition_v2 = {
+	OR = { has_variable = ffpa_gre_new_rome_ambition_v2 has_variable = embrace_ambitious_agenda_var }
+}
+
+ffpa_gre_destiny_eligible_v2 = {
+	country_definition = cd:GRE
+	is_subject = no
+	NOT = { has_variable = ffpa_gre_hellenic_destiny_complete_v1 }
+}
+
+ffpa_byz_campaign_peace_v2 = {
+	is_at_war = no
+	is_diplomatic_play_committed_participant = no
+}
+
+ffpa_byz_balkans_recovered_v2 = {
+	owns_entire_state_region = STATE_SLOVENIA
+	owns_entire_state_region = STATE_CROATIA
+	owns_entire_state_region = STATE_SLAVONIA
+	owns_entire_state_region = STATE_DALMATIA
+	owns_entire_state_region = STATE_BOSNIA
+	owns_entire_state_region = STATE_MONTENEGRO
+	owns_entire_state_region = STATE_ALBANIA
+	owns_entire_state_region = STATE_SKOPIA
+	owns_entire_state_region = STATE_KOSOVO
+	owns_entire_state_region = STATE_NORTHERN_THRACE
+	owns_entire_state_region = STATE_BULGARIA
+	owns_entire_state_region = STATE_EASTERN_SERBIA
+	owns_entire_state_region = STATE_WESTERN_SERBIA
+	owns_entire_state_region = STATE_PELOPONNESE
+	owns_entire_state_region = STATE_IONIAN_ISLANDS
+	owns_entire_state_region = STATE_ATTICA
+	owns_entire_state_region = STATE_THESSALIA
+	owns_entire_state_region = STATE_MACEDONIA
+	owns_entire_state_region = STATE_WESTERN_THRACE
+	owns_entire_state_region = STATE_CRETE
+	owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS
+	owns_entire_state_region = STATE_DOBRUDJA
+	owns_entire_state_region = STATE_EASTERN_THRACE
+}
+
+ffpa_byz_anatolia_recovered_v2 = {
+	owns_entire_state_region = STATE_HUDAVENDIGAR
+	owns_entire_state_region = STATE_AYDIN
+	owns_entire_state_region = STATE_KONYA
+	owns_entire_state_region = STATE_ANKARA
+	owns_entire_state_region = STATE_ADANA
+	owns_entire_state_region = STATE_KASTAMONU
+	owns_entire_state_region = STATE_DIYARBAKIR
+	owns_entire_state_region = STATE_TRABZON
+	owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS
+	owns_entire_state_region = STATE_ERZURUM
+	owns_entire_state_region = STATE_KARS
+}
+
+ffpa_byz_oriens_recovered_v2 = {
+	owns_entire_state_region = STATE_CYPRUS
+	owns_entire_state_region = STATE_TRANSJORDAN
+	owns_entire_state_region = STATE_PALESTINE
+	owns_entire_state_region = STATE_LEBANON
+	owns_entire_state_region = STATE_SYRIA
+	owns_entire_state_region = STATE_ALEPPO
+	owns_entire_state_region = STATE_DEIR_EZ_ZOR
+}
+
+ffpa_byz_aegyptus_recovered_v2 = {
+	owns_entire_state_region = STATE_LOWER_EGYPT
+	owns_entire_state_region = STATE_MIDDLE_EGYPT
+	owns_entire_state_region = STATE_UPPER_EGYPT
+	owns_entire_state_region = STATE_MATRUH
+	owns_entire_state_region = STATE_SINAI
+	owns_entire_state_region = STATE_EGYPTIAN_DESERT
+}
+
+ffpa_byz_africa_recovered_v2 = {
+	owns_entire_state_region = STATE_LIBYA
+	owns_entire_state_region = STATE_TRIPOLI
+	owns_entire_state_region = STATE_TUNISIA
+	owns_entire_state_region = STATE_CONSTANTINE
+	owns_entire_state_region = STATE_ALGIERS
+	owns_entire_state_region = STATE_AL_RIF
+}
+
+ffpa_byz_italia_recovered_v2 = {
+	owns_entire_state_region = STATE_ISTRIA
+	owns_entire_state_region = STATE_PIEDMONT
+	owns_entire_state_region = STATE_LOMBARDY
+	owns_entire_state_region = STATE_VENETIA
+	owns_entire_state_region = STATE_EMILIA
+	owns_entire_state_region = STATE_ROMAGNA
+	owns_entire_state_region = STATE_TUSCANY
+	owns_entire_state_region = STATE_UMBRIA
+	owns_entire_state_region = STATE_LAZIO
+	owns_entire_state_region = STATE_ABRUZZO
+	owns_entire_state_region = STATE_CAMPANIA
+	owns_entire_state_region = STATE_APULIA
+	owns_entire_state_region = STATE_CALABRIA
+	owns_entire_state_region = STATE_SICILY
+	owns_entire_state_region = STATE_SARDINIA
+	owns_entire_state_region = STATE_CORSICA
+	owns_entire_state_region = STATE_MALTA
+}
+
+ffpa_byz_spania_recovered_v2 = {
+	owns_entire_state_region = STATE_BALEARIC_ISLANDS
+	owns_entire_state_region = STATE_LOWER_ANDALUSIA
+	owns_entire_state_region = STATE_UPPER_ANDALUSIA
+	owns_entire_state_region = STATE_VALENCIA
+	owns_entire_state_region = STATE_MURCIA
+}
+
+ffpa_byz_has_any_restoration_campaign_v2 = {
+	OR = {
+		has_journal_entry = je_ffpa_byz_restore_balkans
+		has_journal_entry = je_ffpa_byz_restore_anatolia
+		has_journal_entry = je_ffpa_byz_restore_oriens
+		has_journal_entry = je_ffpa_byz_restore_aegyptus
+		has_journal_entry = je_ffpa_byz_restore_africa
+		has_journal_entry = je_ffpa_byz_restore_italia
+		has_journal_entry = je_ffpa_byz_restore_spania
+	}
+}
+
+ffpa_byz_any_western_project_v2 = {
+	OR = { ffpa_has_italian_development_project = yes ffpa_has_outer_western_development_project = yes has_variable = ffpa_ifriqiya_coastal_network_complete }
+}
+
+ffpa_byz_western_investment_ready_v2 = {
+	OR = { ffpa_byz_any_western_project_v2 = yes any_scope_state = { count >= 5 ffpa_is_byzantine_western_integration_state = yes } }
+}
+
+ffpa_byz_western_representation_ready_v2 = {
+	OR = { ffpa_has_two_western_development_projects = yes has_variable = ffpa_byz_italia_restored_complete_v1 has_variable = ffpa_byz_africa_restored_complete_v1 }
 }

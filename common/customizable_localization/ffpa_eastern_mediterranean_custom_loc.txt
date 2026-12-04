@@ -69,8 +69,12 @@ ffpa_greek_nationalism_failure_flavor = {
 ffpa_byz_restoration_mobilization_readable = {
 	type = country
 	text = {
-		trigger = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		trigger = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v2 }
 		localization_key = ffpa_byz_restoration_mobilization_active_readable
+	}
+	text = {
+		trigger = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
+		localization_key = ffpa_byz_mobilization_legacy_active_v2
 	}
 	text = {
 		trigger = { always = yes }

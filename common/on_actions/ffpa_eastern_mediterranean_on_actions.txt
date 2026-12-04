@@ -6,6 +6,10 @@ on_country_formed = {
 
 ffpa_on_eastern_mediterranean_country_formed = {
 	effect = {
+		if = {
+			limit = { country_definition = cd:BYZ has_variable = ffpa_byz_polity_council_pending_v2 NOT = { has_variable = ffpa_byz_polity_route_v2 } }
+			trigger_event = { id = ffpa_flavor.6 popup = yes }
+		}
 		ffpa_handle_tur_flavor_country_formed_v1 = yes
 		ffpa_handle_permanent_governance_country_formed_v1 = yes
 		if = {
@@ -212,16 +216,6 @@ ffpa_on_eastern_mediterranean_first_election = {
 			trigger_event = { id = ffpa_flavor.22 days = 7 }
 		}
 
-		if = {
-			limit = {
-				ROOT = { country_definition = cd:BYZ }
-				country_has_voting_franchise = yes
-				ffpa_has_two_western_development_projects = yes
-				NOT = { has_variable = ffpa_byz_western_representation_scheduled_v1 }
-				NOT = { has_variable = ffpa_byz_western_representation_fired_v1 }
-			}
-			set_variable = ffpa_byz_western_representation_scheduled_v1
-			trigger_event = { id = ffpa_flavor.33 days = 21 }
-		}
+		ffpa_check_western_integration_events = yes
 	}
 }

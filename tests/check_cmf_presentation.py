@@ -64,7 +64,7 @@ def arithmetic_checks():
                 tests.append(condition(val, state[key]))
             elif key in values:
                 tests.append(number(key, state) == number(val, state))
-            elif key in ('has_law_or_variant', 'has_variable', 'has_modifier'):
+            elif key in ('has_law_or_variant', 'has_variable', 'has_modifier', 'has_journal_entry'):
                 tests.append(val in state.get(key, set()))
             else:
                 actual = state[key]
@@ -72,8 +72,7 @@ def arithmetic_checks():
                 tests.append({'=': lambda: actual == wanted, '>=': lambda: actual >= wanted,
                               '<': lambda: actual < wanted, '>': lambda: actual > wanted}[op]())
         return all(tests)
-    def calc(block, state):
-        result = 0
+    def calc(block, state, result=0):
         taken = False
         for key, _, val in entries(block):
             if key in ('if', 'else_if', 'else'):
@@ -81,11 +80,12 @@ def arithmetic_checks():
                     taken = False
                 eligible = key == 'else' or condition(one(val, 'limit'), state)
                 if not taken and eligible:
-                    result += calc([x for k, op, v in entries(val) if k != 'limit' for x in (k, op, v)], state)
+                    result = calc([x for k, op, v in entries(val) if k != 'limit' for x in (k, op, v)], state, result)
                     taken = True
             elif key == 'value': result = number(val, state)
             elif key == 'add': result += number(val, state)
             elif key == 'subtract': result -= number(val, state)
+            elif key == 'multiply': result *= number(val, state)
             elif key == 'min': result = max(result, number(val, state))
             elif key == 'max': result = min(result, number(val, state))
             else: assert key == 'desc', key
@@ -102,10 +102,15 @@ def arithmetic_checks():
                  'has_modifier': {'ffpa_byz_western_provincial_tax_compact'} if compact else set(),
                  'has_variable': {'ffpa_byz_western_cadastre_choice_v2'} if survey else set(),
                  'var:ffpa_byz_western_cadastre_choice_v2': survey}
-        expected = (.25 if stage < 1 else 0) + ((.25 if stage >= 3 else .5) if powerful == 'yes' else 0)
-        expected += ((.5 if stage >= 2 else 1) if law.endswith(':law_serfdom') else (.25 if stage >= 2 else .5) if law.endswith(':law_tenant_farmers') else 0)
-        expected += (.5 if stage < 1 and levies else 0) + (.25 if stage < 3 and (compact or survey == 2) else 0) - (.25 if survey == 1 else 0)
-        assert calc(values['ffpa_byz_dynatoi_monthly_pressure_gain_v1'], state) == max(0, expected)
+        state.update({'ig:ig_armed_forces': {'is_powerful': 'yes'}, 'infamy': 50,
+                      'var:ffpa_byz_polity_route_v2': 3,
+                      'has_journal_entry': {'je_ffpa_byz_restore_balkans', 'je_ffpa_byz_restore_italia'}})
+        expected = .30 + (.30 if powerful == 'yes' else 0) + .25 + .25
+        expected += .6 if law.endswith(':law_serfdom') else .3 if law.endswith(':law_tenant_farmers') else 0
+        expected += .4 if stage == 0 and levies else 0
+        expected *= .5 if stage >= 2 else 1
+        expected += .70 - (.25 if survey == 1 else 0)
+        assert abs(calc(values['ffpa_byz_dynatoi_monthly_pressure_gain_v1'], state) - expected) < 1e-8
         count += 1
     for anomalies in itertools.product((False, True), repeat=4):
         for famine in ('yes','no'):
@@ -254,20 +259,24 @@ def governance_effect_checks(loc):
 def restoration_effect_checks(loc):
     """One real mobilization is shared by seven agendas and can expire early."""
     key = 'ffpa_byz_restoration_mobilization_readable'
-    mod = 'ffpa_byz_restoration_campaign_mobilization_v1'
+    mod = 'ffpa_byz_restoration_campaign_mobilization_v2'
     block = definitions(ROOT / 'common/customizable_localization/ffpa_eastern_mediterranean_custom_loc.txt')[key]
     assert one(block, 'type') == 'country'
     rows = fields(block, 'text')
-    assert len(rows) == 2
+    assert len(rows) == 3
+    assert one(one(rows[1], 'trigger'), 'has_modifier') == 'ffpa_byz_restoration_campaign_mobilization_v1'
     assert one(one(rows[0], 'trigger'), 'has_modifier') == mod
-    assert one(one(rows[1], 'trigger'), 'always') == 'yes'
-    active, absent = (one(row, 'localization_key') for row in rows)
+    assert one(one(rows[-1], 'trigger'), 'always') == 'yes'
+    active, absent = (one(row, 'localization_key') for row in (rows[0], rows[-1]))
     journals = definitions(ROOT / 'common/journal_entries/ffpa_byzantine_restoration_campaigns.txt')
     assert len(journals) == 7
     for journal in journals.values():
-        desc = one(one(one(journal, 'status_desc'), 'triggered_desc'), 'desc')
+        status = one(one(journal, 'status_desc'), 'first_valid')
+        desc = one(status, 'desc')
+        assert one(one(status, 'triggered_desc'), 'desc') == 'ffpa_byz_campaign_deferred_v2'
         for lang in loc:
-            assert f"GetCustom('{key}')" in loc[lang][desc]
+            assert '$je_ffpa_byz_restoration_campaign_status$' in loc[lang][desc]
+            assert f"GetCustom('{key}')" in loc[lang]['je_ffpa_byz_restoration_campaign_status']
             assert f"GetTimedModifier('{mod}').GetTooltip" in loc[lang][active]
             assert 'GetTimedModifier' not in loc[lang][absent]
     assert not re.search(r'\b(?:set_variable|change_variable|add_modifier|remove_modifier|trigger_event)\b', str(block))
@@ -327,7 +336,7 @@ def main():
             for style in fields(block,'gui_window'):
                 assert re.search(r'\btype\s+'+re.escape(style)+r'\s*=',all_gui) or f'name = "{style}"' in all_gui,style
                 event_count+=1
-    assert event_count==114  # Includes generated Meiji, BYZ formation superevent, and full custom flavor event suite.
+    assert event_count==119  # Includes generated Meiji, BYZ formation superevent, and full custom flavor event suite.
     usa_events=definitions(ROOT/'events/ffpa_american_political_events.txt')
     assert all(not fields(usa_events[f'ffpa_usa_flavor.{n}'],'gui_window') for n in range(6,10))
     for file in (ROOT/'gui').glob('*.gui'):

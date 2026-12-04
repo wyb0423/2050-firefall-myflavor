@@ -59,13 +59,6 @@ ffpa_byz_commonwealth_administration_bar = {
 	name = "ffpa_commonwealth_administration_bar"
 	desc = ffpa_byz_commonwealth_administration_bar_cmf_tooltip
 	second_desc = ffpa_byz_commonwealth_administration_bar_cmf_value
-	monthly_progress = {
-		if = {
-			limit = { ffpa_byz_commonwealth_administration_conditions = yes }
-			add = { desc = "ffpa_commonwealth_progress_increasing" value = 1 }
-		}
-		else = { subtract = { desc = "ffpa_commonwealth_progress_decreasing" value = 1 } }
-	}
 
 	default_green = yes
 	start_value = 0
@@ -77,13 +70,6 @@ ffpa_byz_commonwealth_civic_bar = {
 	name = "ffpa_commonwealth_civic_bar"
 	desc = ffpa_byz_commonwealth_civic_bar_cmf_tooltip
 	second_desc = ffpa_byz_commonwealth_civic_bar_cmf_value
-	monthly_progress = {
-		if = {
-			limit = { ffpa_byz_commonwealth_civic_conditions = yes }
-			add = { desc = "ffpa_commonwealth_progress_increasing" value = 1 }
-		}
-		else = { subtract = { desc = "ffpa_commonwealth_progress_decreasing" value = 1 } }
-	}
 
 	default_green = yes
 	start_value = 0
@@ -95,13 +81,6 @@ ffpa_byz_commonwealth_stability_bar = {
 	name = "ffpa_commonwealth_stability_bar"
 	desc = ffpa_byz_commonwealth_stability_bar_cmf_tooltip
 	second_desc = ffpa_byz_commonwealth_stability_bar_cmf_value
-	monthly_progress = {
-		if = {
-			limit = { ffpa_byz_commonwealth_stability_conditions = yes }
-			add = { desc = "ffpa_commonwealth_progress_increasing" value = 1 }
-		}
-		else = { subtract = { desc = "ffpa_commonwealth_progress_decreasing" value = 1 } }
-	}
 
 	default_green = yes
 	start_value = 0

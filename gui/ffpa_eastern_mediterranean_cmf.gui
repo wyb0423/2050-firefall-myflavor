@@ -111,6 +111,9 @@ types ffpa_governance_effect_widgets {
   }
  }
  type ffpa_byz_public_cmf_summary = vbox {
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_recognition_proactive_v2_cmf_held')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_recognition_proactive_v2_cmf_held')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_welfare_proactive_v2_cmf_held')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_welfare_proactive_v2_cmf_held')]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_byz_public_law_proactive_v2_cmf_held')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_law_proactive_v2_cmf_held')]" autoresize = yes multiline = yes max_width = 504 }
   spacing = 8
   textbox = { text = ffpa_cmf_effects_heading autoresize = yes }
   textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_byz_public_law_cmf_effects')]" autoresize = yes multiline = yes max_width = 504 }
@@ -174,6 +177,10 @@ types ffpa_governance_effect_widgets {
   textbox = { visible = "[Not(StringIsEmpty(JournalEntry.GetCountry.GetCustom('ffpa_tur_gate_cmf_current')))]" text = "[JournalEntry.GetCountry.GetCustom('ffpa_tur_gate_cmf_current')]" autoresize = yes multiline = yes max_width = 504 }
   textbox = { text = ffpa_tur_gate_cmf_heading autoresize = yes multiline = yes max_width = 504 }
   textbox = { text = ffpa_tur_gate_cmf_body autoresize = yes multiline = yes max_width = 504 }
+ }
+ type ffpa_gre_destiny_cmf_outcomes = vbox {
+  spacing = 8
+  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_gre_destiny_cmf_outcomes')]" autoresize = yes multiline = yes max_width = 504 }
  }
  type ffpa_gre_islands_cmf_outcomes = vbox {
   spacing = 8
@@ -275,3 +282,5 @@ ffpa_tur_straits_convention_cmf_outcomes = { name = "ffpa_tur_straits_convention
 ffpa_tur_frontier_15y_cmf_outcomes = { name = "ffpa_tur_frontier_15y_cmf_outcomes" }
 ffpa_tur_frontier_20y_cmf_outcomes = { name = "ffpa_tur_frontier_20y_cmf_outcomes" }
 ffpa_byz_restoration_cmf_outcomes = { name = "ffpa_byz_restoration_cmf_outcomes" }
+
+ffpa_gre_destiny_cmf_outcomes = { name = "ffpa_gre_destiny_cmf_outcomes" }

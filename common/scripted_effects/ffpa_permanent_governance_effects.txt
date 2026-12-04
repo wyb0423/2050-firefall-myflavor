@@ -387,11 +387,6 @@ ffpa_initialize_byz_public_polity_v1 = {
 	if = { limit = { NOT = { has_variable = ffpa_byz_public_recognition_repair_months_v1 } } set_variable = { name = ffpa_byz_public_recognition_repair_months_v1 value = 0 } }
 	if = { limit = { NOT = { has_variable = ffpa_byz_public_all_broken_months_v1 } } set_variable = { name = ffpa_byz_public_all_broken_months_v1 value = 0 } }
 	if = { limit = { NOT = { has_variable = ffpa_byz_public_two_broken_months_v1 } } set_variable = { name = ffpa_byz_public_two_broken_months_v1 value = 0 } }
-	if = {
-		limit = { NOT = { has_variable = ffpa_byz_public_sol_baseline_v1 } }
-		set_variable = { name = ffpa_byz_public_sol_baseline_v1 value = average_sol }
-		set_variable = { name = ffpa_byz_public_sol_review_months_v1 value = 0 }
-	}
 	if = { limit = { NOT = { has_variable = ffpa_byz_public_sol_review_months_v1 } } set_variable = { name = ffpa_byz_public_sol_review_months_v1 value = 0 } }
 	ffpa_refresh_byz_public_polity_tier_modifier_v1 = yes
 	ffpa_sync_permanent_governance_progress_bars_v1 = yes
@@ -404,8 +399,14 @@ ffpa_scan_byz_public_polity_states_v1 = {
 	set_variable = { name = ffpa_byz_public_access_states_v1 value = 0 }
 	set_variable = { name = ffpa_byz_public_famine_states_v1 value = 0 }
 	set_variable = { name = ffpa_byz_public_turmoil_states_v1 value = 0 }
+	set_variable = { name = ffpa_byz_public_incorporated_sol_v2 value = 0 }
+	set_variable = { name = ffpa_byz_public_incorporated_population_v2 value = 0 }
 	every_scope_state = {
 		limit = { is_incorporated = yes }
+		root = {
+			change_variable = { name = ffpa_byz_public_incorporated_sol_v2 add = { value = prev.average_sol multiply = prev.state_population } }
+			change_variable = { name = ffpa_byz_public_incorporated_population_v2 add = prev.state_population }
+		}
 		root = { change_variable = { name = ffpa_byz_public_incorporated_states_v1 add = 1 } }
 		if = {
 			limit = { market_access >= 0.85 }
@@ -420,6 +421,15 @@ ffpa_scan_byz_public_polity_states_v1 = {
 			root = { change_variable = { name = ffpa_byz_public_turmoil_states_v1 add = 1 } }
 		}
 	}
+	if = {
+		limit = { var:ffpa_byz_public_incorporated_population_v2 > 0 }
+		set_variable = { name = ffpa_byz_public_incorporated_sol_v2 value = { value = var:ffpa_byz_public_incorporated_sol_v2 divide = var:ffpa_byz_public_incorporated_population_v2 } }
+		if = {
+			limit = { NOT = { has_variable = ffpa_byz_public_sol_baseline_v1 } }
+			set_variable = { name = ffpa_byz_public_sol_baseline_v1 value = var:ffpa_byz_public_incorporated_sol_v2 }
+		}
+		clamp_variable = { name = ffpa_byz_public_sol_baseline_v1 min = 0 max = 18 }
+	}
 }
 
 ffpa_monthly_byz_public_law_pillar_v1 = {
@@ -431,7 +441,7 @@ ffpa_monthly_byz_public_law_pillar_v1 = {
 	else_if = {
 		limit = { var:ffpa_byz_public_law_state_v1 = 3 }
 		if = {
-			limit = { ffpa_byz_public_all_pillars_healthy_v1 = yes }
+			limit = { ffpa_byz_public_law_healthy_v1 = yes }
 			change_variable = { name = ffpa_byz_public_law_repair_months_v1 add = 1 }
 		}
 		else = { set_variable = { name = ffpa_byz_public_law_repair_months_v1 value = 0 } }
@@ -460,7 +470,7 @@ ffpa_monthly_byz_public_law_pillar_v1 = {
 			}
 			else = { set_variable = { name = ffpa_byz_public_law_deterioration_v1 value = 0 } }
 			if = {
-				limit = { var:ffpa_byz_public_law_deterioration_v1 >= 12 }
+				limit = { var:ffpa_byz_public_law_deterioration_v1 >= ffpa_byz_law_deterioration_limit_v2 }
 				set_variable = { name = ffpa_byz_public_law_state_v1 value = 2 }
 				set_variable = { name = ffpa_byz_public_law_deterioration_v1 value = 0 }
 			}
@@ -477,7 +487,7 @@ ffpa_monthly_byz_public_welfare_pillar_v1 = {
 	else_if = {
 		limit = { var:ffpa_byz_public_welfare_state_v1 = 3 }
 		if = {
-			limit = { ffpa_byz_public_all_pillars_healthy_v1 = yes }
+			limit = { ffpa_byz_public_welfare_healthy_v1 = yes }
 			change_variable = { name = ffpa_byz_public_welfare_repair_months_v1 add = 1 }
 		}
 		else = { set_variable = { name = ffpa_byz_public_welfare_repair_months_v1 value = 0 } }
@@ -523,7 +533,7 @@ ffpa_monthly_byz_public_recognition_pillar_v1 = {
 	else_if = {
 		limit = { var:ffpa_byz_public_recognition_state_v1 = 3 }
 		if = {
-			limit = { ffpa_byz_public_all_pillars_healthy_v1 = yes }
+			limit = { ffpa_byz_public_recognition_healthy_v1 = yes }
 			change_variable = { name = ffpa_byz_public_recognition_repair_months_v1 add = 1 }
 		}
 		else = { set_variable = { name = ffpa_byz_public_recognition_repair_months_v1 value = 0 } }
@@ -567,8 +577,8 @@ ffpa_monthly_byz_public_polity_v1 = {
 	if = {
 		limit = { var:ffpa_byz_public_sol_review_months_v1 >= 60 }
 		if = {
-			limit = { average_sol > var:ffpa_byz_public_sol_baseline_v1 }
-			set_variable = { name = ffpa_byz_public_sol_baseline_v1 value = average_sol }
+			limit = { var:ffpa_byz_public_incorporated_sol_v2 > var:ffpa_byz_public_sol_baseline_v1 }
+			set_variable = { name = ffpa_byz_public_sol_baseline_v1 value = { value = var:ffpa_byz_public_sol_baseline_v1 add = 0.5 max = var:ffpa_byz_public_incorporated_sol_v2 max = 18 } }
 		}
 		set_variable = { name = ffpa_byz_public_sol_review_months_v1 value = 0 }
 	}
@@ -607,71 +617,92 @@ ffpa_monthly_byz_public_polity_v1 = {
 
 ffpa_byz_public_new_decree_v1 = {
 	if = {
-		limit = { has_variable = ffpa_byz_public_law_button_cooldown_v1 }
-		set_variable = ffpa_byz_public_law_emergency_used_v1
-		add_modifier = { name = ffpa_byz_public_new_decree_cost_v1 months = 6 multiplier = 2 }
-	}
-	else = { add_modifier = { name = ffpa_byz_public_new_decree_cost_v1 months = 6 } }
-	if = {
-		limit = { var:ffpa_byz_public_law_state_v1 = 2 }
-		set_variable = { name = ffpa_byz_public_law_state_v1 value = 3 }
-		set_variable = { name = ffpa_byz_public_law_repair_months_v1 value = 0 }
+		limit = { var:ffpa_byz_public_law_state_v1 = 0 }
+		add_modifier = { name = ffpa_byz_public_law_proactive_v2 months = 12 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 2 is_at_war = no } add_modifier = { name = ffpa_byz_public_senate_rebate_v2 months = 12 } }
 	}
 	else = {
-		set_variable = { name = ffpa_byz_public_law_state_v1 value = 0 }
-		set_variable = { name = ffpa_byz_public_law_protection_v1 months = 6 }
-		set_variable = { name = ffpa_byz_public_law_deterioration_v1 value = 0 }
+		if = {
+			limit = { has_variable = ffpa_byz_public_law_button_cooldown_v1 }
+			set_variable = ffpa_byz_public_law_emergency_used_v1
+			add_modifier = { name = ffpa_byz_public_new_decree_cost_v1 months = 6 multiplier = 2 }
+		}
+		else = { add_modifier = { name = ffpa_byz_public_new_decree_cost_v1 months = 6 } }
+		if = {
+			limit = { var:ffpa_byz_public_law_state_v1 = 2 }
+			set_variable = { name = ffpa_byz_public_law_state_v1 value = 3 }
+			set_variable = { name = ffpa_byz_public_law_repair_months_v1 value = 0 }
+		}
+		else = {
+			set_variable = { name = ffpa_byz_public_law_state_v1 value = 0 }
+			set_variable = { name = ffpa_byz_public_law_protection_v1 months = 6 }
+			set_variable = { name = ffpa_byz_public_law_deterioration_v1 value = 0 }
+		}
 	}
-	set_variable = { name = ffpa_byz_public_law_button_cooldown_v1 months = 6 }
+	set_variable = { name = ffpa_byz_public_law_button_cooldown_v1 months = 12 }
 	ffpa_sync_permanent_governance_progress_bars_v1 = yes
 }
 
 ffpa_byz_public_benefaction_v1 = {
 	if = {
-		limit = { has_variable = ffpa_byz_public_welfare_button_cooldown_v1 }
-		set_variable = ffpa_byz_public_welfare_emergency_used_v1
-		add_modifier = { name = ffpa_byz_public_benefaction_cost_v1 months = 6 multiplier = 2 }
-		add_modifier = { name = ffpa_byz_public_benefaction_expenses_v2 months = 6 multiplier = ffpa_fiscal_weekly_double_medium_v1 }
+		limit = { var:ffpa_byz_public_welfare_state_v1 = 0 }
+		add_modifier = { name = ffpa_byz_public_welfare_proactive_v2 months = 12 }
+		add_modifier = { name = ffpa_byz_public_benefaction_expenses_v2 months = 12 multiplier = ffpa_fiscal_weekly_medium_v1 }
 	}
 	else = {
-		add_modifier = { name = ffpa_byz_public_benefaction_cost_v1 months = 6 }
-		add_modifier = { name = ffpa_byz_public_benefaction_expenses_v2 months = 6 multiplier = ffpa_fiscal_weekly_medium_v1 }
+		if = {
+			limit = { has_variable = ffpa_byz_public_welfare_button_cooldown_v1 }
+			set_variable = ffpa_byz_public_welfare_emergency_used_v1
+			add_modifier = { name = ffpa_byz_public_benefaction_cost_v1 months = 6 multiplier = 2 }
+			add_modifier = { name = ffpa_byz_public_benefaction_expenses_v2 months = 6 multiplier = ffpa_fiscal_weekly_double_medium_v1 }
+		}
+		else = {
+			add_modifier = { name = ffpa_byz_public_benefaction_cost_v1 months = 6 }
+			add_modifier = { name = ffpa_byz_public_benefaction_expenses_v2 months = 6 multiplier = ffpa_fiscal_weekly_medium_v1 }
+		}
+		add_loyalists = { value = 0.02 interest_group = ig:ig_trade_unions }
+		if = {
+			limit = { var:ffpa_byz_public_welfare_state_v1 = 2 }
+			set_variable = { name = ffpa_byz_public_welfare_state_v1 value = 3 }
+			set_variable = { name = ffpa_byz_public_welfare_repair_months_v1 value = 0 }
+		}
+		else = {
+			set_variable = { name = ffpa_byz_public_welfare_state_v1 value = 0 }
+			set_variable = { name = ffpa_byz_public_welfare_protection_v1 months = 6 }
+			set_variable = { name = ffpa_byz_public_welfare_deterioration_v1 value = 0 }
+		}
 	}
-	add_loyalists = { value = 0.02 interest_group = ig:ig_trade_unions }
-	if = {
-		limit = { var:ffpa_byz_public_welfare_state_v1 = 2 }
-		set_variable = { name = ffpa_byz_public_welfare_state_v1 value = 3 }
-		set_variable = { name = ffpa_byz_public_welfare_repair_months_v1 value = 0 }
-	}
-	else = {
-		set_variable = { name = ffpa_byz_public_welfare_state_v1 value = 0 }
-		set_variable = { name = ffpa_byz_public_welfare_protection_v1 months = 6 }
-		set_variable = { name = ffpa_byz_public_welfare_deterioration_v1 value = 0 }
-	}
-	set_variable = { name = ffpa_byz_public_welfare_button_cooldown_v1 months = 6 }
+	set_variable = { name = ffpa_byz_public_welfare_button_cooldown_v1 months = 12 }
 	ffpa_sync_permanent_governance_progress_bars_v1 = yes
 }
 
 ffpa_byz_public_representation_v1 = {
 	if = {
-		limit = { has_variable = ffpa_byz_public_recognition_button_cooldown_v1 }
-		set_variable = ffpa_byz_public_recognition_emergency_used_v1
-		add_modifier = { name = ffpa_byz_public_representation_cost_v1 months = 6 multiplier = 2 }
-	}
-	else = { add_modifier = { name = ffpa_byz_public_representation_cost_v1 months = 6 } }
-	add_radicals = { value = 0.02 interest_group = ig:ig_landowners }
-	add_loyalists = { value = 0.02 interest_group = ig:ig_intelligentsia }
-	if = {
-		limit = { var:ffpa_byz_public_recognition_state_v1 = 2 }
-		set_variable = { name = ffpa_byz_public_recognition_state_v1 value = 3 }
-		set_variable = { name = ffpa_byz_public_recognition_repair_months_v1 value = 0 }
+		limit = { var:ffpa_byz_public_recognition_state_v1 = 0 }
+		add_modifier = { name = ffpa_byz_public_recognition_proactive_v2 months = 12 }
+		add_radicals = { value = 0.01 interest_group = ig:ig_landowners }
 	}
 	else = {
-		set_variable = { name = ffpa_byz_public_recognition_state_v1 value = 0 }
-		set_variable = { name = ffpa_byz_public_recognition_protection_v1 months = 6 }
-		set_variable = { name = ffpa_byz_public_recognition_deterioration_v1 value = 0 }
+		if = {
+			limit = { has_variable = ffpa_byz_public_recognition_button_cooldown_v1 }
+			set_variable = ffpa_byz_public_recognition_emergency_used_v1
+			add_modifier = { name = ffpa_byz_public_representation_cost_v1 months = 6 multiplier = 2 }
+		}
+		else = { add_modifier = { name = ffpa_byz_public_representation_cost_v1 months = 6 } }
+		add_radicals = { value = 0.02 interest_group = ig:ig_landowners }
+		add_loyalists = { value = 0.02 interest_group = ig:ig_intelligentsia }
+		if = {
+			limit = { var:ffpa_byz_public_recognition_state_v1 = 2 }
+			set_variable = { name = ffpa_byz_public_recognition_state_v1 value = 3 }
+			set_variable = { name = ffpa_byz_public_recognition_repair_months_v1 value = 0 }
+		}
+		else = {
+			set_variable = { name = ffpa_byz_public_recognition_state_v1 value = 0 }
+			set_variable = { name = ffpa_byz_public_recognition_protection_v1 months = 6 }
+			set_variable = { name = ffpa_byz_public_recognition_deterioration_v1 value = 0 }
+		}
 	}
-	set_variable = { name = ffpa_byz_public_recognition_button_cooldown_v1 months = 6 }
+	set_variable = { name = ffpa_byz_public_recognition_button_cooldown_v1 months = 12 }
 	ffpa_sync_permanent_governance_progress_bars_v1 = yes
 }
 
@@ -754,7 +785,7 @@ ffpa_ensure_byz_supply_veterans_welfare_v1 = {
 			ROOT = { country_definition = cd:BYZ }
 			OR = {
 				has_variable = ffpa_byz_supply_veterans_welfare_v1
-				var:ffpa_byz_military_reform_stage_v1 >= 3
+				AND = { var:ffpa_byz_military_reform_stage_v1 >= 3 NOT = { has_variable = ffpa_byz_reform_uses_legacy_choice_v2 } }
 			}
 			NOT = { has_modifier = ffpa_byz_supply_veterans_welfare_v1 }
 		}
@@ -775,6 +806,7 @@ ffpa_initialize_byz_dynatoi_v1 = {
 		}
 		set_variable = { name = ffpa_byz_military_reform_project_months_v1 value = 0 }
 	}
+	ffpa_byz_apply_strategoi_pressure_v2 = yes
 	clamp_variable = { name = ffpa_byz_dynatoi_pressure_v1 min = 0 max = 100 }
 	clamp_variable = { name = ffpa_byz_military_reform_stage_v1 min = 0 max = 3 }
 	ffpa_ensure_byz_supply_veterans_welfare_v1 = yes
@@ -795,15 +827,10 @@ ffpa_complete_byz_military_reform_project_v1 = {
 	}
 	else_if = {
 		limit = { var:ffpa_byz_military_reform_project_v1 = 3 }
-		# Deliver after this settlement; existing stage prevents replay on recovery.
-		if = {
-			limit = { country_definition = cd:BYZ var:ffpa_byz_military_reform_stage_v1 < 3 }
-			trigger_event = { id = ffpa_flavor.53 days = 1 popup = yes }
-		}
 		set_variable = { name = ffpa_byz_military_reform_stage_v1 value = 3 }
 		change_variable = { name = ffpa_byz_dynatoi_pressure_v1 subtract = 25 }
-		set_variable = ffpa_byz_supply_veterans_welfare_v1
-		ffpa_ensure_byz_supply_veterans_welfare_v1 = yes
+		set_variable = ffpa_byz_reform_uses_legacy_choice_v2
+		ffpa_byz_offer_military_legacy_v2 = yes
 	}
 	clamp_variable = { name = ffpa_byz_dynatoi_pressure_v1 min = 0 max = 100 }
 	remove_variable = ffpa_byz_military_reform_project_v1
@@ -821,55 +848,43 @@ ffpa_monthly_byz_military_reform_project_v1 = {
 		}
 		change_variable = { name = ffpa_byz_military_reform_project_months_v1 add = 1 }
 		if = {
-			limit = {
-				OR = {
-					AND = {
-						var:ffpa_byz_military_reform_project_v1 = 1
-						var:ffpa_byz_military_reform_project_months_v1 >= 12
-					}
-					AND = {
-						var:ffpa_byz_military_reform_project_v1 = 2
-						var:ffpa_byz_military_reform_project_months_v1 >= 18
-					}
-					AND = {
-						var:ffpa_byz_military_reform_project_v1 = 3
-						var:ffpa_byz_military_reform_project_months_v1 >= 24
-					}
-				}
-			}
+			limit = { var:ffpa_byz_military_reform_project_months_v1 >= 12 }
 			ffpa_complete_byz_military_reform_project_v1 = yes
 		}
 	}
 }
 
 ffpa_monthly_byz_dynatoi_v1 = {
-	ffpa_initialize_byz_dynatoi_v1 = yes
-	ffpa_monthly_byz_military_reform_project_v1 = yes
-	set_variable = { name = ffpa_byz_dynatoi_monthly_gain_v1 value = ffpa_byz_dynatoi_monthly_pressure_gain_v1 }
-	change_variable = { name = ffpa_byz_dynatoi_pressure_v1 add = var:ffpa_byz_dynatoi_monthly_gain_v1 }
-	clamp_variable = { name = ffpa_byz_dynatoi_pressure_v1 min = 0 max = 100 }
 	if = {
-		limit = { var:ffpa_byz_dynatoi_pressure_v1 >= 100 }
-		change_variable = { name = ffpa_byz_dynatoi_at_max_months_v1 add = 1 }
+		limit = { country_definition = cd:BYZ var:ffpa_byz_military_reform_stage_v1 < 3 }
+		ffpa_initialize_byz_dynatoi_v1 = yes
+		ffpa_monthly_byz_military_reform_project_v1 = yes
+		set_variable = { name = ffpa_byz_dynatoi_monthly_gain_v1 value = ffpa_byz_dynatoi_monthly_pressure_gain_v1 }
+		change_variable = { name = ffpa_byz_dynatoi_pressure_v1 add = var:ffpa_byz_dynatoi_monthly_gain_v1 }
+		clamp_variable = { name = ffpa_byz_dynatoi_pressure_v1 min = 0 max = 100 }
+		if = {
+			limit = { var:ffpa_byz_dynatoi_pressure_v1 >= 100 }
+			change_variable = { name = ffpa_byz_dynatoi_at_max_months_v1 add = 1 }
+		}
+		else = { set_variable = { name = ffpa_byz_dynatoi_at_max_months_v1 value = 0 } }
+		if = {
+			limit = { var:ffpa_byz_dynatoi_pressure_v1 >= 90 }
+			change_variable = { name = ffpa_byz_dynatoi_high_months_v1 add = 1 }
+		}
+		else = { set_variable = { name = ffpa_byz_dynatoi_high_months_v1 value = 0 } }
+		if = {
+			limit = { var:ffpa_byz_dynatoi_pressure_v1 < 90 }
+			remove_variable = ffpa_byz_dynatoi_emergency_used_v1
+		}
+		if = {
+			limit = { var:ffpa_byz_dynatoi_pressure_v1 < 80 }
+			remove_variable = ffpa_byz_military_reform_emergency_used_v1
+		}
+		clamp_variable = { name = ffpa_byz_dynatoi_at_max_months_v1 min = 0 max = 6 }
+		clamp_variable = { name = ffpa_byz_dynatoi_high_months_v1 min = 0 max = 18 }
+		ffpa_refresh_byz_dynatoi_tier_modifier_v1 = yes
+		ffpa_sync_permanent_governance_progress_bars_v1 = yes
 	}
-	else = { set_variable = { name = ffpa_byz_dynatoi_at_max_months_v1 value = 0 } }
-	if = {
-		limit = { var:ffpa_byz_dynatoi_pressure_v1 >= 90 }
-		change_variable = { name = ffpa_byz_dynatoi_high_months_v1 add = 1 }
-	}
-	else = { set_variable = { name = ffpa_byz_dynatoi_high_months_v1 value = 0 } }
-	if = {
-		limit = { var:ffpa_byz_dynatoi_pressure_v1 < 90 }
-		remove_variable = ffpa_byz_dynatoi_emergency_used_v1
-	}
-	if = {
-		limit = { var:ffpa_byz_dynatoi_pressure_v1 < 80 }
-		remove_variable = ffpa_byz_military_reform_emergency_used_v1
-	}
-	clamp_variable = { name = ffpa_byz_dynatoi_at_max_months_v1 min = 0 max = 6 }
-	clamp_variable = { name = ffpa_byz_dynatoi_high_months_v1 min = 0 max = 18 }
-	ffpa_refresh_byz_dynatoi_tier_modifier_v1 = yes
-	ffpa_sync_permanent_governance_progress_bars_v1 = yes
 }
 
 ffpa_byz_dynatoi_court_audit_v1 = {
@@ -930,7 +945,7 @@ ffpa_start_byz_military_register_professional_v1 = {
 		activate_law = law_type:law_professional_army
 	}
 	add_loyalists = { value = 0.02 interest_group = ig:ig_armed_forces }
-	add_modifier = { name = ffpa_byz_military_register_professional_cost_v1 years = 5 }
+	add_modifier = { name = ffpa_byz_military_register_professional_cost_v1 months = 12 }
 	set_variable = { name = ffpa_byz_military_register_choice_v1 value = 1 }
 	set_variable = { name = ffpa_byz_military_reform_project_v1 value = 1 }
 	set_variable = { name = ffpa_byz_military_reform_project_months_v1 value = 0 }
@@ -947,7 +962,7 @@ ffpa_start_byz_military_register_mass_v1 = {
 		activate_law = law_type:law_mass_conscription
 	}
 	add_loyalists = { value = 0.02 interest_group = ig:ig_armed_forces }
-	add_modifier = { name = ffpa_byz_military_register_mass_cost_v1 years = 5 }
+	add_modifier = { name = ffpa_byz_military_register_mass_cost_v1 months = 12 }
 	set_variable = { name = ffpa_byz_military_register_choice_v1 value = 2 }
 	set_variable = { name = ffpa_byz_military_reform_project_v1 value = 1 }
 	set_variable = { name = ffpa_byz_military_reform_project_months_v1 value = 0 }
@@ -957,7 +972,7 @@ ffpa_start_byz_land_tenure_reform_v1 = {
 	ffpa_prepare_byz_military_reform_emergency_cost_v1 = yes
 	add_radicals = { value = 0.04 interest_group = ig:ig_landowners }
 	add_loyalists = { value = 0.02 interest_group = ig:ig_rural_folk }
-	add_modifier = { name = ffpa_byz_land_tenure_reform_cost_v1 years = 5 }
+	add_modifier = { name = ffpa_byz_land_tenure_reform_cost_v1 months = 12 }
 	set_variable = { name = ffpa_byz_military_reform_project_v1 value = 2 }
 	set_variable = { name = ffpa_byz_military_reform_project_months_v1 value = 0 }
 }
@@ -965,8 +980,8 @@ ffpa_start_byz_land_tenure_reform_v1 = {
 ffpa_start_byz_supply_veterans_reform_v1 = {
 	ffpa_prepare_byz_military_reform_emergency_cost_v1 = yes
 	add_loyalists = { value = 0.03 interest_group = ig:ig_armed_forces }
-	add_modifier = { name = ffpa_byz_supply_veterans_reform_cost_v1 years = 5 }
-	add_modifier = { name = ffpa_byz_supply_veterans_reform_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_medium_v1 }
+	add_modifier = { name = ffpa_byz_supply_veterans_reform_cost_v1 months = 12 }
+	add_modifier = { name = ffpa_byz_supply_veterans_reform_expenses_v2 months = 12 multiplier = ffpa_fiscal_weekly_medium_v1 }
 	set_variable = { name = ffpa_byz_military_reform_project_v1 value = 3 }
 	set_variable = { name = ffpa_byz_military_reform_project_months_v1 value = 0 }
 }
@@ -1040,6 +1055,7 @@ ffpa_cleanup_byz_permanent_governance_runtime_v1 = {
 	ffpa_clear_byz_public_polity_tier_modifiers_v1 = yes
 	ffpa_clear_byz_dynatoi_tier_modifiers_v1 = yes
 	ffpa_cancel_incomplete_byz_military_reform_v1 = yes
+	remove_variable = ffpa_byz_legacy_offered_v2
 	if = { limit = { has_modifier = ffpa_byz_supply_veterans_welfare_v1 } remove_modifier = ffpa_byz_supply_veterans_welfare_v1 }
 	remove_variable = ffpa_byz_public_law_button_cooldown_v1
 	remove_variable = ffpa_byz_public_welfare_button_cooldown_v1
@@ -1142,16 +1158,18 @@ ffpa_ensure_permanent_governance_journals_v1 = {
 				}
 				add_journal_entry = { type = je_ffpa_byz_public_polity_v1 }
 			}
-			if = {
-				limit = {
-					NOT = { has_variable = ffpa_byz_dynatoi_failure_cooldown_v1 }
-					NOT = { has_variable = ffpa_byz_dynatoi_failure_resolution_pending_v1 }
-					NOT = { has_journal_entry = je_ffpa_byz_military_households_v1 }
-				}
-				add_journal_entry = { type = je_ffpa_byz_military_households_v1 }
+		}
+		if = {
+			limit = {
+				ffpa_byz_military_households_ready_v2 = yes
+				NOT = { has_variable = ffpa_byz_dynatoi_failure_cooldown_v1 }
+				NOT = { has_variable = ffpa_byz_dynatoi_failure_resolution_pending_v1 }
+				NOT = { has_journal_entry = je_ffpa_byz_military_households_v1 }
 			}
+			add_journal_entry = { type = je_ffpa_byz_military_households_v1 }
 		}
 		ffpa_ensure_byz_supply_veterans_welfare_v1 = yes
+		ffpa_byz_offer_military_legacy_v2 = yes
 	}
 	else_if = {
 		limit = {
@@ -1173,4 +1191,20 @@ ffpa_ensure_permanent_governance_journals_v1 = {
 
 ffpa_handle_permanent_governance_country_formed_v1 = {
 	ffpa_ensure_permanent_governance_journals_v1 = yes
+}
+
+ffpa_byz_apply_strategoi_pressure_v2 = {
+	if = {
+		limit = { country_definition = cd:BYZ var:ffpa_byz_polity_route_v2 = 3 has_variable = ffpa_byz_dynatoi_pressure_v1 NOT = { has_variable = ffpa_byz_strategoi_pressure_applied_v2 } NOT = { has_variable = ffpa_byz_military_reform_complete_v2 } }
+		change_variable = { name = ffpa_byz_dynatoi_pressure_v1 add = 15 }
+		set_variable = ffpa_byz_strategoi_pressure_applied_v2
+	}
+}
+
+ffpa_byz_offer_military_legacy_v2 = {
+	if = {
+		limit = { country_definition = cd:BYZ var:ffpa_byz_military_reform_stage_v1 >= 3 NOT = { has_variable = ffpa_byz_military_reform_complete_v2 } NOT = { has_variable = ffpa_byz_legacy_offered_v2 } }
+		set_variable = ffpa_byz_legacy_offered_v2
+		trigger_event = { id = ffpa_flavor.66 popup = yes }
+	}
 }

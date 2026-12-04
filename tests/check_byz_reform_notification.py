@@ -42,7 +42,7 @@ def main():
     initialize = 'ffpa_initialize_byz_dynatoi_v1'
     ensure = 'ffpa_ensure_byz_supply_veterans_welfare_v1'
     monthly = 'ffpa_monthly_byz_military_reform_project_v1'
-    event = definitions(ROOT / 'events/ffpa_byzantine_permanent_governance_events.txt')['ffpa_flavor.53']
+    event = definitions(ROOT / 'events/ffpa_byzantine_permanent_governance_events.txt')['ffpa_flavor.66']
 
     def active(number=3, tag='BYZ'):
         script = ReformScript(tag)
@@ -55,7 +55,7 @@ def main():
         script.tick(); script.run(monthly)
 
     # The first two real phase completions retain their reductions and stay silent.
-    for number, duration, reduction in ((1, 12, 15), (2, 18, 20), (3, 24, 25)):
+    for number, duration, reduction in ((1, 12, 15), (2, 12, 20), (3, 12, 25)):
         s = active(number); variables = s.country['variables']
         for _ in range(duration - 1): pulse(s)
         assert variables[stage] == number - 1 and variables[months] == duration - 1
@@ -66,23 +66,23 @@ def main():
         assert project not in variables and months not in variables
         assert s.country['expiry'][fatigue] == s.now + 36
         assert s.country['modifiers'][costs[number]] == (60, 1), 'Notification must not cancel or renew existing costs'
-        assert s.events == (['ffpa_flavor.53'] if number == 3 else [])
+        assert s.events == (['ffpa_flavor.66'] if number == 3 else [])
         if number < 3:
             assert welfare not in variables and welfare not in s.country['modifiers']
         else:
-            assert variables[welfare] == 1 and s.country['modifiers'][welfare] == (inf, 1)
+            assert welfare not in variables and welfare not in s.country['modifiers']
             assert s.cond(one(event, 'trigger'))
             completed = deepcopy(s.country)
             for _ in range(3): s.run(monthly); s.run(initialize); s.run(ensure)
-            assert s.country == completed and s.events == ['ffpa_flavor.53']
+            assert s.country == completed and s.events == ['ffpa_flavor.66']
 
     # Default suspends the actual project counter, including the final observation.
-    s = active(); s.country['variables'][months] = 23
+    s = active(); s.country['variables'][months] = 11
     s.country['in_default'] = 'yes'
     for _ in range(3): pulse(s)
-    assert s.country['variables'][months] == 23 and not s.events
+    assert s.country['variables'][months] == 11 and not s.events
     s.country['in_default'] = 'no'; pulse(s)
-    assert s.events == ['ffpa_flavor.53']
+    assert s.events == ['ffpa_flavor.66']
 
     # Old stage-three saves restore the permanent welfare mirror without a new event.
     s = ReformScript(); s.country['variables'].update({stage: 3, pressure: 55})
@@ -93,25 +93,23 @@ def main():
     assert s.country == restored and not s.events
 
     # Neither foreign completion nor missing completed-state facts can display the notice.
-    foreign = active(tag='TUR'); foreign.country['variables'][months] = 23; pulse(foreign)
+    foreign = active(tag='TUR'); foreign.country['variables'][months] = 11; pulse(foreign)
     assert not foreign.events and not foreign.cond(one(event, 'trigger'))
-    for missing in (stage, welfare):
-        removed = s.country['variables'].pop(missing)
-        assert not s.cond(one(event, 'trigger'))
-        s.country['variables'][missing] = removed
-
-    completion = s.effects['ffpa_complete_byz_military_reform_project_v1']
-    dispatch = one(one(fields(completion, 'else_if')[-1], 'if'), 'trigger_event')
-    assert one(dispatch, 'id') == 'ffpa_flavor.53'
-    assert one(dispatch, 'days') == '1' and one(dispatch, 'popup') == 'yes'
-    modifiers = definitions(ROOT / 'common/static_modifiers/ffpa_permanent_governance_modifiers.txt')
-    assert one(modifiers[welfare], 'state_welfare_payments_add') == '0.10'
-    assert not fields(event, 'immediate')
-    option = one(event, 'option')
-    assert {k for k, op, value in entries(option)} == {'name', 'default_option'}
-    before = deepcopy((s.country, s.events)); s.run(option); s.run(option)
-    assert (s.country, s.events) == before
-    print('PASS: actual reform phases, 24-month first notification, default pause, recovery silence, strict BYZ delivery, unchanged reductions/welfare/fatigue/cleanup and acknowledgement-only option.')
+    assert not s.events
+    offer = 'ffpa_byz_offer_military_legacy_v2'
+    s.run(offer); s.run(offer)
+    assert s.events == ['ffpa_flavor.66']
+    for index, option in enumerate(fields(event, 'option')):
+        script = deepcopy(s)
+        script.run(option)
+        legacy = ('ffpa_byz_legacy_imperial_guard_v2', 'ffpa_byz_legacy_modern_themes_v2')[index]
+        assert script.country['modifiers'][legacy] == (inf, 1)
+        assert script.country['variables']['ffpa_byz_military_reform_complete_v2'] == 1
+        assert not script.cond(one(event, 'trigger'))
+        settled = deepcopy(script.country)
+        script.run(fields(event, 'option')[1-index]); script.run(offer)
+        assert script.country == settled and script.events == ['ffpa_flavor.66']
+    print('PASS: three 12-month reforms, default pause, strict BYZ delivery, retained old welfare, once-only legacy choice.')
     print('NOT TESTED: engine event delivery, JE pulse ordering, GUI or save reload.')
 
 

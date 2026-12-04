@@ -449,6 +449,10 @@ ffpa_apply_ottoman_interest_group_traits_v1 = {
 
 # Root = BYZ. Safe for both formation-time execution and old-save repair.
 ffpa_ensure_byzantine_formation_effects = {
+	if = {
+		limit = { country_definition = cd:BYZ ffpa_gre_has_roman_ambition_v2 = yes NOT = { has_variable = ffpa_gre_hellenic_destiny_complete_v1 } }
+		set_variable = ffpa_gre_hellenic_destiny_complete_v1
+	}
 	# BYZ's static country definition does not replace the runtime religion
 	# inherited through GRE. Keep this migration separate from the older
 	# formation-effects key so existing BYZ saves receive the repair once.
@@ -501,16 +505,14 @@ ffpa_ensure_byzantine_formation_effects = {
 		set_variable = ffpa_byzantine_formation_incorporation_v2
 	}
 
-	# v2 supersedes the former supplemental-only marker. Existing claims are
-	# preserved; this migration only grants missing states from the new whitelist.
+	# Retain earlier claims and their provenance. Only the two core fronts are backfilled.
 	if = {
 		limit = {
 			ROOT = { country_definition = cd:BYZ }
-			NOT = { has_variable = ffpa_byzantine_justinianic_claims_v2 }
+			NOT = { has_variable = ffpa_byz_core_claims_granted_v3 }
 		}
-		ffpa_grant_byzantine_justinianic_claims_v2 = yes
-		set_variable = ffpa_byzantine_justinianic_claims_v1
-		set_variable = ffpa_byzantine_justinianic_claims_v2
+		ffpa_grant_byzantine_core_claims_v3 = yes
+		set_variable = ffpa_byz_core_claims_granted_v3
 	}
 
 	if = {
@@ -802,9 +804,9 @@ ffpa_check_western_integration_events = {
 	if = {
 		limit = {
 			ROOT = { country_definition = cd:BYZ }
-			ffpa_has_two_western_development_projects = yes
 			NOT = { has_variable = ffpa_byz_mediterranean_congress_scheduled_v1 }
 			NOT = { has_variable = ffpa_byz_mediterranean_congress_fired_v1 }
+			ffpa_byz_western_investment_ready_v2 = yes
 		}
 		set_variable = ffpa_byz_mediterranean_congress_scheduled_v1
 		trigger_event = { id = ffpa_flavor.30 days = 7 }
@@ -813,9 +815,9 @@ ffpa_check_western_integration_events = {
 	if = {
 		limit = {
 			ROOT = { country_definition = cd:BYZ }
-			ffpa_western_tax_settlement_ready = yes
 			NOT = { has_variable = ffpa_byz_western_cadastre_scheduled_v1 }
 			NOT = { has_variable = ffpa_byz_western_cadastre_fired_v1 }
+			ffpa_western_tax_settlement_ready = yes
 		}
 		set_variable = ffpa_byz_western_cadastre_scheduled_v1
 		trigger_event = { id = ffpa_flavor.31 days = 21 }
@@ -824,12 +826,22 @@ ffpa_check_western_integration_events = {
 	if = {
 		limit = {
 			ROOT = { country_definition = cd:BYZ }
-			ffpa_western_civic_extension_ready = yes
 			NOT = { has_variable = ffpa_byz_western_civic_extension_scheduled_v1 }
 			NOT = { has_variable = ffpa_byz_western_civic_extension_fired_v1 }
+			ffpa_western_civic_extension_ready = yes
 		}
 		set_variable = ffpa_byz_western_civic_extension_scheduled_v1
 		trigger_event = { id = ffpa_flavor.32 days = 35 }
+	}
+	if = {
+		limit = {
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_western_representation_scheduled_v1 }
+			NOT = { has_variable = ffpa_byz_western_representation_fired_v1 }
+			ffpa_byz_western_representation_ready_v2 = yes
+		}
+		set_variable = ffpa_byz_western_representation_scheduled_v1
+		trigger_event = { id = ffpa_flavor.33 days = 21 }
 	}
 }
 
@@ -1090,11 +1102,37 @@ ffpa_ensure_eastern_mediterranean_v2 = {
 	if = {
 		limit = { ROOT = { country_definition = cd:GRE } }
 		ffpa_ensure_greek_formation_religion_v1 = yes
+		if = {
+			limit = { has_variable = embrace_ambitious_agenda_var NOT = { has_variable = ffpa_gre_path_v1 } }
+			set_variable = { name = ffpa_gre_path_v1 value = 2 }
+			set_variable = ffpa_gre_new_rome_ambition_v2
+		}
+		if = {
+			limit = { ffpa_gre_destiny_eligible_v2 = yes NOT = { has_journal_entry = je_ffpa_gre_hellenic_destiny_v1 } }
+			add_journal_entry = { type = je_ffpa_gre_hellenic_destiny_v1 }
+		}
 	}
 
 	if = {
 		limit = { ROOT = { country_definition = cd:BYZ } }
 		ffpa_ensure_byzantine_formation_effects = yes
+		ffpa_byz_migrate_campaign_rewards_v2 = yes
+		ffpa_byz_check_renovatio_v2 = yes
+		if = {
+			limit = { has_variable = ffpa_byz_new_rome_complete NOT = { has_variable = ffpa_byz_polity_route_v2 } NOT = { has_variable = ffpa_byz_polity_council_pending_v2 } }
+			if = {
+				limit = { OR = { has_variable = ffpa_byz_church_and_crown_chosen_v1 has_modifier = ffpa_byz_church_and_crown } }
+				set_variable = { name = ffpa_byz_polity_route_v2 value = 1 }
+			add_modifier = ffpa_byz_route_purple_patriarchate_v2
+				if = { limit = { has_modifier = ffpa_byz_church_and_crown } remove_modifier = ffpa_byz_church_and_crown }
+			}
+			else = {
+				set_variable = { name = ffpa_byz_polity_route_v2 value = 2 }
+			add_modifier = ffpa_byz_route_senate_public_law_v2
+				if = { limit = { has_modifier = ffpa_byz_civic_settlement } remove_modifier = ffpa_byz_civic_settlement }
+			}
+			ffpa_byz_open_commonwealth_v2 = yes
+		}
 		ffpa_migrate_byz_restoration_predecessor_tracking_v1 = yes
 		ffpa_migrate_byz_restoration_postwar_targets_v1 = yes
 		ffpa_ensure_byz_commonwealth_progress_v3 = yes
@@ -1132,11 +1170,7 @@ ffpa_ensure_eastern_mediterranean_v2 = {
 			ffpa_apply_byz_rhomaic_civic_universalism_v1 = yes
 		}
 
-		if = {
-			limit = { NOT = { has_variable = ffpa_western_integration_events_migrated_v1 } }
-			ffpa_check_western_integration_events = yes
-			set_variable = ffpa_western_integration_events_migrated_v1
-		}
+		ffpa_check_western_integration_events = yes
 
 		if = {
 			limit = {
@@ -2307,5 +2341,418 @@ ffpa_apply_byz_spania_postwar_program_v1 = {
 			owner ?= { country_definition = cd:BYZ }
 		}
 		ffpa_apply_byz_restoration_postwar_state_v1 = yes
+	}
+}
+
+ffpa_grant_byzantine_core_claims_v3 = {
+	if = {
+		limit = { country_definition = cd:BYZ }
+		every_state_region = {
+			limit = {
+				OR = {
+					this = s:STATE_SLOVENIA
+					this = s:STATE_CROATIA
+					this = s:STATE_SLAVONIA
+					this = s:STATE_DALMATIA
+					this = s:STATE_BOSNIA
+					this = s:STATE_MONTENEGRO
+					this = s:STATE_ALBANIA
+					this = s:STATE_SKOPIA
+					this = s:STATE_KOSOVO
+					this = s:STATE_NORTHERN_THRACE
+					this = s:STATE_BULGARIA
+					this = s:STATE_EASTERN_SERBIA
+					this = s:STATE_WESTERN_SERBIA
+					this = s:STATE_PELOPONNESE
+					this = s:STATE_IONIAN_ISLANDS
+					this = s:STATE_ATTICA
+					this = s:STATE_THESSALIA
+					this = s:STATE_MACEDONIA
+					this = s:STATE_WESTERN_THRACE
+					this = s:STATE_CRETE
+					this = s:STATE_WEST_AEGEAN_ISLANDS
+					this = s:STATE_DOBRUDJA
+					this = s:STATE_EASTERN_THRACE
+					this = s:STATE_HUDAVENDIGAR
+					this = s:STATE_AYDIN
+					this = s:STATE_KONYA
+					this = s:STATE_ANKARA
+					this = s:STATE_ADANA
+					this = s:STATE_KASTAMONU
+					this = s:STATE_DIYARBAKIR
+					this = s:STATE_TRABZON
+					this = s:STATE_EAST_AEGEAN_ISLANDS
+					this = s:STATE_ERZURUM
+					this = s:STATE_KARS
+				}
+				any_scope_state = { NOT = { owner = ROOT } NOT = { has_claim_by = ROOT } }
+			}
+			add_claim = ROOT
+		}
+	}
+}
+
+ffpa_byz_open_commonwealth_v2 = {
+	if = {
+		limit = {
+			country_definition = cd:BYZ
+			ffpa_byz_has_active_rhomaic_commonwealth_v2 = no
+			NOT = { has_variable = ffpa_byz_rhomaic_commonwealth_complete }
+		}
+		add_journal_entry = { type = je_ffpa_byz_rhomaic_commonwealth_v2 }
+	}
+}
+
+ffpa_byz_claim_campaign_region_v2 = {
+	if = {
+		limit = { country_definition = cd:BYZ NOT = { owns_entire_state_region = $STATE$ } NOT = { has_claim = s:$STATE$ } }
+		s:$STATE$ = { add_claim = ROOT }
+		set_variable = ffpa_byz_temp_claim_$STATEKEY$_v2
+	}
+}
+
+ffpa_byz_release_campaign_region_v2 = {
+	if = {
+		limit = { has_variable = ffpa_byz_temp_claim_$STATEKEY$_v2 }
+		if = {
+			limit = { NOT = { owns_entire_state_region = $STATE$ } has_claim = s:$STATE$ }
+			s:$STATE$ = { remove_claim = ROOT }
+		}
+		remove_variable = ffpa_byz_temp_claim_$STATEKEY$_v2
+	}
+}
+
+ffpa_byz_change_campaign_pressure_v2 = {
+	if = {
+		limit = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_military_households_v1 has_variable = ffpa_byz_dynatoi_pressure_v1 }
+		change_variable = { name = ffpa_byz_dynatoi_pressure_v1 add = $DELTA$ }
+		clamp_variable = { name = ffpa_byz_dynatoi_pressure_v1 min = 0 max = 100 }
+		ffpa_refresh_byz_dynatoi_tier_modifier_v1 = yes
+		ffpa_sync_permanent_governance_progress_bars_v1 = yes
+	}
+}
+
+ffpa_byz_balkans_restore_provinces_v2 = {
+	add_modifier = ffpa_byz_balkans_restored_v2
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_SLOVENIA
+				state_region = s:STATE_CROATIA
+				state_region = s:STATE_SLAVONIA
+				state_region = s:STATE_DALMATIA
+				state_region = s:STATE_BOSNIA
+				state_region = s:STATE_MONTENEGRO
+				state_region = s:STATE_ALBANIA
+				state_region = s:STATE_SKOPIA
+				state_region = s:STATE_KOSOVO
+				state_region = s:STATE_NORTHERN_THRACE
+				state_region = s:STATE_BULGARIA
+				state_region = s:STATE_EASTERN_SERBIA
+				state_region = s:STATE_WESTERN_SERBIA
+				state_region = s:STATE_PELOPONNESE
+				state_region = s:STATE_IONIAN_ISLANDS
+				state_region = s:STATE_ATTICA
+				state_region = s:STATE_THESSALIA
+				state_region = s:STATE_MACEDONIA
+				state_region = s:STATE_WESTERN_THRACE
+				state_region = s:STATE_CRETE
+				state_region = s:STATE_WEST_AEGEAN_ISLANDS
+				state_region = s:STATE_DOBRUDJA
+				state_region = s:STATE_EASTERN_THRACE
+			}
+		}
+		add_modifier = ffpa_byz_balkans_restored_state_v2
+	}
+}
+
+ffpa_byz_anatolia_restore_provinces_v2 = {
+	add_modifier = ffpa_byz_anatolia_restored_v2
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_HUDAVENDIGAR
+				state_region = s:STATE_AYDIN
+				state_region = s:STATE_KONYA
+				state_region = s:STATE_ANKARA
+				state_region = s:STATE_ADANA
+				state_region = s:STATE_KASTAMONU
+				state_region = s:STATE_DIYARBAKIR
+				state_region = s:STATE_TRABZON
+				state_region = s:STATE_EAST_AEGEAN_ISLANDS
+				state_region = s:STATE_ERZURUM
+				state_region = s:STATE_KARS
+			}
+		}
+		add_modifier = ffpa_byz_anatolia_restored_state_v2
+	}
+}
+
+ffpa_byz_oriens_grant_campaign_claims_v2 = {
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_CYPRUS STATEKEY = cyprus }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_TRANSJORDAN STATEKEY = transjordan }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_PALESTINE STATEKEY = palestine }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_LEBANON STATEKEY = lebanon }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_SYRIA STATEKEY = syria }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_ALEPPO STATEKEY = aleppo }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_DEIR_EZ_ZOR STATEKEY = deir_ez_zor }
+}
+
+ffpa_byz_oriens_release_campaign_claims_v2 = {
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_CYPRUS STATEKEY = cyprus }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_TRANSJORDAN STATEKEY = transjordan }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_PALESTINE STATEKEY = palestine }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_LEBANON STATEKEY = lebanon }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_SYRIA STATEKEY = syria }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_ALEPPO STATEKEY = aleppo }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_DEIR_EZ_ZOR STATEKEY = deir_ez_zor }
+}
+
+ffpa_byz_oriens_restore_provinces_v2 = {
+	add_modifier = ffpa_byz_oriens_restored_v2
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_CYPRUS
+				state_region = s:STATE_TRANSJORDAN
+				state_region = s:STATE_PALESTINE
+				state_region = s:STATE_LEBANON
+				state_region = s:STATE_SYRIA
+				state_region = s:STATE_ALEPPO
+				state_region = s:STATE_DEIR_EZ_ZOR
+			}
+		}
+		add_modifier = ffpa_byz_oriens_restored_state_v2
+	}
+}
+
+ffpa_byz_aegyptus_grant_campaign_claims_v2 = {
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_LOWER_EGYPT STATEKEY = lower_egypt }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_MIDDLE_EGYPT STATEKEY = middle_egypt }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_UPPER_EGYPT STATEKEY = upper_egypt }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_MATRUH STATEKEY = matruh }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_SINAI STATEKEY = sinai }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_EGYPTIAN_DESERT STATEKEY = egyptian_desert }
+}
+
+ffpa_byz_aegyptus_release_campaign_claims_v2 = {
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_LOWER_EGYPT STATEKEY = lower_egypt }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_MIDDLE_EGYPT STATEKEY = middle_egypt }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_UPPER_EGYPT STATEKEY = upper_egypt }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_MATRUH STATEKEY = matruh }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_SINAI STATEKEY = sinai }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_EGYPTIAN_DESERT STATEKEY = egyptian_desert }
+}
+
+ffpa_byz_aegyptus_restore_provinces_v2 = {
+	add_modifier = ffpa_byz_aegyptus_restored_v2
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_LOWER_EGYPT
+				state_region = s:STATE_MIDDLE_EGYPT
+				state_region = s:STATE_UPPER_EGYPT
+				state_region = s:STATE_MATRUH
+				state_region = s:STATE_SINAI
+				state_region = s:STATE_EGYPTIAN_DESERT
+			}
+		}
+		add_modifier = ffpa_byz_aegyptus_restored_state_v2
+	}
+}
+
+ffpa_byz_africa_grant_campaign_claims_v2 = {
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_LIBYA STATEKEY = libya }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_TRIPOLI STATEKEY = tripoli }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_TUNISIA STATEKEY = tunisia }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_CONSTANTINE STATEKEY = constantine }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_ALGIERS STATEKEY = algiers }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_AL_RIF STATEKEY = al_rif }
+}
+
+ffpa_byz_africa_release_campaign_claims_v2 = {
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_LIBYA STATEKEY = libya }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_TRIPOLI STATEKEY = tripoli }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_TUNISIA STATEKEY = tunisia }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_CONSTANTINE STATEKEY = constantine }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_ALGIERS STATEKEY = algiers }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_AL_RIF STATEKEY = al_rif }
+}
+
+ffpa_byz_africa_restore_provinces_v2 = {
+	add_modifier = ffpa_byz_africa_restored_v2
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_LIBYA
+				state_region = s:STATE_TRIPOLI
+				state_region = s:STATE_TUNISIA
+				state_region = s:STATE_CONSTANTINE
+				state_region = s:STATE_ALGIERS
+				state_region = s:STATE_AL_RIF
+			}
+		}
+		add_modifier = ffpa_byz_africa_restored_state_v2
+	}
+}
+
+ffpa_byz_italia_grant_campaign_claims_v2 = {
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_ISTRIA STATEKEY = istria }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_PIEDMONT STATEKEY = piedmont }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_LOMBARDY STATEKEY = lombardy }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_VENETIA STATEKEY = venetia }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_EMILIA STATEKEY = emilia }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_ROMAGNA STATEKEY = romagna }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_TUSCANY STATEKEY = tuscany }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_UMBRIA STATEKEY = umbria }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_LAZIO STATEKEY = lazio }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_ABRUZZO STATEKEY = abruzzo }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_CAMPANIA STATEKEY = campania }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_APULIA STATEKEY = apulia }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_CALABRIA STATEKEY = calabria }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_SICILY STATEKEY = sicily }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_SARDINIA STATEKEY = sardinia }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_CORSICA STATEKEY = corsica }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_MALTA STATEKEY = malta }
+}
+
+ffpa_byz_italia_release_campaign_claims_v2 = {
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_ISTRIA STATEKEY = istria }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_PIEDMONT STATEKEY = piedmont }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_LOMBARDY STATEKEY = lombardy }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_VENETIA STATEKEY = venetia }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_EMILIA STATEKEY = emilia }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_ROMAGNA STATEKEY = romagna }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_TUSCANY STATEKEY = tuscany }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_UMBRIA STATEKEY = umbria }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_LAZIO STATEKEY = lazio }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_ABRUZZO STATEKEY = abruzzo }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_CAMPANIA STATEKEY = campania }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_APULIA STATEKEY = apulia }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_CALABRIA STATEKEY = calabria }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_SICILY STATEKEY = sicily }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_SARDINIA STATEKEY = sardinia }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_CORSICA STATEKEY = corsica }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_MALTA STATEKEY = malta }
+}
+
+ffpa_byz_italia_restore_provinces_v2 = {
+	add_modifier = ffpa_byz_italia_restored_v2
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_ISTRIA
+				state_region = s:STATE_PIEDMONT
+				state_region = s:STATE_LOMBARDY
+				state_region = s:STATE_VENETIA
+				state_region = s:STATE_EMILIA
+				state_region = s:STATE_ROMAGNA
+				state_region = s:STATE_TUSCANY
+				state_region = s:STATE_UMBRIA
+				state_region = s:STATE_LAZIO
+				state_region = s:STATE_ABRUZZO
+				state_region = s:STATE_CAMPANIA
+				state_region = s:STATE_APULIA
+				state_region = s:STATE_CALABRIA
+				state_region = s:STATE_SICILY
+				state_region = s:STATE_SARDINIA
+				state_region = s:STATE_CORSICA
+				state_region = s:STATE_MALTA
+			}
+		}
+		add_modifier = ffpa_byz_italia_restored_state_v2
+	}
+}
+
+ffpa_byz_spania_grant_campaign_claims_v2 = {
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_BALEARIC_ISLANDS STATEKEY = balearic_islands }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_LOWER_ANDALUSIA STATEKEY = lower_andalusia }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_UPPER_ANDALUSIA STATEKEY = upper_andalusia }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_VALENCIA STATEKEY = valencia }
+	ffpa_byz_claim_campaign_region_v2 = { STATE = STATE_MURCIA STATEKEY = murcia }
+}
+
+ffpa_byz_spania_release_campaign_claims_v2 = {
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_BALEARIC_ISLANDS STATEKEY = balearic_islands }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_LOWER_ANDALUSIA STATEKEY = lower_andalusia }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_UPPER_ANDALUSIA STATEKEY = upper_andalusia }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_VALENCIA STATEKEY = valencia }
+	ffpa_byz_release_campaign_region_v2 = { STATE = STATE_MURCIA STATEKEY = murcia }
+}
+
+ffpa_byz_spania_restore_provinces_v2 = {
+	add_modifier = ffpa_byz_spania_restored_v2
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_BALEARIC_ISLANDS
+				state_region = s:STATE_LOWER_ANDALUSIA
+				state_region = s:STATE_UPPER_ANDALUSIA
+				state_region = s:STATE_VALENCIA
+				state_region = s:STATE_MURCIA
+			}
+		}
+		add_modifier = ffpa_byz_spania_restored_state_v2
+	}
+}
+
+ffpa_byz_check_renovatio_v2 = {
+	if = {
+		limit = {
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_renovatio_imperii_complete_v1 }
+			has_variable = ffpa_byz_balkans_restored_complete_v1
+			has_variable = ffpa_byz_anatolia_restored_complete_v1
+			has_variable = ffpa_byz_oriens_restored_complete_v1
+			has_variable = ffpa_byz_aegyptus_restored_complete_v1
+			has_variable = ffpa_byz_africa_restored_complete_v1
+			has_variable = ffpa_byz_italia_restored_complete_v1
+			has_variable = ffpa_byz_spania_restored_complete_v1
+		}
+		set_variable = ffpa_byz_renovatio_imperii_complete_v1
+		add_modifier = ffpa_byz_renovatio_imperii_v1
+		trigger_event = { id = ffpa_flavor.65 popup = yes }
+	}
+}
+
+ffpa_byz_migrate_campaign_rewards_v2 = {
+	if = {
+		limit = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_campaign_rewards_migrated_v2 } }
+		if = {
+			limit = { has_variable = ffpa_byz_balkans_restored_complete_v1 NOT = { has_modifier = ffpa_byz_balkans_restored_v2 } }
+			if = { limit = { has_modifier = ffpa_byz_balkans_restored_v1 } remove_modifier = ffpa_byz_balkans_restored_v1 }
+			ffpa_byz_balkans_restore_provinces_v2 = yes
+		}
+		if = {
+			limit = { has_variable = ffpa_byz_anatolia_restored_complete_v1 NOT = { has_modifier = ffpa_byz_anatolia_restored_v2 } }
+			if = { limit = { has_modifier = ffpa_byz_anatolia_restored_v1 } remove_modifier = ffpa_byz_anatolia_restored_v1 }
+			ffpa_byz_anatolia_restore_provinces_v2 = yes
+		}
+		if = {
+			limit = { has_variable = ffpa_byz_oriens_restored_complete_v1 NOT = { has_modifier = ffpa_byz_oriens_restored_v2 } }
+			if = { limit = { has_modifier = ffpa_byz_oriens_restored_v1 } remove_modifier = ffpa_byz_oriens_restored_v1 }
+			ffpa_byz_oriens_restore_provinces_v2 = yes
+		}
+		if = {
+			limit = { has_variable = ffpa_byz_aegyptus_restored_complete_v1 NOT = { has_modifier = ffpa_byz_aegyptus_restored_v2 } }
+			if = { limit = { has_modifier = ffpa_byz_aegyptus_restored_v1 } remove_modifier = ffpa_byz_aegyptus_restored_v1 }
+			ffpa_byz_aegyptus_restore_provinces_v2 = yes
+		}
+		if = {
+			limit = { has_variable = ffpa_byz_africa_restored_complete_v1 NOT = { has_modifier = ffpa_byz_africa_restored_v2 } }
+			if = { limit = { has_modifier = ffpa_byz_africa_restored_v1 } remove_modifier = ffpa_byz_africa_restored_v1 }
+			ffpa_byz_africa_restore_provinces_v2 = yes
+		}
+		if = {
+			limit = { has_variable = ffpa_byz_italia_restored_complete_v1 NOT = { has_modifier = ffpa_byz_italia_restored_v2 } }
+			if = { limit = { has_modifier = ffpa_byz_italia_restored_v1 } remove_modifier = ffpa_byz_italia_restored_v1 }
+			ffpa_byz_italia_restore_provinces_v2 = yes
+		}
+		if = {
+			limit = { has_variable = ffpa_byz_spania_restored_complete_v1 NOT = { has_modifier = ffpa_byz_spania_restored_v2 } }
+			if = { limit = { has_modifier = ffpa_byz_spania_restored_v1 } remove_modifier = ffpa_byz_spania_restored_v1 }
+			ffpa_byz_spania_restore_provinces_v2 = yes
+		}
+		set_variable = ffpa_byz_campaign_rewards_migrated_v2
 	}
 }

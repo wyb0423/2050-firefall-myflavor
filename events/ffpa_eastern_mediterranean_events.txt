@@ -155,53 +155,50 @@ ffpa_flavor.5 = {
 }
 
 ffpa_flavor.6 = {
- gui_window = event_window_superevent_modern
+	gui_window = event_window_superevent_modern
 	type = country_event
 	placement = ROOT
-
 	title = ffpa_flavor.6.t
 	desc = ffpa_flavor.6.d
 	flavor = ffpa_flavor.6.f
-
 	event_image = { video = "unspecific_ruler_speaking_to_people" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
-
-	trigger = { country_definition = cd:BYZ }
-
+	trigger = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_polity_route_v2 } }
 	option = {
 		name = ffpa_flavor.6.a
 		default_option = yes
-		add_modifier = {
-			name = ffpa_byz_civic_settlement
-			years = 10
+		if = {
+			limit = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_polity_route_v2 } }
+			set_variable = { name = ffpa_byz_polity_route_v2 value = 1 }
+					add_modifier = ffpa_byz_route_purple_patriarchate_v2
+			remove_variable = ffpa_byz_polity_council_pending_v2
+			set_variable = ffpa_byz_church_and_crown_chosen_v1
+			ffpa_apply_byz_imperial_symphonia_v1 = yes
+			ffpa_byz_open_commonwealth_v2 = yes
 		}
-		add_journal_entry = { type = je_ffpa_byz_rhomaic_commonwealth_v2 }
-		ai_chance = { factor = 2 }
 	}
-
 	option = {
 		name = ffpa_flavor.6.b
-		set_variable = ffpa_byz_church_and_crown_chosen_v1
-		ffpa_apply_byz_imperial_symphonia_v1 = yes
-		add_modifier = {
-			name = ffpa_byz_church_and_crown
-			years = 10
+		if = {
+			limit = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_polity_route_v2 } }
+			set_variable = { name = ffpa_byz_polity_route_v2 value = 2 }
+					add_modifier = ffpa_byz_route_senate_public_law_v2
+			remove_variable = ffpa_byz_polity_council_pending_v2
+			ffpa_byz_open_commonwealth_v2 = yes
 		}
-		ai_chance = { factor = 1 }
 	}
-
 	option = {
 		name = ffpa_flavor.6.c
-		every_scope_state = {
-			limit = { state_region = s:STATE_EASTERN_THRACE }
-			add_modifier = {
-				name = ffpa_byz_living_new_rome
-				years = 10
-			}
+		if = {
+			limit = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_polity_route_v2 } }
+			set_variable = { name = ffpa_byz_polity_route_v2 value = 3 }
+					add_modifier = ffpa_byz_route_strategoi_themes_v2
+			ffpa_byz_apply_strategoi_pressure_v2 = yes
+			remove_variable = ffpa_byz_polity_council_pending_v2
+			ffpa_byz_open_commonwealth_v2 = yes
 		}
-		ai_chance = { factor = 1 }
 	}
 }
 
@@ -246,7 +243,8 @@ ffpa_flavor.8 = {
 		first_valid = {
 			triggered_desc = {
 				desc = ffpa_flavor.8.recovery.d
-				trigger = { has_variable = je_greek_nationalism_complete }
+				trigger = {
+		NOT = { has_variable = ffpa_gre_path_v1 } has_variable = je_greek_nationalism_complete }
 			}
 			triggered_desc = {
 				desc = ffpa_flavor.8.d
@@ -1177,7 +1175,7 @@ ffpa_flavor.30 = {
 }
 
 ffpa_flavor.31 = {
- gui_window = com_event_window_letter_paper
+ gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.31.t
@@ -1314,7 +1312,7 @@ ffpa_flavor.31 = {
 }
 
 ffpa_flavor.32 = {
- gui_window = com_event_window_letter_paper
+ gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.32.t
@@ -1451,7 +1449,7 @@ ffpa_flavor.32 = {
 }
 
 ffpa_flavor.33 = {
- gui_window = com_event_window_letter_paper
+ gui_window = event_window_widescreen_classic
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.33.t
@@ -1616,70 +1614,91 @@ ffpa_flavor.39 = {
 		name = ffpa_byz_restoration_council_balkans_option
 		trigger = { ffpa_byz_balkans_restoration_campaign_available = yes }
 		if = {
-			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
-			remove_modifier = ffpa_byz_restoration_settlement_v1
+			limit = { ffpa_byz_balkans_restoration_campaign_available = yes ffpa_byz_restoration_campaign_slot_available = yes is_at_war = no }
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
+				remove_modifier = ffpa_byz_restoration_settlement_v1
+			}
+			add_journal_entry = { type = je_ffpa_byz_restore_balkans }
 		}
-		add_journal_entry = { type = je_ffpa_byz_restore_balkans }
 		ai_chance = { factor = 1.2 }
 	}
 	option = {
 		name = ffpa_byz_restoration_council_anatolia_option
 		trigger = { ffpa_byz_anatolia_restoration_campaign_available = yes }
 		if = {
-			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
-			remove_modifier = ffpa_byz_restoration_settlement_v1
+			limit = { ffpa_byz_anatolia_restoration_campaign_available = yes ffpa_byz_restoration_campaign_slot_available = yes is_at_war = no }
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
+				remove_modifier = ffpa_byz_restoration_settlement_v1
+			}
+			add_journal_entry = { type = je_ffpa_byz_restore_anatolia }
 		}
-		add_journal_entry = { type = je_ffpa_byz_restore_anatolia }
 		ai_chance = { factor = 1.2 }
 	}
 	option = {
 		name = ffpa_byz_restoration_council_oriens_option
 		trigger = { ffpa_byz_oriens_restoration_campaign_available = yes }
 		if = {
-			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
-			remove_modifier = ffpa_byz_restoration_settlement_v1
+			limit = { ffpa_byz_oriens_restoration_campaign_available = yes ffpa_byz_restoration_campaign_slot_available = yes is_at_war = no }
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
+				remove_modifier = ffpa_byz_restoration_settlement_v1
+			}
+			add_journal_entry = { type = je_ffpa_byz_restore_oriens }
 		}
-		add_journal_entry = { type = je_ffpa_byz_restore_oriens }
 		ai_chance = { factor = 1 }
 	}
 	option = {
 		name = ffpa_byz_restoration_council_aegyptus_option
 		trigger = { ffpa_byz_aegyptus_restoration_campaign_available = yes }
 		if = {
-			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
-			remove_modifier = ffpa_byz_restoration_settlement_v1
+			limit = { ffpa_byz_aegyptus_restoration_campaign_available = yes ffpa_byz_restoration_campaign_slot_available = yes is_at_war = no }
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
+				remove_modifier = ffpa_byz_restoration_settlement_v1
+			}
+			add_journal_entry = { type = je_ffpa_byz_restore_aegyptus }
 		}
-		add_journal_entry = { type = je_ffpa_byz_restore_aegyptus }
 		ai_chance = { factor = 0.9 }
 	}
 	option = {
 		name = ffpa_byz_restoration_council_africa_option
 		trigger = { ffpa_byz_africa_restoration_campaign_available = yes }
 		if = {
-			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
-			remove_modifier = ffpa_byz_restoration_settlement_v1
+			limit = { ffpa_byz_africa_restoration_campaign_available = yes ffpa_byz_restoration_campaign_slot_available = yes is_at_war = no }
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
+				remove_modifier = ffpa_byz_restoration_settlement_v1
+			}
+			add_journal_entry = { type = je_ffpa_byz_restore_africa }
 		}
-		add_journal_entry = { type = je_ffpa_byz_restore_africa }
 		ai_chance = { factor = 0.8 }
 	}
 	option = {
 		name = ffpa_byz_restoration_council_italia_option
 		trigger = { ffpa_byz_italia_restoration_campaign_available = yes }
 		if = {
-			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
-			remove_modifier = ffpa_byz_restoration_settlement_v1
+			limit = { ffpa_byz_italia_restoration_campaign_available = yes ffpa_byz_restoration_campaign_slot_available = yes is_at_war = no }
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
+				remove_modifier = ffpa_byz_restoration_settlement_v1
+			}
+			add_journal_entry = { type = je_ffpa_byz_restore_italia }
 		}
-		add_journal_entry = { type = je_ffpa_byz_restore_italia }
 		ai_chance = { factor = 0.9 }
 	}
 	option = {
 		name = ffpa_byz_restoration_council_spania_option
 		trigger = { ffpa_byz_spania_restoration_campaign_available = yes }
 		if = {
-			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
-			remove_modifier = ffpa_byz_restoration_settlement_v1
+			limit = { ffpa_byz_spania_restoration_campaign_available = yes ffpa_byz_restoration_campaign_slot_available = yes is_at_war = no }
+			if = {
+				limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
+				remove_modifier = ffpa_byz_restoration_settlement_v1
+			}
+			add_journal_entry = { type = je_ffpa_byz_restore_spania }
 		}
-		add_journal_entry = { type = je_ffpa_byz_restore_spania }
 		ai_chance = { factor = 0.7 }
 	}
 	option = {
@@ -1726,7 +1745,9 @@ ffpa_flavor.40 = {
 			limit = { has_modifier = ffpa_byz_restoration_triumph_v1 }
 			remove_modifier = ffpa_byz_restoration_triumph_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_settlement_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_triumph_v2 } remove_modifier = ffpa_byz_restoration_triumph_v2 }
+		add_modifier = { name = ffpa_byz_restoration_settlement_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -8 }
 		ai_chance = { factor = 0.9 }
 	}
 	option = {
@@ -1735,7 +1756,10 @@ ffpa_flavor.40 = {
 			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
 			remove_modifier = ffpa_byz_restoration_settlement_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_triumph_v1 years = 5 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_settlement_v2 } remove_modifier = ffpa_byz_restoration_settlement_v2 }
+		add_modifier = { name = ffpa_byz_restoration_triumph_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = 12 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 2 } add_modifier = { name = ffpa_byz_restoration_senate_opposition_v2 years = 3 } }
 		ai_chance = { factor = 0.7 }
 	}
 	after = {
@@ -1789,7 +1813,9 @@ ffpa_flavor.41 = {
 			limit = { has_modifier = ffpa_byz_restoration_triumph_v1 }
 			remove_modifier = ffpa_byz_restoration_triumph_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_settlement_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_triumph_v2 } remove_modifier = ffpa_byz_restoration_triumph_v2 }
+		add_modifier = { name = ffpa_byz_restoration_settlement_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -8 }
 		ai_chance = { factor = 0.9 }
 	}
 	option = {
@@ -1798,7 +1824,10 @@ ffpa_flavor.41 = {
 			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
 			remove_modifier = ffpa_byz_restoration_settlement_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_triumph_v1 years = 5 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_settlement_v2 } remove_modifier = ffpa_byz_restoration_settlement_v2 }
+		add_modifier = { name = ffpa_byz_restoration_triumph_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = 12 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 2 } add_modifier = { name = ffpa_byz_restoration_senate_opposition_v2 years = 3 } }
 		ai_chance = { factor = 0.7 }
 	}
 	after = {
@@ -1852,7 +1881,9 @@ ffpa_flavor.42 = {
 			limit = { has_modifier = ffpa_byz_restoration_triumph_v1 }
 			remove_modifier = ffpa_byz_restoration_triumph_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_settlement_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_triumph_v2 } remove_modifier = ffpa_byz_restoration_triumph_v2 }
+		add_modifier = { name = ffpa_byz_restoration_settlement_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -8 }
 		ai_chance = { factor = 0.9 }
 	}
 	option = {
@@ -1861,7 +1892,10 @@ ffpa_flavor.42 = {
 			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
 			remove_modifier = ffpa_byz_restoration_settlement_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_triumph_v1 years = 5 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_settlement_v2 } remove_modifier = ffpa_byz_restoration_settlement_v2 }
+		add_modifier = { name = ffpa_byz_restoration_triumph_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = 12 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 2 } add_modifier = { name = ffpa_byz_restoration_senate_opposition_v2 years = 3 } }
 		ai_chance = { factor = 0.7 }
 	}
 	after = {
@@ -1915,7 +1949,9 @@ ffpa_flavor.43 = {
 			limit = { has_modifier = ffpa_byz_restoration_triumph_v1 }
 			remove_modifier = ffpa_byz_restoration_triumph_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_settlement_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_triumph_v2 } remove_modifier = ffpa_byz_restoration_triumph_v2 }
+		add_modifier = { name = ffpa_byz_restoration_settlement_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -8 }
 		ai_chance = { factor = 0.9 }
 	}
 	option = {
@@ -1924,7 +1960,10 @@ ffpa_flavor.43 = {
 			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
 			remove_modifier = ffpa_byz_restoration_settlement_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_triumph_v1 years = 5 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_settlement_v2 } remove_modifier = ffpa_byz_restoration_settlement_v2 }
+		add_modifier = { name = ffpa_byz_restoration_triumph_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = 12 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 2 } add_modifier = { name = ffpa_byz_restoration_senate_opposition_v2 years = 3 } }
 		ai_chance = { factor = 0.7 }
 	}
 	after = {
@@ -1978,7 +2017,9 @@ ffpa_flavor.44 = {
 			limit = { has_modifier = ffpa_byz_restoration_triumph_v1 }
 			remove_modifier = ffpa_byz_restoration_triumph_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_settlement_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_triumph_v2 } remove_modifier = ffpa_byz_restoration_triumph_v2 }
+		add_modifier = { name = ffpa_byz_restoration_settlement_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -8 }
 		ai_chance = { factor = 0.9 }
 	}
 	option = {
@@ -1987,7 +2028,10 @@ ffpa_flavor.44 = {
 			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
 			remove_modifier = ffpa_byz_restoration_settlement_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_triumph_v1 years = 5 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_settlement_v2 } remove_modifier = ffpa_byz_restoration_settlement_v2 }
+		add_modifier = { name = ffpa_byz_restoration_triumph_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = 12 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 2 } add_modifier = { name = ffpa_byz_restoration_senate_opposition_v2 years = 3 } }
 		ai_chance = { factor = 0.7 }
 	}
 	after = {
@@ -2005,7 +2049,7 @@ ffpa_flavor.44 = {
 }
 
 ffpa_flavor.45 = {
- gui_window = event_window_widescreen_classic
+ gui_window = event_window_superevent_modern
 	type = country_event
 	placement = ROOT
 	title = ffpa_flavor.45.t
@@ -2041,7 +2085,9 @@ ffpa_flavor.45 = {
 			limit = { has_modifier = ffpa_byz_restoration_triumph_v1 }
 			remove_modifier = ffpa_byz_restoration_triumph_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_settlement_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_triumph_v2 } remove_modifier = ffpa_byz_restoration_triumph_v2 }
+		add_modifier = { name = ffpa_byz_restoration_settlement_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -8 }
 		ai_chance = { factor = 0.9 }
 	}
 	option = {
@@ -2050,7 +2096,10 @@ ffpa_flavor.45 = {
 			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
 			remove_modifier = ffpa_byz_restoration_settlement_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_triumph_v1 years = 5 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_settlement_v2 } remove_modifier = ffpa_byz_restoration_settlement_v2 }
+		add_modifier = { name = ffpa_byz_restoration_triumph_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = 12 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 2 } add_modifier = { name = ffpa_byz_restoration_senate_opposition_v2 years = 3 } }
 		ai_chance = { factor = 0.7 }
 	}
 	after = {
@@ -2104,7 +2153,9 @@ ffpa_flavor.46 = {
 			limit = { has_modifier = ffpa_byz_restoration_triumph_v1 }
 			remove_modifier = ffpa_byz_restoration_triumph_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_settlement_v1 years = 8 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_triumph_v2 } remove_modifier = ffpa_byz_restoration_triumph_v2 }
+		add_modifier = { name = ffpa_byz_restoration_settlement_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -8 }
 		ai_chance = { factor = 0.9 }
 	}
 	option = {
@@ -2113,7 +2164,10 @@ ffpa_flavor.46 = {
 			limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
 			remove_modifier = ffpa_byz_restoration_settlement_v1
 		}
-		add_modifier = { name = ffpa_byz_restoration_triumph_v1 years = 5 }
+		if = { limit = { has_modifier = ffpa_byz_restoration_settlement_v2 } remove_modifier = ffpa_byz_restoration_settlement_v2 }
+		add_modifier = { name = ffpa_byz_restoration_triumph_v2 years = 5 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = 12 }
+		if = { limit = { var:ffpa_byz_polity_route_v2 = 2 } add_modifier = { name = ffpa_byz_restoration_senate_opposition_v2 years = 3 } }
 		ai_chance = { factor = 0.7 }
 	}
 	after = {
@@ -2177,6 +2231,7 @@ ffpa_flavor.100 = {
 		name = ffpa_byz_restoration_postwar_medium_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_medium_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 2 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -3 }
 		ffpa_apply_byz_balkans_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 1 }
@@ -2185,6 +2240,7 @@ ffpa_flavor.100 = {
 		name = ffpa_byz_restoration_postwar_strong_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_strong_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 3 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -5 }
 		ffpa_apply_byz_balkans_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 0.35 }
@@ -2221,6 +2277,7 @@ ffpa_flavor.101 = {
 		name = ffpa_byz_restoration_postwar_medium_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_medium_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 2 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -3 }
 		ffpa_apply_byz_anatolia_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 1 }
@@ -2229,6 +2286,7 @@ ffpa_flavor.101 = {
 		name = ffpa_byz_restoration_postwar_strong_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_strong_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 3 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -5 }
 		ffpa_apply_byz_anatolia_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 0.35 }
@@ -2265,6 +2323,7 @@ ffpa_flavor.102 = {
 		name = ffpa_byz_restoration_postwar_medium_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_medium_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 2 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -3 }
 		ffpa_apply_byz_oriens_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 1 }
@@ -2273,6 +2332,7 @@ ffpa_flavor.102 = {
 		name = ffpa_byz_restoration_postwar_strong_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_strong_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 3 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -5 }
 		ffpa_apply_byz_oriens_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 0.35 }
@@ -2309,6 +2369,7 @@ ffpa_flavor.103 = {
 		name = ffpa_byz_restoration_postwar_medium_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_medium_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 2 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -3 }
 		ffpa_apply_byz_aegyptus_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 1 }
@@ -2317,6 +2378,7 @@ ffpa_flavor.103 = {
 		name = ffpa_byz_restoration_postwar_strong_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_strong_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 3 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -5 }
 		ffpa_apply_byz_aegyptus_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 0.35 }
@@ -2353,6 +2415,7 @@ ffpa_flavor.104 = {
 		name = ffpa_byz_restoration_postwar_medium_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_medium_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 2 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -3 }
 		ffpa_apply_byz_africa_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 1 }
@@ -2361,6 +2424,7 @@ ffpa_flavor.104 = {
 		name = ffpa_byz_restoration_postwar_strong_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_strong_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 3 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -5 }
 		ffpa_apply_byz_africa_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 0.35 }
@@ -2397,6 +2461,7 @@ ffpa_flavor.105 = {
 		name = ffpa_byz_restoration_postwar_medium_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_medium_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 2 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -3 }
 		ffpa_apply_byz_italia_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 1 }
@@ -2405,6 +2470,7 @@ ffpa_flavor.105 = {
 		name = ffpa_byz_restoration_postwar_strong_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_strong_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 3 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -5 }
 		ffpa_apply_byz_italia_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 0.35 }
@@ -2441,6 +2507,7 @@ ffpa_flavor.106 = {
 		name = ffpa_byz_restoration_postwar_medium_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_medium_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 2 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -3 }
 		ffpa_apply_byz_spania_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 1 }
@@ -2449,6 +2516,7 @@ ffpa_flavor.106 = {
 		name = ffpa_byz_restoration_postwar_strong_option
 		custom_tooltip = { text = ffpa_byz_restoration_postwar_strong_tt }
 		set_variable = { name = ffpa_byz_restoration_postwar_tier_v1 value = 3 }
+		ffpa_byz_change_campaign_pressure_v2 = { DELTA = -5 }
 		ffpa_apply_byz_spania_postwar_program_v1 = yes
 		remove_variable = ffpa_byz_restoration_postwar_tier_v1
 		ai_chance = { factor = 0.35 }
@@ -2458,4 +2526,83 @@ ffpa_flavor.106 = {
 		ai_chance = { factor = 0.4 }
 	}
 	after = { ffpa_cleanup_byz_spania_predecessor_tracking_v1 = yes }
+}
+
+ffpa_flavor.60 = {
+	gui_window = event_window_widescreen_classic
+	type = country_event
+	placement = ROOT
+	title = ffpa_flavor.60.t
+	desc = ffpa_flavor.60.d
+	flavor = ffpa_flavor.60.f
+	event_image = { video = "unspecific_signed_contract" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:GRE ffpa_gre_destiny_eligible_v2 = yes NOT = { has_variable = ffpa_gre_path_v1 } ffpa_gre_has_roman_ambition_v2 = no }
+	option = {
+		name = ffpa_flavor.60.a
+		default_option = yes
+		if = { limit = { ffpa_gre_destiny_eligible_v2 = yes NOT = { has_variable = ffpa_gre_path_v1 } ffpa_gre_has_roman_ambition_v2 = no } set_variable = { name = ffpa_gre_path_v1 value = 1 } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ffpa_flavor.60.b
+		if = { limit = { ffpa_gre_destiny_eligible_v2 = yes NOT = { has_variable = ffpa_gre_path_v1 } ffpa_gre_has_roman_ambition_v2 = no } set_variable = { name = ffpa_gre_path_v1 value = 2 } set_variable = ffpa_gre_new_rome_ambition_v2 }
+		ai_chance = { factor = 2 }
+	}
+}
+
+ffpa_flavor.61 = {
+	gui_window = event_window_superevent_modern
+	type = country_event
+	placement = ROOT
+	title = ffpa_flavor.61.t
+	desc = ffpa_flavor.61.d
+	flavor = ffpa_flavor.61.f
+	event_image = { video = "unspecific_signed_contract" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:GRE has_variable = ffpa_gre_hellenic_destiny_complete_v1 var:ffpa_gre_path_v1 = 1 }
+	option = {
+		name = ffpa_flavor.61.a
+		default_option = yes
+	}
+}
+
+ffpa_flavor.64 = {
+	gui_window = com_event_window_telegram
+	type = country_event
+	placement = ROOT
+	title = ffpa_flavor.64.t
+	desc = ffpa_flavor.64.d
+	flavor = ffpa_flavor.64.f
+	event_image = { video = "unspecific_signed_contract" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:BYZ  }
+	option = {
+		name = ffpa_flavor.64.a
+		default_option = yes
+	}
+}
+
+ffpa_flavor.65 = {
+	gui_window = event_window_superevent_modern
+	type = country_event
+	placement = ROOT
+	title = ffpa_flavor.65.t
+	desc = ffpa_flavor.65.d
+	flavor = ffpa_flavor.65.f
+	event_image = { video = "unspecific_signed_contract" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:BYZ has_variable = ffpa_byz_renovatio_imperii_complete_v1 }
+	option = {
+		name = ffpa_flavor.65.a
+		default_option = yes
+	}
 }

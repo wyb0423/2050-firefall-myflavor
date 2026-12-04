@@ -1,10 +1,12 @@
 """Read-only project-view contracts; does not execute the game GUI."""
+from collections import Counter
 import re
 import sys
 from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one, parse
 from check_cmf_presentation import entries
 sys.path.insert(0, str(ROOT / 'tools'))
 from generate_cmf_project_widgets import outputs
+from validate_localization import parse as parse_localization
 
 
 def main():
@@ -27,9 +29,25 @@ def main():
                 assert depth >= 0, expression
             assert depth == 0, expression
     journals = definitions(ROOT / 'common/journal_entries/ffpa_imperial_regional_development.txt')
+    modifiers = definitions(ROOT/'common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt')
+    reward_text = {}
+    for lang in ('english', 'simp_chinese'):
+        filename = f'localization/{lang}/ffpa_regional_development_cmf_l_{lang}.yml'
+        reward_text[lang] = parse_localization(generated[filename].lstrip('\ufeff'), lang)
     count = 0
     for key, journal in journals.items():
         name = key.removeprefix('je_') + '_cmf_project'
+        outcome = journal_outcome(journal, 'complete')
+        reward = one(one(one(outcome, 'effect'), 'every_scope_state'), 'add_modifier')
+        stats = Counter()
+        for stat, _, value in entries(modifiers[reward]):
+            if stat != 'icon':
+                number = float(value)
+                stats[f'{number:+g}' if stat == 'state_infrastructure_add' else f'{number:+.0%}'] += 1
+        for catalog in reward_text.values():
+            body = catalog[name+'_reward_body']
+            assert '$'+reward+'$' in body
+            assert Counter(re.findall(r'#p ([+]\d+%?)#!', body)) == stats, reward
         states = fields(one(journal_outcome(journal, 'complete'), 'trigger'), 'any_scope_state')
         shown = fields(one(sguis[name + '_details'], 'effect'), 'if')
         assert len(states) == len(shown)

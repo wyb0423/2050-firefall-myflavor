@@ -58,61 +58,23 @@ ffpa_tur_capital_supply_anomaly_count_v1 = {
 # reform never needs a second corrective pass.
 ffpa_byz_dynatoi_monthly_pressure_gain_v1 = {
 	value = 0
-	if = {
-		limit = { var:ffpa_byz_military_reform_stage_v1 < 1 }
-		add = { value = 0.25 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_1 }
-	}
-	if = {
-		limit = { ig:ig_landowners = { is_powerful = yes } }
-		if = {
-			limit = { var:ffpa_byz_military_reform_stage_v1 >= 3 }
-			add = { value = 0.25 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_2 }
-		}
-		else = { add = { value = 0.50 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_3 } }
-	}
-	if = {
-		limit = { has_law_or_variant = law_type:law_serfdom }
-		if = {
-			limit = { var:ffpa_byz_military_reform_stage_v1 >= 2 }
-			add = { value = 0.50 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_4 }
-		}
-		else = { add = { value = 1.00 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_5 } }
-	}
-	else_if = {
-		limit = { has_law_or_variant = law_type:law_tenant_farmers }
-		if = {
-			limit = { var:ffpa_byz_military_reform_stage_v1 >= 2 }
-			add = { value = 0.25 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_6 }
-		}
-		else = { add = { value = 0.50 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_7 } }
-	}
-	if = {
-		limit = {
-			var:ffpa_byz_military_reform_stage_v1 < 1
-			has_law_or_variant = law_type:law_peasant_levies
-		}
-		add = { value = 0.50 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_8 }
-	}
-	if = {
-		limit = {
-			var:ffpa_byz_military_reform_stage_v1 < 3
-			OR = {
-				has_modifier = ffpa_byz_western_provincial_tax_compact
-				AND = {
-					has_variable = ffpa_byz_western_cadastre_choice_v2
-					var:ffpa_byz_western_cadastre_choice_v2 = 2
-				}
-			}
-		}
-		add = { value = 0.25 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_9 }
-	}
-	if = {
-		limit = {
-			has_variable = ffpa_byz_western_cadastre_choice_v2
-			var:ffpa_byz_western_cadastre_choice_v2 = 1
-		}
-		subtract = { value = 0.25 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_10 }
-	}
+	if = { limit = { ig:ig_armed_forces = { is_powerful = yes } } add = { value = 0.3 desc = ffpa_byz_dynatoi_military_source_v2 } }
+	if = { limit = { ig:ig_landowners = { is_powerful = yes } } add = { value = 0.3 desc = ffpa_byz_dynatoi_land_source_v2 } }
+	if = { limit = { has_law_or_variant = law_type:law_serfdom } add = { value = 0.6 desc = ffpa_byz_dynatoi_serf_source_v2 } }
+	if = { limit = { has_law_or_variant = law_type:law_tenant_farmers } add = { value = 0.3 desc = ffpa_byz_dynatoi_tenants_source_v2 } }
+	if = { limit = { var:ffpa_byz_military_reform_stage_v1 < 1 has_law_or_variant = law_type:law_peasant_levies } add = { value = 0.4 desc = ffpa_byz_dynatoi_levies_source_v2 } }
+	if = { limit = { infamy >= 50 } add = { value = 0.25 desc = ffpa_byz_dynatoi_infamy_source_v2 } }
+	if = { limit = { var:ffpa_byz_polity_route_v2 = 1 } add = { value = 0.15 desc = ffpa_byz_dynatoi_purple_source_v2 } }
+	if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add = { value = 0.25 desc = ffpa_byz_dynatoi_themes_source_v2 } }
+	if = { limit = { var:ffpa_byz_military_reform_stage_v1 >= 2 } multiply = 0.5 }
+	if = { limit = { has_journal_entry = je_ffpa_byz_restore_balkans } add = { value = 0.35 desc = ffpa_byz_dynatoi_campaign_source_v2 } }
+	if = { limit = { has_journal_entry = je_ffpa_byz_restore_anatolia } add = { value = 0.35 desc = ffpa_byz_dynatoi_campaign_source_v2 } }
+	if = { limit = { has_journal_entry = je_ffpa_byz_restore_oriens } add = { value = 0.35 desc = ffpa_byz_dynatoi_campaign_source_v2 } }
+	if = { limit = { has_journal_entry = je_ffpa_byz_restore_aegyptus } add = { value = 0.35 desc = ffpa_byz_dynatoi_campaign_source_v2 } }
+	if = { limit = { has_journal_entry = je_ffpa_byz_restore_africa } add = { value = 0.35 desc = ffpa_byz_dynatoi_campaign_source_v2 } }
+	if = { limit = { has_journal_entry = je_ffpa_byz_restore_italia } add = { value = 0.35 desc = ffpa_byz_dynatoi_campaign_source_v2 } }
+	if = { limit = { has_journal_entry = je_ffpa_byz_restore_spania } add = { value = 0.35 desc = ffpa_byz_dynatoi_campaign_source_v2 } }
+	if = { limit = { var:ffpa_byz_western_cadastre_choice_v2 = 1 } subtract = { value = 0.25 desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_10 } }
 	min = 0
 }
 
@@ -154,3 +116,18 @@ ffpa_byz_public_all_broken_months_v1_display = { value = 0 if = { limit = { has_
 ffpa_byz_public_two_broken_months_v1_display = { value = 0 if = { limit = { has_variable = ffpa_byz_public_two_broken_months_v1 } value = var:ffpa_byz_public_two_broken_months_v1 } }
 ffpa_byz_dynatoi_at_max_months_v1_display = { value = 0 if = { limit = { has_variable = ffpa_byz_dynatoi_at_max_months_v1 } value = var:ffpa_byz_dynatoi_at_max_months_v1 } }
 ffpa_byz_dynatoi_high_months_v1_display = { value = 0 if = { limit = { has_variable = ffpa_byz_dynatoi_high_months_v1 } value = var:ffpa_byz_dynatoi_high_months_v1 } }
+
+ffpa_byz_armament_levels_v2 = {
+	value = 0
+	every_scope_state = {
+		every_scope_building = {
+			limit = { OR = { is_building_type = building_arms_industry is_building_type = building_munition_plant is_building_type = building_artillery_foundry } }
+			add = level
+		}
+	}
+}
+
+ffpa_byz_law_deterioration_limit_v2 = {
+	value = 12
+	if = { limit = { var:ffpa_byz_polity_route_v2 = 1 } add = 3 }
+}

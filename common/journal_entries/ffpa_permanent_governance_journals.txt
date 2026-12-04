@@ -235,12 +235,12 @@ je_ffpa_byz_military_households_v1 = {
 	scripted_button = ffpa_byz_supply_veterans_reform_button_v1
 
 	is_shown_when_inactive = {
-		ffpa_byz_permanent_governance_ready_v1 = yes
+		ffpa_byz_military_households_ready_v2 = yes
 		NOT = { has_variable = ffpa_byz_dynatoi_failure_cooldown_v1 }
 	}
 
 	possible = {
-		ffpa_byz_permanent_governance_ready_v1 = yes
+		ffpa_byz_military_households_ready_v2 = yes
 		NOT = { has_variable = ffpa_byz_dynatoi_failure_cooldown_v1 }
 	}
 
@@ -261,7 +261,12 @@ je_ffpa_byz_military_households_v1 = {
 		effect_header = je_standard_on_completion_header
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { always = no }
+		trigger = { country_definition = cd:BYZ has_variable = ffpa_byz_military_reform_complete_v2 }
+		effect = {
+			ffpa_clear_byz_dynatoi_tier_modifiers_v1 = yes
+			remove_variable = ffpa_byz_dynatoi_at_max_months_v1
+			remove_variable = ffpa_byz_dynatoi_high_months_v1
+		}
 	}
 	outcome = {
 		header = je_standard_failure_header
