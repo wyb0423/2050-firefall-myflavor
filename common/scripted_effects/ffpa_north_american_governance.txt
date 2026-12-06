@@ -148,8 +148,8 @@ ffpa_usa_gov_sample_sol_v1 = {
 ffpa_usa_gov_start_conference_v1 = { if = { limit = { ffpa_usa_gov_can_conference_v1 = yes }
  set_variable = { name = ffpa_usa_gov_conference_left_v1 value = 12 }
  set_variable = { name = ffpa_usa_gov_conference_term_v1 months = 12 }
- set_variable = { name = ffpa_usa_gov_conference_cooldown_v1 months = 24 }
- if = { limit = { var:ffpa_usa_political_representation_v1 = 1 } set_variable = { name = ffpa_usa_gov_conference_cooldown_v1 months = 18 } }
+ set_variable = { name = ffpa_usa_gov_conference_cooldown_v1 months = 30 }
+ if = { limit = { var:ffpa_usa_political_representation_v1 = 1 } set_variable = { name = ffpa_usa_gov_conference_cooldown_v1 months = 24 } }
  set_variable = { name = ffpa_usa_gov_conference_weekly_v1 value = ffpa_usa_gov_conference_cost_v1 }
  add_modifier = { name = ffpa_usa_gov_conference_grant_v1 multiplier = ffpa_usa_gov_conference_cost_v1 months = 12 }
  ffpa_usa_gov_refresh_v1 = yes
@@ -157,14 +157,14 @@ ffpa_usa_gov_start_conference_v1 = { if = { limit = { ffpa_usa_gov_can_conferenc
 ffpa_usa_gov_start_review_v1 = { if = { limit = { ffpa_usa_gov_can_review_v1 = yes }
  set_variable = { name = ffpa_usa_gov_review_left_v1 value = 12 }
  set_variable = { name = ffpa_usa_gov_review_term_v1 months = 12 }
- set_variable = { name = ffpa_usa_gov_review_cooldown_v1 months = 24 }
+ set_variable = { name = ffpa_usa_gov_review_cooldown_v1 months = 30 }
  add_modifier = { name = ffpa_usa_gov_review_v1 months = 12 }
  ffpa_usa_gov_refresh_v1 = yes
  } }
 ffpa_usa_gov_start_emergency_v1 = { if = { limit = { ffpa_usa_gov_can_emergency_v1 = yes }
  set_variable = { name = ffpa_usa_gov_emergency_left_v1 value = 12 }
  set_variable = { name = ffpa_usa_gov_emergency_term_v1 months = 12 }
- set_variable = { name = ffpa_usa_gov_emergency_cooldown_v1 months = 36 }
+ set_variable = { name = ffpa_usa_gov_emergency_cooldown_v1 months = 48 }
  add_modifier = { name = ffpa_usa_gov_emergency_v1 months = 12 }
  change_variable = { name = ffpa_usa_gov_credit_v1 add = -15 }
  ffpa_usa_gov_refresh_v1 = yes
@@ -172,7 +172,7 @@ ffpa_usa_gov_start_emergency_v1 = { if = { limit = { ffpa_usa_gov_can_emergency_
 ffpa_usa_gov_start_credit_line_v1 = { if = { limit = { ffpa_usa_gov_can_credit_line_v1 = yes }
  set_variable = { name = ffpa_usa_gov_credit_line_left_v1 value = 12 }
  set_variable = { name = ffpa_usa_gov_credit_line_term_v1 months = 12 }
- set_variable = { name = ffpa_usa_gov_credit_line_cooldown_v1 months = 24 }
+ set_variable = { name = ffpa_usa_gov_credit_line_cooldown_v1 months = 30 }
  set_variable = { name = ffpa_usa_gov_credit_line_weekly_v1 value = ffpa_usa_gov_credit_line_cost_v1 }
  add_modifier = { name = ffpa_usa_gov_credit_line_grant_v1 multiplier = ffpa_usa_gov_credit_line_cost_v1 months = 12 }
  add_modifier = { name = ffpa_usa_gov_credit_line_v1 months = 12 }
@@ -182,14 +182,14 @@ ffpa_usa_gov_start_credit_line_v1 = { if = { limit = { ffpa_usa_gov_can_credit_l
 ffpa_usa_gov_start_procurement_v1 = { if = { limit = { ffpa_usa_gov_can_procurement_v1 = yes }
  set_variable = { name = ffpa_usa_gov_procurement_left_v1 value = 12 }
  set_variable = { name = ffpa_usa_gov_procurement_term_v1 months = 12 }
- set_variable = { name = ffpa_usa_gov_procurement_cooldown_v1 months = 36 }
+ set_variable = { name = ffpa_usa_gov_procurement_cooldown_v1 months = 48 }
  add_modifier = { name = ffpa_usa_gov_procurement_v1 months = 24 }
  ffpa_usa_gov_refresh_v1 = yes
  } }
 ffpa_usa_gov_start_relief_v1 = { if = { limit = { ffpa_usa_gov_can_relief_v1 = yes }
  set_variable = { name = ffpa_usa_gov_relief_left_v1 value = 12 }
  set_variable = { name = ffpa_usa_gov_relief_term_v1 months = 12 }
- set_variable = { name = ffpa_usa_gov_relief_cooldown_v1 months = 24 }
+ set_variable = { name = ffpa_usa_gov_relief_cooldown_v1 months = 30 }
  set_variable = { name = ffpa_usa_gov_relief_weekly_v1 value = ffpa_usa_gov_relief_cost_v1 }
  add_modifier = { name = ffpa_usa_gov_relief_grant_v1 multiplier = ffpa_usa_gov_relief_cost_v1 months = 12 }
  ffpa_usa_gov_refresh_v1 = yes
@@ -358,7 +358,5 @@ ffpa_usa_gov_sync_bars_v1 = {
  je:je_ffpa_usa_federal_promise_v1 ?= {
   set_bar_progress = { name = ffpa_usa_gov_credit_bar value = root.ffpa_usa_gov_credit_display_v1 }
   set_bar_progress = { name = ffpa_usa_gov_risk_bar value = root.ffpa_usa_gov_risk_display_v1 }
-  set_bar_progress = { name = ffpa_usa_gov_credit_crisis_bar value = root.ffpa_usa_gov_credit_crisis_display_v1 }
-  set_bar_progress = { name = ffpa_usa_gov_risk_crisis_bar value = root.ffpa_usa_gov_risk_crisis_display_v1 }
  }
 }

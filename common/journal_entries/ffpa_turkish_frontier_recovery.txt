@@ -69,9 +69,6 @@ je_ffpa_tur_front_western_pact = {
 	timeout = 5475
 
 
-	status_desc = {
-		triggered_desc = { desc = je_ffpa_tur_front_western_pact_status }
-	}
 	progressbar = no
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -143,9 +140,6 @@ je_ffpa_tur_front_mosul = {
 	timeout = 5475
 
 
-	status_desc = {
-		triggered_desc = { desc = je_ffpa_tur_front_mosul_status }
-	}
 	progressbar = no
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -218,9 +212,6 @@ je_ffpa_tur_front_rumelia = {
 	timeout = 7300
 
 
-	status_desc = {
-		triggered_desc = { desc = je_ffpa_tur_front_rumelia_status }
-	}
 	progressbar = no
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -293,9 +284,6 @@ je_ffpa_tur_front_aegean_cyprus = {
 	timeout = 7300
 
 
-	status_desc = {
-		triggered_desc = { desc = je_ffpa_tur_front_aegean_cyprus_status }
-	}
 	progressbar = no
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -368,9 +356,6 @@ je_ffpa_tur_front_levant = {
 	timeout = 7300
 
 
-	status_desc = {
-		triggered_desc = { desc = je_ffpa_tur_front_levant_status }
-	}
 	progressbar = no
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -443,9 +428,6 @@ je_ffpa_tur_front_mesopotamia = {
 	timeout = 7300
 
 
-	status_desc = {
-		triggered_desc = { desc = je_ffpa_tur_front_mesopotamia_status }
-	}
 	progressbar = no
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -518,9 +500,6 @@ je_ffpa_tur_front_egypt = {
 	timeout = 7300
 
 
-	status_desc = {
-		triggered_desc = { desc = je_ffpa_tur_front_egypt_status }
-	}
 	progressbar = no
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -593,9 +572,6 @@ je_ffpa_tur_front_ifriqiya = {
 	timeout = 7300
 
 
-	status_desc = {
-		triggered_desc = { desc = je_ffpa_tur_front_ifriqiya_status }
-	}
 	progressbar = no
 	weight = 120
 	should_be_pinned_by_default_uninvolved_or_context = yes

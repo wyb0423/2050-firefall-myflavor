@@ -73,3 +73,19 @@ ffpa_usa_ui_union_market_current = { scope = country is_valid = { any_scope_stat
 ffpa_usa_ui_union_government_current = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_na_union_government_v1 } } }
 
 ffpa_na_union_state_effect_visible = { scope = state is_valid = { OR = { has_modifier = ffpa_na_union_market_v1 has_modifier = ffpa_na_union_government_v1 } } }
+
+ffpa_usa_gov_credit_crisis_bar_visible = {
+ scope = country
+ is_valid = { OR = {
+  ffpa_usa_gov_credit_crisis_display_v1 > 0
+  AND = { has_variable = ffpa_usa_gov_credit_v1 NOT = { has_variable = ffpa_usa_gov_credit_failed_v1 } var:ffpa_usa_gov_credit_grace_v1 <= 0 var:ffpa_usa_gov_credit_v1 < 20 }
+ } }
+}
+
+ffpa_usa_gov_risk_crisis_bar_visible = {
+ scope = country
+ is_valid = { OR = {
+  ffpa_usa_gov_risk_crisis_display_v1 > 0
+  AND = { has_variable = ffpa_usa_gov_risk_v1 NOT = { has_variable = ffpa_usa_gov_risk_failed_v1 } var:ffpa_usa_gov_risk_grace_v1 <= 0 var:ffpa_usa_gov_risk_v1 >= 85 }
+ } }
+}

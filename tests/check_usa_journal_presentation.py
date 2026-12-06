@@ -31,7 +31,9 @@ def main():
         assert name in guis
     cmf = (args.cmf_root / 'gui/com_journal_injects/enactment.gui').read_text()
     # A typo in an override silently leaves the inherited size: inspect the real base.
-    blocks = set(re.findall(r'block "([^"]+)"', cmf))
+    layout = (ROOT / 'gui/ffpa_journal_layout.gui').read_text()
+    progress = (args.game_root / 'gui/shared/progressbars.gui').read_text()
+    blocks = set(re.findall(r'block "([^"]+)"', cmf + layout + progress))
     assert set(re.findall(r'blockoverride "([^"]+)"', gui)) <= blocks
     assert 'name = yellow' in (args.game_root / 'gui/textformatting.gui').read_text()
     for texture in re.findall(r'texture = "([^"]+\.dds)"', gui):
@@ -102,7 +104,7 @@ def main():
     modifiers = {}
     for file in (ROOT / 'common/static_modifiers').glob('ffpa_north_american*.txt'):
         modifiers.update(definitions(file))
-    native_rows = re.findall(r"visible = \"\[GetScriptedGui\('([^']+)'\).*?\n    size = \{ 35 35 \}\n    texture = \"\[JournalEntry.GetCountry.GetTimedModifier\('([^']+)'\).GetIcon", gui)
+    native_rows = re.findall(r"visible = \"\[GetScriptedGui\('([^']+)'\)[^\n]+\n    using = tooltip_se\n    size = \{ 35 35 \}\n    texture = \"\[JournalEntry.GetCountry.GetTimedModifier\('([^']+)'\).GetIcon", gui)
     assert native_rows
     for predicate, modifier in native_rows:
         assert f"GetTimedModifier('{modifier}').GetTooltip" in gui
@@ -185,12 +187,18 @@ def main():
     for file in ('ffpa_north_american_journal_entries.txt', 'ffpa_north_american_economy.txt', 'ffpa_north_american_governance.txt'):
         journals.update(definitions(ROOT / 'common/journal_entries' / file))
     mounts = [w for block in journals.values() for w in fields(block, 'widget') if NAME in one(w, 'gui')]
-    assert len(mounts) == 11
+    assert len(mounts) == 12
     for w in mounts:
-        expected = '1' if one(w, 'name').endswith('_effects"') else '2' if one(w, 'name') == '"ffpa_usa_ui_politics"' else '3'
-        assert one(w, 'container') == '"custom_widget_container_' + expected + '"'
+        name = one(w, 'name').strip('"')
+        if name.endswith('_effects'):
+            slot = 'je_icon'
+        elif name.endswith('_crisis_section'):
+            slot = '4'
+        else:
+            slot = '2' if name == 'ffpa_usa_ui_politics' else '3'
+        assert one(w, 'container') == f'"custom_widget_container_{slot}"'
     for journal in journals.values():
-        assert sum(one(w, 'container') == '"custom_widget_container_1"' for w in fields(journal, 'widget')) == 1
+        assert sum(one(w, 'container') == '"custom_widget_container_je_icon"' for w in fields(journal, 'widget')) == 1
     for name in ('continental_market', 'industrial_scale'):
         key = f'je_ffpa_usa_{name}_v1'
         assert progress_presentation(key, journals[key]) == 'native'

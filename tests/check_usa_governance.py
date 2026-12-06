@@ -196,6 +196,11 @@ def main():
     d[key('credit')]=19
     for _ in range(12):s.run(key('credit_transition'))
     assert s.events.count('ffpa_usa_flavor.40')==2
+    for action, duration in (('conference', 30), ('review', 30), ('relief', 30),
+                             ('credit_line', 30), ('emergency', 48), ('procurement', 48)):
+        starts = fields(one(s.effects[key('start_'+action)], 'if'), 'set_variable')
+        lock = [b for b in starts if fields(b, 'name') == [key(action+'_cooldown')]]
+        assert len(lock) == 1 and one(lock[0], 'months') == str(duration)
     # Twenty-four preparation pulses, then twelve actual crisis months.
     s=Script();s.unlock();d=s.country['variables'];d[key('credit')]=0
     for _ in range(24):s.run(key('credit_transition'))
@@ -229,7 +234,7 @@ def main():
     s=Script();s.unlock();d=s.country['variables'];d['ffpa_usa_political_oversight_v1']=2;d['ffpa_usa_political_representation_v1']=1
     s.run(key('start_emergency'));assert not s.cond([key('can_credit_line'),'=','yes'])
     s.run(key('start_credit_line'));assert key('credit_line_weekly') not in d
-    s.run(key('start_conference'));assert d[key('conference_weekly')]==2500 and s.country['expiry'][key('conference_cooldown')]==18
+    s.run(key('start_conference'));assert d[key('conference_weekly')]==2500 and s.country['expiry'][key('conference_cooldown')]==24
     s.country['gdp']*=10;s.run(key('start_conference'));assert d[key('conference_weekly')]==2500
     s.run(key('start_review'));assert not s.cond([key('can_procurement'),'=','yes'])
     s.country['in_default']='yes';before=d[key('credit')]

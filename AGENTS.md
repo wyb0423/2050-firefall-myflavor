@@ -207,10 +207,10 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - TUR 的三条互斥建国路线、高门/共和国/重建总署事件链、三项安纳托利亚工程、计划大会、新海峡公约与三场地区治理会议。
 - 共和国与重建总署路线在终局后分别获得两项利益集团名称和三个专属 trait；两个身份包不按终局细分选项继续分支。
 - TUR 的 11 州成立核心永久宣称，以及按建国路线分层、一次一条、15–20 年限期的八条边疆收复前线；临时宣称使用逐州来源标记，超时或撤回后只清理未实现的自有宣称。
-- TUR 路线终局后的“帝国簿册与行省中介”“面包与首都”，以及 BYZ 双重重建终局后的“罗马人的公共体”与提前解锁（再加冕完成或开战区即启）的“军役户与权门”四项治理日志；四者分别使用平衡、消耗性储备、三支柱独立修复与 12 月双模按钮、以及带胜利闭环的单向结构压力，不共享统一模板。
+- TUR 路线终局后的“帝国簿册与行省中介”“面包与首都”，以及 BYZ 双重重建终局后的“罗马人的公共体”与提前解锁（再加冕完成或开战区即启）的“军役户与权门”四项治理日志；四者分别使用平衡、消耗性储备、三支柱独立修复与 24 月冷却双模按钮、以及带胜利闭环的单向结构压力，不共享统一模板。
 - BYZ 军户日志包含扩张与现代压力源及三阶段 12 个月硬门槛改革：军役户籍立即落实职业军队或大规模征兵，田产清丈减半结构压力，三阶段总参谋部与军需安置院完工后永久提供全国福利金修正、触发《帝国军制大典》（`ffpa_flavor.66`）二选一永久遗产，并设置 `ffpa_byz_military_reform_complete_v2` 正式胜利关闭日志。
 - 通过完整替换 Tech & Res `je_ottoman_empire_collapse`，只对 FFPA 管理的 TUR 排除旧奥斯曼崩溃并迁移活动实例；未标记 TUR 保留上游行为。
-- BYZ 七大战区复归的御前会议入口（`ffpa_flavor.39`）：巴尔干/安纳托利亚使用建国核心宣称，外围五战区开线按州授予并清理未取得的自有临时宣称；采用月度计时配合战时/博弈延缓到期与和平期主动撤回按钮（`ffpa_flavor.64`），每战区提供差异化永久州与国家奖励及重做 5 年和议/凯旋选择与分档行省安置，七战区全部收复触发超事件《重铸地中海秩序》（`ffpa_flavor.65`）。
+- BYZ 七大战区收复的御前会议入口（`ffpa_flavor.39`）：巴尔干/安纳托利亚使用建国核心宣称，外围五战区开线按州授予并清理未取得的自有临时宣称；采用月度计时（并镜像至各战区已过月数警告进度条）配合战时/博弈延缓到期与和平期主动撤回按钮（`ffpa_flavor.64`），每战区提供差异化永久州与国家奖励及重做 5 年和议/凯旋选择与分档行省安置，七战区全部收复触发超事件《重铸地中海秩序》（`ffpa_flavor.65`）。
 - `namespace = ffpa_flavor` 的既有东地中海事件 ID 空间，以及新增 TUR 内容专用的 `namespace = ffpa_tur_flavor`。
 - `on_country_formed`、月度迁移检查、首次选举和 BYZ 公民权白名单州动态整合入口。
 - BYZ 成立时与 TUR 取得奥斯曼共同体身份时的一次性 trait 分配；`ffpa_byzantine_interest_group_traits_v1`、`ffpa_byzantine_devout_loyal_trait_v1`、`ffpa_ottoman_interest_group_traits_v1` 分别门控旧档补发及 BYZ 虔信者忠诚槽的东正教归正。
@@ -222,13 +222,13 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - `ffpa_tur_state_project_v1` 的值 1/2/3 分别固定表示高门、共和国、重建总署；路线终局、工程、海峡和地区治理选择变量同样属于存档 API。后续政体变化不得自动重写建国路线。
 - `ffpa_tur_republic_interest_group_identity_v1` 与 `ffpa_tur_directorate_interest_group_identity_v1` 是路线身份包的旧档补发门控；只能在严格 TUR、匹配路线且终局选择已存在时设置。
 - `ffpa_tur_front_<front>_complete_v1`、`ffpa_tur_front_<front>_retry_cooldown_v1`、`ffpa_tur_front_<front>_resolution_pending_v1`、`ffpa_tur_temporary_claim_<state>_v1`、八条前线 JE 与 `ffpa_tur_flavor.60–84` 都是存档 API；州范围或状态语义变化时必须版本化迁移。
-- TUR 八条前线与 BYZ 七条复归战争的 `*_owner_tracking_v1`、`*_owner_snapshot_v1`、`*_completion_predecessor_v1`、`*_completion_predecessor_ready_v1`，以及 `ffpa_tur_restoration_predecessor_tracking_migrated_v1`、`ffpa_byz_restoration_predecessor_tracking_migrated_v1` 都是叙事用存档 API；其含义固定为当前活动前线中最后转入本国的目标 state 实例之直接前所有者，不得改作主要敌国或开战对象。
-- BYZ 七条复归的 `ffpa_byz_<region>_postwar_target_v1`、`ffpa_byz_restoration_postwar_tracking_migrated_v1`、临时档位变量、七项行政负担、七项持续财政负担、三项州修正与 `ffpa_flavor.100–106` 均为战后安置存档 API；新目标只登记日志期间实际转入 BYZ 的州，旧活动日志迁移时只补记仍未整合的自有目标州，完成、失败或失效必须按地区清理。
+- TUR 八条前线与 BYZ 七场光复战役的 `*_owner_tracking_v1`、`*_owner_snapshot_v1`、`*_completion_predecessor_v1`、`*_completion_predecessor_ready_v1`，以及 `ffpa_tur_restoration_predecessor_tracking_migrated_v1`、`ffpa_byz_restoration_predecessor_tracking_migrated_v1` 都是叙事用存档 API；其含义固定为当前活动前线中最后转入本国的目标 state 实例之直接前所有者，不得改作主要敌国或开战对象。
+- BYZ 七场光复战役的 `ffpa_byz_<region>_postwar_target_v1`、`ffpa_byz_restoration_postwar_tracking_migrated_v1`、临时档位变量、七项行政负担、七项持续财政负担、三项州修正与 `ffpa_flavor.100–106` 均为战后安置存档 API；新目标只登记日志期间实际转入 BYZ 的州，旧活动日志迁移时只补记仍未整合的自有目标州，完成、失败或失效必须按地区清理。
 - 四项治理日志的 `ffpa_tur_register_*_v1`、`ffpa_tur_capital_*_v1`、`ffpa_byz_public_*_v1`、`ffpa_byz_public_incorporated_sol_v2`、`ffpa_byz_dynatoi_*_v1`、`ffpa_byz_military_reform_*_v1`、`ffpa_byz_military_reform_complete_v2`、`ffpa_byz_polity_route_v2`、`ffpa_gre_path_v1`、`ffpa_gre_new_rome_ambition_v2`、`ffpa_byz_<region>_campaign_months_v2`、`ffpa_byz_renovatio_imperii_complete_v1`、改革完成与福利变量、四项 JE 与原生进度条镜像，以及 `ffpa_tur_flavor.90–92`、`ffpa_flavor.50–52`、`ffpa_flavor.60–66` 均为存档 API；失败只清理运行时冷却与未完成工程，不得删除已完成改革或已落实法律。详情见 [2026-12-05 BYZ 东罗马系统全面重铸设计规约](docs/superpowers/specs/2026-12-05-byz-overhaul-design.md)。
 - ensure/migration effect 必须幂等；月度入口不得反复发奖励、重置有限期限或遍历全世界建筑。
 - 事件链应保持“未初始化 → 可用 → 运行中 → 完成/失败/取消”的显式状态；每条异常路径都要清理临时状态。
 - 本模块可消费地区建设模块导出的完成变量和查询 trigger，但不得直接重写地区日志内部状态。
-- TUR 的地区治理只在既有地区建设实际完成后触发，不自动授予历史宣称，也不得复制 BYZ 的分区复归战争结构。
+- TUR 的地区治理只在既有地区建设实际完成后触发，不自动授予历史宣称，也不得复制 BYZ 的分区光复战役结构。
 - TUR 历史宣称只由边疆收复状态机授予；地区治理会议仍不得添加宣称或直接读取前线 JE 内部状态。
 
 **内部所有权**
@@ -241,7 +241,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 **所有文件/切片**
 
 - `common/journal_entry_groups/ffpa_imperial_development_group.txt`
-- `gfx/interface/illustrations/journal/ffpa_je_group_illu_{imperial_development,byz_restoration}.dds`（帝国开发、帝国复归分组横幅，`themed = yes`）
+- `gfx/interface/illustrations/journal/ffpa_je_group_illu_{imperial_development,byz_restoration}.dds`（帝国开发、帝国光复分组横幅，`themed = yes`）
 - `common/journal_entries/ffpa_imperial_regional_development.txt`
 - `common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt` 中的 `ffpa_region_*` 定义
 - `common/scripted_triggers/ffpa_eastern_mediterranean_triggers.txt` 中地区解锁、完成集合和西方整合查询 trigger
@@ -350,7 +350,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 
 | 共享接缝 | 当前使用者 | 规则 |
 |---|---|---|
-| `common/on_actions/ffpa_eastern_mediterranean_on_actions.txt` | 东地中海成立、TUR/BYZ 迁移、选举、公民权州同步、复归前所有者快照 | 仅调度 TUR/BYZ；州所有权变化先以十五组 tracking 标记过滤，新州按活动 JE 与地区白名单补建快照，其他州所有权、新州和整合入口仍须先用白名单、owner 或既有 modifier 轻量过滤，不得吸收全局经济功能。 |
+| `common/on_actions/ffpa_eastern_mediterranean_on_actions.txt` | 东地中海成立、TUR/BYZ 迁移、选举、公民权州同步、战区前所有者快照 | 仅调度 TUR/BYZ；州所有权变化先以十五组 tracking 标记过滤，新州按活动 JE 与地区白名单补建快照，其他州所有权、新州和整合入口仍须先用白名单、owner 或既有 modifier 轻量过滤，不得吸收全局经济功能。 |
 | `common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt` | 风味、共同体、地区建设 | 技术 ID 前缀决定内部所有者；整理文件时按定义完整移动，不复制。 |
 | `common/scripted_triggers/ffpa_eastern_mediterranean_triggers.txt` | 风味与地区建设 | 地区模块导出查询 trigger，风味模块消费；禁止反向读取风味内部变量。 |
 | `events/ffpa_eastern_mediterranean_events.txt` | TUR/BYZ 风味与西方整合 | 共享 `ffpa_flavor` namespace；新增 ID 先搜索冲突，不重编号旧事件。 |
@@ -453,7 +453,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 临时宣称只在边疆委员会授权时添加；清理必须同时要求逐州来源标记，保留已取得州和启动前已有的宣称，前线成功不得自动完成地区建设。
 - FFPA 管理的 TUR 不显示或完成 Tech & Res 奥斯曼崩溃日志；旧活动实例失效时不拆分领土，并在一年清理窗口吸收已排程事件对 TUR 崩溃变量的回写；未标记 TUR 保持上游行为。
 - TUR 常驻簿册日志的两个极端计时分别推进且离开极端会倒退；首都供应异常严格对应谷物、首都运输、首都电力和首都市场接入四项，失败后的首都地区与国家修正均随时间衰减，并固定留在失败时的首都州。
-- BYZ 公共体的法统、全国福祉和公共认同条件不交叉复用，全国州判定每月只扫描一次已整合州（已整合州人口加权生活水平基线封顶 `18.0`）；单柱独立修复、12 月冷却双模按钮（健康态主动施政 / 异常态稳控修复）、五年失败冷却和重试初态分别可达。
+- BYZ 公共体的法统、全国福祉和公共认同条件不交叉复用，全国州判定每月只扫描一次已整合州（已整合州人口加权生活水平基线封顶 `18.0`）；单柱独立修复、24 月冷却双模按钮（健康态主动施政 / 异常态稳控修复）、五年失败冷却和重试初态分别可达。
 - BYZ 权门压力按现代/扩张压力源（含活动战区、恶名、路线与强势集团）、旧式法律和三个改革阶段正确累加；提前解锁（再加冕完成或开战区即启）；三阶段 12 个月硬门槛改革完工后落实军制法、永久福利金与 `ffpa_flavor.66` 永久军制遗产并胜利关闭日志；违约暂停工程，改革疲劳与高压强制入口互斥，失败保留已完成阶段、军制法和永久福利修正。
 - 所有失败、取消、政体变化、标签形成和旧存档路径都能清理或迁移状态。
 - 地区建设只奖励实际覆盖州；完成状态可稳定触发一次西方整合事件。
@@ -518,13 +518,14 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 当前 Git 分支与工作树状态；不得把用户原有修改冒充为本次改动。
 
 
-## CMF 表现层接缝（2026-12-05 现行标准）
+## CMF 表现层接缝（2026-12-06 现行标准）
 
 完整规约见 [2026-12-05 日志表现层与事件弹窗统一设计规约](docs/superpowers/specs/2026-12-05-je-ui-and-event-window-standard-design.md) 与 [docs/agent-style-guide.md](docs/agent-style-guide.md) §3：
 
 - CMF ID：`com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework`；Workshop `3385002128`。本地核对版本 1.68.1，必须在本包前加载；不覆盖其源码。
-- **全面回归 V3/CMF 原生进度条**：旧 `gui/ffpa_cmf_progress_bars.gui` 已删除，严禁再覆写 `com_custom_widget_container_scripted_progress_bars`（会导致 `ScriptedProgressBar.GetDesc` 无法解析 `[JournalEntry...]` 与红条变蓝）。全仓 11 条日志使用 28 条 FFPA 原生进度条（含 10 条 `default_bad = yes` 红色危机倒计时条），条身用原生 `GetPeriodicProgressBreakdown`，条名悬浮由只读 `common/script_values/ffpa_journal_forecasts.txt`、`common/scripted_guis/ffpa_journal_forecasts.txt` 与双语 `localization/*/ffpa_journal_forecasts_l_*.yml` 在 country scope 提供原版 `russian_alignment_shares` 风格逐行预测（未生效因子以 `#grey +0` 显示，末行为每月合计）。
-- **纯净化日志分区**：当前生效修正使用原生 `modifiers_while_active` 或顶栏右侧 `custom_widget_container_1` 紧凑 `35×35` 图标栏（悬浮呼出原生修正提示）；完成与失败详情收归原生 `outcome`（`event_outcome_desc` + 事件悬浮）；正文与容器严禁再堆砌文字效果墙、完成剧透、失败全文或“危机计时·最近结算”文字块；玩家可见条件零裸变量（自然短句集中于 `localization/*/ffpa_journal_ui_l_*.yml`，由 `tests/check_visible_variable_conditions.py` 永久把关 161 棵条件树）。
+- **共用布局基元**：`gui/ffpa_journal_layout.gui` 集中定义三个全仓共用 GUI type——`ffpa_journal_modifier_banner`（120px 顶栏横幅右侧渐变图标栏，无生效修正时外层 `visible` 整体隐藏）、`ffpa_journal_crisis_section`（危机分隔线与 `#ffpa_crisis_header` 标头，健康时零高度隐藏）与 `ffpa_journal_crisis_bar`（只读红色危机条）。东地中海与北美各自在地区 GUI 中复用这三个类型，不再挂载旧 `custom_widget_container_1`。
+- **全面回归 V3/CMF 原生进度条与 VC 条面风格**：旧 `gui/ffpa_cmf_progress_bars.gui` 已删除，严禁再覆写 `com_custom_widget_container_scripted_progress_bars`（会导致 `ScriptedProgressBar.GetDesc` 无法解析 `[JournalEntry...]` 与红条变蓝）。全仓 18 条日志使用 25 条 FFPA 原生进度条（含 15 条绿条含 BYZ 三支柱 0–100% 稳固条、1 条中性平衡条、9 条红条含 BYZ 七战区已过月数警告条），采用 Victorian Century 风格（无整行 `#tooltippable` 下划线、整数省去 `.00`），条身用原生 `GetPeriodicProgressBreakdown`。其余常规条名由只读 `common/script_values/ffpa_journal_forecasts.txt`、`common/scripted_guis/ffpa_journal_forecasts.txt` 与双语 `localization/*/ffpa_journal_forecasts_l_*.yml` 在 country scope 通过 `#tooltip:...` 提供逐行月度预测（前置条件行只示已满足/未满足，末行为每月合计）。5 条常驻治理日志的 10 条危机计时独立渲染在 `custom_widget_container_4`。
+- **纯净化日志分区**：当前生效修正使用原生 `modifiers_while_active`（静态生命周期修正，如 TUR 三条建国日志）或顶栏右侧 `custom_widget_container_je_icon` 紧凑 `35×35` 图标栏（动态/定时/州修正，悬浮呼出原生修正提示）；移除 4 组与进度条或完成条件重复的常态 `status_desc`；完成与失败详情收归原生 `outcome`（`event_outcome_desc` + 事件悬浮）；正文与容器严禁再堆砌文字效果墙、完成剧透、失败全文或“危机计时·最近结算”文字块；玩家可见条件零裸变量（自然短句集中于 `localization/*/ffpa_journal_ui_l_*.yml`，由 `tests/check_visible_variable_conditions.py` 永久把关）。
 - **事件窗口收口**：常规事件一律回归原版默认事件窗（省略 `gui_window`）；特殊窗口严格限量（`event_window_superevent_modern` 2 个：`formation.3`、`ffpa_flavor.65`；`event_window_widescreen_classic` 7 个：`ffpa_flavor.2`、`.30–.33`、`.39`、`.45`；既有 1 个 `event_window_1char_tabloid`）；`com_event_window_letter_paper`、`letter_image`、`telegram` 与 `#ffpa_ink_*` 引用清零。
 - `gui/ffpa_eastern_mediterranean_cmf.gui`、`common/customizable_localization/ffpa_eastern_mediterranean_cmf.txt` 和两份 `ffpa_eastern_mediterranean_cmf_l_*.yml` 归东地中海；北美对应 `gui/ffpa_north_american_cmf.gui`、`common/customizable_localization/ffpa_north_american_cmf.txt` 和两份 `ffpa_north_american_cmf_l_*.yml`，不得互读地区状态。
 - `*_conditions_factor_*`、`*_healthy_v1_factor_*` 是从既有条件拆出的查询接口，模拟与显示共用；计算脚本的 `desc` 只命名实际贡献，不改变数值。粮仓分档公式由原月度入口调用，不能再添加一份原生周期增长。
@@ -535,7 +536,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 ### USA 日志表现层
 
 - `ffpa_usa_journal_presentation` 同名 GUI、scripted GUI、script values、customizable localization 和双语文件归 USA，均为只读展示；不增加存档变量、计时器或调度。
-- 顶部 `custom_widget_container_1` 承载紧凑修正图标；政治阶段格位于按钮上方 `custom_widget_container_2`；条件与履约组件挂在 `custom_widget_container_3`。全部进度条（含《联邦的承诺》双危机红条）走原生渲染与条名预测悬浮；未解锁领域隐藏对应操作状态；近邻统一组件仅对 strict USA 显示，前身国家保留原描述。
+- 顶部 `custom_widget_container_je_icon` 承载紧凑修正图标；政治阶段格位于按钮上方 `custom_widget_container_2`；条件与履约组件挂在 `custom_widget_container_3`。主进度条走原生渲染与条名预测悬浮；《联邦的承诺》的两项危机计时由 `custom_widget_container_4` 按条件显示；未解锁领域隐藏对应操作状态；近邻统一组件仅对 strict USA 显示，前身国家保留原描述。
 - 条件行必须与原经济判定一致；修改门槛时同步更新展示。运行 `python3 tests/check_usa_journal_presentation.py --game-root GAME --cmf-root CMF`、`python3 tests/check_usa_event_presentation.py`，并执行原 CMF、可见变量、本地化和相关 USA 检查。静态检查不证明实际布局、悬浮作用域或读档。
 
 ### TUR / BYZ 共用准入条件

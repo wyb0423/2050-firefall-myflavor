@@ -194,14 +194,8 @@ ffpa_na_cmf_building_completed = { scope = building is_valid = { level > 0 } }
 
 
 def progress_tooltips(result, header):
-    """Derive the country-scoped hover from the native monthly formula and mirror source."""
-    values, guis, strings, current = [header], [header], {}, {}
-    for path in (ROOT / 'common/scripted_effects').glob('ffpa*.txt'):
-        for assignment in re.findall(r'\bset_bar_progress\s*=\s*\{([^{}]+)\}', path.read_text()):
-            name = re.search(r'\bname\s*=\s*(\w+)', assignment)
-            source = re.search(r'\bvalue\s*=\s*root\.(\S+)', assignment)
-            if name and source:
-                assert current.setdefault(name[1], source[1]) == source[1], name[1]
+    """Generate native captions and country-scoped forecasts from the monthly formulas."""
+    values, guis, strings, captions = [header], [header], {}, {}
 
     def amount_row(effect, key, label, inverted, balanced):
         color = '-' if inverted else '+'
@@ -219,18 +213,22 @@ def progress_tooltips(result, header):
 
     for path in sorted((ROOT / 'common/scripted_progress_bars').glob('ffpa*.txt')):
         for bar, block in definitions(path).items():
-            source = current[bar]
+            # These bars describe their route-specific states directly in the native breakdown.
+            if '_campaign_elapsed_bar' in bar or '_pillar_bar_' in bar:
+                continue
             maximum = one(block, 'max_value')
-            if source.startswith('var:'):
-                variable = source.removeprefix('var:')
-                source = bar + '_current'
-                values.append(f'{source} = {{ value = {one(block, "start_value")} '
-                              f'if = {{ limit = {{ has_variable = {variable} }} value = var:{variable} }} }}\n')
-            # GetDesc has no JournalEntry GUI datacontext. Tag the tooltip with its country.
             tip = bar + '_breakdown'
             label = '$' + one(block, 'name') + '$'
-            number = f"[ROOT.GetCountry.MakeScope.ScriptValue('{source}')|2]/{maximum}"
-            strings[bar + '_caption'] = f'#tooltippable;tooltip:[ROOT.GetCountry.GetTooltipTag],{tip} {label}  {number}#!'
+            fractional = (bar.startswith('ffpa_byz_commonwealth_') or
+                          bar in ('ffpa_tur_register_balance_bar_v1', 'ffpa_byz_dynatoi_pressure_bar_v1',
+                                  'ffpa_usa_gov_credit_bar', 'ffpa_usa_gov_risk_bar'))
+            precision = 1 if fractional else 0
+            # Victorian Century face: name, highlighted percentage, then current/maximum; only the name opens the forecast.
+            value = f"[JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|{precision}]/{maximum}"
+            name = f'#tooltip:[ROOT.GetCountry.GetTooltipTag],{tip} {label}#!'
+            share = '#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!'
+            captions[bar + '_caption'] = {'simp_chinese': f'{name}：{share}（{value}）',
+                                          'english': f'{name}: {share} ({value})'}
             strings[tip] = f"[GetScriptedGui('{tip}').ExecuteTooltip(GuiScope.SetRoot(Country.MakeScope).End)]"
             assert one(block, 'desc') == bar + '_caption'
             effect = [f'{tip} = {{ scope = country effect = {{\n']
@@ -260,7 +258,8 @@ def progress_tooltips(result, header):
                     assert other[0] == 'else' and value == '0'
                     alternate = one(one(other[2], 'add'), 'desc')
                     for gate in (label, alternate):
-                        strings[gate + '_gate'] = '$' + gate + '$  +0'
+                        # Prerequisite rows are a met/unmet checklist; an amount column would read as a missing value.
+                        strings[gate + '_gate'] = '$' + gate + '$'
                     effect.append(f' if = {{ limit = {{ {condition} }} custom_tooltip_no_bullet = {label}_gate }}'
                                   f' else = {{ custom_tooltip_no_bullet = {alternate}_gate }}\n')
                     continue
@@ -282,6 +281,7 @@ def progress_tooltips(result, header):
         ('simp_chinese', '每月合计', '田产清丈：以上来源减半 ×0.5', '#grey 田产清丈：尚未生效#!'),
     ):
         catalog = dict(strings, ffpa_ui_monthly_total=total, ffpa_ui_halved=halved, ffpa_ui_unscaled=unscaled)
+        catalog.update({key: text[lang] for key, text in captions.items()})
         result[f'localization/{lang}/ffpa_journal_forecasts_l_{lang}.yml'] = '\ufeffl_' + lang + ':\n' + ''.join(
             f' {k}: "{v}"\n' for k, v in catalog.items())
 

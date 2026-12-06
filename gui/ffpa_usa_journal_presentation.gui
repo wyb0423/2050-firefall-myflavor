@@ -1,54 +1,58 @@
 # Stateless North American journal widgets. Existing native/CMF time bars stay attached.
 types ffpa_usa_journal_widgets {
- type ffpa_usa_ui_local_effects = hbox {
-  minimumsize = { 504 0 }
-  layoutpolicy_horizontal = expanding
-  expand = {}
-  spacing = 3
-  container = {
+ type ffpa_usa_ui_local_effects = ffpa_journal_modifier_banner {
+  blockoverride "buffs" {
    visible = "[GetScriptedGui('ffpa_usa_ui_local_current').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-   datacontext = "[JournalEntry.GetCountry.MakeScope.Var('ffpa_na_local_target_v1').GetState]"
-   vbox = {
-    spacing = 6
-    flowcontainer = {
-     direction = vertical
-     spacing = 6
-     datamodel = "[State.GetTimedModifiers]"
-     item = { icon = {
+   flowcontainer = {
+    datacontext = "[JournalEntry.GetCountry.MakeScope.Var('ffpa_na_local_target_v1').GetState]"
+    datamodel = "[State.GetTimedModifiers]"
+    ignoreinvisible = yes
+    spacing = 5
+    wrap_count = 4
+    item = {
+     icon = {
       visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('ffpa_na_local_public_orders_v1')), EqualTo_string(TimedModifier.GetName, Localize('ffpa_na_local_producer_orders_v1')))]"
-      size = { 35 35 } texture = "[TimedModifier.GetIcon]" tooltip = "[TimedModifier.GetTooltip]"
-     } }
+      using = tooltip_se
+      size = { 35 35 }
+      texture = "[TimedModifier.GetIcon]"
+      tooltip = "[TimedModifier.GetTooltip]"
+     }
     }
    }
   }
  }
- type ffpa_usa_ui_union_effects = hbox {
-  minimumsize = { 504 0 }
-  layoutpolicy_horizontal = expanding
-  expand = {}
-  spacing = 3
+ type ffpa_usa_ui_union_effects = ffpa_journal_modifier_banner {
+  blockoverride "buffs" {
+   visible = "[Or3(GetScriptedGui('ffpa_usa_ui_union_current_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), GetScriptedGui('ffpa_usa_ui_union_market_current').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), GetScriptedGui('ffpa_usa_ui_union_government_current').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End))]"
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_union_integration_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_union_integration_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_union_integration_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_na_union_dividend_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_na_union_dividend_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_na_union_dividend_v1').GetTooltip]"
    }
    flowcontainer = {
-    wrap_count = 10
+    spacing = 5
+    wrap_count = 4
+    ignoreinvisible = yes
     datamodel = "[JournalEntry.GetCountry.AccessStates]"
     item = {
      flowcontainer = {
+      spacing = 5
       visible = "[GetScriptedGui('ffpa_na_union_state_effect_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+      ignoreinvisible = yes
       datamodel = "[State.GetTimedModifiers]"
       item = {
        icon = {
         visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('ffpa_na_union_market_v1')), EqualTo_string(TimedModifier.GetName, Localize('ffpa_na_union_government_v1')))]"
+        using = tooltip_se
         size = { 35 35 }
         texture = "[TimedModifier.GetIcon]"
         tooltip = "[TimedModifier.GetTooltip]"
@@ -57,282 +61,321 @@ types ffpa_usa_journal_widgets {
      }
     }
    }
+  }
  }
- type ffpa_usa_ui_politics_effects = hbox {
-  minimumsize = { 504 0 }
-  layoutpolicy_horizontal = expanding
-  expand = {}
-  spacing = 3
+ type ffpa_usa_ui_politics_effects = ffpa_journal_modifier_banner {
+  blockoverride "buffs" {
+   visible = "[Or(GetScriptedGui('ffpa_usa_ui_politics_permanent_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), GetScriptedGui('ffpa_usa_ui_politics_temporary_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End))]"
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_national_works_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_national_works_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_national_works_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_local_works_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_local_works_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_local_works_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_old_titles_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_old_titles_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_old_titles_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_settlement_titles_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_settlement_titles_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_settlement_titles_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_community_delegates_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_community_delegates_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_community_delegates_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_personal_register_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_personal_register_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_personal_register_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_title_disputes_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_title_disputes_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_title_disputes_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_title_resurvey_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_title_resurvey_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_title_resurvey_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_charter_transition_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_charter_transition_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_charter_transition_v1').GetTooltip]"
    }
+  }
  }
- type ffpa_usa_ui_market_effects = hbox {
-  minimumsize = { 504 0 }
-  layoutpolicy_horizontal = expanding
-  expand = {}
-  spacing = 3
+ type ffpa_usa_ui_market_effects = ffpa_journal_modifier_banner {
+  blockoverride "buffs" {
+   visible = "[Or(GetScriptedGui('ffpa_usa_ui_market_permanent_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), GetScriptedGui('ffpa_usa_ui_market_temporary_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End))]"
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_market_registration_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_registration_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_registration_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_market_linkage_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_linkage_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_linkage_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_market_recognition_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_recognition_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_recognition_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_market_grant_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_grant_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_grant_v1').GetTooltip]"
    }
+  }
  }
- type ffpa_usa_ui_industry_effects = hbox {
-  minimumsize = { 504 0 }
-  layoutpolicy_horizontal = expanding
-  expand = {}
-  spacing = 3
+ type ffpa_usa_ui_industry_effects = ffpa_journal_modifier_banner {
+  blockoverride "buffs" {
+   visible = "[Or(GetScriptedGui('ffpa_usa_ui_industry_permanent_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), GetScriptedGui('ffpa_usa_ui_industry_temporary_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End))]"
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_market_registration_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_registration_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_market_registration_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_company_entry_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_company_entry_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_company_entry_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_company_champions_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_company_champions_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_company_champions_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_industry_orders_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_orders_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_orders_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_industry_suppliers_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_suppliers_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_suppliers_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_industry_training_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_training_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_training_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_industry_rush_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_rush_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_rush_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_industry_strain_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_strain_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_strain_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_industry_grant_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_grant_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_grant_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_industry_construction_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_construction_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_construction_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_industry_infrastructure_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_infrastructure_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_industry_infrastructure_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_company_entry_construction_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_company_entry_construction_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_company_entry_construction_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_company_champions_construction_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_company_champions_construction_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_company_champions_construction_v1').GetTooltip]"
    }
+  }
  }
- type ffpa_usa_ui_governance_effects = hbox {
-  minimumsize = { 504 0 }
-  layoutpolicy_horizontal = expanding
-  expand = {}
-  spacing = 3
+ type ffpa_usa_ui_governance_effects = ffpa_journal_modifier_banner {
+  blockoverride "buffs" {
+   visible = "[Or(GetScriptedGui('ffpa_usa_ui_governance_governance_current_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), GetScriptedGui('ffpa_usa_ui_governance_governance_temporary_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End))]"
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_credit_good_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_good_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_good_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_credit_warning_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_warning_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_warning_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_risk_good_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_risk_good_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_risk_good_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_risk_warning_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_risk_warning_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_risk_warning_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_credit_penalty_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_penalty_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_penalty_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_risk_penalty_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_risk_penalty_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_risk_penalty_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_review_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_review_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_review_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_emergency_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_emergency_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_emergency_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_credit_line_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_line_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_line_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_procurement_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_procurement_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_procurement_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_hearing_accountability_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_hearing_accountability_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_hearing_accountability_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_hearing_reschedule_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_hearing_reschedule_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_hearing_reschedule_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_emergency_oversight_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_emergency_oversight_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_emergency_oversight_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_conference_grant_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_conference_grant_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_conference_grant_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_credit_line_grant_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_line_grant_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_credit_line_grant_v1').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_usa_ui_has_ffpa_usa_gov_relief_grant_v1').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_relief_grant_v1').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_usa_gov_relief_grant_v1').GetTooltip]"
    }
+  }
  }
 
  type ffpa_usa_ui_market = vbox {
@@ -512,6 +555,32 @@ types ffpa_usa_journal_widgets {
   icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
   textbox = { text = ffpa_usa_gov_costs_v1 tooltip = ffpa_usa_gov_costs_tt_v1 autoresize = yes multiline = yes max_width = 504 }
  }
+ type ffpa_usa_federal_promise_v1_crisis_section = ffpa_journal_crisis_section {
+  visible = "[Or(GetScriptedGui('ffpa_usa_gov_credit_crisis_bar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), GetScriptedGui('ffpa_usa_gov_risk_crisis_bar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End))]"
+  blockoverride "crisis_rows" {
+   ffpa_journal_crisis_bar = {
+    visible = "[GetScriptedGui('ffpa_usa_gov_credit_crisis_bar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    tooltip = ffpa_usa_gov_credit_crisis_bar_tt
+    blockoverride "values" {
+     min = 0
+     max = 1
+     value = "[JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_gov_credit_crisis_bar_fraction')]"
+    }
+    blockoverride "crisis_label" { text = ffpa_usa_gov_credit_crisis_bar_row }
+   }
+   ffpa_journal_crisis_bar = {
+    visible = "[GetScriptedGui('ffpa_usa_gov_risk_crisis_bar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    tooltip = ffpa_usa_gov_risk_crisis_bar_tt
+    blockoverride "values" {
+     min = 0
+     max = 1
+     value = "[JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_gov_risk_crisis_bar_fraction')]"
+    }
+    blockoverride "crisis_label" { text = ffpa_usa_gov_risk_crisis_bar_row }
+   }
+  }
+ }
+
 }
 ffpa_usa_ui_market = { name = "ffpa_usa_ui_market" }
 ffpa_usa_ui_industry = { name = "ffpa_usa_ui_industry" }
@@ -524,3 +593,4 @@ ffpa_usa_ui_politics_effects = { name = "ffpa_usa_ui_politics_effects" }
 ffpa_usa_ui_market_effects = { name = "ffpa_usa_ui_market_effects" }
 ffpa_usa_ui_industry_effects = { name = "ffpa_usa_ui_industry_effects" }
 ffpa_usa_ui_governance_effects = { name = "ffpa_usa_ui_governance_effects" }
+ffpa_usa_federal_promise_v1_crisis_section = { name = "ffpa_usa_federal_promise_v1_crisis_section" }

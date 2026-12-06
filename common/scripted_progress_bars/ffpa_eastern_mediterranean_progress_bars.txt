@@ -193,3 +193,129 @@ ffpa_byz_commonwealth_stability_bar = {
 		}
 	}
 }
+
+ffpa_byz_balkans_campaign_elapsed_bar = {
+ name = ffpa_byz_campaign_elapsed
+ desc = ffpa_byz_balkans_campaign_elapsed_bar_caption
+ default_bad = yes
+ is_inverted = yes
+ start_value = 0
+ min_value = 0
+ max_value = 180
+ monthly_progress = {
+  if = { limit = { var:ffpa_byz_balkans_campaign_months_v2 < 180 }
+   add = { desc = ffpa_byz_campaign_month_tick value = 1 }
+  }
+  else_if = { limit = { ffpa_byz_campaign_peace_v2 = no }
+   add = { desc = ffpa_byz_campaign_deferred_v2 value = 0 }
+  }
+ }
+}
+
+ffpa_byz_anatolia_campaign_elapsed_bar = {
+ name = ffpa_byz_campaign_elapsed
+ desc = ffpa_byz_anatolia_campaign_elapsed_bar_caption
+ default_bad = yes
+ is_inverted = yes
+ start_value = 0
+ min_value = 0
+ max_value = 144
+ monthly_progress = {
+  if = { limit = { var:ffpa_byz_anatolia_campaign_months_v2 < 144 }
+   add = { desc = ffpa_byz_campaign_month_tick value = 1 }
+  }
+  else_if = { limit = { ffpa_byz_campaign_peace_v2 = no }
+   add = { desc = ffpa_byz_campaign_deferred_v2 value = 0 }
+  }
+ }
+}
+
+ffpa_byz_oriens_campaign_elapsed_bar = {
+ name = ffpa_byz_campaign_elapsed
+ desc = ffpa_byz_oriens_campaign_elapsed_bar_caption
+ default_bad = yes
+ is_inverted = yes
+ start_value = 0
+ min_value = 0
+ max_value = 144
+ monthly_progress = {
+  if = { limit = { var:ffpa_byz_oriens_campaign_months_v2 < 144 }
+   add = { desc = ffpa_byz_campaign_month_tick value = 1 }
+  }
+  else_if = { limit = { ffpa_byz_campaign_peace_v2 = no }
+   add = { desc = ffpa_byz_campaign_deferred_v2 value = 0 }
+  }
+ }
+}
+
+ffpa_byz_aegyptus_campaign_elapsed_bar = {
+ name = ffpa_byz_campaign_elapsed
+ desc = ffpa_byz_aegyptus_campaign_elapsed_bar_caption
+ default_bad = yes
+ is_inverted = yes
+ start_value = 0
+ min_value = 0
+ max_value = 120
+ monthly_progress = {
+  if = { limit = { var:ffpa_byz_aegyptus_campaign_months_v2 < 120 }
+   add = { desc = ffpa_byz_campaign_month_tick value = 1 }
+  }
+  else_if = { limit = { ffpa_byz_campaign_peace_v2 = no }
+   add = { desc = ffpa_byz_campaign_deferred_v2 value = 0 }
+  }
+ }
+}
+
+ffpa_byz_africa_campaign_elapsed_bar = {
+ name = ffpa_byz_campaign_elapsed
+ desc = ffpa_byz_africa_campaign_elapsed_bar_caption
+ default_bad = yes
+ is_inverted = yes
+ start_value = 0
+ min_value = 0
+ max_value = 144
+ monthly_progress = {
+  if = { limit = { var:ffpa_byz_africa_campaign_months_v2 < 144 }
+   add = { desc = ffpa_byz_campaign_month_tick value = 1 }
+  }
+  else_if = { limit = { ffpa_byz_campaign_peace_v2 = no }
+   add = { desc = ffpa_byz_campaign_deferred_v2 value = 0 }
+  }
+ }
+}
+
+ffpa_byz_italia_campaign_elapsed_bar = {
+ name = ffpa_byz_campaign_elapsed
+ desc = ffpa_byz_italia_campaign_elapsed_bar_caption
+ default_bad = yes
+ is_inverted = yes
+ start_value = 0
+ min_value = 0
+ max_value = 180
+ monthly_progress = {
+  if = { limit = { var:ffpa_byz_italia_campaign_months_v2 < 180 }
+   add = { desc = ffpa_byz_campaign_month_tick value = 1 }
+  }
+  else_if = { limit = { ffpa_byz_campaign_peace_v2 = no }
+   add = { desc = ffpa_byz_campaign_deferred_v2 value = 0 }
+  }
+ }
+}
+
+ffpa_byz_spania_campaign_elapsed_bar = {
+ name = ffpa_byz_campaign_elapsed
+ desc = ffpa_byz_spania_campaign_elapsed_bar_caption
+ default_bad = yes
+ is_inverted = yes
+ start_value = 0
+ min_value = 0
+ max_value = 120
+ monthly_progress = {
+  if = { limit = { var:ffpa_byz_spania_campaign_months_v2 < 120 }
+   add = { desc = ffpa_byz_campaign_month_tick value = 1 }
+  }
+  else_if = { limit = { ffpa_byz_campaign_peace_v2 = no }
+   add = { desc = ffpa_byz_campaign_deferred_v2 value = 0 }
+  }
+ }
+}

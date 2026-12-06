@@ -189,6 +189,12 @@ def campaigns():
         dead = one(journal_outcome(journal, 'fail'), 'trigger')
         months = base + '_campaign_months_v2'
         assert not fields(journal, 'timeout') and months in str(one(journal, 'on_monthly_pulse'))
+        bar = base + '_campaign_elapsed_bar'
+        assert one(journal, 'scripted_progress_bar') == bar
+        status = one(one(one(journal, 'status_desc'), 'first_valid'), 'triggered_desc')
+        assert one(status, 'desc') == 'ffpa_byz_campaign_deferred_v2'
+        for branch in ('immediate', 'on_monthly_pulse'):
+            assert str(['set_bar_progress', '=', ['name', '=', bar, 'value', '=', 'root.var:' + months]]) in str(one(journal, branch))
         s.country['journals'].add(journal_id)
         for age, war, play in product((duration-1, duration), ('no', 'yes'), ('no', 'yes')):
             s.country['variables'][months] = age
@@ -258,7 +264,52 @@ def governance():
                     variables.pop(key,None)
             assert s.cond(one(button,'possible')) == (state < 3 and (not cooling or state == 2 and not used))
         assert base+'_proactive_v2' in str(s.effects[action+'_v1'])
-        assert any(fields(b, 'months') == ['12'] for b in fields(s.effects[action+'_v1'], 'set_variable'))
+        cooldown = [b for b in fields(s.effects[action+'_v1'], 'set_variable') if one(b, 'name') == base+'_button_cooldown_v1']
+        assert len(cooldown) == 1 and one(cooldown[0], 'months') == '24'
+        proactive = fields(one(s.effects[action+'_v1'], 'if'), 'add_modifier')[0]
+        assert one(proactive, 'months') == '12'
+        display_country = s.scope()
+        for route, state, elapsed in product((1, 2, 3), range(4), (0, 3, 6, 11)):
+            display_country['variables'].update({ROUTE: route, base+'_state_v1': state,
+                              base+'_deterioration_v1': elapsed, base+'_repair_months_v1': min(elapsed, 6)})
+            limit = 15 if axis == 'law' and route == 1 else 12
+            expected = (100, 100 * (limit-elapsed) / limit, 0, 100 * min(elapsed, 6) / 6)[state]
+            assert abs(s.value(base+'_solidity', display_country) - expected) < 1e-8
+        # Compare the bar's predicted percentage change to an actual one-month pillar transition.
+        forecast = one(read('scripted_progress_bars', GOV+'_progress_bars')[base+'_pillar_bar_v1'], 'monthly_progress')
+        model = Country()
+        model.values.update(values)
+        for condition in tuple(model.triggers):
+            if condition.startswith(base+'_healthy_v1_factor_'):
+                model.triggers[condition] = ['always', '=', 'yes']
+        for state, route, health, protected in product(range(4), (1, 2), range(4), (True, False)):
+            for suffix, enabled in (('healthy', health == 0), ('two_or_more_bad', health >= 2), ('all_bad', health == 3)):
+                model.triggers[base+'_'+suffix+'_v1'] = ['always', '=', 'yes' if enabled else 'no']
+            c = model.scope()
+            c['variables'].update({ROUTE: route, base+'_state_v1': state,
+                                   base+'_deterioration_v1': 11 if state == 1 else 0,
+                                   base+'_repair_months_v1': 5 if state == 3 else 0})
+            if protected:
+                c['variables'][base+'_protection_v1'] = 1
+            before = model.value(base+'_solidity', c)
+            predicted = model.calc(forecast, c)
+            model.run(pillar, c)
+            assert abs(before + predicted - model.value(base+'_solidity', c)) < 1e-8
+
+    for action, cooldown, months in (
+        ('tur_register_audit', 'tur_register_audit', 24),
+        ('tur_register_provincial_roll', 'tur_register_provincial', 24),
+        ('tur_register_dual_ledgers', 'tur_register_dual', 36),
+        ('tur_capital_purchase', 'tur_capital_purchase', 18),
+        ('tur_capital_open_granaries', 'tur_capital_granary', 18),
+        ('tur_capital_emergency_rationing', 'tur_capital_ration', 24),
+        ('byz_dynatoi_court_audit', 'byz_dynatoi_audit', 24),
+        ('byz_dynatoi_village_redemption', 'byz_dynatoi_redemption', 24),
+        ('byz_dynatoi_allelengyon', 'byz_dynatoi_allelengyon', 36),
+    ):
+        setters = fields(s.effects['ffpa_'+action+'_v1'], 'set_variable')
+        lock = [b for b in setters if fields(b, 'name') == ['ffpa_'+cooldown+'_cooldown_v1']]
+        assert len(lock) == 1 and one(lock[0], 'months') == str(months)
     # Each hard gate is tested through the shared trigger used by its button.
     s.country.update(government_legitimacy=60, bureaucracy=0, in_default='no', is_not_in_civil_war='yes',
                      enacting_any_law='no', gold_reserves=1, army_size=60, has_law_or_variant=set(),

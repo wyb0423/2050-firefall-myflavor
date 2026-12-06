@@ -230,7 +230,6 @@ je_ffpa_tur_ottoman_commonwealth = {
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_ottoman_commonwealth_completion_preview } } }
 	}
 
-	status_desc = { triggered_desc = { desc = je_ffpa_tur_ottoman_commonwealth_status } }
 	progressbar = no
 
 	weight = 125
@@ -238,7 +237,7 @@ je_ffpa_tur_ottoman_commonwealth = {
 }
 
 je_ffpa_tur_gate_of_two_continents = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_gate_cmf_icons" container = "custom_widget_container_1" }
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_gate_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_straits.dds"
 	group = je_group_historical_content
 
@@ -545,7 +544,6 @@ je_ffpa_byz_rhomaic_commonwealth = {
 	}
 
 
-	status_desc = { triggered_desc = { desc = je_ffpa_byz_rhomaic_commonwealth_status } }
 	progressbar = no
 	weight = 135
 	should_be_pinned_by_default_uninvolved_or_context = yes
@@ -687,7 +685,6 @@ je_ffpa_byz_rhomaic_commonwealth_v2 = {
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_rhomaic_commonwealth_v2_completion_preview } } }
 	}
 
-	status_desc = { triggered_desc = { desc = je_ffpa_byz_rhomaic_commonwealth_status } }
 	progressbar = no
 
 	weight = 135
@@ -695,7 +692,7 @@ je_ffpa_byz_rhomaic_commonwealth_v2 = {
 }
 
 je_ffpa_byz_restore_new_rome = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restore_new_rome_cmf_icons" container = "custom_widget_container_1" }
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restore_new_rome_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	group = je_group_historical_content
 
@@ -846,5 +843,4 @@ je_ffpa_gre_hellenic_destiny_v1 = {
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_gre_hellenic_destiny_v1_completion_preview } } }
 	}
-	status_desc = { triggered_desc = { desc = je_ffpa_gre_hellenic_destiny_v1_status } }
 }

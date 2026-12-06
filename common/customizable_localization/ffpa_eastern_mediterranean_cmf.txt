@@ -492,19 +492,19 @@ ffpa_byz_supply_veterans_reform_expenses_v2_cmf_active = {
 
 ffpa_tur_porte_charter_cmf_current = {
  type = country
- text = { trigger = { has_modifier = ffpa_tur_porte_charter_deliberations_v1 } localization_key = ffpa_tur_porte_charter_deliberations_v1_cmf_current_text }
+ text = { trigger = { has_journal_entry = je_ffpa_tur_charter_of_the_porte } localization_key = ffpa_tur_porte_charter_deliberations_v1_cmf_current_text }
  text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
 }
 
 ffpa_tur_second_foundation_cmf_current = {
  type = country
- text = { trigger = { has_modifier = ffpa_tur_republic_foundation_convention_v1 } localization_key = ffpa_tur_second_foundation_cmf_current_text }
+ text = { trigger = { has_journal_entry = je_ffpa_tur_second_foundation_of_ankara } localization_key = ffpa_tur_second_foundation_cmf_current_text }
  text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
 }
 
 ffpa_tur_directorate_cmf_current = {
  type = country
- text = { trigger = { has_modifier = ffpa_tur_directorate_reconstruction_mobilization_v1 } localization_key = ffpa_tur_directorate_cmf_current_text }
+ text = { trigger = { has_journal_entry = je_ffpa_tur_reconstruction_directorate } localization_key = ffpa_tur_directorate_cmf_current_text }
  text = { trigger = { always = yes } localization_key = ffpa_cmf_no_optional_effect }
 }
 
@@ -543,4 +543,28 @@ ffpa_gre_destiny_cmf_outcomes = {
 	text = { trigger = { var:ffpa_gre_path_v1 = 1 } localization_key = ffpa_gre_destiny_modern_cmf }
 	text = { trigger = { var:ffpa_gre_path_v1 = 2 } localization_key = ffpa_gre_destiny_ambition_cmf }
 	text = { trigger = { always = yes } localization_key = ffpa_gre_destiny_assembly_cmf }
+}
+
+ffpa_byz_public_law_solidity_detail = {
+ type = country
+ text = { trigger = { ffpa_byz_public_law_state_v1_display = 1 } localization_key = ffpa_byz_public_law_warning_detail }
+ text = { trigger = { ffpa_byz_public_law_state_v1_display = 3 } localization_key = ffpa_byz_public_law_repair_detail }
+ text = { trigger = { ffpa_byz_public_law_state_v1_display = 2 } localization_key = ffpa_byz_public_pillar_broken_detail }
+ text = { localization_key = ffpa_byz_public_pillar_intact_detail }
+}
+
+ffpa_byz_public_welfare_solidity_detail = {
+ type = country
+ text = { trigger = { ffpa_byz_public_welfare_state_v1_display = 1 } localization_key = ffpa_byz_public_welfare_warning_detail }
+ text = { trigger = { ffpa_byz_public_welfare_state_v1_display = 3 } localization_key = ffpa_byz_public_welfare_repair_detail }
+ text = { trigger = { ffpa_byz_public_welfare_state_v1_display = 2 } localization_key = ffpa_byz_public_pillar_broken_detail }
+ text = { localization_key = ffpa_byz_public_pillar_intact_detail }
+}
+
+ffpa_byz_public_recognition_solidity_detail = {
+ type = country
+ text = { trigger = { ffpa_byz_public_recognition_state_v1_display = 1 } localization_key = ffpa_byz_public_recognition_warning_detail }
+ text = { trigger = { ffpa_byz_public_recognition_state_v1_display = 3 } localization_key = ffpa_byz_public_recognition_repair_detail }
+ text = { trigger = { ffpa_byz_public_recognition_state_v1_display = 2 } localization_key = ffpa_byz_public_pillar_broken_detail }
+ text = { localization_key = ffpa_byz_public_pillar_intact_detail }
 }

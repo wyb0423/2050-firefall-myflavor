@@ -3,7 +3,7 @@
 # they do not grant claims or create timed conquest objectives.
 
 je_ffpa_tur_charter_of_the_porte = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_porte_charter_cmf_icons" container = "custom_widget_container_1" }
+	modifiers_while_active = { ffpa_tur_porte_charter_deliberations_active }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -47,7 +47,7 @@ je_ffpa_tur_charter_of_the_porte = {
 }
 
 je_ffpa_tur_second_foundation_of_ankara = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_second_foundation_cmf_icons" container = "custom_widget_container_1" }
+	modifiers_while_active = { ffpa_tur_republic_foundation_convention_active }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -89,7 +89,7 @@ je_ffpa_tur_second_foundation_of_ankara = {
 }
 
 je_ffpa_tur_reconstruction_directorate = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_directorate_cmf_icons" container = "custom_widget_container_1" }
+	modifiers_while_active = { ffpa_tur_directorate_reconstruction_mobilization_active }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	group = je_group_ffpa_turkish_reconstruction
 

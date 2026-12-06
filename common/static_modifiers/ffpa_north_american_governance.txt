@@ -1,9 +1,9 @@
 ffpa_usa_gov_credit_good_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
  country_legitimacy_base_add = 5 country_bureaucracy_mult = 0.08
 }
 ffpa_usa_gov_credit_warning_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
  country_legitimacy_base_add = 2 country_bureaucracy_mult = 0.04
 }
 ffpa_usa_gov_risk_good_v1 = {
@@ -15,7 +15,7 @@ ffpa_usa_gov_risk_warning_v1 = {
  building_group_bg_manufacturing_throughput_add = 0.025 state_construction_mult = 0.025
 }
 ffpa_usa_gov_credit_penalty_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
  country_legitimacy_base_add = -15 country_bureaucracy_mult = -0.15 country_law_enactment_speed_mult = -0.25
 }
 ffpa_usa_gov_risk_penalty_v1 = {
@@ -23,15 +23,15 @@ ffpa_usa_gov_risk_penalty_v1 = {
  building_group_bg_manufacturing_throughput_add = -0.15 state_construction_mult = -0.2
 }
 ffpa_usa_gov_review_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
  state_construction_mult = -0.1
 }
 ffpa_usa_gov_emergency_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
  state_construction_mult = 0.15
 }
 ffpa_usa_gov_credit_line_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
  state_construction_mult = 0.1
 }
 ffpa_usa_gov_procurement_v1 = {
@@ -39,7 +39,7 @@ ffpa_usa_gov_procurement_v1 = {
  building_group_bg_manufacturing_throughput_add = -0.05 interest_group_ig_industrialists_approval_add = -2
 }
 ffpa_usa_gov_hearing_accountability_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
  country_bureaucracy_mult = -0.05
 }
 ffpa_usa_gov_hearing_reschedule_v1 = {
@@ -47,18 +47,18 @@ ffpa_usa_gov_hearing_reschedule_v1 = {
  state_construction_mult = -0.05
 }
 ffpa_usa_gov_emergency_oversight_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
  state_construction_mult = -0.05
 }
 ffpa_usa_gov_conference_grant_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
  country_expenses_add = 1
 }
 ffpa_usa_gov_credit_line_grant_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
  country_expenses_add = 1
 }
 ffpa_usa_gov_relief_grant_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
  country_expenses_add = 1
 }

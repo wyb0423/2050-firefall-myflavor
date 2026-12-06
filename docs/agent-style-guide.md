@@ -19,7 +19,7 @@
 2. **用独有矛盾驱动玩法，拒绝“同模换名”**
    - 每个国家/地区围绕一个**无法单靠堆 GDP 解决的核心结构矛盾**展开，不追求不同国家之间栏目对称或体量一致。
    - 既有标杆各自拥有不同的决策结构，新增 tag 不得照搬其模板：
-     - **`GRE → BYZ`**：民族纲领向帝国法统的政治转化、三轴共同体、限时分区复归与战后分档安置、三支柱公共体与单向权门压力；
+     - **`GRE → BYZ`**：民族纲领向帝国法统的政治转化、三轴共同体、限时分区光复与战后分档安置、三支柱公共体与单向权门压力；
      - **`TUR`**：三条互斥建国路线（高门 / 安卡拉共和国 / 重建总署）决定后续边疆边界与集团身份、中央—地方双向平衡簿册、首都战略储备；
      - **北美 15 前身 → `USA`**：地方实业工程与逐省近邻统一、建国宪章（多法联动与冲突校验）、大陆市场与工业规模路线、联邦信用与经济风险双轨常驻治理。
 3. **奖励行动，不奖励标签本身**
@@ -73,9 +73,10 @@
 
 遵循 CMF `com_gui_journal_entry.gui` 的纵向阅读顺序（`status_desc` → `custom_widget_container_2` → 按钮 → `container_3` → 进度条 → `container_4` → `GetReason` → `container_5` → 完成条件）：
 
-- **当前生效修正**放在日志顶栏右侧：与日志生命周期绑定的用原生 `modifiers_while_active`；随档位切换的国家/州修正用紧凑的 35×35 图标栏（`custom_widget_container_1`），悬浮显示原生修正提示。日志正文和容器里不再放文字效果墙。
+- **当前生效修正**放在 120px 日志顶栏横幅右侧：与日志生命周期绑定的静态修正用原生 `modifiers_while_active`；随档位或事件切换的国家/州修正用紧凑的 35×35 图标栏（`custom_widget_container_je_icon` 复用 `gui/ffpa_journal_layout.gui` 的 `ffpa_journal_modifier_banner`，无生效修正时外层 `visible` 整体隐藏，不再使用 `custom_widget_container_1`），悬浮显示原生修正提示。日志正文和容器里不再放文字效果墙。
+- **短状态栏 (`status_desc`)**只承载不可替代的动态状态摘要（如常驻治理摘要、战区战时顺延）；与进度条、原生时钟或完成条件重复的静态/常态说明一律省略。
 - **完成与失败结果**收归原生 `outcome`：由 `event_outcome_desc` 显示将触发的事件名，悬浮事件名查看奖惩与分支（`*_completion_details` / `*_failure_details`）。正文不再列出完成奖励、失败两案或阈值说明书。失败悬浮只写失败后果，不复用成功奖励文本。
-- **进度条**走 V3/CMF 原生渲染（`default_green` / `default_bad` / 双边条），危机计时改为红色危机条。条名悬浮显示逐行因子：生效行由引擎按正负着色，未生效行以 `#grey` 显示 `+0`，最后一行为每月合计。因子标签只写原因（如“强势地主”“全部条件满足，共同体推进”），不在标签里重复数字。
+- **进度条**走 V3/CMF 原生渲染（`default_green` / `default_bad` / 双边条），采用 Victorian Century 风格格式（无整行 `#tooltippable` 下划线、整数省去 `.00`）；治理危机计时独立挂载于 `custom_widget_container_4`（复用 `ffpa_journal_crisis_section` / `ffpa_journal_crisis_bar`），计数大于零或处于危险阈值时才展开，健康时零高度隐藏。主进度条保留原生条身悬浮；条名通过 `#tooltip:...` 提供逐行月度预测因子：生效行由引擎按正负着色，前置条件行只提示已满足/未满足，最后一行为每月合计。因子标签只写原因，不在标签里重复数字。
 - **玩家可见条件**禁止裸露 `has_variable` 与 `var:` 比较：内部门控放进 `hidden_trigger`，真实条件用 `custom_tooltip` 写成自然短句（如“权门压力低于 #v 60#!”“冷却期已经结束”“已完成前 #v 2#! 阶段军制改革”），不用“国家有相关变量”或 `≥`/`<` 式公式。
 - **正负色按效果意义判断**，保留符号与文字；已支付费用读取既存冻结金额，不得按当前 GDP 重算；永久/临时修正必须按真实 `has_modifier` 查询，禁止从进度档位臆断。
 - **严格只读**：所有 GUI、`customizable_localization`、`scripted_gui` 与展示用 `script_value` 均不得产生副作用、不创建持久变量、不发奖、不推进月数。
@@ -93,6 +94,7 @@
 | `#ffpa_gold_header` | `size:19;bold;gold;shadow` | 关键国策纲领、核心路线分支小标题 |
 | `#ffpa_epigraph` | `size:16;italic;darker_white;shadow` | 日志开篇题记、法典引语 |
 | `#ffpa_sub_note` | `size:15;grey;shadow` | 档案出处署名、规则补充尾注 |
+| `#ffpa_crisis_header` | `size:17;bold;red;shadow` | 日志危机分区标题（仅 `ffpa_ui_crisis_heading`） |
 | `#V` / `#O` / `#yellow` | 原版白粗 / 暖金 / 浅金 | 核心制度与机关（`#V`）、历史纲领与地标（`#O`）、专名与阶段（`#yellow`） |
 | `#P` / `#N` / `#lore` | 原版绿 / 红 / 灰评注 | 正负数值语义、特质与理念史笔评注 |
 

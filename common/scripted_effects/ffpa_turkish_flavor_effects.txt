@@ -952,8 +952,8 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 	if = {
 		limit = { has_journal_entry = je_ffpa_tur_charter_of_the_porte }
 		if = {
-			limit = { NOT = { has_modifier = ffpa_tur_porte_charter_deliberations_v1 } }
-			add_modifier = { name = ffpa_tur_porte_charter_deliberations_v1 }
+			limit = { has_modifier = ffpa_tur_porte_charter_deliberations_v1 }
+			remove_modifier = ffpa_tur_porte_charter_deliberations_v1
 		}
 		if = {
 			limit = {
@@ -986,8 +986,8 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 	if = {
 		limit = { has_journal_entry = je_ffpa_tur_second_foundation_of_ankara }
 		if = {
-			limit = { NOT = { has_modifier = ffpa_tur_republic_foundation_convention_v1 } }
-			add_modifier = { name = ffpa_tur_republic_foundation_convention_v1 }
+			limit = { has_modifier = ffpa_tur_republic_foundation_convention_v1 }
+			remove_modifier = ffpa_tur_republic_foundation_convention_v1
 		}
 		if = {
 			limit = {
@@ -1020,8 +1020,8 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 	if = {
 		limit = { has_journal_entry = je_ffpa_tur_reconstruction_directorate }
 		if = {
-			limit = { NOT = { has_modifier = ffpa_tur_directorate_reconstruction_mobilization_v1 } }
-			add_modifier = { name = ffpa_tur_directorate_reconstruction_mobilization_v1 }
+			limit = { has_modifier = ffpa_tur_directorate_reconstruction_mobilization_v1 }
+			remove_modifier = ffpa_tur_directorate_reconstruction_mobilization_v1
 		}
 		if = {
 			limit = {

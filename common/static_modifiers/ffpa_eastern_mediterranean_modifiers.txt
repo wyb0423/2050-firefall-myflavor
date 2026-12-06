@@ -875,7 +875,7 @@ ffpa_byz_route_strategoi_themes_v2 = {
 }
 
 ffpa_byz_restoration_campaign_mobilization_v2 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	unit_army_offense_mult = 0.05
 	building_training_rate_mult = 0.15
 	country_military_goods_cost_mult = -0.08
@@ -1029,7 +1029,7 @@ ffpa_byz_legacy_modern_themes_v2 = {
 }
 
 ffpa_byz_public_law_proactive_v2 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	country_law_enactment_speed_mult = 0.2
 	country_law_enactment_success_add = 0.08
 	country_bureaucracy_mult = -0.06
@@ -1037,7 +1037,7 @@ ffpa_byz_public_law_proactive_v2 = {
 }
 
 ffpa_byz_public_welfare_proactive_v2 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
 	state_standard_of_living_add = 0.75
 	state_turmoil_effects_mult = -0.2
 	state_migration_pull_mult = 0.15

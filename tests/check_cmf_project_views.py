@@ -9,7 +9,59 @@ from generate_cmf_project_widgets import outputs
 from validate_localization import parse as parse_localization
 
 
+def crisis_views():
+    from check_usa_governance import Script
+    sim = Script()
+    guards = {}
+    panels = ''
+    for stem in ('ffpa_permanent_governance_cmf', 'ffpa_usa_journal_presentation'):
+        guards.update(definitions(ROOT / 'common/scripted_guis' / (stem + '.txt')))
+    for stem in ('ffpa_permanent_governance_values', 'ffpa_usa_journal_presentation'):
+        sim.values.update(definitions(ROOT / 'common/script_values' / (stem + '.txt')))
+    for stem in ('ffpa_eastern_mediterranean_cmf', 'ffpa_usa_journal_presentation'):
+        panels += (ROOT / 'gui' / (stem + '.gui')).read_text()
+    # Metric, safe boundary, first dangerous value and failure duration.
+    cases = (
+        ('tur_register_low', 'tur_register_balance', 10, 9, 24),
+        ('tur_register_high', 'tur_register_balance', 89, 90, 24),
+        ('tur_capital_supply', 'tur_capital_reserve', 1, 0, 6),
+        ('tur_capital_famine', 'tur_capital_reserve', 1, 0, 3),
+        ('byz_public_all_broken', 'byz_public_broken_pillars', 2, 3, 6),
+        ('byz_public_two_broken', 'byz_public_broken_pillars', 1, 2, 12),
+        ('byz_dynatoi_at_max', 'byz_dynatoi_pressure', 99, 100, 6),
+        ('byz_dynatoi_high', 'byz_dynatoi_pressure', 89, 90, 18),
+        ('usa_gov_credit', 'usa_gov_credit', 20, 19, 12),
+        ('usa_gov_risk', 'usa_gov_risk', 84, 85, 12),
+    )
+    for short, metric, safe, danger, months in cases:
+        bar = 'ffpa_' + short + '_crisis_bar'
+        guard = one(guards[bar + '_visible'], 'is_valid')
+        fraction = sim.values[bar + '_fraction']
+        source = one(fraction, 'value')
+        counter = one(one(one(sim.values[source], 'if'), 'limit'), 'has_variable')
+        metric = 'ffpa_' + metric + '_v1'
+        c = sim.scope(ffpa_tur_capital_supply_severe_crisis_v1='yes', ffpa_tur_capital_has_famine_v1='yes')
+        state = c['variables']
+        assert not sim.cond(guard, c) and sim.calc(fraction, c) == 0
+        state.update({metric: danger, 'ffpa_byz_public_warning_pillars_v1': 1})
+        assert sim.cond(guard, c) and sim.calc(fraction, c) == 0
+        if short.startswith('usa_'):
+            grace = metric.removesuffix('_v1') + '_grace_v1'
+            state[grace] = 1
+            assert not sim.cond(guard, c)
+            state[grace] = 0
+        state[metric] = safe
+        assert not sim.cond(guard, c)
+        for count in (1, months // 2, months, months + 1):
+            state[counter] = count
+            assert sim.cond(guard, c) and sim.calc(fraction, c) == min(count/months, 1)
+        assert panels.count("GetScriptedGui('" + bar + "_visible')") == 2  # Section and individual row.
+        assert f"ScriptValue('{bar}_fraction')" in panels and f'tooltip = {bar}_tt' in panels
+    assert panels.count(' = ffpa_journal_crisis_section {') == 5
+
+
 def main():
+    crisis_views()
     generated = outputs()
     sguis = {}
     for path in (ROOT / 'common/scripted_guis').glob('ffpa*.txt'):
@@ -28,11 +80,14 @@ def main():
                 depth += (char == '(') - (char == ')')
                 assert depth >= 0, expression
             assert depth == 0, expression
-    # Every native caption provides a scope-safe second hover with literal zero and a final total.
+    # Generated native captions provide a scope-safe second hover with literal zero and a final total.
     forecasts = definitions(ROOT / 'common/scripted_guis/ffpa_journal_forecasts.txt')
     values = definitions(ROOT / 'common/script_values/ffpa_journal_forecasts.txt')
     for path in (ROOT / 'common/scripted_progress_bars').glob('ffpa*.txt'):
         for bar, block in definitions(path).items():
+            if '_campaign_elapsed_bar' in bar or '_pillar_bar_' in bar:
+                assert bar + '_breakdown' not in forecasts  # Uses the native periodic breakdown.
+                continue
             total = bar + '_monthly_total'
             body = one(forecasts[bar + '_breakdown'], 'effect')
             assert one(fields(body, 'else')[-1], 'custom_tooltip_no_bullet') == total + '_on'
@@ -40,7 +95,8 @@ def main():
                 filename = f'localization/{lang}/ffpa_journal_forecasts_l_{lang}.yml'
                 catalog = parse_localization(generated[filename].lstrip('\ufeff'), lang)
                 caption = catalog[one(block, 'desc')]
-                assert bar + '_breakdown' in caption and 'JournalEntry.' not in caption
+                assert bar + '_breakdown' in caption and '#tooltippable' not in caption
+                assert 'JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)' in caption
                 assert 'Country.MakeScope' in catalog[bar + '_breakdown']
                 for factor in [*fields(values[total], 'add'), total]:
                     assert catalog[factor + '_off'].removesuffix('#!').endswith('  +0')
@@ -93,7 +149,7 @@ def main():
         branch = one(block, 'if')
         assert one(one(branch, 'limit'), 'has_variable') == variable
         assert one(branch, 'value') == 'var:' + variable
-    print('PASS: 15 journals / 56 state requirements; 16 route building rows; 8 safe counters; generated consistency, GUI expressions and read-only scope contracts.')
+    print('PASS: 15 journals / 56 state requirements; 16 route building rows; 8 safe counters; 10 conditional crisis rows; generated consistency, GUI expressions and read-only scope contracts.')
 
 
 if __name__ == '__main__':

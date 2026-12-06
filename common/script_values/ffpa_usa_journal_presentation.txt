@@ -8,3 +8,7 @@ ffpa_usa_ui_legitimacy = { value = government_legitimacy }
 ffpa_usa_ui_bureaucracy = { value = bureaucracy }
 ffpa_usa_ui_union_market_states = { value = 0 every_scope_state = { limit = { has_modifier = ffpa_na_union_market_v1 } add = 1 } }
 ffpa_usa_ui_union_government_states = { value = 0 every_scope_state = { limit = { has_modifier = ffpa_na_union_government_v1 } add = 1 } }
+
+ffpa_usa_gov_credit_crisis_bar_fraction = { value = ffpa_usa_gov_credit_crisis_display_v1 divide = 12 min = 0 max = 1 }
+
+ffpa_usa_gov_risk_crisis_bar_fraction = { value = ffpa_usa_gov_risk_crisis_display_v1 divide = 12 min = 0 max = 1 }

@@ -123,7 +123,7 @@ def governance_effect_checks(loc):
     modifiers = definitions(ROOT / 'common/static_modifiers/ffpa_permanent_governance_modifiers.txt')
     guards = definitions(ROOT / 'common/scripted_guis/ffpa_permanent_governance_cmf.txt')
     covered = set()
-    for guard, mod in re.findall(r"GetScriptedGui\('([^']+)'\).*?GetTimedModifier\('([^']+)'\).GetIcon", gui, re.S):
+    for guard, mod in re.findall(r"GetScriptedGui\('([^']+)'\)[^\n]+\n\s+using = tooltip_se\n\s+size = \{ 35 35 \}\n\s+texture = \"\[JournalEntry.GetCountry.GetTimedModifier\('([^']+)'\).GetIcon", gui):
         assert one(one(guards[guard], 'is_valid'), 'has_modifier') == mod
         assert f"GetTimedModifier('{mod}').GetTooltip" in gui
         covered.add(mod)
@@ -164,8 +164,12 @@ def main():
     assert 'datamodel = "[JournalEntry.GetScriptedProgressBars]"' in journal_gui
     journal_count=bar_count=event_count=0
     native_journals=set(); bar_modes={}
+    native_modifiers = set()
+    banners = set()
     for file in (ROOT/'common/journal_entries').glob('*.txt'):
         for key,block in definitions(file).items():
+            if key.startswith('je_ffpa_') and fields(block, 'modifiers_while_active'):
+                native_modifiers.add(key)
             for widget in fields(block,'widget'):
                 gui=ROOT/one(widget,'gui').strip('"')
                 if not gui.exists():continue
@@ -173,6 +177,11 @@ def main():
                 assert re.search(r'\btype\s+'+re.escape(name)+r'\s*=',gui.read_text()),name
                 assert re.search(r'^'+re.escape(name)+r' = \{ name = \"'+re.escape(name)+r'\" \}',gui.read_text(),re.M),name
                 assert f'name = "{container}"' in all_gui,container
+                if key.startswith('je_ffpa_'):
+                    assert container != 'custom_widget_container_1'
+                    if container == 'custom_widget_container_je_icon':
+                        assert f'type {name} = ffpa_journal_modifier_banner' in gui.read_text()
+                        banners.add(key)
             if fields(block,'scripted_progress_bar') and key.startswith('je_ffpa_'):
                 mode=progress_presentation(key,block)
                 bars=fields(block,'scripted_progress_bar')
@@ -183,7 +192,15 @@ def main():
                     native_journals.add(key)
                 else:
                     journal_count+=1;bar_count+=len(bars)
-    assert len(native_journals) == 11 and len(bar_modes) == 28
+    assert len(native_journals) == 18 and len(bar_modes) == 25
+    assert native_modifiers == {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
+                                'je_ffpa_tur_reconstruction_directorate'}
+    assert len(banners) == 19 and not native_modifiers & banners
+    layout = (ROOT / 'gui/ffpa_journal_layout.gui').read_text()
+    for required in ('size = { 560 120 }', 'JournalEntry.GetType.GetGroup.GetIllustration', 'JournalEntry.GetIcon',
+                     'JournalEntry.IsProgressing', 'parentanchor = vcenter|right', 'wrap_count = 4', 'using = fade_left_simple',
+                     'size = { 504 30 }', 'minimumsize = { 504 0 }', 'bad_progressbar_horizontal'):
+        assert required in layout, required
     for file in (ROOT/'events').glob('*.txt'):
         for block in definitions(file).values():
             for style in fields(block,'gui_window'):
@@ -210,9 +227,20 @@ def main():
                 key=one(block,field).strip('"')
                 assert all(key in loc[lang] for lang in loc),key
             assert fields(block, 'monthly_progress'), bar
-            if '_crisis_bar' in bar or 'dynatoi_pressure' in bar or 'pillar_bar' in bar:
+            assert '_crisis_bar' not in bar
+            if 'campaign_elapsed_bar' in bar or 'dynatoi_pressure' in bar or bar == 'ffpa_usa_gov_risk_bar':
                 assert one(block, 'default_bad') == one(block, 'is_inverted') == 'yes'
-            assert 'JournalEntry.' not in loc['english'][one(block, 'desc')], bar
+            if 'pillar_bar' in bar:
+                assert one(block, 'default_green') == 'yes' and one(block, 'max_value') == '100'
+            for lang in loc:
+                caption = loc[lang][one(block, 'desc')]
+                assert '#tooltippable' not in caption and '|2]' not in caption, bar
+                if 'pillar_bar' in bar:
+                    # Pillar faces show the four-state label and its own counter instead of a raw value.
+                    assert f"GetCustom('{bar.removesuffix('_pillar_bar_v1')}_solidity_detail')" in caption, bar
+                else:
+                    assert 'JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)' in caption, bar
+                    assert '#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!' in caption, bar
     assert checked_bars==set(bar_modes), 'Missing progress bar definition'
     for key,value in loc['english'].items():
         for ref in re.findall(r"(?:GetCustom|ScriptValue|GetScriptValueDesc)\('([^']+)'\)",value):

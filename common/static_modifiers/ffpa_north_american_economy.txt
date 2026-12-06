@@ -17,7 +17,7 @@ ffpa_usa_market_branches_v1 = {
  state_tax_capacity_mult = 0.1
 }
 ffpa_usa_market_registration_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
  country_max_companies_add = 1
 }
 ffpa_usa_industry_orders_v1 = {
@@ -29,7 +29,7 @@ ffpa_usa_industry_suppliers_v1 = {
  building_group_bg_manufacturing_throughput_add = 0.05
 }
 ffpa_usa_industry_training_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
  state_turmoil_effects_mult = -0.1
 }
 ffpa_usa_industry_rush_v1 = {
@@ -37,7 +37,7 @@ ffpa_usa_industry_rush_v1 = {
  building_group_bg_manufacturing_throughput_add = 0.1
 }
 ffpa_usa_industry_strain_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
  state_turmoil_effects_mult = 0.1
 }
 ffpa_usa_industry_hub_v1 = {
@@ -57,7 +57,7 @@ ffpa_usa_industry_infrastructure_v1 = {
  building_group_bg_infrastructure_throughput_add = 0.1
 }
 ffpa_usa_company_entry_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
  country_max_companies_add = 2
 }
 ffpa_usa_company_entry_construction_v1 = {
@@ -65,7 +65,7 @@ ffpa_usa_company_entry_construction_v1 = {
  country_company_construction_efficiency_bonus_add = 0.1
 }
 ffpa_usa_company_champions_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
  country_company_throughput_bonus_add = 0.1
 }
 ffpa_usa_company_champions_construction_v1 = {
@@ -81,10 +81,10 @@ ffpa_usa_company_tenders_v1 = {
  state_construction_mult = 0.05
 }
 ffpa_usa_market_grant_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
  country_expenses_add = 1
 }
 ffpa_usa_industry_grant_v1 = {
- icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
  country_expenses_add = 1
 }

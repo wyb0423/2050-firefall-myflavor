@@ -139,3 +139,64 @@ ffpa_byz_public_welfare_state_v1_display = { value = 0 if = { limit = { has_vari
 ffpa_byz_public_recognition_state_v1_display = { value = 0 if = { limit = { has_variable = ffpa_byz_public_recognition_state_v1 } value = var:ffpa_byz_public_recognition_state_v1 } }
 
 ffpa_byz_dynatoi_pressure_v1_display = { value = 0 if = { limit = { has_variable = ffpa_byz_dynatoi_pressure_v1 } value = var:ffpa_byz_dynatoi_pressure_v1 } }
+
+ffpa_tur_register_low_crisis_bar_fraction = { value = ffpa_tur_register_low_months_v1_display divide = 24 min = 0 max = 1 }
+
+ffpa_tur_register_high_crisis_bar_fraction = { value = ffpa_tur_register_high_months_v1_display divide = 24 min = 0 max = 1 }
+
+ffpa_tur_capital_supply_crisis_bar_fraction = { value = ffpa_tur_capital_crisis_months_v1_display divide = 6 min = 0 max = 1 }
+
+ffpa_tur_capital_famine_crisis_bar_fraction = { value = ffpa_tur_capital_famine_months_v1_display divide = 3 min = 0 max = 1 }
+
+ffpa_byz_public_all_broken_crisis_bar_fraction = { value = ffpa_byz_public_all_broken_months_v1_display divide = 6 min = 0 max = 1 }
+
+ffpa_byz_public_two_broken_crisis_bar_fraction = { value = ffpa_byz_public_two_broken_months_v1_display divide = 12 min = 0 max = 1 }
+
+ffpa_byz_dynatoi_at_max_crisis_bar_fraction = { value = ffpa_byz_dynatoi_at_max_months_v1_display divide = 6 min = 0 max = 1 }
+
+ffpa_byz_dynatoi_high_crisis_bar_fraction = { value = ffpa_byz_dynatoi_high_months_v1_display divide = 18 min = 0 max = 1 }
+
+ffpa_byz_public_law_deterioration_remaining = {
+ value = ffpa_byz_law_deterioration_limit_v2
+ if = { limit = { has_variable = ffpa_byz_public_law_deterioration_v1 } subtract = var:ffpa_byz_public_law_deterioration_v1 }
+ min = 0
+ max = ffpa_byz_law_deterioration_limit_v2
+}
+ffpa_byz_public_law_solidity = {
+ value = 100
+ if = { limit = { ffpa_byz_public_law_state_v1_display = 1 } multiply = ffpa_byz_public_law_deterioration_remaining divide = ffpa_byz_law_deterioration_limit_v2 }
+ else_if = { limit = { ffpa_byz_public_law_state_v1_display = 2 } value = 0 }
+ else_if = { limit = { ffpa_byz_public_law_state_v1_display = 3 } multiply = ffpa_byz_public_law_repair_months_v1_display divide = 6 }
+ min = 0
+ max = 100
+}
+
+ffpa_byz_public_welfare_deterioration_remaining = {
+ value = 12
+ if = { limit = { has_variable = ffpa_byz_public_welfare_deterioration_v1 } subtract = var:ffpa_byz_public_welfare_deterioration_v1 }
+ min = 0
+ max = 12
+}
+ffpa_byz_public_welfare_solidity = {
+ value = 100
+ if = { limit = { ffpa_byz_public_welfare_state_v1_display = 1 } multiply = ffpa_byz_public_welfare_deterioration_remaining divide = 12 }
+ else_if = { limit = { ffpa_byz_public_welfare_state_v1_display = 2 } value = 0 }
+ else_if = { limit = { ffpa_byz_public_welfare_state_v1_display = 3 } multiply = ffpa_byz_public_welfare_repair_months_v1_display divide = 6 }
+ min = 0
+ max = 100
+}
+
+ffpa_byz_public_recognition_deterioration_remaining = {
+ value = 12
+ if = { limit = { has_variable = ffpa_byz_public_recognition_deterioration_v1 } subtract = var:ffpa_byz_public_recognition_deterioration_v1 }
+ min = 0
+ max = 12
+}
+ffpa_byz_public_recognition_solidity = {
+ value = 100
+ if = { limit = { ffpa_byz_public_recognition_state_v1_display = 1 } multiply = ffpa_byz_public_recognition_deterioration_remaining divide = 12 }
+ else_if = { limit = { ffpa_byz_public_recognition_state_v1_display = 2 } value = 0 }
+ else_if = { limit = { ffpa_byz_public_recognition_state_v1_display = 3 } multiply = ffpa_byz_public_recognition_repair_months_v1_display divide = 6 }
+ min = 0
+ max = 100
+}

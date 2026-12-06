@@ -41,50 +41,6 @@ ffpa_usa_political_months_bar_v1 = {
 	}
 }
 
-ffpa_usa_gov_credit_crisis_bar = {
-	name = ffpa_usa_gov_credit_crisis_bar
-	desc = ffpa_usa_gov_credit_crisis_bar_caption
-	default_bad = yes
-	is_inverted = yes
-	start_value = 0
-	min_value = 0
-	max_value = 12
-	monthly_progress = {
-		progress_condition = {
-			limit = { has_variable = ffpa_usa_gov_credit_v1 NOT = { has_variable = ffpa_usa_gov_credit_failed_v1 } var:ffpa_usa_gov_credit_grace_v1 <= 0 var:ffpa_usa_gov_credit_v1 < 20 }
-			add = { desc = ffpa_usa_gov_credit_crisis_bar value = 1 }
-			else = { add = { desc = ffpa_usa_gov_credit_crisis_bar value = 0 } }
-		}
-		progress_condition = {
-			limit = { NOT = { has_variable = ffpa_usa_gov_credit_failed_v1 } NOT = { has_variable = ffpa_usa_gov_credit_v1 NOT = { has_variable = ffpa_usa_gov_credit_failed_v1 } var:ffpa_usa_gov_credit_grace_v1 <= 0 var:ffpa_usa_gov_credit_v1 < 20 } has_variable = ffpa_usa_gov_credit_crisis_v1 }
-			subtract = { desc = ffpa_ui_reset value = var:ffpa_usa_gov_credit_crisis_v1 }
-			else = { add = { desc = ffpa_ui_reset value = 0 } }
-		}
-	}
-}
-
-ffpa_usa_gov_risk_crisis_bar = {
-	name = ffpa_usa_gov_risk_crisis_bar
-	desc = ffpa_usa_gov_risk_crisis_bar_caption
-	default_bad = yes
-	is_inverted = yes
-	start_value = 0
-	min_value = 0
-	max_value = 12
-	monthly_progress = {
-		progress_condition = {
-			limit = { has_variable = ffpa_usa_gov_risk_v1 NOT = { has_variable = ffpa_usa_gov_risk_failed_v1 } var:ffpa_usa_gov_risk_grace_v1 <= 0 var:ffpa_usa_gov_risk_v1 >= 85 }
-			add = { desc = ffpa_usa_gov_risk_crisis_bar value = 1 }
-			else = { add = { desc = ffpa_usa_gov_risk_crisis_bar value = 0 } }
-		}
-		progress_condition = {
-			limit = { NOT = { has_variable = ffpa_usa_gov_risk_failed_v1 } NOT = { has_variable = ffpa_usa_gov_risk_v1 NOT = { has_variable = ffpa_usa_gov_risk_failed_v1 } var:ffpa_usa_gov_risk_grace_v1 <= 0 var:ffpa_usa_gov_risk_v1 >= 85 } has_variable = ffpa_usa_gov_risk_crisis_v1 }
-			subtract = { desc = ffpa_ui_reset value = var:ffpa_usa_gov_risk_crisis_v1 }
-			else = { add = { desc = ffpa_ui_reset value = 0 } }
-		}
-	}
-}
-
 ffpa_usa_gov_credit_bar = {
 	name = ffpa_usa_gov_credit_bar
 	desc = ffpa_usa_gov_credit_bar_caption

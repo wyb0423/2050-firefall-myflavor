@@ -24,6 +24,12 @@ textformatting = {
 		format = "size:15;grey;shadow"
 	}
 
+	# Journal crisis section heading: warning red, one step below ffpa_section_header.
+	format = {
+		name = ffpa_crisis_header
+		format = "size:17;bold;red;shadow"
+	}
+
 	# --- Light Paper & Telegram Surfaces (com_event_window_letter_paper / com_event_window_telegram) ---
 	# Unused since 2026-12-05: every event uses a dark vanilla window. Kept only for a future paper window.
 	format = {

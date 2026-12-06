@@ -1,0 +1,93 @@
+types ffpa_journal_layout {
+ type ffpa_journal_modifier_banner = widget {
+  size = { 560 120 }
+  parentanchor = hcenter
+  background = {
+   visible = "[JournalEntry.GetType.GetGroup.HasIllustration]"
+   texture = "[JournalEntry.GetType.GetGroup.GetIllustration]"
+   using = top_illu_properties
+   alpha = 0.65
+  }
+
+  widget = {
+   size = { 250 120 }
+   parentanchor = hcenter
+
+   icon = {
+    parentanchor = hcenter
+    size = { 120 120 }
+    texture = "gfx/interface/backgrounds/round_frame_dec.dds"
+
+    icon = {
+     parentanchor = center
+     texture = "[JournalEntry.GetIcon]"
+     size = { 100 100 }
+    }
+   }
+
+   # completion in progress
+   icon = {
+    visible = "[JournalEntry.IsProgressing]"
+    parentanchor = right|vcenter
+    size = { 50 50 }
+    texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"
+    tooltip = "JOURNAL_ENTRY_IN_PROGRESS"
+    using = shimmer
+
+    icon = {
+     parentanchor = center
+     using = rotate_glow_animation_02
+     size = { 300% 300% }
+     alpha = 0.5
+    }
+   }
+  }
+
+  textbox = {
+   visible = "[InDebugMode]"
+   raw_text = "DEBUG_JOURNAL_ENTRY_ID"
+   autoresize = yes
+   align = nobaseline
+   using = fontsize_large
+   parentanchor = hcenter
+  }
+  flowcontainer = {
+   parentanchor = vcenter|right
+   margin = { 10 10 }
+   margin_right = 30
+   spacing = 5
+   wrap_count = 4
+   ignoreinvisible = yes
+   background = { using = fade_left_simple margin_right = 10 }
+   block "buffs" {}
+  }
+ }
+ # Hidden as a whole by each concrete type's outer `visible`; no spacing is reserved when healthy.
+ type ffpa_journal_crisis_section = vbox {
+  minimumsize = { 504 0 }
+  spacing = 6
+  ignoreinvisible = yes
+  icon = { size = { 504 2 } texture = "gfx/interface/dividers/divider_clean.dds" }
+  textbox = {
+   text = ffpa_ui_crisis_heading
+   autoresize = yes
+   align = nobaseline
+   margin_left = 10
+  }
+  vbox = {
+   spacing = 4
+   ignoreinvisible = yes
+   block "crisis_rows" {}
+  }
+ }
+ type ffpa_journal_crisis_bar = bad_progressbar_horizontal {
+  size = { 504 30 }
+  textbox = {
+   parentanchor = vcenter
+   margin_left = 10
+   align = nobaseline
+   autoresize = yes
+   block "crisis_label" {}
+  }
+ }
+}

@@ -3,14 +3,16 @@
 # deliberately accepts a frontier. Peripheral claims last for the campaign.
 
 je_ffpa_byz_restore_balkans = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_progress_bar = ffpa_byz_balkans_campaign_elapsed_bar
 	scripted_button = ffpa_byz_balkans_withdraw_button_v2
 	immediate = {
 		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
 		set_variable = { name = ffpa_byz_balkans_campaign_months_v2 value = 0 }
+		scope:journal_entry = { set_bar_progress = { name = ffpa_byz_balkans_campaign_elapsed_bar value = root.var:ffpa_byz_balkans_campaign_months_v2 } }
 		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
 		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
 		ffpa_initialize_byz_balkans_predecessor_tracking_v1 = yes
@@ -76,13 +78,13 @@ je_ffpa_byz_restore_balkans = {
 				}
 				else = { change_variable = { name = ffpa_byz_balkans_campaign_months_v2 add = 1 } }
 				clamp_variable = { name = ffpa_byz_balkans_campaign_months_v2 min = 0 max = 180 }
+				scope:journal_entry = { set_bar_progress = { name = ffpa_byz_balkans_campaign_elapsed_bar value = root.var:ffpa_byz_balkans_campaign_months_v2 } }
 			}
 		}
 	}
 
 	status_desc = { first_valid = {
 		triggered_desc = { trigger = { var:ffpa_byz_balkans_campaign_months_v2 >= 180 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
-		desc = ffpa_byz_balkans_campaign_status_v2
 	} }
 	progressbar = no
 	weight = 130
@@ -90,14 +92,16 @@ je_ffpa_byz_restore_balkans = {
 }
 
 je_ffpa_byz_restore_anatolia = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_progress_bar = ffpa_byz_anatolia_campaign_elapsed_bar
 	scripted_button = ffpa_byz_anatolia_withdraw_button_v2
 	immediate = {
 		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
 		set_variable = { name = ffpa_byz_anatolia_campaign_months_v2 value = 0 }
+		scope:journal_entry = { set_bar_progress = { name = ffpa_byz_anatolia_campaign_elapsed_bar value = root.var:ffpa_byz_anatolia_campaign_months_v2 } }
 		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
 		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
 		ffpa_initialize_byz_anatolia_predecessor_tracking_v1 = yes
@@ -163,13 +167,13 @@ je_ffpa_byz_restore_anatolia = {
 				}
 				else = { change_variable = { name = ffpa_byz_anatolia_campaign_months_v2 add = 1 } }
 				clamp_variable = { name = ffpa_byz_anatolia_campaign_months_v2 min = 0 max = 144 }
+				scope:journal_entry = { set_bar_progress = { name = ffpa_byz_anatolia_campaign_elapsed_bar value = root.var:ffpa_byz_anatolia_campaign_months_v2 } }
 			}
 		}
 	}
 
 	status_desc = { first_valid = {
 		triggered_desc = { trigger = { var:ffpa_byz_anatolia_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
-		desc = ffpa_byz_anatolia_campaign_status_v2
 	} }
 	progressbar = no
 	weight = 130
@@ -177,14 +181,16 @@ je_ffpa_byz_restore_anatolia = {
 }
 
 je_ffpa_byz_restore_oriens = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_progress_bar = ffpa_byz_oriens_campaign_elapsed_bar
 	scripted_button = ffpa_byz_oriens_withdraw_button_v2
 	immediate = {
 		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
 		set_variable = { name = ffpa_byz_oriens_campaign_months_v2 value = 0 }
+		scope:journal_entry = { set_bar_progress = { name = ffpa_byz_oriens_campaign_elapsed_bar value = root.var:ffpa_byz_oriens_campaign_months_v2 } }
 		ffpa_byz_oriens_grant_campaign_claims_v2 = yes
 		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
 		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
@@ -255,13 +261,13 @@ je_ffpa_byz_restore_oriens = {
 				}
 				else = { change_variable = { name = ffpa_byz_oriens_campaign_months_v2 add = 1 } }
 				clamp_variable = { name = ffpa_byz_oriens_campaign_months_v2 min = 0 max = 144 }
+				scope:journal_entry = { set_bar_progress = { name = ffpa_byz_oriens_campaign_elapsed_bar value = root.var:ffpa_byz_oriens_campaign_months_v2 } }
 			}
 		}
 	}
 
 	status_desc = { first_valid = {
 		triggered_desc = { trigger = { var:ffpa_byz_oriens_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
-		desc = ffpa_byz_oriens_campaign_status_v2
 	} }
 	progressbar = no
 	weight = 125
@@ -269,14 +275,16 @@ je_ffpa_byz_restore_oriens = {
 }
 
 je_ffpa_byz_restore_aegyptus = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_progress_bar = ffpa_byz_aegyptus_campaign_elapsed_bar
 	scripted_button = ffpa_byz_aegyptus_withdraw_button_v2
 	immediate = {
 		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
 		set_variable = { name = ffpa_byz_aegyptus_campaign_months_v2 value = 0 }
+		scope:journal_entry = { set_bar_progress = { name = ffpa_byz_aegyptus_campaign_elapsed_bar value = root.var:ffpa_byz_aegyptus_campaign_months_v2 } }
 		ffpa_byz_aegyptus_grant_campaign_claims_v2 = yes
 		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
 		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
@@ -347,13 +355,13 @@ je_ffpa_byz_restore_aegyptus = {
 				}
 				else = { change_variable = { name = ffpa_byz_aegyptus_campaign_months_v2 add = 1 } }
 				clamp_variable = { name = ffpa_byz_aegyptus_campaign_months_v2 min = 0 max = 120 }
+				scope:journal_entry = { set_bar_progress = { name = ffpa_byz_aegyptus_campaign_elapsed_bar value = root.var:ffpa_byz_aegyptus_campaign_months_v2 } }
 			}
 		}
 	}
 
 	status_desc = { first_valid = {
 		triggered_desc = { trigger = { var:ffpa_byz_aegyptus_campaign_months_v2 >= 120 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
-		desc = ffpa_byz_aegyptus_campaign_status_v2
 	} }
 	progressbar = no
 	weight = 120
@@ -361,14 +369,16 @@ je_ffpa_byz_restore_aegyptus = {
 }
 
 je_ffpa_byz_restore_africa = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_progress_bar = ffpa_byz_africa_campaign_elapsed_bar
 	scripted_button = ffpa_byz_africa_withdraw_button_v2
 	immediate = {
 		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
 		set_variable = { name = ffpa_byz_africa_campaign_months_v2 value = 0 }
+		scope:journal_entry = { set_bar_progress = { name = ffpa_byz_africa_campaign_elapsed_bar value = root.var:ffpa_byz_africa_campaign_months_v2 } }
 		ffpa_byz_africa_grant_campaign_claims_v2 = yes
 		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
 		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
@@ -439,13 +449,13 @@ je_ffpa_byz_restore_africa = {
 				}
 				else = { change_variable = { name = ffpa_byz_africa_campaign_months_v2 add = 1 } }
 				clamp_variable = { name = ffpa_byz_africa_campaign_months_v2 min = 0 max = 144 }
+				scope:journal_entry = { set_bar_progress = { name = ffpa_byz_africa_campaign_elapsed_bar value = root.var:ffpa_byz_africa_campaign_months_v2 } }
 			}
 		}
 	}
 
 	status_desc = { first_valid = {
 		triggered_desc = { trigger = { var:ffpa_byz_africa_campaign_months_v2 >= 144 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
-		desc = ffpa_byz_africa_campaign_status_v2
 	} }
 	progressbar = no
 	weight = 115
@@ -453,14 +463,16 @@ je_ffpa_byz_restore_africa = {
 }
 
 je_ffpa_byz_restore_italia = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_progress_bar = ffpa_byz_italia_campaign_elapsed_bar
 	scripted_button = ffpa_byz_italia_withdraw_button_v2
 	immediate = {
 		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
 		set_variable = { name = ffpa_byz_italia_campaign_months_v2 value = 0 }
+		scope:journal_entry = { set_bar_progress = { name = ffpa_byz_italia_campaign_elapsed_bar value = root.var:ffpa_byz_italia_campaign_months_v2 } }
 		ffpa_byz_italia_grant_campaign_claims_v2 = yes
 		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
 		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
@@ -531,13 +543,13 @@ je_ffpa_byz_restore_italia = {
 				}
 				else = { change_variable = { name = ffpa_byz_italia_campaign_months_v2 add = 1 } }
 				clamp_variable = { name = ffpa_byz_italia_campaign_months_v2 min = 0 max = 180 }
+				scope:journal_entry = { set_bar_progress = { name = ffpa_byz_italia_campaign_elapsed_bar value = root.var:ffpa_byz_italia_campaign_months_v2 } }
 			}
 		}
 	}
 
 	status_desc = { first_valid = {
 		triggered_desc = { trigger = { var:ffpa_byz_italia_campaign_months_v2 >= 180 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
-		desc = ffpa_byz_italia_campaign_status_v2
 	} }
 	progressbar = no
 	weight = 115
@@ -545,14 +557,16 @@ je_ffpa_byz_restore_italia = {
 }
 
 je_ffpa_byz_restore_spania = {
-	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_1" }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restoration_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_restoration.dds"
 	group = je_group_ffpa_byzantine_restoration
 
+	scripted_progress_bar = ffpa_byz_spania_campaign_elapsed_bar
 	scripted_button = ffpa_byz_spania_withdraw_button_v2
 	immediate = {
 		if = { limit = { has_modifier = ffpa_byz_restoration_campaign_mobilization_v1 } remove_modifier = ffpa_byz_restoration_campaign_mobilization_v1 }
 		set_variable = { name = ffpa_byz_spania_campaign_months_v2 value = 0 }
+		scope:journal_entry = { set_bar_progress = { name = ffpa_byz_spania_campaign_elapsed_bar value = root.var:ffpa_byz_spania_campaign_months_v2 } }
 		ffpa_byz_spania_grant_campaign_claims_v2 = yes
 		if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 multiplier = 1.5 } }
 		else = { add_modifier = { name = ffpa_byz_restoration_campaign_mobilization_v2 years = 10 } }
@@ -623,13 +637,13 @@ je_ffpa_byz_restore_spania = {
 				}
 				else = { change_variable = { name = ffpa_byz_spania_campaign_months_v2 add = 1 } }
 				clamp_variable = { name = ffpa_byz_spania_campaign_months_v2 min = 0 max = 120 }
+				scope:journal_entry = { set_bar_progress = { name = ffpa_byz_spania_campaign_elapsed_bar value = root.var:ffpa_byz_spania_campaign_months_v2 } }
 			}
 		}
 	}
 
 	status_desc = { first_valid = {
 		triggered_desc = { trigger = { var:ffpa_byz_spania_campaign_months_v2 >= 120 ffpa_byz_campaign_peace_v2 = no } desc = ffpa_byz_campaign_deferred_v2 }
-		desc = ffpa_byz_spania_campaign_status_v2
 	} }
 	progressbar = no
 	weight = 110

@@ -1,10 +1,9 @@
 je_ffpa_usa_federal_promise_v1 = {
- widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_governance_effects" container = "custom_widget_container_1" }
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_governance_effects" container = "custom_widget_container_je_icon" }
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_governance" container = "custom_widget_container_3" }
  scripted_progress_bar = ffpa_usa_gov_credit_bar
  scripted_progress_bar = ffpa_usa_gov_risk_bar
- scripted_progress_bar = ffpa_usa_gov_credit_crisis_bar
- scripted_progress_bar = ffpa_usa_gov_risk_crisis_bar
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_federal_promise_v1_crisis_section" container = "custom_widget_container_4" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
  group = je_group_ffpa_north_america
  scripted_button = ffpa_usa_gov_conference_button_v1

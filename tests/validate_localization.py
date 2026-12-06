@@ -10,7 +10,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 ROW = re.compile(r' ([\w.-]+):\d* "((?:[^"\\]|\\[n"\\])*)"')
-TAG = re.compile(r'#!|#([A-Za-z_]+)(?:;tooltip:\[(?:ROOT.GetCountry|JournalEntry.GetCountry|Country).GetTooltipTag\],([\w.-]+))? ')
+TAG = re.compile(r'#!|#(tooltippable;tooltip|tooltip):\[(?:ROOT\.GetCountry|JournalEntry\.GetCountry|Country)\.GetTooltipTag\],([\w.-]+) |#([A-Za-z_]+) ')
 BASE_STYLES = {
     'bold', 'b', 'v', 'V', 'p', 'P', 'n', 'N', 'r', 'G', 'O', 'gold',
     'tooltippable', 'U', 'I', 'italic', 'lore', 'yellow', 'header', 'h1', 'grey', 'blue',
@@ -43,8 +43,8 @@ def parse(text, language):
                 depth -= 1
                 assert depth >= 0, f'{key}: unmatched closing tag'
             else:
-                assert (tag[1] == 'tooltippable') == bool(tag[2]), f'{key}: malformed named tooltip'
-                assert tag[1] in STYLES, f'{key}: unverified style {tag[1]}'
+                if tag[3]:
+                    assert tag[3] in STYLES and tag[3] != 'tooltippable', f'{key}: unverified style {tag[3]}'
                 depth += 1
         assert depth == 0, f'{key}: unclosed rich-text tag'
         assert '#' not in TAG.sub('', value), f'{key}: malformed rich-text tag'
@@ -100,7 +100,7 @@ def main():
                     paper_keys.add(field_match.group(1))
     for language, entries in catalogs.items():
         for key in paper_keys & entries.keys():
-            used = {t.group(1) for t in TAG.finditer(entries[key]) if t.group(0) != '#!'}
+            used = {t[3] for t in TAG.finditer(entries[key]) if t[3]}
             bad_paper = used & LIGHT_UNSAFE_STYLES
             assert not bad_paper, f'{language}:{key}: light-paper window uses dark-UI tag(s) {sorted(bad_paper)}'
     if args.game_root:

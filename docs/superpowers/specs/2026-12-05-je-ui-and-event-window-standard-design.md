@@ -1,7 +1,7 @@
 # FFPA 日志表现层、原生进度条、可见条件与事件弹窗统一设计规约
 
-日期：2026-12-05  
-状态：已实施（引擎/结构 `eb86659`，样式/富文本/按钮文案润色已在工作树收尾），待游戏内实机视觉验收  
+- 日期：2026-12-05（2026-12-06 按实机反馈完成二轮打磨）
+- 状态：已实施（一轮引擎/结构 `eb86659`；二轮横幅右侧图标、危机分离、VC 条面风格、三支柱绿条、战区警告条与冗余状态清理已就绪），待游戏内实机视觉验收
 目标环境：Victoria 3 `1.15.*`、`2050: The Fire Falls` `0.1.*`、`2050 Firefall — Victoria 3 1.15 Compatibility` `1.*`、`[1.15] Tech & Res` `1.*`、`[1.15] Community Mod Framework` `1.*`（本地源码基线 CMF `1.68.1`）  
 配套风格总纲：[docs/agent-style-guide.md](../../agent-style-guide.md)
 
@@ -23,35 +23,38 @@
 
 ## 2. 核心设计规范（已实施状态）
 
-### 2.1 恢复 V3/CMF 原生进度条并新增 10 条红色危机条
+### 2.1 恢复 V3/CMF 原生进度条、VC 条面风格与条件隐藏红色危机区
 
-- **删除自定义进度条覆写**：移除 `gui/ffpa_cmf_progress_bars.gui`，全仓 11 条使用进度条的日志全面回归 Victoria 3 / CMF 原生进度条渲染。
-- **全仓进度条清单**（`common/scripted_progress_bars/` 共 30 条，其中 FFPA 28 条 + 全球理念兼容 2 条）：
-  - **绿条（`default_green = yes`，12 条）**：TUR/BYZ 共同体 6 条轴线、TUR 首都战略储备、USA 联邦信用、USA 大陆市场/工业规模连续月份、北美《州界之间》连续月份、USA 政治稳定连续月份。
+- **删除自定义进度条覆写**：移除旧 `gui/ffpa_cmf_progress_bars.gui`，全仓 18 条使用进度条的日志回归 Victoria 3 / CMF 原生进度条渲染。
+- **全仓原生进度条清单**（`common/scripted_progress_bars/` 共 27 条，其中 FFPA 自有 25 条 + 全球理念兼容 2 条）：
+  - **绿条（`default_green = yes`，15 条）**：TUR/BYZ 共同体 6 条轴线、TUR 首都战略储备、**BYZ 公共体三支柱稳固度（3 条，0–100% 满绿条，沿用既有 `_v1` 存档变量）**、USA 联邦信用、USA 大陆市场/工业规模连续月份、北美《州界之间》连续月份、USA 政治稳定连续月份。
   - **中性平衡条（`default`，1 条）**：TUR 帝国簿册中央—地方平衡条（`ffpa_tur_register_balance_bar_v1`）。
-  - **红条（`default_bad = yes`，15 条）**：
-    - 5 条既有负面/压力主条：BYZ 公共体三支柱恶化条、BYZ 权门压力条、USA 经济风险条；
-    - **10 条新增红色危机倒计时条**：TUR 簿册低端/高端极端计数（2）、TUR 首都供应危机/饥荒计数（2）、BYZ 公共体三柱全断/两柱断裂计数（2）、BYZ 权门满压/高压计数（2）、USA 信用危机/风险危机计数（2）。
-- **条名月度预测悬浮（`russian_alignment_shares` 模式）**：
-  - 新增只读模块 [common/script_values/ffpa_journal_forecasts.txt](../../../common/script_values/ffpa_journal_forecasts.txt)、[common/scripted_guis/ffpa_journal_forecasts.txt](../../../common/scripted_guis/ffpa_journal_forecasts.txt) 与双语 `localization/*/ffpa_journal_forecasts_l_*.yml`。
-  - 条身沿用原生 `GetPeriodicProgressBreakdown`；条名悬浮在 **country scope** 展示逐行月度预测因子——生效因子按正负语义着绿/红色，未生效因子以 `#grey +0` 显示，末尾汇总每月合计；因子标签只描述原因，不重复数字。
+  - **红条（`default_bad = yes`，9 条）**：**BYZ 七大战区已过月数警告条（7 条）**、BYZ 权门压力条（1 条）、USA 经济风险条（1 条）。
+- **10 条红色危机倒计时条独立至条件隐藏区（`custom_widget_container_4`）**：
+  - 5 条常驻治理日志的 10 条危机计时（TUR 簿册低/高端 2、TUR 首都供应/饥荒 2、BYZ 公共体三柱/两柱 2、BYZ 权门满压/高压 2、USA 信用/风险危机 2）不再与正常指标混排，而是通过 [gui/ffpa_journal_layout.gui](../../../gui/ffpa_journal_layout.gui) 的共用类型 `ffpa_journal_crisis_section` 与 `ffpa_journal_crisis_bar` 挂载于只读 `custom_widget_container_4`；
+  - 当所有危机计数为 0 且未进入危险阈值时，外层 `visible` 折叠为零高度隐藏；进入危险或计数大于零时，才显示顶部分隔线、`#ffpa_crisis_header 危机进展#!` 标头与对应红色危机条。
+- **Victorian Century（VC）条面风格与月度预测悬浮**：
+  - 移除整行 `#tooltippable` 下划线与整数冗余 `.00`：常规条由生成器输出 `名称：#v 百分比#!（当前/上限）`，仅名称绑定 `#tooltip:...` 预测悬浮；七个战区警告条为 `已过月数：#v 百分比#!（当前/上限）`；三支柱显示 `名称：状态（计数）` 四态（`#p 完好#!（100%）`、`#O 警告#!（稳固 X/上限）`、`#n 破裂#!（0%）`、`#v 修复中#!（X/6 个月）`）；危机条为 `名称：#v 百分比#!（当前/上限 个月）`。
+  - 只读预测模块 [common/script_values/ffpa_journal_forecasts.txt](../../../common/script_values/ffpa_journal_forecasts.txt)、[common/scripted_guis/ffpa_journal_forecasts.txt](../../../common/scripted_guis/ffpa_journal_forecasts.txt) 与双语 `localization/*/ffpa_journal_forecasts_l_*.yml` 在 **country scope** 展示逐行月度预测因子：生效因子按正负语义着绿/红色，前置条件行只提示已满足/未满足而不附 `+0`，金额行与未生效项保持清晰的末尾每月合计。
 
-### 2.2 日志信息分区与纯净化
+### 2.2 日志信息分区、顶栏右侧修正图标与冗余状态清理
 
 遵循 CMF `com_gui_journal_entry.gui` 纵向阅读顺序，彻底解耦叙事、数值与结果：
 
-1. **当前生效修正 → 顶栏右侧 `35×35` 图标**：
-   - 与日志同生共死的修正使用原生 `modifiers_while_active`；
-   - 随档位切换的国家/州修正由只读 `custom_widget_container_1` 紧凑 `35×35` 图标栏承接（`ffpa_eastern_mediterranean_cmf.gui`、`ffpa_usa_journal_presentation.gui`），悬浮直接呼出原生修正提示。
-   - 正文与 `custom_widget_container_2` 全面清除文字效果墙。
-2. **完成与失败后果 → 原生 `outcome` 悬浮**：
+1. **当前生效修正 → 120px 顶栏横幅右侧 `35×35` 图标**：
+   - 与日志生命周期完全绑定的静态修正改用原生 `modifiers_while_active`（如 TUR 三条建国日志的高门/共和国/重建总署持续修正）；
+   - 随档位或事件切换的动态/定时/州修正统一挂载于 `custom_widget_container_je_icon`（复用 [gui/ffpa_journal_layout.gui](../../../gui/ffpa_journal_layout.gui) 的 `ffpa_journal_modifier_banner`，120px 横幅右侧 `fade_left_simple` 半透明渐变底框，无生效修正时外层 `visible` 整体隐藏），不再使用 `custom_widget_container_1`；
+   - 修复重复占位图标（军区动员改用步枪图标、BYZ 公共体三支柱分别使用法令/钱币/雕像图标），正文与 `custom_widget_container_2` 保持零文字效果墙。
+2. **清除多余 `status_desc` 说明框**：
+   - 移除 4 组与进度条或原生完成条件重复的常态 `status_desc`（共计 18 个双语键）：BYZ 七大战区常态月数文案（仅战时/外交博弈顺延时显示 `ffpa_byz_campaign_deferred_v2`）、TUR/BYZ 共同体常态说明、TUR 八条边疆前线常态文案、GRE 命运日志静态说明；保留 4 条东地中海常驻治理日志的动态摘要。
+3. **完成与失败后果 → 原生 `outcome` 悬浮**：
    - 使用 `event_outcome_desc` 显示将触发的事件标题，悬浮事件名查看 `*_completion_details` / `*_failure_details` 奖惩与分支详情；
    - 日志正文不再剧透完成奖励、失败两案或阈值说明书；失败悬浮仅描述失败后果，不混用成功奖励文本。
-3. **危机计时文字块 → 红色危机进度条**：
-   - 删除所有“危机计时·最近结算”文本标题与纯文字危机表，统一改由 10 条红色危机条展示。
-4. **阶段格前置至按钮上方**：
+4. **危机计时文字块 → 条件隐藏红色危机区**：
+   - 删除所有“危机计时·最近结算”文本标题与纯文字危机表，统一收归 `custom_widget_container_4` 的 10 条条件隐藏红色危机条。
+5. **阶段格前置至按钮上方**：
    - BYZ 军制改革三阶段（`ffpa_byz_cmf_reform_phases`）与 USA 政治四会议阶段（`ffpa_usa_cmf_political_phases`）挂载于 `custom_widget_container_2`（位于按钮上方），悬浮提供各阶段说明与下一步指引。
-5. **保留已验证的只读项目清单**：
+6. **保留已验证的只读项目清单**：
    - 15 项东地中海地区工程的 56 组逐州条件与定位按钮（`gui/ffpa_regional_development_cmf.gui`）及北美《州界之间》的 16 类建筑定位器（`gui/ffpa_north_american_cmf.gui`）继续由 `tools/generate_cmf_project_widgets.py` 生成并保留。
 
 ### 2.3 玩家可见条件零裸变量（永久回归门禁）
@@ -65,10 +68,10 @@
 - **主力窗口**：全仓 **111 个**常规国内、政治、经济、战后安置、治理危机与单战区结算事件全部撤回 Victoria 3 原版默认事件窗（省略 `gui_window`）。
 - **严格限量特殊窗口**：
   - `event_window_superevent_modern`（**2 个**，控制上限 2–4 个）：`formation.3`（重建东罗马）、`ffpa_flavor.65`（重铸地中海秩序）。
-  - `event_window_widescreen_classic`（**7 个**，控制上限 5–8 个）：`ffpa_flavor.2`（安纳托利亚重建完成）、`ffpa_flavor.30–.33`（四次西方整合大会）、`ffpa_flavor.39`（御前复归会议）、`ffpa_flavor.45`（重返七丘之城）。
+  - `event_window_widescreen_classic`（**7 个**，控制上限 5–8 个）：`ffpa_flavor.2`（安纳托利亚重建完成）、`ffpa_flavor.30–.33`（四次西方整合大会）、`ffpa_flavor.39`（御前收复会议）、`ffpa_flavor.45`（重返七丘之城）。
   - 既有上游保留：`event_window_1char_tabloid`（1 个）。
 - **彻底停用浅色纸面与电报窗**：全仓 `com_event_window_letter_paper`、`com_event_window_letter_image`、`com_event_window_telegram` 数量清零（`0`）。
-- **`#ffpa_ink_*` 退场**：全仓本地化文件已清除全部 `#ffpa_ink_*` 引用（计数 `0`），统一使用深色底板语义色板（`#ffpa_section_header`、`#ffpa_gold_header`、`#ffpa_epigraph`、`#ffpa_sub_note`、`#V`、`#O`、`#yellow`、`#P`、`#N`、`#lore`）。`#ffpa_ink_*` 定义暂留于 `gui/ffpa_textformatting.gui` 处于休眠态，禁止在新文本中使用。
+- **`#ffpa_ink_*` 退场与 `#ffpa_crisis_header` 增补**：全仓本地化文件已清除全部 `#ffpa_ink_*` 引用（计数 `0`），统一使用深色底板语义色板（`#ffpa_section_header`、`#ffpa_gold_header`、`#ffpa_epigraph`、`#ffpa_sub_note`、`#ffpa_crisis_header`、`#V`、`#O`、`#yellow`、`#P`、`#N`、`#lore`）。`#ffpa_ink_*` 定义暂留于 `gui/ffpa_textformatting.gui` 处于休眠态，禁止在新文本中使用。
 - **按钮 `_desc` 精简**：统一收束为 1–2 句 `#lore` 政治意图（约 30–70 字），不重复下方原生 `效果：` 已展示的修正、数值与时长；仅在效果区不可见且影响决策时补充极短尾注（如冷却、按状态分支、注销宣称）。
 
 ---
@@ -89,10 +92,10 @@
 ## 4. 验证记录与边界
 
 - **已通过静态与脚本校验**：
-  - `python3 tests/check_visible_variable_conditions.py`（161 棵玩家可见条件树零裸变量）；
-  - `python3 tests/check_cmf_presentation.py`、`python3 tests/check_cmf_project_views.py`、`python3 tests/check_usa_journal_presentation.py`、`python3 tests/check_usa_event_presentation.py`、`python3 tests/validate_localization.py` 及全仓 20 个 `tests/` 回归脚本；
-  - 静态计数核验：`30` 条进度条（FFPA `28` 条，含 `10` 条新增红色危机条）、`gui_window`（`2` 超事件 / `7` 宽屏 / `1` 既有 tabloid / `0` 信纸与电报）、本地化 `#ffpa_ink_` 引用 `0` 处。
+  - `python3 tests/check_visible_variable_conditions.py`（全仓玩家可见条件树零裸变量）；
+  - `python3 tests/check_cmf_presentation.py`、`python3 tests/check_cmf_project_views.py`、`python3 tests/check_usa_journal_presentation.py`、`python3 tests/check_usa_event_presentation.py`、`python3 tests/validate_localization.py`、`python3 tools/generate_cmf_project_widgets.py --check` 及全仓 20 个 `tests/` 回归脚本；
+  - 静态计数核验：`27` 条原生进度条（FFPA 自有 `25` 条，含 15 绿 / 1 中性 / 9 红）+ `10` 条 `custom_widget_container_4` 条件隐藏危机条、`0` 处旧 `custom_widget_container_1` 挂载、`gui_window`（`2` 超事件 / `7` 宽屏 / `1` 既有 tabloid / `0` 信纸与电报）、本地化 `#ffpa_ink_` 引用 `0` 处。
 - **尚未完成的实机验证（本机禁止启动游戏）**：
-  - 11 条日志在真实 1.15.* + CMF 1.68.1 界面中的原生绿/红进度条渲染、条名预测悬浮排版与 `#grey +0` 配色清晰度；
-  - 顶栏右侧 `35×35` 修正图标、原生 `outcome` 事件悬浮、按钮上方阶段格在 1080p / 1440p 缩放下的防遮挡与折行表现；
+  - 18 条日志在真实 1.15.* + CMF 1.68.1 界面中的 VC 风格进度条渲染、无下划线条名预测悬浮、BYZ 三支柱绿条四态与七战区已过月数警告条表现；
+  - 120px 顶栏横幅右侧 `35×35` 图标渐变底框与空态隐藏、`custom_widget_container_4` 健康态零高度折叠与危机态红条展开、旧档加载首帧同步；
   - 默认窗与 9 个特殊窗（2 超事件 + 7 宽屏）在深色色板下的实际观感。

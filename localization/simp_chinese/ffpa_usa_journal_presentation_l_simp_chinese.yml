@@ -106,3 +106,7 @@
  ffpa_usa_ui_phase_oversight_choice_1: "常设审议"
  ffpa_usa_ui_phase_oversight_choice_2: "限期应急授权"
  ffpa_usa_ui_integration_term: "整合加成在本日志激活期间有效，包括冷却期；日志完成或身份失效后撤除。"
+ ffpa_usa_gov_credit_crisis_bar_row: "$ffpa_usa_gov_credit_crisis_bar$：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_gov_credit_crisis_bar_fraction')|%0]#!（[JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_gov_credit_crisis_display_v1')|0]/12 个月）"
+ ffpa_usa_gov_credit_crisis_bar_tt: "$ffpa_usa_gov_credit_crisis_bar$。整备期结束后，连续处于此档位时每月增加 1 个月，中断即归零。满 12 个月触发危机，计数保留至恢复。"
+ ffpa_usa_gov_risk_crisis_bar_row: "$ffpa_usa_gov_risk_crisis_bar$：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_gov_risk_crisis_bar_fraction')|%0]#!（[JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_gov_risk_crisis_display_v1')|0]/12 个月）"
+ ffpa_usa_gov_risk_crisis_bar_tt: "$ffpa_usa_gov_risk_crisis_bar$。整备期结束后，连续处于此档位时每月增加 1 个月，中断即归零。满 12 个月触发危机，计数保留至恢复。"
