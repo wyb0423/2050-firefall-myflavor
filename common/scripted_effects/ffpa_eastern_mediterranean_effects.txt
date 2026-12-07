@@ -450,6 +450,14 @@ ffpa_apply_ottoman_interest_group_traits_v1 = {
 # Root = BYZ. Safe for both formation-time execution and old-save repair.
 ffpa_ensure_byzantine_formation_effects = {
 	if = {
+		limit = {
+			country_definition = cd:BYZ
+			NOT = { has_variable = ffpa_byz_new_rome_complete }
+			NOT = { has_journal_entry = je_ffpa_byz_new_rome }
+		}
+		add_journal_entry = { type = je_ffpa_byz_new_rome }
+	}
+	if = {
 		limit = { country_definition = cd:BYZ ffpa_gre_has_roman_ambition_v2 = yes NOT = { has_variable = ffpa_gre_hellenic_destiny_complete_v1 } }
 		set_variable = ffpa_gre_hellenic_destiny_complete_v1
 	}

@@ -27,7 +27,7 @@ def main():
         assert len(textures) + len(videos) == 1, img
         if textures:
             tex = textures[0].strip('"')
-            suffix = ('_wide.dds', '_letter.dds')
+            suffix = ('_event.dds',)
             assert tex.startswith('gfx/event_pictures/ffpa/ffpa_scene_') and tex.endswith(suffix), tex
             assert (ROOT / tex).is_file(), tex
             return 'texture'

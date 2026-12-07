@@ -1,26 +1,28 @@
 {
-  "_doc": "逐张场景图的裁切框，坐标是 2560×1440 母图上的像素。wide 写 {x, y, w}，高度按 1920:756 自动算，w 取 2200–2560；默认取全宽中间带。宽屏窗口右侧约 31% 被文字面板盖住：裁切框向右移，主体在屏幕上就向左移。letter 写 {x, y, w}，高度按 640:1024 自动算，w 取 640–900；默认 800×1280、水平居中、y=160。skip 表示不转换。规格见资产文档 §5.1，转换脚本是 tools/ffpa_png_to_dds.py。",
+  "_doc": "逐张场景图的裁切框，坐标是 2560×1440 母图上的像素。wide 写 {x, y, w}，高度按 1920:756 自动算，w 取 2200–2560；默认取全宽中间带。宽屏窗口右侧约 31% 被文字面板盖住：裁切框向右移，主体在屏幕上就向左移。event 写 {x, y, w}，高度按 1700:1200 自动算，w 取 1700–2040；默认 2040×1440、全高、水平居中，用于原版默认事件窗。skip 表示不转换。规格见资产文档 §5.1，转换脚本是 tools/ffpa_png_to_dds.py。",
   "scenes": {
-    "ffpa_scene_coronation_dome": { "wide": { "x": 360, "w": 2200 } },
-    "ffpa_scene_council_debate": { "letter": { "x": 740, "y": 0, "w": 900 } },
-    "ffpa_scene_frontier_reclaimed": { "wide": { "x": 360, "w": 2200 } },
-    "ffpa_scene_land_survey": { "wide": { "x": 360, "w": 2200 } },
-    "ffpa_scene_na_continental_rail": { "wide": { "x": 360, "w": 2200 }, "letter": { "x": 1040, "y": 0, "w": 900 } },
-    "ffpa_scene_na_main_street": { "wide": { "x": 360, "w": 2200 } },
-    "ffpa_scene_public_address": { "wide": { "x": 360, "w": 2200 } },
-    "ffpa_scene_railway_construction": { "wide": { "x": 360, "w": 2200 }, "letter": { "x": 1025, "y": 0, "w": 900 } },
-    "ffpa_scene_roman_assembly": { "wide": { "x": 360, "w": 2200 }, "letter": { "x": 1040, "y": 0, "w": 900 } },
-    "ffpa_scene_straits_passage": { "letter": { "x": 1270, "y": 0, "w": 900 } },
+    "ffpa_scene_bread_and_capital": { "event": { "x": 0 } },
+    "ffpa_scene_coronation_dome": { "wide": { "x": 360, "w": 2200 }, "event": { "x": 288 } },
+    "ffpa_scene_council_debate": { "event": { "x": 72 } },
+    "ffpa_scene_engineering_works": { "event": { "x": 184 } },
+    "ffpa_scene_frontier_reclaimed": { "wide": { "x": 360, "w": 2200 }, "event": { "x": 0 } },
+    "ffpa_scene_frontier_stalled": { "event": { "x": 128 } },
+    "ffpa_scene_land_survey": { "wide": { "x": 360, "w": 2200 }, "event": { "x": 184 } },
+    "ffpa_scene_na_continental_rail": { "wide": { "x": 360, "w": 2200 }, "event": { "x": 432 } },
+    "ffpa_scene_na_federal_hall": { "event": { "x": 16 } },
+    "ffpa_scene_na_main_street": { "wide": { "x": 360, "w": 2200 }, "event": { "x": 136 } },
+    "ffpa_scene_port_and_trade": { "event": { "x": 264 } },
+    "ffpa_scene_public_address": { "wide": { "x": 360, "w": 2200 }, "event": { "x": 496 } },
+    "ffpa_scene_railway_construction": { "wide": { "x": 360, "w": 2200 }, "event": { "x": 328 } },
+    "ffpa_scene_roman_assembly": { "wide": { "x": 360, "w": 2200 }, "event": { "x": 288 } },
+    "ffpa_scene_straits_passage": { "event": { "x": 256 } },
     "ffpa_scene_veterans_homestead": { "wide": { "x": 360, "w": 2200 } },
+    "ffpa_scene_waterworks": { "event": { "x": 168 } },
     "ffpa_scene_village_school": {
-      "wide": { "x": 360, "w": 2200 }, "letter": { "x": 1010, "y": 0, "w": 900 },
+      "wide": { "x": 360, "w": 2200 },
       "skip": "备用：暂无带图片区的事件可用，保留精调裁切以待后用（2026-12-04）"
     },
-    "ffpa_scene_archive_registry": {
-      "skip": "备用：暂无带图片区的事件可用（2026-12-04）"
-    },
-    "ffpa_scene_mandate_revoked": {
-      "skip": "备用：对应事件只用电报窗口，没有图片区（2026-12-04）"
-    }
+    "ffpa_scene_archive_registry": { "skip": "备用：暂无带图片区的事件可用（2026-12-04）" },
+    "ffpa_scene_mandate_revoked": { "skip": "备用：目前没有事件引用（2026-12-04 留存，2026-12-07 复核；原对应事件的电报窗已停用）" }
   }
 }

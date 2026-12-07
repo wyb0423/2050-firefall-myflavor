@@ -44,12 +44,12 @@ NAME = re.compile(r'^[a-z0-9_-]+$')
 BANNER = (1108, 200)
 ICON = (150, 150)
 WIDE = (1920, 756)
-LETTER = (640, 1024)
+EVENT = (1700, 1200)               # default event window picture, vanilla eventwindow size
 MILESTONE = (1280, 800)
 SCENE_W, SCENE_H = KINDS['scenes']['size']
 WIDE_MIN_W = 2200
-LETTER_DEFAULT_W, LETTER_DEFAULT_Y = 800, 160
-LETTER_MAX_W = 900                 # 900 * 1.6 = 1440, the full master height
+EVENT_MIN_W = EVENT[0]
+EVENT_MAX_W = SCENE_H * EVENT[0] // EVENT[1]  # 2040 = 1440 * 1700 / 1200, the full master height
 LEGACY_SAFE = (230, 220, 2100, 1000)  # centre 2100x1000 box the first 20 scenes were drawn to
 WIDE_PANEL = 0.31                  # right share of the widescreen image under the solid text panel
 MILESTONE_PANEL = 0.43             # right share of the superevent image under the text panel
@@ -169,14 +169,14 @@ def load_crops(path, scene_ids):
     crops = {}
     for sid in scene_ids:
         e = entries.get(sid, {})
-        extra = set(e) - {'wide', 'letter', 'skip'}
+        extra = set(e) - {'wide', 'event', 'skip'}
         if extra:
             problems.append(f'{sid}: unknown keys {sorted(extra)}')
         if 'skip' in e:
             crops[sid] = {'skip': str(e['skip'])}
             continue
-        wide, letter = e.get('wide', {}), e.get('letter', {})
-        for name, part in (('wide', wide), ('letter', letter)):
+        wide, event = e.get('wide', {}), e.get('event', {})
+        for name, part in (('wide', wide), ('event', event)):
             if set(part) - {'x', 'y', 'w'}:
                 problems.append(f'{sid}.{name}: only x, y, w are allowed')
         w = int(wide.get('w', SCENE_W))
@@ -185,13 +185,13 @@ def load_crops(path, scene_ids):
         y = int(wide.get('y', (SCENE_H - h) // 2))
         if not (WIDE_MIN_W <= w <= SCENE_W and 0 <= x <= SCENE_W - w and 0 <= y <= SCENE_H - h):
             problems.append(f'{sid}.wide: box {x},{y} {w}x{h} outside limits (w {WIDE_MIN_W}-{SCENE_W})')
-        lw = int(letter.get('w', LETTER_DEFAULT_W))
-        lh = round(lw * LETTER[1] / LETTER[0])
-        lx = int(letter.get('x', (SCENE_W - lw) // 2))
-        ly = int(letter.get('y', LETTER_DEFAULT_Y))
-        if not (LETTER[0] <= lw <= LETTER_MAX_W and 0 <= lx <= SCENE_W - lw and 0 <= ly <= SCENE_H - lh):
-            problems.append(f'{sid}.letter: box {lx},{ly} {lw}x{lh} outside limits (w {LETTER[0]}-{LETTER_MAX_W})')
-        crops[sid] = {'wide': (x, y, w, h), 'letter': (lx, ly, lw, lh)}
+        ew = int(event.get('w', EVENT_MAX_W))
+        eh = round(ew * EVENT[1] / EVENT[0])
+        ex = int(event.get('x', (SCENE_W - ew) // 2))
+        ey = int(event.get('y', (SCENE_H - eh) // 2))
+        if not (EVENT_MIN_W <= ew <= EVENT_MAX_W and 0 <= ex <= SCENE_W - ew and 0 <= ey <= SCENE_H - eh):
+            problems.append(f'{sid}.event: box {ex},{ey} {ew}x{eh} outside limits (w {EVENT_MIN_W}-{EVENT_MAX_W})')
+        crops[sid] = {'wide': (x, y, w, h), 'event': (ex, ey, ew, eh)}
     return crops, problems
 
 
@@ -260,7 +260,7 @@ def crop_cell(master, c):
         px = x + w * (1 - WIDE_PANEL)
         d.rectangle(rect((px, y, x + w - px, h)), fill=(200, 40, 40, 90))
         d.rectangle(rect(c['wide']), outline=(230, 190, 90, 255), width=2)
-        d.rectangle(rect(c['letter']), outline=(90, 200, 230, 255), width=2)
+        d.rectangle(rect(c['event']), outline=(120, 220, 120, 255), width=2)
     return overlay(master.resize((tw, th), Image.LANCZOS), draw)
 
 
@@ -270,16 +270,9 @@ def wide_cell(img):
     return overlay(small, lambda d: d.rectangle([px, 0, 959, 377], fill=(20, 18, 16, 235)))
 
 
-def letter_cell(img, frac=0.2):
-    # approximation of the letter window: alpha 0.5, faded towards every edge, over a dark entry background
-    small = img.resize((320, 512), Image.LANCZOS).convert('RGBA')
-    w, h = small.size
-    ramp = lambda n: [min(1.0, min(i, n - 1 - i) / max(1, int(n * frac))) for i in range(n)]
-    rx, ry = ramp(w), ramp(h)
-    mask = Image.new('L', small.size)
-    mask.putdata([int(255 * 0.5 * a * b) for b in ry for a in rx])
-    small.putalpha(mask)
-    return Image.alpha_composite(Image.new('RGBA', small.size, (46, 42, 38, 255)), small)
+def event_cell(img):
+    # default event window: the whole 1700x1200 picture, shown at quarter size
+    return img.resize((425, 300), Image.LANCZOS).convert('RGBA')
 
 
 def milestone_cell(img):
@@ -291,7 +284,7 @@ def milestone_cell(img):
 # ---------------------------------------------------------------------- main
 
 def build(found, crops):
-    outputs, previews = {}, {k: [] for k in ('banners', 'icons', 'scene_crops', 'scenes_wide', 'scenes_letter', 'milestones')}
+    outputs, previews = {}, {k: [] for k in ('banners', 'icons', 'scene_crops', 'scenes_wide', 'scenes_event', 'milestones')}
     for f in found.get('banners', []):
         base = resample(Image.open(f).convert('RGB'), BANNER)
         data = encode(base, 'DXT5')
@@ -310,9 +303,10 @@ def build(found, crops):
             print(f'  skip {f.stem}: {c["skip"]}')
             continue
         x, y, w, h = c['wide']
-        lx, ly, lw, lh = c['letter']
-        previews['scene_crops'].append((f'{sid}  wide {x},{y} {w}x{h}  letter {lx},{ly} {lw}x{lh}', crop_cell(master, c)))
-        for suffix, size, cell, key in (('wide', WIDE, wide_cell, 'scenes_wide'), ('letter', LETTER, letter_cell, 'scenes_letter')):
+        ex, ey, ew, eh = c['event']
+        previews['scene_crops'].append((f'{sid}  wide {x},{y} {w}x{h}  event {ex},{ey} {ew}x{eh}',
+                                        crop_cell(master, c)))
+        for suffix, size, cell, key in (('wide', WIDE, wide_cell, 'scenes_wide'), ('event', EVENT, event_cell, 'scenes_event')):
             base = resample(crop(master, c[suffix]), size)
             data = encode(base, 'DXT5')
             outputs[f'gfx/event_pictures/ffpa/ffpa_scene_{sid}_{suffix}.dds'] = data
@@ -329,7 +323,8 @@ def write_previews(previews, folder):
     folder.mkdir(parents=True, exist_ok=True)
     layout = {
         'banners': (1, 1108, 200), 'icons': (5, 194, 232), 'scene_crops': (2, 640, 360),
-        'scenes_wide': (2, 960, 378), 'scenes_letter': (6, 320, 512), 'milestones': (2, 640, 400),
+        'scenes_wide': (2, 960, 378), 'scenes_event': (4, 425, 300),
+        'milestones': (2, 640, 400),
     }
     written = []
     for key, cells in previews.items():

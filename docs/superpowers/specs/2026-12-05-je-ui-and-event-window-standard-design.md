@@ -34,8 +34,10 @@
   - 5 条常驻治理日志的 10 条危机计时（TUR 簿册低/高端 2、TUR 首都供应/饥荒 2、BYZ 公共体三柱/两柱 2、BYZ 权门满压/高压 2、USA 信用/风险危机 2）不再与正常指标混排，而是通过 [gui/ffpa_journal_layout.gui](../../../gui/ffpa_journal_layout.gui) 的共用类型 `ffpa_journal_crisis_section` 与 `ffpa_journal_crisis_bar` 挂载于只读 `custom_widget_container_4`；
   - 当所有危机计数为 0 且未进入危险阈值时，外层 `visible` 折叠为零高度隐藏；进入危险或计数大于零时，才显示顶部分隔线、`#ffpa_crisis_header 危机进展#!` 标头与对应红色危机条。
 - **Victorian Century（VC）条面风格与月度预测悬浮**：
-  - 移除整行 `#tooltippable` 下划线与整数冗余 `.00`：常规条由生成器输出 `名称：#v 百分比#!（当前/上限）`，仅名称绑定 `#tooltip:...` 预测悬浮；七个战区警告条为 `已过月数：#v 百分比#!（当前/上限）`；三支柱显示 `名称：状态（计数）` 四态（`#p 完好#!（100%）`、`#O 警告#!（稳固 X/上限）`、`#n 破裂#!（0%）`、`#v 修复中#!（X/6 个月）`）；危机条为 `名称：#v 百分比#!（当前/上限 个月）`。
-  - 只读预测模块 [common/script_values/ffpa_journal_forecasts.txt](../../../common/script_values/ffpa_journal_forecasts.txt)、[common/scripted_guis/ffpa_journal_forecasts.txt](../../../common/scripted_guis/ffpa_journal_forecasts.txt) 与双语 `localization/*/ffpa_journal_forecasts_l_*.yml` 在 **country scope** 展示逐行月度预测因子：生效因子按正负语义着绿/红色，前置条件行只提示已满足/未满足而不附 `+0`，金额行与未生效项保持清晰的末尾每月合计。
+  - 禁用整行 `#tooltippable` 下划线，仅对条名片段使用 `#tooltip:[ROOT.GetCountry.GetTooltipTag],<key> <条名>#!`；整数月数/计数统一用 `|0` 去除 `.00`，连续 0–100 量表用 `|1`；中文使用全角冒号 `：` 与括号 `（）`，英文使用半角 `: ` 与 `()`。
+  - 常规条由生成器输出 `名称：#v 百分比#!（当前/上限）`；七个战区警告条为 `已过月数：#v 百分比#!（当前/上限）`；三支柱显示 `名称：状态（计数）` 四态（`#p 完好#!（100%）`、`#O 警告#!（稳固 X/上限）`、`#n 破裂#!（0%）`、`#v 修复中#!（X/6 个月）`）；危机条为 `名称：#v 百分比#!（当前/上限 个月）`，且危机条名称内部禁止含冒号（改用 `·` / `—`）以免拼出双冒号。
+  - 只读预测模块 [common/script_values/ffpa_journal_forecasts.txt](../../../common/script_values/ffpa_journal_forecasts.txt)、[common/scripted_guis/ffpa_journal_forecasts.txt](../../../common/scripted_guis/ffpa_journal_forecasts.txt) 与双语 `localization/*/ffpa_journal_forecasts_l_*.yml` 在 **country scope** 展示逐行月度预测因子：前置布尔条件行只提示已满足/未满足而不附 `+0`，数值增减行生效按正负着绿/红（`|+=2`）、未生效以 `#grey ...  +0#!` 置灰，末尾汇总每月合计。
+  - 按钮描述与效果说明中的冷却时长与核心数值统一用 `#v ...#!` 高亮。
 
 ### 2.2 日志信息分区、顶栏右侧修正图标与冗余状态清理
 
@@ -43,15 +45,15 @@
 
 1. **当前生效修正 → 120px 顶栏横幅右侧 `35×35` 图标**：
    - 与日志生命周期完全绑定的静态修正改用原生 `modifiers_while_active`（如 TUR 三条建国日志的高门/共和国/重建总署持续修正）；
-   - 随档位或事件切换的动态/定时/州修正统一挂载于 `custom_widget_container_je_icon`（复用 [gui/ffpa_journal_layout.gui](../../../gui/ffpa_journal_layout.gui) 的 `ffpa_journal_modifier_banner`，120px 横幅右侧 `fade_left_simple` 半透明渐变底框，无生效修正时外层 `visible` 整体隐藏），不再使用 `custom_widget_container_1`；
-   - 修复重复占位图标（军区动员改用步枪图标、BYZ 公共体三支柱分别使用法令/钱币/雕像图标），正文与 `custom_widget_container_2` 保持零文字效果墙。
+   - 随档位或事件切换的动态/定时/州修正统一挂载于 `custom_widget_container_je_icon`（复用 [gui/ffpa_journal_layout.gui](../../../gui/ffpa_journal_layout.gui) 的 `ffpa_journal_modifier_banner`：横幅 `560×120`、背景 `alpha = 0.65`、中央徽章 `250×120`、右侧 `flowcontainer` 锚定 `vcenter|right`、`margin = { 10 10 }`、`margin_right = 30`、`spacing = 5`、`wrap_count = 4`、`fade_left_simple` 渐变底框，单图标 `35×35` + `tooltip_se`），不再使用 `custom_widget_container_1`；派生组件必须在 `blockoverride "buffs"` 最外层设置覆盖全部子图标的 `visible` 以防止空态残留渐变底框；
+   - 同日志多修正禁止复用相同占位图标（军区动员改用步枪图标、BYZ 公共体三支柱分别使用法令/钱币/雕像图标），正文与 `custom_widget_container_2` 保持零文字效果墙。
 2. **清除多余 `status_desc` 说明框**：
-   - 移除 4 组与进度条或原生完成条件重复的常态 `status_desc`（共计 18 个双语键）：BYZ 七大战区常态月数文案（仅战时/外交博弈顺延时显示 `ffpa_byz_campaign_deferred_v2`）、TUR/BYZ 共同体常态说明、TUR 八条边疆前线常态文案、GRE 命运日志静态说明；保留 4 条东地中海常驻治理日志的动态摘要。
+   - 移除 4 组与进度条或原生完成条件重复的常态 `status_desc`（共计 18 个双语键）：BYZ 七大战区常态月数文案（仅战时/外交博弈顺延时显示 `ffpa_byz_campaign_deferred_v2`）、TUR/BYZ 共同体常态说明、TUR 八条边疆前线常态文案、GRE 命运日志静态说明；保留 4 条东地中海常驻治理日志的动态摘要。非硬性到期计时优先以 `default_bad` 已过月数警告条代替文字框。
 3. **完成与失败后果 → 原生 `outcome` 悬浮**：
    - 使用 `event_outcome_desc` 显示将触发的事件标题，悬浮事件名查看 `*_completion_details` / `*_failure_details` 奖惩与分支详情；
    - 日志正文不再剧透完成奖励、失败两案或阈值说明书；失败悬浮仅描述失败后果，不混用成功奖励文本。
-4. **危机计时文字块 → 条件隐藏红色危机区**：
-   - 删除所有“危机计时·最近结算”文本标题与纯文字危机表，统一收归 `custom_widget_container_4` 的 10 条条件隐藏红色危机条。
+4. **危机计时文字块 → 条件隐藏红色危机区（`ffpa_journal_crisis_section` + `ffpa_journal_crisis_bar`）**：
+   - 删除所有“危机计时·最近结算”文本标题与纯文字危机表，统一收归 `custom_widget_container_4` 的 10 条条件隐藏红色危机条：外层 `vbox` 固定 `minimumsize = { 504 0 }`、`ignoreinvisible = yes`（健康态零高度隐藏），展开时依次为 `504×2` 分隔线（`divider_clean.dds`）→ 区块间距 `6` → `#ffpa_crisis_header` 标头（`margin_left = 10`）→ 危机条组（条间距 `4`），单条继承 `bad_progressbar_horizontal`（`504×30`，标签 `vcenter` + `margin_left = 10`）。
 5. **阶段格前置至按钮上方**：
    - BYZ 军制改革三阶段（`ffpa_byz_cmf_reform_phases`）与 USA 政治四会议阶段（`ffpa_usa_cmf_political_phases`）挂载于 `custom_widget_container_2`（位于按钮上方），悬浮提供各阶段说明与下一步指引。
 6. **保留已验证的只读项目清单**：
@@ -71,7 +73,7 @@
   - `event_window_widescreen_classic`（**7 个**，控制上限 5–8 个）：`ffpa_flavor.2`（安纳托利亚重建完成）、`ffpa_flavor.30–.33`（四次西方整合大会）、`ffpa_flavor.39`（御前收复会议）、`ffpa_flavor.45`（重返七丘之城）。
   - 既有上游保留：`event_window_1char_tabloid`（1 个）。
 - **彻底停用浅色纸面与电报窗**：全仓 `com_event_window_letter_paper`、`com_event_window_letter_image`、`com_event_window_telegram` 数量清零（`0`）。
-- **`#ffpa_ink_*` 退场与 `#ffpa_crisis_header` 增补**：全仓本地化文件已清除全部 `#ffpa_ink_*` 引用（计数 `0`），统一使用深色底板语义色板（`#ffpa_section_header`、`#ffpa_gold_header`、`#ffpa_epigraph`、`#ffpa_sub_note`、`#ffpa_crisis_header`、`#V`、`#O`、`#yellow`、`#P`、`#N`、`#lore`）。`#ffpa_ink_*` 定义暂留于 `gui/ffpa_textformatting.gui` 处于休眠态，禁止在新文本中使用。
+- **`#ffpa_ink_*` 退场与深色字号阶梯**：全仓本地化文件已清除全部 `#ffpa_ink_*` 引用（计数 `0`），统一使用深色底板 4 级字号阶梯——`19pt bold`（`#ffpa_section_header`、`#ffpa_gold_header`）→ `17pt bold red`（`#ffpa_crisis_header`，专用于危机分区标头）→ `16pt italic`（`#ffpa_epigraph`）→ `15pt grey`（`#ffpa_sub_note`），配合原版语义色（`#V`、`#O`、`#yellow`、`#P`、`#N`、`#lore`）。`#ffpa_ink_*` 定义暂留于 `gui/ffpa_textformatting.gui` 处于休眠态，禁止在新文本中使用。
 - **按钮 `_desc` 精简**：统一收束为 1–2 句 `#lore` 政治意图（约 30–70 字），不重复下方原生 `效果：` 已展示的修正、数值与时长；仅在效果区不可见且影响决策时补充极短尾注（如冷却、按状态分支、注销宣称）。
 
 ---

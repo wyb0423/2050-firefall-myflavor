@@ -267,7 +267,11 @@ ffpa_byz_public_recognition_healthy_v1_factor_4 = { var:ffpa_byz_public_turmoil_
 ffpa_byz_military_households_ready_v2 = {
 	country_definition = cd:BYZ
 	hidden_trigger = { NOT = { has_variable = ffpa_byz_military_reform_complete_v2 } }
-	OR = { custom_tooltip = { text = ffpa_ui_byz_new_rome_complete_tt has_variable = ffpa_byz_new_rome_complete } ffpa_byz_has_any_restoration_campaign_v2 = yes }
+	OR = {
+		custom_tooltip = { text = ffpa_ui_byz_new_rome_complete_tt has_variable = ffpa_byz_new_rome_complete }
+		ffpa_byz_has_any_restoration_campaign_v2 = yes
+		ffpa_byz_restored_at_least_1_v2 = yes
+	}
 }
 
 ffpa_byz_restored_at_least_1_v2 = {

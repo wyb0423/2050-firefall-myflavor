@@ -1,5 +1,6 @@
 """Exercise the BYZ state transitions and audit optional installed database inputs."""
 import argparse
+from copy import deepcopy
 from itertools import product
 from pathlib import Path
 import re
@@ -123,6 +124,83 @@ def foundation_and_routes(events):
         s.run(['if', '=', migration]); s.run(['if', '=', migration])
         assert s.country['variables'][ROUTE] == expected and not s.events
         assert set(s.country['modifiers']) == {modifiers[expected-1]}
+
+
+def journal_recovery(events):
+    s = Country()
+    new_rome = 'je_ffpa_byz_new_rome'
+    complete = 'ffpa_byz_new_rome_complete'
+    formation = 'ffpa_ensure_byzantine_formation_effects'
+    monthly = 'ffpa_ensure_eastern_mediterranean_v2'
+    governance = 'ffpa_ensure_permanent_governance_journals_v1'
+    households = 'je_ffpa_byz_military_households_v1'
+
+    hooks = read('on_actions', EAST + '_on_actions')
+    for hook, wrapper, effect in (
+        ('on_country_formed', 'ffpa_on_eastern_mediterranean_country_formed', formation),
+        ('on_monthly_pulse_country', 'ffpa_monthly_ensure_byzantine_formation_effects', monthly),
+    ):
+        assert wrapper in one(hooks[hook], 'on_actions')
+        assert any(s.cond(one(branch, 'limit'))
+                   for branch in fields(one(hooks[wrapper], 'effect'), 'if') if effect in branch)
+    assert any(s.cond(one(branch, 'limit'))
+               for branch in fields(s.effects[monthly], 'if') if formation in branch)
+    assert one(s.effects[monthly], governance) == 'yes'
+
+    repair = [branch for branch in fields(s.effects[formation], 'if')
+              if ['type', '=', new_rome] in fields(branch, 'add_journal_entry')]
+    assert len(repair) == 1, 'Missing guarded New Rome journal repair'
+    for (tag, migrated), finished, active in product(
+        (('BYZ', False), ('BYZ', True), ('GRE', False)), (False, True), (False, True)
+    ):
+        s = Country(tag)
+        if migrated:
+            s.country['variables']['ffpa_byzantine_formation_effects_v1'] = 1
+            s.country['variables']['ffpa_byzantine_formation_incorporation_v2'] = 1
+        if finished:
+            s.country['variables'][complete] = 1
+        if active:
+            s.country['journals'].add(new_rome)
+        eligible = tag == 'BYZ' and not finished and not active
+        expected = deepcopy(s.country)
+        if eligible:
+            expected['journals'].add(new_rome)
+        assert s.cond(one(repair[0], 'limit')) == eligible
+        for _ in range(2):
+            s.run(['if', '=', repair[0]])
+            assert not s.cond(one(repair[0], 'limit'))
+            assert s.country == expected and not s.events
+
+    s = Country()
+    coronation = read('journal_entries', EAST + '_journal_entries')[new_rome]
+    s.run(one(journal_outcome(coronation, 'complete'), 'effect'))
+    assert complete in s.country['variables'] and not s.cond(one(repair[0], 'limit'))
+    assert s.events == ['ffpa_flavor.6'] and s.country['journals'] == {'je_ffpa_byz_restore_new_rome'}
+
+    options = {one(option, 'name'): option for option in fields(events['ffpa_flavor.39'], 'option')}
+    possible = one(read('journal_entries', GOV + '_journals')[households], 'possible')
+    for region in REGIONS:
+        campaign = 'je_ffpa_byz_restore_' + region
+        option = options['ffpa_byz_restoration_council_' + region + '_option']
+        s = Country()
+        available = s.triggers['ffpa_byz_' + region + '_restoration_campaign_available']
+        s.country['variables'].update(dict.fromkeys(fields(available, 'has_variable'), 1))
+        s.country['is_at_war'] = 'yes'
+        s.run(option)
+        assert not s.country['journals']
+        s.country['is_at_war'] = 'no'
+        s.run(option)
+        assert s.country['journals'] == {campaign, households}, region
+
+        # An old save after a short campaign has only its completion flag.
+        s = Country()
+        assert not s.cond(possible)
+        s.country['variables'][f'ffpa_byz_{region}_restored_complete_v1'] = 1
+        assert s.cond(possible), region
+        s.run(options['ffpa_byz_restoration_council_cancel_option'])
+        assert not s.country['journals']
+        s.run(governance)
+        assert s.country['journals'] == {households} and not s.events
 
 
 def commonwealth():
@@ -403,10 +481,11 @@ if __name__ == '__main__':
     args = parser.parse_args()
     events = definitions(ROOT / 'events/ffpa_eastern_mediterranean_events.txt')
     foundation_and_routes(events)
+    journal_recovery(events)
     commonwealth()
     campaigns()
     governance()
     western_and_construction()
     if args.game_root:
         installed_types([args.game_root, *args.upstream, ROOT])
-    print('PASS: Greek choices, legacy routes, seven campaigns, 128 victory combinations, reform gates, public pillars and 15 projects.')
+    print('PASS: Greek choices, legacy routes, journal recovery, seven campaigns, 128 victory combinations, reform gates, public pillars and 15 projects.')
