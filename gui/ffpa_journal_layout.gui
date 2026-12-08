@@ -63,7 +63,8 @@ types ffpa_journal_layout {
   }
  }
  # Hidden as a whole by each concrete type's outer `visible`; no spacing is reserved when healthy.
- type ffpa_journal_crisis_section = vbox {
+ type ffpa_journal_crisis_section = flowcontainer {
+  direction = vertical
   minimumsize = { 504 0 }
   spacing = 6
   ignoreinvisible = yes
@@ -74,7 +75,8 @@ types ffpa_journal_layout {
    align = nobaseline
    margin_left = 10
   }
-  vbox = {
+  flowcontainer = {
+   direction = vertical
    spacing = 4
    ignoreinvisible = yes
    block "crisis_rows" {}

@@ -33,6 +33,58 @@ def entries(block):
         yield key, op, value
 
 
+def gui_container_checks(journal_gui, phase_gui):
+    """Check mounted root types and direct children, including inherited types."""
+    texts = {file.name: file.read_text() for file in (ROOT / 'gui').glob('*.gui')}
+    bases = dict(re.findall(r'\btype\s+(\w+)\s*=\s*(\w+)\s*\{',
+                            phase_gui + '\n' + '\n'.join(texts.values())))
+
+    def base(name):
+        while name in bases:
+            name = bases[name]
+        return name
+
+    boxes = {'hbox', 'vbox'}
+    containers = {'container', 'flowcontainer'}
+
+    def check(parent, child, context):
+        assert not (base(parent) in containers and base(child) in boxes), (
+            f'{context}: {parent} cannot directly contain {child} ({base(child)})')
+
+    def walk(block, parent, context):
+        for i, child in enumerate(block):
+            if not isinstance(child, list):
+                continue
+            if i >= 4 and block[i-4] == 'type' and block[i-2] == '=':
+                walk(child, block[i-3], context)
+            elif i >= 2 and block[i-1] == '=' and block[i-2] != 'item':
+                name = block[i-2]
+                check(parent, name, context)
+                walk(child, name, context)
+            else:
+                # Datamodel items and block overrides insert into the parent.
+                walk(child, parent, context)
+
+    mounts = dict((name, kind) for kind, name in re.findall(
+        r'\b(flowcontainer|container)\s*=\s*\{\s*name\s*=\s*"([^"]+)"', journal_gui))
+    checked = set()
+    for file in (ROOT / 'common/journal_entries').glob('*.txt'):
+        for journal, block in definitions(file).items():
+            for widget in fields(block, 'widget'):
+                gui = ROOT / one(widget, 'gui').strip('"')
+                if not gui.exists():
+                    continue
+                name = one(widget, 'name').strip('"')
+                container = one(widget, 'container').strip('"')
+                assert container in mounts, (journal, container)
+                assert name in bases, (journal, name)
+                check(mounts[container], name, journal)
+                checked.add(name)
+    for name, content in texts.items():
+        walk(parse(content), '', name)
+    return len(checked)
+
+
 def arithmetic_checks():
     """Interpret only the arithmetic/condition subset used by these three formulas."""
     values = definitions(ROOT / 'common/script_values/ffpa_permanent_governance_values.txt')
@@ -160,6 +212,7 @@ def main():
         loc[lang]=entries_lang
     # CMF deliberately retains vanilla rendering when no custom bar is mounted.
     journal_gui=(a.cmf_root/'gui/com_gui_journal_entry.gui').read_text()
+    layout_count = gui_container_checks(journal_gui, (a.cmf_root/'gui/com_journal_injects/enactment.gui').read_text())
     assert "Not(JournalEntry.HasCustomWidget('com_custom_widget_container_scripted_progress_bars'))" in journal_gui
     assert 'datamodel = "[JournalEntry.GetScriptedProgressBars]"' in journal_gui
     journal_count=bar_count=event_count=0
@@ -248,7 +301,7 @@ def main():
     for file in (ROOT/'common').glob('*/ffpa*cmf*.txt'):
         text=file.read_text();parse(text)
         assert not re.search(r'\b(?:set_variable|change_variable|add_modifier|every_country|every_pop)\s*=',text),file
-    print(f'PASS: {arithmetic_checks()} arithmetic cases; {governance_effect_checks(loc)} governance effects matched to runtime modifiers; {len(native_journals)} native journals / {len(bar_modes)} bars, {event_count} styled events; GUI mounts/assets, localization and read-only adapters.')
+    print(f'PASS: {arithmetic_checks()} arithmetic cases; {governance_effect_checks(loc)} governance effects matched to runtime modifiers; {len(native_journals)} native journals / {len(bar_modes)} bars, {event_count} styled events; {layout_count} GUI mount types, nested layouts, assets, localization and read-only adapters.')
     print('NOT TESTED: engine GUI rendering, hover scope, font fallback, save reload, AI and pulse ordering.')
 
 

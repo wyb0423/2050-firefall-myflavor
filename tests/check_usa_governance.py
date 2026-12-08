@@ -333,7 +333,7 @@ def main():
         text=(ROOT/f'common/{folder}/{N}.txt').read_text()
         assert not re.search(r'\b(effect|set_variable|change_variable|remove_variable|trigger_event|on_monthly_pulse)\s*=',text)
     gui=(ROOT/'gui/ffpa_usa_journal_presentation.gui').read_text();parse(gui)
-    assert 'type ffpa_usa_ui_governance = vbox' in gui and 'ffpa_usa_gov_risk_bar' in (ROOT/'common/journal_entries/ffpa_north_american_governance.txt').read_text()
+    assert 'type ffpa_usa_ui_governance = flowcontainer' in gui and 'ffpa_usa_gov_risk_bar' in (ROOT/'common/journal_entries/ffpa_north_american_governance.txt').read_text()
     assert 'GetPlayer' not in gui and '.Execute(' not in gui
     assert all('add_modifier' not in str(events[f'ffpa_usa_flavor.{n}']) for n in (40,41,43,44))
     actions=definitions(ROOT/'common/on_actions/ffpa_north_american_on_actions.txt')

@@ -83,7 +83,9 @@ def outputs():
                 sg.append('  '+decision(fmt([key,op,value]),lk)+'\n')
             sg.append(' }\n')
         sg.append('} }\n')
-        gui.append(f''' type {name} = vbox {{
+        # CMF mounts these views in a flowcontainer, which rejects direct box children.
+        gui.append(f''' type {name} = flowcontainer {{
+  direction = vertical
   spacing = 8
   textbox = {{ text = ffpa_region_cmf_heading autoresize = yes }}
   textbox = {{ text = ffpa_region_cmf_entry_heading autoresize = yes }}
@@ -92,12 +94,15 @@ def outputs():
   flowcontainer = {{
    direction = vertical
    spacing = 10
+   ignoreinvisible = yes
    datamodel = "[JournalEntry.GetCountry.AccessStates]"
    item = {{
-    vbox = {{
+    flowcontainer = {{
+     direction = vertical
      visible = "[GetScriptedGui('{name}_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
      spacing = 4
-     hbox = {{
+     flowcontainer = {{
+      direction = horizontal
       spacing = 8
       button_icon_goto = {{ size = {{ 26 26 }} tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }}
       textbox = {{ text = "[State.GetName]" autoresize = yes }}
@@ -136,7 +141,9 @@ ffpa_na_cmf_building_staffed = { scope = building is_valid = { level > 0 occupan
 ffpa_na_cmf_building_completed = { scope = building is_valid = { level > 0 } }
 ''']
     gui=[header,'''types ffpa_na_cmf_project_widgets {
- type ffpa_na_cmf_project = vbox {
+ type ffpa_na_cmf_project = flowcontainer {
+  direction = vertical
+  ignoreinvisible = yes
   spacing = 8
   textbox = { text = ffpa_na_cmf_project_heading autoresize = yes }
   textbox = { text = ffpa_na_cmf_project_route autoresize = yes multiline = yes max_width = 504 }
@@ -144,9 +151,12 @@ ffpa_na_cmf_building_completed = { scope = building is_valid = { level > 0 } }
   container = {
    visible = "[GetScriptedGui('ffpa_na_cmf_target_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
    datacontext = "[JournalEntry.GetCountry.MakeScope.Var('ffpa_na_local_target_v1').GetState]"
-   vbox = {
+   flowcontainer = {
+    direction = vertical
+    ignoreinvisible = yes
     spacing = 6
-    hbox = {
+    flowcontainer = {
+     direction = horizontal
      spacing = 8
      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
      textbox = { text = "[State.GetName]" autoresize = yes }
@@ -157,24 +167,31 @@ ffpa_na_cmf_building_completed = { scope = building is_valid = { level > 0 } }
     routes=definitions(ROOT/'common/scripted_triggers/ffpa_north_american_triggers.txt')
     for route in range(1,4):
         sg.append(f'ffpa_na_cmf_route_{route}_visible = {{ scope = country is_valid = {{ ffpa_na_local_target_valid_v1 = yes has_variable = ffpa_na_local_route_v1 var:ffpa_na_local_route_v1 = {route} }} }}\n')
-        gui.append(f'''    vbox = {{
+        gui.append(f'''    flowcontainer = {{
+     direction = vertical
+     ignoreinvisible = yes
      spacing = 6
      visible = "[GetScriptedGui('ffpa_na_cmf_route_{route}_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
 ''')
         kinds=fields(one(routes[f'ffpa_na_local_building_{route}_v1'],'OR'),'is_building_type')
         assert kinds
         for kind in kinds:
-            gui.append(f'''     vbox = {{
+            gui.append(f'''     flowcontainer = {{
+      direction = vertical
+      ignoreinvisible = yes
       spacing = 3
       textbox = {{ text = {kind} autoresize = yes }}
       textbox = {{ visible = "[Not(State.GetBuilding('{kind}').IsValid)]" text = ffpa_na_cmf_building_missing autoresize = yes }}
       container = {{
        visible = "[State.GetBuilding('{kind}').IsValid]"
        datacontext = "[State.GetBuilding('{kind}')]"
-       hbox = {{
+       flowcontainer = {{
+        direction = horizontal
         spacing = 6
         button_icon_goto = {{ size = {{ 26 26 }} tooltip = "[Building.GetName]" onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]" }}
-        vbox = {{
+        flowcontainer = {{
+         direction = vertical
+         ignoreinvisible = yes
          textbox = {{ visible = "[GetScriptedGui('ffpa_na_cmf_building_staffed').IsValid(GuiScope.SetRoot(Building.MakeScope).End)]" text = ffpa_na_cmf_project_ready autoresize = yes multiline = yes max_width = 468 }}
          textbox = {{ visible = "[And(GetScriptedGui('ffpa_na_cmf_building_completed').IsValid(GuiScope.SetRoot(Building.MakeScope).End), Not(GetScriptedGui('ffpa_na_cmf_building_staffed').IsValid(GuiScope.SetRoot(Building.MakeScope).End)))]" text = ffpa_na_cmf_project_understaffed autoresize = yes multiline = yes max_width = 468 }}
          textbox = {{ visible = "[Not(GetScriptedGui('ffpa_na_cmf_building_completed').IsValid(GuiScope.SetRoot(Building.MakeScope).End))]" text = ffpa_na_cmf_building_empty autoresize = yes }}
