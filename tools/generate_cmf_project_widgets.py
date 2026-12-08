@@ -280,7 +280,10 @@ def progress_tooltips(result, header):
                     effect.append(f' if = {{ limit = {{ {condition} }} custom_tooltip_no_bullet = {label}_gate }}'
                                   f' else = {{ custom_tooltip_no_bullet = {alternate}_gate }}\n')
                     continue
-                assert branch == 'progress_condition' and one(one(one(body, 'else'), 'add'), 'value') == '0'
+                assert branch == 'progress_condition'
+                inactive = one(one(body, 'else'), 'add')
+                # A forecast must describe the same reason as the native row in both states.
+                assert one(inactive, 'value') == '0' and one(inactive, 'desc') == label
                 if isinstance(value, list):
                     value = '{ ' + fmt(value) + ' }'
                 key = f'{bar}_delta_{i}'

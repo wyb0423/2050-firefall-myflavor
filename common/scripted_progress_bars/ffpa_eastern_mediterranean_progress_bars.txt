@@ -110,18 +110,40 @@ ffpa_byz_commonwealth_administration_bar = {
 		else = { add = { desc = ffpa_byz_commonwealth_administration_conditions_factor_4_status_no value = 0 } }
 		progress_condition = {
 			limit = { ffpa_byz_commonwealth_administration_conditions = yes }
-			add = { desc = ffpa_commonwealth_progress_increasing value = 1 }
-			else = { add = { desc = ffpa_commonwealth_progress_increasing value = 0 } }
+			add = { desc = ffpa_byz_commonwealth_administration_advance value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_administration_advance value = 0 } }
+		}
+		# Report the first unmet gate; never charge more than one point.
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_administration_conditions_factor_1 = no }
+			subtract = { desc = ffpa_byz_commonwealth_administration_blocked_1 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_administration_blocked_1 value = 0 } }
 		}
 		progress_condition = {
-			limit = { ffpa_byz_commonwealth_administration_conditions = no }
-			subtract = { desc = ffpa_commonwealth_progress_decreasing value = 1 }
-			else = { add = { desc = ffpa_commonwealth_progress_decreasing value = 0 } }
+			limit = { ffpa_byz_commonwealth_administration_conditions_factor_1 = yes ffpa_byz_commonwealth_administration_conditions_factor_2 = no }
+			subtract = { desc = ffpa_byz_commonwealth_administration_blocked_2 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_administration_blocked_2 value = 0 } }
 		}
 		progress_condition = {
-			limit = { ffpa_byz_commonwealth_administration_conditions = yes ffpa_byz_commonwealth_administration_rate_v2 > 1 }
-			add = { desc = ffpa_ui_acceleration value = 0.5 }
-			else = { add = { desc = ffpa_ui_acceleration value = 0 } }
+			limit = { ffpa_byz_commonwealth_administration_conditions_factor_1 = yes ffpa_byz_commonwealth_administration_conditions_factor_2 = yes ffpa_byz_commonwealth_administration_conditions_factor_3 = no }
+			subtract = { desc = ffpa_byz_commonwealth_administration_blocked_3 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_administration_blocked_3 value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_administration_conditions_factor_1 = yes ffpa_byz_commonwealth_administration_conditions_factor_2 = yes ffpa_byz_commonwealth_administration_conditions_factor_3 = yes ffpa_byz_commonwealth_administration_conditions_factor_4 = no }
+			subtract = { desc = ffpa_byz_commonwealth_administration_blocked_4 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_administration_blocked_4 value = 0 } }
+		}
+		# The two acceleration reasons are alternatives, not cumulative bonuses.
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_administration_conditions = yes ffpa_byz_commonwealth_administration_rate_v2 > 1 var:ffpa_byz_polity_route_v2 = 2 }
+			add = { desc = ffpa_byz_commonwealth_administration_accelerate_senate value = 0.5 }
+			else = { add = { desc = ffpa_byz_commonwealth_administration_accelerate_senate value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_administration_conditions = yes ffpa_byz_commonwealth_administration_rate_v2 > 1 NOT = { var:ffpa_byz_polity_route_v2 = 2 } }
+			add = { desc = ffpa_byz_commonwealth_administration_accelerate_capacity value = 0.5 }
+			else = { add = { desc = ffpa_byz_commonwealth_administration_accelerate_capacity value = 0 } }
 		}
 	}
 }
@@ -144,18 +166,40 @@ ffpa_byz_commonwealth_civic_bar = {
 		else = { add = { desc = ffpa_byz_commonwealth_civic_conditions_factor_4_status_no value = 0 } }
 		progress_condition = {
 			limit = { ffpa_byz_commonwealth_civic_conditions = yes }
-			add = { desc = ffpa_commonwealth_progress_increasing value = 1 }
-			else = { add = { desc = ffpa_commonwealth_progress_increasing value = 0 } }
+			add = { desc = ffpa_byz_commonwealth_civic_advance value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_civic_advance value = 0 } }
+		}
+		# Report the first unmet gate; never charge more than one point.
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_civic_conditions_factor_1 = no }
+			subtract = { desc = ffpa_byz_commonwealth_civic_blocked_1 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_civic_blocked_1 value = 0 } }
 		}
 		progress_condition = {
-			limit = { ffpa_byz_commonwealth_civic_conditions = no }
-			subtract = { desc = ffpa_commonwealth_progress_decreasing value = 1 }
-			else = { add = { desc = ffpa_commonwealth_progress_decreasing value = 0 } }
+			limit = { ffpa_byz_commonwealth_civic_conditions_factor_1 = yes ffpa_byz_commonwealth_civic_conditions_factor_2 = no }
+			subtract = { desc = ffpa_byz_commonwealth_civic_blocked_2 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_civic_blocked_2 value = 0 } }
 		}
 		progress_condition = {
-			limit = { ffpa_byz_commonwealth_civic_conditions = yes ffpa_byz_commonwealth_civic_rate_v2 > 1 }
-			add = { desc = ffpa_ui_acceleration value = 0.5 }
-			else = { add = { desc = ffpa_ui_acceleration value = 0 } }
+			limit = { ffpa_byz_commonwealth_civic_conditions_factor_1 = yes ffpa_byz_commonwealth_civic_conditions_factor_2 = yes ffpa_byz_commonwealth_civic_conditions_factor_3 = no }
+			subtract = { desc = ffpa_byz_commonwealth_civic_blocked_3 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_civic_blocked_3 value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_civic_conditions_factor_1 = yes ffpa_byz_commonwealth_civic_conditions_factor_2 = yes ffpa_byz_commonwealth_civic_conditions_factor_3 = yes ffpa_byz_commonwealth_civic_conditions_factor_4 = no }
+			subtract = { desc = ffpa_byz_commonwealth_civic_blocked_4 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_civic_blocked_4 value = 0 } }
+		}
+		# The two acceleration reasons are alternatives, not cumulative bonuses.
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_civic_conditions = yes ffpa_byz_commonwealth_civic_rate_v2 > 1 var:ffpa_byz_polity_route_v2 = 2 }
+			add = { desc = ffpa_byz_commonwealth_civic_accelerate_senate value = 0.5 }
+			else = { add = { desc = ffpa_byz_commonwealth_civic_accelerate_senate value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_civic_conditions = yes ffpa_byz_commonwealth_civic_rate_v2 > 1 NOT = { var:ffpa_byz_polity_route_v2 = 2 } }
+			add = { desc = ffpa_byz_commonwealth_civic_accelerate_multicultural value = 0.5 }
+			else = { add = { desc = ffpa_byz_commonwealth_civic_accelerate_multicultural value = 0 } }
 		}
 	}
 }
@@ -178,18 +222,40 @@ ffpa_byz_commonwealth_stability_bar = {
 		else = { add = { desc = ffpa_byz_commonwealth_stability_conditions_factor_4_status_no value = 0 } }
 		progress_condition = {
 			limit = { ffpa_byz_commonwealth_stability_conditions = yes }
-			add = { desc = ffpa_commonwealth_progress_increasing value = 1 }
-			else = { add = { desc = ffpa_commonwealth_progress_increasing value = 0 } }
+			add = { desc = ffpa_byz_commonwealth_stability_advance value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_stability_advance value = 0 } }
+		}
+		# Report the first unmet gate; never charge more than one point.
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_stability_conditions_factor_1 = no }
+			subtract = { desc = ffpa_byz_commonwealth_stability_blocked_1 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_stability_blocked_1 value = 0 } }
 		}
 		progress_condition = {
-			limit = { ffpa_byz_commonwealth_stability_conditions = no }
-			subtract = { desc = ffpa_commonwealth_progress_decreasing value = 1 }
-			else = { add = { desc = ffpa_commonwealth_progress_decreasing value = 0 } }
+			limit = { ffpa_byz_commonwealth_stability_conditions_factor_1 = yes ffpa_byz_commonwealth_stability_conditions_factor_2 = no }
+			subtract = { desc = ffpa_byz_commonwealth_stability_blocked_2 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_stability_blocked_2 value = 0 } }
 		}
 		progress_condition = {
-			limit = { ffpa_byz_commonwealth_stability_conditions = yes ffpa_byz_commonwealth_stability_rate_v2 > 1 }
-			add = { desc = ffpa_ui_acceleration value = 0.5 }
-			else = { add = { desc = ffpa_ui_acceleration value = 0 } }
+			limit = { ffpa_byz_commonwealth_stability_conditions_factor_1 = yes ffpa_byz_commonwealth_stability_conditions_factor_2 = yes ffpa_byz_commonwealth_stability_conditions_factor_3 = no }
+			subtract = { desc = ffpa_byz_commonwealth_stability_blocked_3 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_stability_blocked_3 value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_stability_conditions_factor_1 = yes ffpa_byz_commonwealth_stability_conditions_factor_2 = yes ffpa_byz_commonwealth_stability_conditions_factor_3 = yes ffpa_byz_commonwealth_stability_conditions_factor_4 = no }
+			subtract = { desc = ffpa_byz_commonwealth_stability_blocked_4 value = 1 }
+			else = { add = { desc = ffpa_byz_commonwealth_stability_blocked_4 value = 0 } }
+		}
+		# The two acceleration reasons are alternatives, not cumulative bonuses.
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_stability_conditions = yes ffpa_byz_commonwealth_stability_rate_v2 > 1 AND = { government_legitimacy >= 75 var:ffpa_byz_polity_route_v2 = 1 } }
+			add = { desc = ffpa_byz_commonwealth_stability_accelerate_purple value = 0.5 }
+			else = { add = { desc = ffpa_byz_commonwealth_stability_accelerate_purple value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_byz_commonwealth_stability_conditions = yes ffpa_byz_commonwealth_stability_rate_v2 > 1 NOT = { AND = { government_legitimacy >= 75 var:ffpa_byz_polity_route_v2 = 1 } } }
+			add = { desc = ffpa_byz_commonwealth_stability_accelerate_peace value = 0.5 }
+			else = { add = { desc = ffpa_byz_commonwealth_stability_accelerate_peace value = 0 } }
 		}
 	}
 }

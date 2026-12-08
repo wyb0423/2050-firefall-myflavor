@@ -51,6 +51,10 @@ class Country(ReformScript):
                 count = sum(self.cond(without(value, 'count'), state) for state in states)
                 if count < int(next(v for k, o, v in entries(value) if k == 'count')):
                     return False
+            elif key == 'any_political_movement':
+                country = self.country if c is None else c
+                if not any(self.cond(value, movement, country) for movement in country.get('movements', [])):
+                    return False
             elif not super().cond([key, op, value], c, p):
                 return False
         return True
@@ -232,6 +236,66 @@ def commonwealth():
         s.triggers[base_condition] = ['always', '=', 'no']
         s.run(run)
         assert s.country['variables'][base+'_v2'] == 59
+
+
+def commonwealth_breakdowns():
+    """Check native nonzero reasons and generated forecasts against the real rate."""
+    from validate_localization import parse as parse_loc
+    bars = read('scripted_progress_bars', EAST + '_progress_bars')
+    forecast_values = read('script_values', 'ffpa_journal_forecasts')
+    catalogs = {}
+    for lang in ('english', 'simp_chinese'):
+        folder = ROOT / 'localization' / lang
+        catalogs[lang] = {}
+        for stem in ('ffpa_eastern_mediterranean_cmf', 'ffpa_journal_forecasts'):
+            catalogs[lang].update(parse_loc((folder / f'{stem}_l_{lang}.yml').read_text(encoding='utf-8-sig'), lang))
+    for axis, route, first, second in (
+        ('administration', 2, 'senate', 'capacity'),
+        ('civic', 2, 'senate', 'multicultural'),
+        ('stability', 1, 'purple', 'peace'),
+    ):
+        s = Country()
+        s.values.update(forecast_values)
+        base = 'ffpa_byz_commonwealth_' + axis
+        bar = base + '_bar'
+        contributions = []
+        for i, (kind, _, body) in enumerate(entries(one(bars[bar], 'monthly_progress')), 1):
+            if kind != 'progress_condition':
+                continue
+            op, change = next((op, val) for op, _, val in entries(body) if op in ('add', 'subtract'))
+            label = one(change, 'desc')
+            assert label.startswith(base + '_')
+            delta = f'{bar}_delta_{i}'
+            for catalog in catalogs.values():
+                assert label in catalog and '$' + label + '$' in catalog[delta + '_on']
+            contributions.append((one(body, 'limit'), label, float(one(change, 'value')) * (-1 if op == 'subtract' else 1), delta))
+        assert len(contributions) == 7
+        for factors in product((False, True), repeat=4):
+            for i, met in enumerate(factors, 1):
+                s.triggers[f'{base}_conditions_factor_{i}'] = ['always', '=', 'yes' if met else 'no']
+            for primary, secondary in product((False, True), repeat=2):
+                s.country['variables'][ROUTE] = route if primary else 3
+                s.country.update(government_legitimacy=75 if primary or secondary else 50,
+                                 bureaucracy=250 if secondary else 249, is_at_war='no',
+                                 has_law_or_variant={'law_type:law_multicultural'} if secondary else set(),
+                                 movements=[s.scope(political_movement_radicalism=64 if secondary else 65)])
+                rate = s.value(base + '_rate_v2', s.country)
+                assert rate == (1.5 if primary or secondary else 1)
+                active = {}
+                for guard, label, amount, delta in contributions:
+                    actual = amount if s.cond(guard) else 0
+                    assert s.value(delta, s.country) == actual
+                    if actual:
+                        active[label] = actual
+                if all(factors):
+                    expected = {base + '_advance': 1}
+                    if primary or secondary:
+                        expected[base + '_accelerate_' + (first if primary else second)] = 0.5
+                else:
+                    expected = {base + f'_blocked_{factors.index(False) + 1}': -1}
+                assert active == expected, (axis, factors, primary, secondary, active)
+                assert s.value(bar + '_monthly_total', s.country) == sum(active.values()) == (rate if all(factors) else -1)
+    print('PASS: 192 commonwealth gate/acceleration cases; native reasons and generated forecast totals agree.')
 
 
 def campaigns():
@@ -483,6 +547,7 @@ if __name__ == '__main__':
     foundation_and_routes(events)
     journal_recovery(events)
     commonwealth()
+    commonwealth_breakdowns()
     campaigns()
     governance()
     western_and_construction()
