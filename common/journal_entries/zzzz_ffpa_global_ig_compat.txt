@@ -1,6 +1,6 @@
 # Generated identity compatibility; only ideology commands differ from upstream.
 # Source: game/common/journal_entries/00_meiji_restoration.txt :: je_meiji_restoration
-je_meiji_restoration = {
+REPLACE:je_meiji_restoration = {
 	icon = "gfx/interface/icons/faction_icons/faction_japan_imperial_house.dds"
 
 	group = je_group_meiji_restoration
@@ -709,7 +709,7 @@ je_meiji_restoration = {
 }
 
 # Source: game/common/journal_entries/00_peoples_springtime_je.txt :: je_red_summer
-je_red_summer = {
+REPLACE:je_red_summer = {
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
 
 	group = je_group_crises
@@ -871,7 +871,7 @@ je_red_summer = {
 }
 
 # Source: tech.res/common/journal_entries/ztr_je_russia_soviet.txt :: ztr_je_russian_absolutism
-ztr_je_russian_absolutism = {
+REPLACE:ztr_je_russian_absolutism = {
 	icon = "gfx/interface/icons/event_icons/russia_group_flag.dds"
 	group = je_group_russian_revolution
 

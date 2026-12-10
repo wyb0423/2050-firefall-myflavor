@@ -71,6 +71,11 @@ def main():
     assert one(one(strategy, 'possible'), 'var:ffpa_na_union_status_v1') == '1'
     scores = one(strategy, 'wargoal_scores')
     assert set(scores[::3]) == {'return_state', 'conquer_state'}
+    for section in (one(strategy, 'state_value'), one(scores, 'return_state'), one(scores, 'conquer_state')):
+        branch = one(section, 'if')
+        limit = one(branch, 'limit')
+        assert one(limit, 'can_reach_target_state_to_conquer') == ['TARGET_STATE', '=', 'scope:target_state']
+        assert one(limit, 'ffpa_na_union_is_target_state_v1') == 'yes'
     check_lifecycle(effects, triggers, events, modifiers)
     print('PASS: province snapshot ownership, claim guards, fixed deadlines/cooldowns, guarded full rewards, event localization and bounded AI scope.')
     print('NOT TESTED: engine macros/scopes, selectors, callback timing, claim regrants, AI choices, state merge inheritance or save reload.')

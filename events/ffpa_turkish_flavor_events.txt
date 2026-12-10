@@ -1932,9 +1932,13 @@ ffpa_tur_flavor.23 = {
 			}
 		}
 	}
-	after = { ffpa_apply_tur_route_interest_group_identity_v1 = yes }
-
-	after = { if = { limit = { has_variable = ffpa_tur_republic_settlement_choice_v1 } remove_variable = ffpa_tur_republic_capstone_scheduled_v1 } }
+	after = {
+		ffpa_apply_tur_route_interest_group_identity_v1 = yes
+		if = {
+			limit = { has_variable = ffpa_tur_republic_settlement_choice_v1 }
+			remove_variable = ffpa_tur_republic_capstone_scheduled_v1
+		}
+	}
 }
 
 # --- The Anatolian Reconstruction Directorate ---
@@ -2227,9 +2231,13 @@ ffpa_tur_flavor.33 = {
 			}
 		}
 	}
-	after = { ffpa_apply_tur_route_interest_group_identity_v1 = yes }
-
-	after = { if = { limit = { has_variable = ffpa_tur_directorate_settlement_choice_v1 } remove_variable = ffpa_tur_directorate_capstone_scheduled_v1 } }
+	after = {
+		ffpa_apply_tur_route_interest_group_identity_v1 = yes
+		if = {
+			limit = { has_variable = ffpa_tur_directorate_settlement_choice_v1 }
+			remove_variable = ffpa_tur_directorate_capstone_scheduled_v1
+		}
+	}
 }
 
 # --- Reconstruction and Straits capstones ---

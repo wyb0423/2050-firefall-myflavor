@@ -1,6 +1,6 @@
 # Generated identity compatibility; only ideology commands differ from upstream.
 # Source: game/common/amendments/00_amendments_enactment_04.txt :: amendment_cult_of_personality
-amendment_cult_of_personality = {
+REPLACE:amendment_cult_of_personality = {
 	parent = law_autocracy
 
 	allowed_laws = {
@@ -53,7 +53,7 @@ amendment_cult_of_personality = {
 }
 
 # Source: game/common/amendments/00_amendments_enactment_04.txt :: amendment_degenerate_art
-amendment_degenerate_art = {
+REPLACE:amendment_degenerate_art = {
 
 	parent = law_censorship
 
@@ -106,7 +106,7 @@ amendment_degenerate_art = {
 }
 
 # Source: game/common/amendments/00_amendments_enactment_04.txt :: amendment_secular_school_system
-amendment_secular_school_system = {
+REPLACE:amendment_secular_school_system = {
 
 	parent = law_public_schools
 
@@ -153,7 +153,7 @@ amendment_secular_school_system = {
 }
 
 # Source: game/common/amendments/00_amendments_enactment_04.txt :: amendment_short_term_tax_cuts
-amendment_short_term_tax_cuts = {
+REPLACE:amendment_short_term_tax_cuts = {
 
 	parent = law_consumption_based_taxation
 
@@ -200,7 +200,7 @@ amendment_short_term_tax_cuts = {
 }
 
 # Source: game/common/amendments/00_amendments_enactment_04.txt :: amendment_sovereign_of_the_nation
-amendment_sovereign_of_the_nation = {
+REPLACE:amendment_sovereign_of_the_nation = {
 
 	parent = law_national_supremacy
 
@@ -242,7 +242,7 @@ amendment_sovereign_of_the_nation = {
 }
 
 # Source: game/common/amendments/00_amendments_enactment_04.txt :: amendment_state_anti_clericalism
-amendment_state_anti_clericalism = {
+REPLACE:amendment_state_anti_clericalism = {
 
 	parent = law_total_separation
 
@@ -290,7 +290,7 @@ amendment_state_anti_clericalism = {
 }
 
 # Source: game/common/amendments/00_amendments_enactment_04.txt :: amendment_veterans_pensions
-amendment_veterans_pensions = {
+REPLACE:amendment_veterans_pensions = {
 
 	allowed_laws = {
 		law_old_age_pension

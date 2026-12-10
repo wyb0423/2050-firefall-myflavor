@@ -5,7 +5,7 @@
 # Expected differences: FFPA-managed TUR guards in shown/possible/complete/invalid
 # and an on_invalid cleanup window. All other upstream behavior is preserved.
 
-je_ottoman_empire_collapse = {
+REPLACE:je_ottoman_empire_collapse = {
 	icon = "gfx/interface/icons/event_icons/waving_flag_ottoman.dds"
 	group = je_group_global_historical_content
 	should_show_when_not_involved = {

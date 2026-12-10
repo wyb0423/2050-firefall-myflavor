@@ -55,6 +55,21 @@ def check_precursors(eastern_events, events):
 
 
 def check_constitutions(events):
+    for event, route in [(23, 'republic'), (33, 'directorate')]:
+        after = one(events[f'ffpa_tur_flavor.{event}'], 'after')
+        identity = 'ffpa_apply_tur_route_interest_group_identity_v1'
+        assert after[:3] == [identity, '=', 'yes']
+        for settled in (False, True):
+            s = country()
+            s.effects[identity] = ['set_variable', '=', 'observed_identity']
+            flag = f'ffpa_tur_{route}_capstone_scheduled_v1'
+            variables = s.country['variables']
+            variables[flag] = 1
+            if settled:
+                variables[f'ffpa_tur_{route}_settlement_choice_v1'] = 1
+            s.run(after)
+            assert variables['observed_identity'] == 1 and (flag not in variables) == settled
+
     groups = (
         (1, 'porte_charter', ('porte_central_charter', 'porte_vilayet_commonwealth',
                               'porte_palace_bureaucracy')),

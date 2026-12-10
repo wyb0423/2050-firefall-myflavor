@@ -133,7 +133,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - `common/modifier_type_definitions/ffpa_cultural_acceptance_modifier_types.txt`
 - `common/ideologies/ffpa_eastern_mediterranean_ideologies.txt`
 - `common/interest_group_traits/ffpa_eastern_mediterranean_interest_group_traits.txt`
-- `common/journal_entries/zzzz_ffpa_greek_nationalism_override.txt`
+- `common/journal_entries/00_greek_nationalism.txt`
 - `events/ffpa_formation_overrides.txt`
 - 两份共享本地化文件中的国家、文化、政体、党名、旗帜、国家集团候选名称和成立链键，以及两份 TUR 风味本地化文件中的路线利益集团名称与 trait 键
 
@@ -357,7 +357,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - TUR/BYZ 继续拥有国家理念转换。新增 `ffpa_tur_global_ig_bridge_v1`、`ffpa_byz_global_ig_bridge_v1`、`ffpa_tur_provincial_compact_global_ig_bridge_v1`、`ffpa_byz_imperial_symphonia_global_ig_bridge_v1` 是一次性接续标记；不得清除原迁移标记、猜测路线、重播事件或重发奖励。
 - USA 国家身份由北美模块拥有；全球 helper 只登记 `ideology_ffpa_usa_continental_market`、`ideology_ffpa_usa_local_constitutionalism` 的国家优先关系，不负责分配或推断 USA 路线。
 - 生成器按原版 → CMF → Tech & Res → Firefall 解析同路径遮蔽、`replace_paths` 和普通/REPLACE 顶层对象；有关 INJECT 必须先合并审查，不得静默忽略。兼容副本只改三类精确理念读写命令，源摘要与逆向等价检查保护其余字段。
-- 旗帜模板桶及 `00_code_on_actions.txt` 使用同路径文件遮蔽；原生 `_on_actions.md` 禁止同名入口叠加 effect，不得将其改为额外 effect 块。其余生成对象按同键覆盖，保留上游已有 REPLACE。所有覆盖均在 JSON 清单登记，不手改生成结果。
+- 旗帜模板桶及 `00_code_on_actions.txt` 使用同路径文件遮蔽；原生 `_on_actions.md` 禁止同名入口叠加 effect，不得将其改为额外 effect 块。修正案、决议、日志、政党、游说团体和进度条用显式 REPLACE 覆盖已有对象。其余类别沿用各自的输出格式。所有覆盖均在 JSON 清单登记，不手改生成结果。
 - 原版 IG 初始化留给原生机制，随后补挂；俄语专用 `99_ru_custom_loc.txt` 不在英中支持范围。上游更新后运行生成器 `--check` 和新检查，参数均为 `--game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR --upstream FIREFALL --upstream FIREFALL_COMPAT`；人工复核后才重新生成。另跑本地化、东地中海可达性及 TUR 路线身份回归。检查不证明引擎合并、理念优先级、AI 或读档。
 
 ## 5. 共享接缝与唯一所有者规则
@@ -384,7 +384,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 | 顶层键/数据库 | 方式 | 原因 | 必查上游 |
 |---|---|---|---|
 | `BYZ` 国家/成立/动态名/旗帜 | 新建或替换 | Firefall 最终库缺少/改变 BYZ | 原版、Firefall |
-| `je_greek_nationalism` | 同名顶层替换（静默停用） | 停用原版 19 世纪希腊民族主义及 `greece.5` 人口撤离，改由自有 `je_ffpa_gre_hellenic_destiny_v1` 承接 GRE → BYZ | 原版、Firefall |
+| `je_greek_nationalism` | 同路径单对象替换（静默停用） | 停用原版 19 世纪希腊民族主义及 `greece.5` 人口撤离，改由自有 `je_ffpa_gre_hellenic_destiny_v1` 承接 GRE → BYZ | 原版、Firefall |
 | `formation.3` | 同名事件完整替换 | 保留原版通知与威望流程（保持超事件窗），通过 `ffpa_grant_byzantine_core_claims_v3` 仅授予巴尔干与安纳托利亚核心永久宣称，外围五战区改为开线按需授临时宣称 | 原版、Firefall |
 | `je_ottoman_empire_collapse` | 同名日志完整替换 | 排除 FFPA 管理的 2050 TUR，并在旧活动实例失效时清理 T&R 崩溃运行状态；其余上游语义保持不变 | Tech & Res |
 | 全球理念兼容清单中的对象与文件 | 生成的同键覆盖／四个同路径副本，详见 `docs/global-ig-compatibility.json` | 保持新旧理念在政党、事件、法律条件、后期转换及旗帜模板中的身份连续性；不新增这些内容 | 原版、CMF、Tech & Res、Firefall |

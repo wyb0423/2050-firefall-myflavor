@@ -1,7 +1,4 @@
-from pathlib import Path
-
-
-ROOT = Path(__file__).resolve().parents[1]
+from check_north_america_preflight import ROOT, definitions, fields, one
 
 
 def main() -> None:
@@ -36,7 +33,9 @@ def main() -> None:
     )
     for fragment in required_effect_fragments:
         assert fragment in effects, fragment
-    assert events.count("after = { ffpa_apply_tur_route_interest_group_identity_v1 = yes }") == 2
+    catalog = definitions(ROOT / "events/ffpa_turkish_flavor_events.txt")
+    for event in ("ffpa_tur_flavor.23", "ffpa_tur_flavor.33"):
+        assert fields(one(catalog[event], "after"), "ffpa_apply_tur_route_interest_group_identity_v1") == ["yes"]
 
     localization_keys = (
         "ffpa_ig_tur_republican_general_staff",

@@ -42,6 +42,10 @@ def source_checks(roots):
             actual = next(body for key, body in gen.objects(actual)
                           if key.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:') == item['key'])
         assert hashlib.sha256(original.encode()).hexdigest() == item['source_sha256']
+        if str(Path(item['output']).parent) in gen.REPLACEMENT_DATABASES:
+            assert gen.tokens(actual)[0][0] == 'REPLACE:' + item['key']
+            actual = actual.removeprefix('REPLACE:')
+            original = original.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:')
         for source in gen.MAPPINGS:
             for verb in ('has', 'add', 'remove'):
                 value = ('ideology:' if verb == 'has' else '') + 'ideology_' + source

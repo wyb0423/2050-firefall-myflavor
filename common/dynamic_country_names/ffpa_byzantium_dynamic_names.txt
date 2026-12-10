@@ -1,4 +1,19 @@
-BYZ = {
+REPLACE:BYZ = {
+	dynamic_country_name = {
+		name = dyn_c_empire_of_the_hellenes
+		adjective = dyn_c_empire_of_the_hellenes_adj
+
+		is_main_tag_only = yes
+		priority = 1
+
+		trigger = {
+			scope:actor ?= {
+				country_has_monarchy_law = yes
+				has_variable = empire_of_the_hellenes_var
+			}
+		}
+	}
+
 	dynamic_country_name = {
 		name = dyn_c_ffpa_byzantine_empire
 		adjective = dyn_c_ffpa_byzantine_empire_adj

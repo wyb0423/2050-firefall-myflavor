@@ -1,6 +1,6 @@
 # Generated identity compatibility; only ideology commands differ from upstream.
 # Source: com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework/common/parties/communist_party.txt :: communist_party
-communist_party = {
+REPLACE:communist_party = {
 	color = { 150 20 20 }
 	name = {
 		first_valid = {
@@ -793,7 +793,7 @@ communist_party = {
 }
 
 # Source: com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework/common/parties/conservative_party.txt :: conservative_party
-conservative_party = {
+REPLACE:conservative_party = {
 	color = { 108 64 179 }
 	name = {
 		first_valid = {
@@ -2268,7 +2268,7 @@ conservative_party = {
 }
 
 # Source: com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework/common/parties/fascist_party.txt :: fascist_party
-fascist_party = {
+REPLACE:fascist_party = {
 	color = { 50 60 198 }
 	name = {
 		first_valid = {
@@ -3102,7 +3102,7 @@ fascist_party = {
 }
 
 # Source: com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework/common/parties/liberal_party.txt :: liberal_party
-liberal_party = {
+REPLACE:liberal_party = {
 	color = { 255 214 13 }
 	name = {
 		first_valid = {
@@ -4455,7 +4455,7 @@ liberal_party = {
 }
 
 # Source: com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework/common/parties/socialist_party.txt :: socialist_party
-socialist_party = {
+REPLACE:socialist_party = {
 	color = { 226 22 22 }
 	name = {
 		first_valid = {

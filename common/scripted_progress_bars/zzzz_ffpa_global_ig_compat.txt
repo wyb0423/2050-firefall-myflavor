@@ -1,6 +1,6 @@
 # Generated identity compatibility; only ideology commands differ from upstream.
 # Source: game/common/scripted_progress_bars/00_victoria_progress_bars.txt :: fascism_progress_bar
-fascism_progress_bar = {
+REPLACE:fascism_progress_bar = {
    name = "fascism_progress_bar"
    desc = "fascism_progress_bar_desc"
 
@@ -193,7 +193,7 @@ fascism_progress_bar = {
  }
 
 # Source: game/common/scripted_progress_bars/00_victoria_progress_bars.txt :: red_summer_counter_revolution_progress_bar
-red_summer_counter_revolution_progress_bar = {
+REPLACE:red_summer_counter_revolution_progress_bar = {
 	name = "red_summer_counter_revolution_progress_bar"
 	desc = "red_summer_counter_revolution_progress_bar_desc"
 

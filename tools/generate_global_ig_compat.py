@@ -53,6 +53,10 @@ CATEGORIES = {'events', *('common/' + name for name in (
     'journal_entries', 'on_actions', 'parties', 'political_lobbies',
     'political_movements', 'scripted_effects', 'scripted_progress_bars', 'scripted_triggers'))}
 
+# These object databases reject duplicate bare keys when loading a second file.
+REPLACEMENT_DATABASES = {'common/' + name for name in (
+    'amendments', 'decisions', 'journal_entries', 'parties', 'political_lobbies', 'scripted_progress_bars')}
+
 
 def target(source):
     return 'ideology_ffpa_global_ig_' + MAPPINGS[source][1]
@@ -235,8 +239,8 @@ def build(roots):
         else:
             out = Path(category) / f'{PREFIX}.txt'
             prefix = ''
-        # Same-key overrides follow the repository's existing event/JE pattern;
-        # an explicit upstream REPLACE remains explicit in the final stack.
+        if category in REPLACEMENT_DATABASES:
+            adapted = 'REPLACE:' + adapted.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:')
         grouped[out].append((prefix, f'# Source: {label}/{rel} :: {plain}\n{adapted}\n'))
         manifest['objects'].append({'output': out.as_posix(), 'source': label, 'file': rel,
                                     'key': plain, 'source_sha256': hashlib.sha256(body.encode()).hexdigest(),

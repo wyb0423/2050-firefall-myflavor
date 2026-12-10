@@ -488,7 +488,7 @@ ffpa_ensure_byzantine_formation_effects = {
 			NOT = { has_variable = ffpa_byzantine_formation_incorporation_v2 }
 		}
 
-		every_owned_state = {
+		every_scope_state = {
 			limit = {
 				is_incorporated = no
 				OR = {

@@ -77,7 +77,9 @@ class Country(ReformScript):
         if isinstance(block, str):
             block = self.effects[block]
         # Keep if/else chains together for the existing interpreter.
-        if len(block) == 3 and block[0].startswith('s:STATE_'):
+        if block == ['set_state_type', '=', 'incorporated']:
+            c['is_incorporated'] = 'yes'
+        elif len(block) == 3 and block[0].startswith('s:STATE_'):
             command, _, target = block[2]
             assert target == 'ROOT' and command in ('add_claim', 'remove_claim')
             (self.claims.add if command == 'add_claim' else self.claims.discard)(block[0])
@@ -101,8 +103,45 @@ class Country(ReformScript):
             super().run(block, c, p)
 
 
+def formation_territory_and_names():
+    s = Country()
+    effect = s.effects['ffpa_ensure_byzantine_formation_effects']
+    branch, = (item for item in fields(effect, 'if') if fields(item, 'every_scope_state'))
+    loop = one(branch, 'every_scope_state')
+    regions = fields(one(one(loop, 'limit'), 'OR'), 'state_region')
+    assert len(set(regions)) == 12 and 's:STATE_ATTICA' in regions
+    owned = [s.scope(state_region=r, is_incorporated='no') for r in regions]
+    outside = s.scope(state_region='s:STATE_BAVARIA', is_incorporated='no')
+    neighbor = Country('GRE')
+    foreign = neighbor.scope(state_region='s:STATE_ATTICA', is_incorporated='no')
+    neighbor.country['states'].append(foreign)
+    s.country['states'] = owned + [outside]
+    s.run(['if', '=', branch])
+    assert all(state['is_incorporated'] == 'yes' for state in owned)
+    assert outside['is_incorporated'] == foreign['is_incorporated'] == 'no'
+    assert s.country['variables']['ffpa_byzantine_formation_incorporation_v2'] == 1
+
+    names = fields(read('dynamic_country_names', 'ffpa_byzantium_dynamic_names')['REPLACE:BYZ'], 'dynamic_country_name')
+    for monarchy, laws, expected in [
+        ('yes', (), 'byzantine_empire'),
+        ('no', ('law_parliamentary_republic',), 'eastern_roman_republic'),
+        ('no', ('law_council_republic',), 'roman_peoples_commonwealth'),
+        ('no', ('law_council_republic', 'law_anarchy'), 'free_roman_communes')]:
+        s.country.update(country_has_monarchy_law=monarchy, has_law_or_variant={'law_type:' + law for law in laws})
+        s.country['variables']['empire_of_the_hellenes_var'] = 1
+        matching = []
+        for name in names:
+            actor, = (v for k, op, v in entries(one(name, 'trigger')) if k == 'scope:actor' and op == '?=')
+            if s.cond(actor):
+                matching.append((int(one(name, 'priority')), one(name, 'name')))
+        assert max(matching)[1] == 'dyn_c_ffpa_' + expected
+        if monarchy == 'yes':
+            assert (1, 'dyn_c_empire_of_the_hellenes') in matching
+
+
 def foundation_and_routes(events):
-    old = read('journal_entries', 'zzzz_ffpa_greek_nationalism_override')['je_greek_nationalism']
+    formation_territory_and_names()
+    old = read('journal_entries', '00_greek_nationalism')['je_greek_nationalism']
     assert all(one(one(old, key), 'always') == 'no'
                for key in ('possible', 'is_shown_in_lobby', 'is_shown_when_inactive'))
     assert one(one(journal_outcome(old, 'invalid'), 'trigger'), 'always') == 'yes'

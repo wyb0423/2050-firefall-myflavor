@@ -15,20 +15,20 @@ ai_strategy_ffpa_na_union_v1 = {
  weight = { value = 1000 }
  state_value = {
   if = {
-   limit = { can_reach_target_state = yes ffpa_na_union_is_target_state_v1 = yes }
+   limit = { can_reach_target_state_to_conquer = { TARGET_STATE = scope:target_state } ffpa_na_union_is_target_state_v1 = yes }
    add = 100
   }
  }
  wargoal_scores = {
   return_state = {
    if = {
-    limit = { can_reach_target_state = yes ffpa_na_union_is_target_state_v1 = yes }
+    limit = { can_reach_target_state_to_conquer = { TARGET_STATE = scope:target_state } ffpa_na_union_is_target_state_v1 = yes }
     add = 300
    }
   }
   conquer_state = {
    if = {
-    limit = { can_reach_target_state = yes ffpa_na_union_is_target_state_v1 = yes }
+    limit = { can_reach_target_state_to_conquer = { TARGET_STATE = scope:target_state } ffpa_na_union_is_target_state_v1 = yes }
     add = 300
    }
   }

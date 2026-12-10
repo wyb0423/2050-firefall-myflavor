@@ -1,6 +1,6 @@
 # Generated identity compatibility; only ideology commands differ from upstream.
 # Source: game/common/decisions/00_decisions.txt :: establish_pact_with_nafusis
-establish_pact_with_nafusis = {
+REPLACE:establish_pact_with_nafusis = {
 	is_shown = {
 		c:FZN ?= this
 		year < 1837

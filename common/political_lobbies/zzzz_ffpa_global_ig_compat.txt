@@ -1,6 +1,6 @@
 # Generated identity compatibility; only ideology commands differ from upstream.
 # Source: game/common/political_lobbies/00_political_lobbies.txt :: lobby_anti_country
-lobby_anti_country = {
+REPLACE:lobby_anti_country = {
 	category = foreign_anti_country
 
 	texture = "gfx/interface/icons/political_lobby_icons/lobby_anti.dds"
@@ -802,7 +802,7 @@ lobby_anti_country = {
 }
 
 # Source: game/common/political_lobbies/00_political_lobbies.txt :: lobby_anti_overlord
-lobby_anti_overlord = {
+REPLACE:lobby_anti_overlord = {
 	category = foreign_anti_country
 
 	texture = "gfx/interface/icons/political_lobby_icons/lobby_anti.dds"
@@ -1202,7 +1202,7 @@ lobby_anti_overlord = {
 }
 
 # Source: game/common/political_lobbies/00_political_lobbies.txt :: lobby_pro_country
-lobby_pro_country = {
+REPLACE:lobby_pro_country = {
 	category = foreign_pro_country
 
 	texture = "gfx/interface/icons/political_lobby_icons/lobby_pro.dds"
@@ -2088,7 +2088,7 @@ lobby_pro_country = {
 }
 
 # Source: game/common/political_lobbies/00_political_lobbies.txt :: lobby_pro_overlord
-lobby_pro_overlord = {
+REPLACE:lobby_pro_overlord = {
 	category = foreign_pro_country
 
 	texture = "gfx/interface/icons/political_lobby_icons/lobby_pro.dds"
