@@ -78,45 +78,89 @@
 
 ---
 
-## 3. 外部音乐接入计划（Victoria 3 原生 `music/` 方案）
+## 3. 外部音乐接入计划：全仓超事件触发曲（TUR 4 首 + BYZ 2 首）
 
 ### 3.1 引擎接入边界（无需 FMOD Studio）
 
-经本地 Victoria 3 `1.15`（`game/music/music.md`）与 `Morgenröte` 实证，Mod 可直接通过纯文本 + `.ogg` 音频文件接入自定义情绪音乐与事件触发曲，**完全不需要 FMOD `.bank` 编译**：
+本轮仅制作全仓现有六场超事件的触发曲，每场独立一首，**不制作日常情绪曲，不注册音乐播放器分类**。依据本地 Victoria 3 `1.15` 的 `game/music/music.md` 与 Morgenröte 的原生音乐文件先例，采用纯文本与 Ogg 音频文件，不需要 FMOD `.bank` 编译。
 
-1. **音频目录与格式**：
-   - 文件路径：`music/ffpa_tur_<slug>.ogg`；
-   - 转码标准（供制作方或用户下载外部音源后用 `ffmpeg` 统一处理）：**Ogg Vorbis，44.1 kHz，立体声，质量 `-q:a 5`（约 160 kbps），响度归一化至 `-16 LUFS`**（峰值 `-1.5 dBTP`），确保与原版交响乐音量无缝衔接。
-2. **脚本接线文件**：
-   - `music/ffpa_tur_music.txt`：声明全部常规情绪曲（`mood = yes`，使用 `is_valid = { country_definition = cd:TUR ... }` 仅在游玩/观察 TUR 或安纳托利亚前身时触发）与里程碑提示曲（`mood = no`，由超事件 `immediate` 中的 `play_music_cue = ffpa_tur_cue_<id>` 即时播放）；
-   - `music/music_player_categories/ffpa_tur_music_category.txt`：向游戏内置音乐播放器注册独立分类 `ffpa_tur_soundtrack`（便于玩家随时勾选、开关或点播）；
-   - 本地化：`localization/{english,simp_chinese}/ffpa_tur_music_l_*.yml` 登记分类名与每首曲名。
-3. **无音源安全降级约束**：
-   - 在外部 `.ogg` 文件实际落位到 `music/` 之前，Codex **不得启用指向不存在 `.ogg` 文件的活动曲目定义**（可在 `music/ffpa_tur_music.txt` 中提供完整结构模板并默认注释，待 `.ogg` 放入后一键取消注释激活；事件中亦可保留短音效 `event:/SFX/UI/Alerts/event_appear` 与注释化 `play_music_cue` 挂点）。
+- `music/ffpa_superevent_cues.txt`：六条已启用的 `mood = no` 曲目，文件路径为 `file:/music/<cue_id>.ogg`；对应超事件的 `immediate` 中启用 `play_music_cue = <cue_id>` 挂点。
+- `localization/{english,simp_chinese}/ffpa_superevent_cues_l_*.yml`：仅登记六首触发曲的中英文显示名。
+- **本地交付状态（2026-12-10）**：六首 Ogg 已落盘，曲目定义与事件挂点成对启用，不改变事件原有触发条件、窗口、奖励或短音效。未来缺失音源的定义及对应挂点须一并保持注释；本次仅面向本地使用，公开发布前仍须核验录音授权与完整署名。
+- 原版文档说明，`play_music_cue` 仅对当前玩家国家奏效，且受当前曲目能否中断、目标曲目是否禁用及冷却约束；实际播放和衔接仍需游戏内试听确认。
 
-### 3.2 推荐外部音源曲目清单（8 首，公版 / CC0 / CC-BY 可合法获取）
+### 3.2 六首超事件选曲建议（作品与备选）
 
-按 TUR 四种情绪氛围与超事件仪式感规划 **5 首常规情绪曲 + 3 首里程碑提示曲**。下游获取音源时可优先检索 **IMSLP（国际乐谱图书馆公版录音）、Musopen（CC0）、Internet Archive（78rpm/公版古典）、Wikimedia Commons（CC0/CC-BY）或 CC-BY 独立器乐库**，在不偏离曲风定位的前提下可自由替换为同品质公版/授权录音：
+下表是供选音源时试听的具体作品建议，不代表已经找到可随 Mod 再分发的录音。每首尽量选择有明确导入、主体和收束的 30–45 秒乐段；TUR 四首应分别体现建国、共和国、工业建设、高门终局的差异，BYZ 两首分别体现东正教礼仪与地中海秩序的史诗感。
 
-| 曲目 ID | 类型 | 触发条件 / 场景 | 推荐曲目方向与外部音源参考 |
-|---|---|---|---|
-| `ffpa_tur_mood_anatolia_dawn` | 情绪曲（`mood = yes`） | 安纳托利亚前身或 `TUR` 重建期通用 | **舒缓高原管弦/乌德琴与弦乐**：如经典安纳托利亚民谣交响改编（*Katibim / Üsküdar'a Gider İken* 或 *Sarı Gelin* 器乐室内乐公版/CC 演奏版），营造战后高原复苏氛围 |
-| `ffpa_tur_mood_porte_court` | 情绪曲（`mood = yes`） | 高门路线（`ffpa_tur_state_project_v1 = 1`）加权优先 | **奥斯曼古典宫廷器乐（*Peşrev / Saz Semaisi*）**：如 Tanburi Cemil Bey 或 Kantemiroğlu（Dimitrie Cantemir）作品的公版/CC 器乐录音（乌德琴、奈伊笛、卡农琴），庄重典雅 |
-| `ffpa_tur_mood_ankara_modern` | 情绪曲（`mood = yes`） | 安卡拉共和国路线（`= 2`）加权优先 | **现代土耳其交响/室内乐**：参考土耳其五人组（*Türk Beşleri*，如 Ulvi Cemal Erkin / Cemal Reşit Rey 风格）或现代地中海新古典弦乐（CC0/CC-BY 管弦乐），明快锐利 |
-| `ffpa_tur_mood_directorate_steel` | 情绪曲（`mood = yes`） | 重建总署路线（`= 3`）加权优先 | **工业建设律动交响**：节奏感鲜明的 20 世纪工业/铁路主题交响小品（如 Arthur Honegger *Pacific 231* 风格或 CC0 现代极简弦乐脉冲），契合基建与规划张力 |
-| `ffpa_tur_mood_frontier_march` | 情绪曲（`mood = yes`） | `TUR` 处于战争或存在活动边疆前线时高权重 | **军乐与边疆行进曲**：传统奥斯曼军乐（*Ceddin Deden* / *Hücum Marşı* 器乐改编）或公版土耳其进行曲风管弦乐，避免人声喧宾夺主 |
-| `ffpa_tur_cue_formation` | 触发曲（`mood = no`） | `ffpa_tur_flavor.102` TUR 建国超事件（25–45 秒） | 庄严铜管与定音鼓渐强号角 + 弦乐齐奏（可选公版/CC0 庆典序曲高潮片段剪辑） |
-| `ffpa_tur_cue_republic_directorate_finale` | 触发曲（`mood = no`） | `.119` 安卡拉和平秩序 / `.129` 欧亚动脉合龙终局超事件（30–50 秒） | 宏大明亮的现代交响终章片段（如经典公版交响曲辉煌尾声或现代新古典凯旋弦乐） |
-| `ffpa_tur_cue_porte_finale` | 触发曲（`mood = no`） | `.139` 高门《两海与两陆之主》终局超事件（30–50 秒） | 浑厚东地中海铜管与弦乐大合奏（带传统奥斯曼音阶色彩的史诗终章） |
+| 触发曲 ID（交付文件名主体） | 超事件 | 首选 | 备选 A | 备选 B |
+|---|---|---|---|---|
+| `ffpa_tur_cue_formation` | `ffpa_tur_flavor.102`《安纳托利亚的再统一》 | *İzmir Marşı*（伊兹密尔进行曲）大型交响乐团纯器乐版，庄严、明亮的建国号角 | Zeki Üngör *İstiklâl Marşı*（独立进行曲）交响版尾声 | *Çanakkale Türküsü* 或 *Sarı Zeybek* 交响弦乐版 |
+| `ffpa_tur_cue_republic_finale` | `ffpa_tur_flavor.119`《安卡拉和平秩序》 | Ulvi Cemal Erkin *Köçekçe* 尾声，或《第一交响曲》第四乐章高潮，现代共和国的明朗仪式感 | Cemal Reşit Rey *Onuncu Yıl Marşı*（十周年进行曲）纯管弦版 | 勃拉姆斯《学院节庆序曲》结尾 |
+| `ffpa_tur_cue_directorate_finale` | `ffpa_tur_flavor.129`《欧亚动脉合龙》 | Arthur Honegger *Pacific 231* 后段冲刺高潮，或 Alexander Mosolov *The Iron Foundry*（钢铁铸造厂）高潮齐鸣，表现铁路、工业与建设速度 | 肖斯塔科维奇《节日序曲》结尾铜管齐奏 | Ahmet Adnan Saygun《第一交响曲》宏大乐段 |
+| `ffpa_tur_cue_porte_finale` | `ffpa_tur_flavor.139`《两海与两陆之主》 | Callisto Guatelli *Aziziye Marşı* 或 *Mecidiye Marşı* 交响版，庄重的宫廷与帝国色彩 | *Ceddin Deden* 大型交响乐团改编版 | *Plevne Marşı* 庄严慢板交响版，或 Tanburi Cemil Bey *Sultaniyegâh Peşrev* 管弦版 |
+| `ffpa_byz_cue_formation` | `formation.3`《重建东罗马》 | Manolis Kalomiris《第一交响曲“勇敢者”》终乐章含 *Ti Ipermaho* 圣咏的高潮段，东罗马重建与礼仪感 | *Soson, Kyrie, ton laon sou* 或 *Ti Ipermaho* 大合唱管弦版 | *Polychronion* 礼仪合唱 |
+| `ffpa_byz_cue_renovatio` | `ffpa_flavor.65`《重铸地中海秩序》 | Ottorino Respighi《罗马的松树》第四乐章《亚壁古道的松树》结尾 40–45 秒，层层推进的终局凯旋 | Mikis Theodorakis *Axion Esti* 或 Vangelis *Mythodea* 终章 | 瓦格纳《黎恩济序曲》结尾凯旋号角段 |
 
-### 3.3 统一音频转码命令参考（供音源落位后执行）
+可优先在 IMSLP、Musopen、Internet Archive、Wikimedia Commons 或演奏者的授权发布页面寻找候选录音。首选找不到合适授权版本时，从同一行备选中选择；不要仅凭作品年代或民间曲调身份推定录音已经进入公共领域。
 
-```bash
-# 示例：将任意外部 WAV/MP3/FLAC 转为 V3 规范 Ogg Vorbis（-16 LUFS）
-ffmpeg -i input.flac -af "loudnorm=I=-16:TP=-1.5:LRA=11" \
-  -ar 44100 -ac 2 -c:a libvorbis -q:a 5 music/ffpa_tur_mood_anatolia_dawn.ogg
+### 3.3 音源交接与签收（与母图目录同级）
+
+用户可直接把原始音频放在**仓库同级的 `../ffpa-audio-src/`**，不用先自行剪辑转码，也不要把母源直接塞入 Mod 的 `music/`。从仓库根目录看，建议结构如下（扩展名按实际音源，可为 FLAC / WAV / MP3 / Ogg）：
+
+```text
+../ffpa-audio-src/
+  ffpa_tur_cue_formation.flac
+  ffpa_tur_cue_republic_finale.flac
+  ffpa_tur_cue_directorate_finale.flac
+  ffpa_tur_cue_porte_finale.flac
+  ffpa_byz_cue_formation.flac
+  ffpa_byz_cue_renovatio.flac
+  sources.md
 ```
 
-### 3.4 版权与归属登记边界
+- **交付**：文件主体严格对应上表 cue ID；有多个版本时可附 `_candidate_a`、`_candidate_b` 后缀，并在 `sources.md` 中标明首选。可分批交付，不必等六首齐备。
+- **来源清单**：按 cue ID 登记文件名、作品名、作曲者、编曲者（如有）、演奏/录音者、确切来源 URL、许可与许可证明链接；如已有推荐剪辑点，可附原始起止时间（如 `02:10–02:50`）和试听备注。
+- **签收**：逐首报告文件已收到/缺失、原始格式和时长、来源和授权是否齐备、拟用乐段与裁切时长；文件不可读则不进入启用流程；来源或许可未确认的本地音源不得随 Mod 公开分发。保留原始文件不覆盖。
+- **加工与回执**：确认乐段后转码到 `music/<cue_id>.ogg`，核对编码、采样率、声道、时长、响度和是否削波，并试听淡入淡出；将成品路径、使用的源文件、实际截取时间和启用状态逐首回报；公开发布前补齐授权和署名。
 
-凡引入外部 CC-BY 音源，须在 `music/ffpa_tur_music.txt` 顶部注释块及仓库 `README.md` 致谢区登记曲目名、作者、来源 URL 与许可证类型（与 `Morgenröte` 做法一致）；CC0 / 公共领域录音亦应留存来源记录，避免发布合规隐患。
+**实际签收（2026-12-10）**：用户交付目录为同级 `../ffpa-art-src/12-10-audio/`，六个 MP3 文件均与 cue ID 一一对应（44.1 kHz、立体声）；下表根据文件内录音标签登记，来源 URL 与授权证明未随文件提供。母源未覆盖或修改。
+
+所有成品位于 `music/<cue_id>.ogg`；统一 0.4 秒淡入，表中响度、真峰值为编码后 EBU R128 回读值。
+
+| cue ID（源文件同名 .mp3） | 实际作品 / 录音标签 | 源时长 | 截取区间 | 成品 / 字节 | LUFS / dBTP | 淡出 |
+|---|---|---:|---|---:|---:|---:|
+| `ffpa_tur_cue_formation` | İstiklal Marşı；Zeki Üngör; Tekfen Filarmoni Orkestrası / TRT İstanbul Gençlik Korusu / Saim Akçıl；Özgürlük Notaları - Milli Marşın Öyküsü (Sony Music, 2021) | 1:16.20 | 00:25.0–01:06.5 | 41.5s / 678,270 | -16.0 / -4.0 | 2.0s |
+| `ffpa_tur_cue_republic_finale` | Köçekçe；Ulvi Cemal Erkin; Bilkent Senfoni Orkestrası；Galatasaraylı Besteciler (MUZIKOTEK, 1997) | 9:20.80 | 08:36.0–09:18.0 | 42.0s / 804,025 | -15.6 / -1.2 | 1.5s |
+| `ffpa_tur_cue_directorate_finale` | Festive Overture, Op. 96；Dmitri Shostakovich; Royal Philharmonic Orchestra / Grzegorz Nowak；Shostakovich: Symphony No. 5 - Festive Overture (Royal Philharmonic Orchestra, 2012) | 6:10.13 | 05:17.5–06:02.5 | 45.0s / 813,908 | -16.0 / -2.7 | 2.0s |
+| `ffpa_tur_cue_porte_finale` | Ceddin Deden；Anonymous (source tag); Mansur Yeşildağ；Mehteran, Vol. 3 (Live Concert of the Mehteran Band / Ottoman Military Music) (Naz Müzik Yapım, 2011) | 2:10.30 | 00:00.0–00:42.0 | 42.0s / 688,292 | -16.0 / -6.7 | 2.5s |
+| `ffpa_byz_cue_formation` | Russian Easter Festival Overture, Op. 36；Nikolai Rimsky-Korsakov; Gothenburg Symphony Orchestra / Neeme Järvi；Tchaikovsky: Overture "1812"; Marche Slave / Borodin: in The Steppes; Polovtsian Dances / Rimsky-Korsakov: Russian Easter; Capriccio (Deutsche Grammophon (DG), 1990) | 15:04.86 | 14:18.0–15:02.5 | 44.5s / 809,002 | -16.8 / -1.9 | 2.0s |
+| `ffpa_byz_cue_renovatio` | I pini della Via Appia；Ottorino Respighi; Eugene Ormandy；Respighi: Pines Of Rome (Sony Music, 1994) | 4:46.75 | 04:04.0–04:46.7 | 42.7s / 796,274 | -16.0 / -4.5 | 2.0s |
+
+选段说明：能量曲线显示共和国早段 00:52–01:32 的前约八秒较弱，终段 08:36–09:18 则有由弱至强的终章推进及自然终止，采用后者。重建总署避开曲尾长静音；高门采用开篇并将原曲 +1.7 dBTP 的过高峰值降至合规格范围（不能证明母源既有失真已修复）。BYZ 建国曲更新为里姆斯基-科萨科夫《俄罗斯复活节序曲》，采用末段高潮与自然收束的 44.5 秒；双遍 loudnorm 后额外降低 0.7 dB 以预留 Vorbis 编码峰值余量，编码后实测 -16.83 LUFS / -1.91 dBTP；地中海终局保留末尾凯旋段及余音。乐句边界依据能量曲线判断，尚未进行人工或游戏内试听。
+
+### 3.4 统一截取及转码命令参考（签收后执行）
+
+成品规格：**30–45 秒，Ogg Vorbis，44.1 kHz，立体声，`-q:a 5`；双遍 EBU R128 归一化，目标响度 -16 LUFS，真峰值目标 -1.5 dBTP，LRA 11；0.4 秒淡入、1.5–3 秒淡出**。以下为 40 秒示例（淡出起点为截取时长减去淡出时长），实际六首选段见上一节。从仓库根目录执行：
+
+```bash
+cue=ffpa_tur_cue_formation
+# 示例起点 00:02:10，不是实际交付录音的剪辑点。
+filter="atrim=duration=40,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.4,afade=t=out:st=37:d=3"
+# 第一遍：采集同一截取段（含淡入淡出）的 JSON 测量值。
+ffmpeg -ss 00:02:10 -i "../ffpa-audio-src/${cue}.flac" -map 0:a:0 -vn \
+  -af "${filter},loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json" -f null -
+# 第二遍：将报告中的 input_i/input_tp/input_lra/input_thresh/target_offset 填入变量。
+ffmpeg -n -ss 00:02:10 -i "../ffpa-audio-src/${cue}.flac" -map 0:a:0 -vn -map_metadata -1 \
+  -af "${filter},loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=${input_i}:measured_TP=${input_tp}:measured_LRA=${input_lra}:measured_thresh=${input_thresh}:offset=${target_offset}:linear=true" \
+  -ar 44100 -ac 2 -c:a libvorbis -q:a 5 "music/${cue}.ogg"
+
+ffprobe -v error -show_format -show_streams "music/${cue}.ogg"
+ffmpeg -i "music/${cue}.ogg" -af "ebur128=peak=true" -f null -
+```
+
+`-n` 防止覆盖已有成品。根据第二次检测报告核对实际输入响度和真峰值，必要时重新调整归一化或剪辑，不能只凭转码成功判定响度合格。
+
+### 3.5 版权与归属登记边界
+
+先核实**作品、改编和所用录音**各自的权利状态。只有公版、CC0、允许本次衍生和再分发的 CC-BY 或具有明确相应授权的录音才可随 Mod 公开分发；不得将仅能在线收听、下载或供私人使用视为 Mod 再分发授权。本次实际交付由用户提供，六个录音版本与剪辑信息已在 3.3 及 `music/ffpa_superevent_cues.txt` 顶部登记，README 链接至此；当前已本地启用，但不声明任何录音的授权已核实。公开发布前必须核验并补全作品、改编、录音、来源 URL、许可证及许可证明和完整署名，不能将本地接入视为再分发许可。

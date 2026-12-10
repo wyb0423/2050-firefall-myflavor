@@ -1,0 +1,43 @@
+# Superevent cues only: four TUR and two BYZ tracks, with no mood rotation or player category.
+# User-provided local MP3 recordings (ffpa-art-src/12-10-audio, filenames matching the cue IDs).
+# Recording details are transcribed from source tags; exact source URLs and redistribution licenses/proofs are not supplied.
+# LOCAL USE: all six converted Ogg files and their event hooks are active. Verify recording/arrangement rights and complete attribution before any public release.
+# Ogg Vorbis, 44.1 kHz stereo, q:a 5; two-pass loudnorm I=-16:TP=-1.5:LRA=11; fade-in 0.4s.
+# Source recording | original duration | excerpt | output duration | measured EBU R128 I/TP | fade-out.
+# ffpa_tur_cue_formation.mp3 | İstiklal Marşı | Zeki Üngör; Tekfen Filarmoni Orkestrası / TRT İstanbul Gençlik Korusu / Saim Akçıl | Özgürlük Notaları - Milli Marşın Öyküsü (Sony Music, 2021) | 1:16.20 | 00:25.0–01:06.5 | 41.5s | -16.0 LUFS | -4.0 dBTP | fade-out 2.0s
+# ffpa_tur_cue_republic_finale.mp3 | Köçekçe | Ulvi Cemal Erkin; Bilkent Senfoni Orkestrası | Galatasaraylı Besteciler (MUZIKOTEK, 1997) | 9:20.80 | 08:36.0–09:18.0 | 42.0s | -15.6 LUFS | -1.2 dBTP | fade-out 1.5s
+# ffpa_tur_cue_directorate_finale.mp3 | Festive Overture, Op. 96 | Dmitri Shostakovich; Royal Philharmonic Orchestra / Grzegorz Nowak | Shostakovich: Symphony No. 5 - Festive Overture (Royal Philharmonic Orchestra, 2012) | 6:10.13 | 05:17.5–06:02.5 | 45.0s | -16.0 LUFS | -2.7 dBTP | fade-out 2.0s
+# ffpa_tur_cue_porte_finale.mp3 | Ceddin Deden | Anonymous (source tag); Mansur Yeşildağ | Mehteran, Vol. 3 (Live Concert of the Mehteran Band / Ottoman Military Music) (Naz Müzik Yapım, 2011) | 2:10.30 | 00:00.0–00:42.0 | 42.0s | -16.0 LUFS | -6.7 dBTP | fade-out 2.5s
+# ffpa_byz_cue_formation.mp3 | Russian Easter Festival Overture, Op. 36 | Nikolai Rimsky-Korsakov; Gothenburg Symphony Orchestra / Neeme Järvi | Tchaikovsky: Overture "1812"; Marche Slave / Borodin: in The Steppes; Polovtsian Dances / Rimsky-Korsakov: Russian Easter; Capriccio (Deutsche Grammophon (DG), 1990) | 15:04.86 | 14:18.0–15:02.5 | 44.5s | -16.8 LUFS | -1.9 dBTP | fade-out 2.0s; post-loudnorm gain -0.7 dB for Vorbis peak headroom
+# ffpa_byz_cue_renovatio.mp3 | I pini della Via Appia | Ottorino Respighi; Eugene Ormandy | Respighi: Pines Of Rome (Sony Music, 1994) | 4:46.75 | 04:04.0–04:46.7 | 42.7s | -16.0 LUFS | -4.5 dBTP | fade-out 2.0s
+# Source handoff: docs/superpowers/specs/2026-12-09-tur-art-and-audio-plan.md, section 3.
+
+ffpa_tur_cue_formation = {
+	music = "file:/music/ffpa_tur_cue_formation.ogg"
+	mood = no
+}
+
+ffpa_tur_cue_republic_finale = {
+	music = "file:/music/ffpa_tur_cue_republic_finale.ogg"
+	mood = no
+}
+
+ffpa_tur_cue_directorate_finale = {
+	music = "file:/music/ffpa_tur_cue_directorate_finale.ogg"
+	mood = no
+}
+
+ffpa_tur_cue_porte_finale = {
+	music = "file:/music/ffpa_tur_cue_porte_finale.ogg"
+	mood = no
+}
+
+ffpa_byz_cue_formation = {
+	music = "file:/music/ffpa_byz_cue_formation.ogg"
+	mood = no
+}
+
+ffpa_byz_cue_renovatio = {
+	music = "file:/music/ffpa_byz_cue_renovatio.ogg"
+	mood = no
+}

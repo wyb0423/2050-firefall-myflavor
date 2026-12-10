@@ -29,6 +29,7 @@ formation.3 = {
 	}
 
 	immediate = {
+		play_music_cue = ffpa_byz_cue_formation
 		set_global_variable = has_formed_byz
 		save_scope_as = formation_country
 		every_country = {

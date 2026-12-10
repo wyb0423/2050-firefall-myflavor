@@ -2837,7 +2837,6 @@ ffpa_tur_flavor.101 = {
     option = { name = ffpa_tur_flavor.101.b if = { limit = { ffpa_pre_anatolian_eligible_v2 = yes has_variable = ffpa_pre_anatolian_stage_scheduled_v2 NOT = { has_variable = ffpa_pre_anatolian_stage_resolved_v2 } } set_variable = ffpa_pre_anatolian_stage_resolved_v2 add_modifier = { name = ffpa_pre_anatolian_local_v2 years = 5 } ffpa_pre_anatolian_frontier_integration_v2 = yes } ai_chance = { factor = 1 } }
 }
 
-# play_music_cue = ffpa_tur_cue_formation (enable only after audio is installed)
 ffpa_tur_flavor.102 = {
     type = country_event
     placement = ROOT
@@ -2849,7 +2848,7 @@ ffpa_tur_flavor.102 = {
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
     gui_window = event_window_superevent_modern
-    # immediate = { play_music_cue = ffpa_tur_cue_formation } # Enable only after the licensed Ogg is installed.
+    immediate = { play_music_cue = ffpa_tur_cue_formation }
     trigger = { country_definition = cd:TUR has_variable = ffpa_tur_formation_superevent_fired_v2 }
 
     option = { name = ffpa_tur_flavor.102.a default_option = yes ffpa_ensure_tur_formation_core_claims_v1 = yes ai_chance = { factor = 1 } }
@@ -3412,7 +3411,7 @@ ffpa_tur_flavor.119 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	gui_window = event_window_superevent_modern
-	# immediate = { play_music_cue = ffpa_tur_cue_republic_directorate_finale } # Enable only after the licensed Ogg is installed.
+	immediate = { play_music_cue = ffpa_tur_cue_republic_finale }
 	trigger = { country_definition = cd:TUR var:ffpa_tur_route_terminal_v2 = 2 }
 	option = { name = ffpa_tur_flavor.119.a default_option = yes  ai_chance = { factor = 1 } }
 
@@ -3429,7 +3428,7 @@ ffpa_tur_flavor.129 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	gui_window = event_window_superevent_modern
-	# immediate = { play_music_cue = ffpa_tur_cue_republic_directorate_finale } # Enable only after the licensed Ogg is installed.
+	immediate = { play_music_cue = ffpa_tur_cue_directorate_finale }
 	trigger = { country_definition = cd:TUR var:ffpa_tur_route_terminal_v2 = 3 }
 	option = { name = ffpa_tur_flavor.129.a default_option = yes  ai_chance = { factor = 1 } }
 
@@ -3446,7 +3445,7 @@ ffpa_tur_flavor.139 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	gui_window = event_window_superevent_modern
-	# immediate = { play_music_cue = ffpa_tur_cue_porte_finale } # Enable only after the licensed Ogg is installed.
+	immediate = { play_music_cue = ffpa_tur_cue_porte_finale }
 	trigger = { country_definition = cd:TUR var:ffpa_tur_route_terminal_v2 = 1 }
 	option = { name = ffpa_tur_flavor.139.a default_option = yes  ai_chance = { factor = 1 } }
 

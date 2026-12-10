@@ -668,7 +668,7 @@ def check_tur_art(events):
 def check_tur_style_and_audio():
     import re
     from validate_localization import parse as parse_loc
-    dedicated = {'ffpa_turkish_flavor', 'ffpa_turkish_route_pillars', 'ffpa_tur_music'}
+    dedicated = {'ffpa_turkish_flavor', 'ffpa_turkish_route_pillars', 'ffpa_superevent_cues'}
     option_keys = {
         one(option, 'name')
         for path in (ROOT / 'events').glob('*.txt')
@@ -694,12 +694,46 @@ def check_tur_style_and_audio():
                     assert not re.search(r'nuclear catastrophe|blood and iron|iron-blooded|from the ashes', value, re.I), (key, value)
                 if key in option_keys:
                     assert '——' not in value and '—' not in value, (key, value)
-    for path in (ROOT/'music/ffpa_tur_music.txt', ROOT/'music/music_player_categories/ffpa_tur_music_category.txt'):
-        assert all(not l.strip() or l.lstrip().startswith('#') for l in path.read_text().splitlines())
-    assert len(re.findall(r'^# ffpa_tur_(?:mood|cue)_\w+ = \{', (ROOT/'music/ffpa_tur_music.txt').read_text(), re.M)) == 8
+    cues = {
+        'ffpa_tur_flavor.102': 'ffpa_tur_cue_formation',
+        'ffpa_tur_flavor.119': 'ffpa_tur_cue_republic_finale',
+        'ffpa_tur_flavor.129': 'ffpa_tur_cue_directorate_finale',
+        'ffpa_tur_flavor.139': 'ffpa_tur_cue_porte_finale',
+        'formation.3': 'ffpa_byz_cue_formation',
+        'ffpa_flavor.65': 'ffpa_byz_cue_renovatio',
+    }
+    music = ROOT / 'music'
+    template = music / 'ffpa_superevent_cues.txt'
+    assert set(music.rglob('*.txt')) == {template}, 'Only the consolidated cue definitions may remain'
+    assert not (music / 'music_player_categories').exists()
+    tracks = definitions(template)
+    assert set(tracks) == set(cues.values()), tracks.keys()
+    assert set(music.glob('*.ogg')) == {music / f'{cue}.ogg' for cue in cues.values()}
+    for cue, track in tracks.items():
+        assert one(track, 'music') == f'"file:/music/{cue}.ogg"', cue
+        assert one(track, 'mood') == 'no', cue
+        with (music / f'{cue}.ogg').open('rb') as ogg:
+            assert ogg.read(4) == b'OggS', cue
+            assert ogg.read(1), cue
+    for lang in ('english', 'simp_chinese'):
+        path = ROOT / 'localization' / lang / f'ffpa_superevent_cues_l_{lang}.yml'
+        raw = path.read_bytes()
+        assert raw.startswith(b'\xef\xbb\xbf'), path
+        assert set(parse_loc(raw.decode('utf-8-sig'), lang)) == set(cues.values()), path
+    hooks = []
+    cue_pattern = r'\bplay_music_cue\s*=\s*"?(ffpa_(?:tur|byz)_\w+)'
     for path in (ROOT/'events').glob('*.txt'):
-        assert not re.search(r'(?m)^[^#\n]*play_music_cue\s*=\s*ffpa_tur_', path.read_text())
-    print(f'PASS: {count} TUR bilingual rows scanned; zero prohibited terms or em-dashes in {len(option_keys)} event options, eight disabled music templates and no active cue.')
+        content = path.read_text(encoding='utf-8-sig')
+        active = '\n'.join(line.partition('#')[0] for line in content.splitlines())
+        for block in re.split(r'(?m)^(?=[\w.]+\s*=\s*\{)', active):
+            for cue in re.findall(cue_pattern, block):
+                event = block.split('=', 1)[0].strip()
+                body = definitions(path)[event]
+                assert one(body, 'gui_window') == 'event_window_superevent_modern', event
+                assert one(one(body, 'immediate'), 'play_music_cue') == cue, event
+                hooks.append((event, cue))
+    assert sorted(hooks) == sorted(cues.items()), hooks
+    print(f'PASS: {count} TUR/cue bilingual rows scanned; zero prohibited terms or em-dashes in {len(option_keys)} event options, six active superevent cues with Ogg headers and matching immediate hooks, no music player category.')
 
 
 def main():

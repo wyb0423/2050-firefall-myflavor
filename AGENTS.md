@@ -172,7 +172,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - `common/scripted_buttons/ffpa_turkish_frontier_buttons.txt`
 - `common/company_types/ffpa_turkish_companies.txt`、`common/prestige_goods/ffpa_turkish_prestige_goods.txt`
 - `gui/ffpa_turkish_route_pillars.gui`、两份 `ffpa_turkish_route_pillars_l_*.yml`
-- `music/ffpa_tur_music.txt`、`music/music_player_categories/ffpa_tur_music_category.txt`、双语 `ffpa_tur_music_l_*.yml`（音源缺失时全部曲目与 cue 保持注释）
+- `music/ffpa_superevent_cues.txt`、双语 `ffpa_superevent_cues_l_*.yml`：全仓仅六首超事件触发曲（TUR 四首、BYZ 两首，`mood = no`），不设日常情绪曲和播放器分类；六首用户本地提供音源均已转码为 Ogg 并启用对应事件 cue；公开发布前必须核验外部录音与改编授权及补全署名。音源交接见 [视听计划 §3](docs/superpowers/specs/2026-12-09-tur-art-and-audio-plan.md)。
 - `common/journal_entries/ffpa_turkish_frontier_recovery.txt`
 - `common/journal_entries/ffpa_permanent_governance_journals.txt`
 - `common/journal_entries/zzzz_ffpa_techres_ottoman_collapse_override.txt`

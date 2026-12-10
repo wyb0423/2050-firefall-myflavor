@@ -2587,6 +2587,7 @@ ffpa_flavor.65 = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
+	immediate = { play_music_cue = ffpa_byz_cue_renovatio }
 	trigger = { country_definition = cd:BYZ has_variable = ffpa_byz_renovatio_imperii_complete_v1 }
 	option = {
 		name = ffpa_flavor.65.a
