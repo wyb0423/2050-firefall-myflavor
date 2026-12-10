@@ -107,7 +107,7 @@ placement = ROOT
 title = ffpa_tur_flavor.140.t
 desc = ffpa_tur_flavor.140.d
 flavor = ffpa_tur_flavor.140.f
-event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_center_provinces_hall_event.dds" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 duration = 3
 trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
@@ -121,7 +121,7 @@ placement = ROOT
 title = ffpa_tur_flavor.141.t
 desc = ffpa_tur_flavor.141.d
 flavor = ffpa_tur_flavor.141.f
-event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_center_provinces_hall_event.dds" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 duration = 3
 trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
@@ -135,7 +135,7 @@ placement = ROOT
 title = ffpa_tur_flavor.142.t
 desc = ffpa_tur_flavor.142.d
 flavor = ffpa_tur_flavor.142.f
-event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_center_provinces_hall_event.dds" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 duration = 3
 trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
@@ -149,7 +149,7 @@ placement = ROOT
 title = ffpa_tur_flavor.143.t
 desc = ffpa_tur_flavor.143.d
 flavor = ffpa_tur_flavor.143.f
-event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_center_provinces_hall_event.dds" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 duration = 3
 trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }

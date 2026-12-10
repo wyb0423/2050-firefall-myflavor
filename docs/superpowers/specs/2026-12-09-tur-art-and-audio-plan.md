@@ -11,12 +11,12 @@
 
 ## 1. 既有备用图即时启用（零新增制作成本）
 
-仓库同级母图目录 `../ffpa-art-src/scenes/` 中已有 **3 张已验收但未启用**的母图（目前在 `tools/ffpa_art_crops.json` 中标为 `skip`）。施工阶段可直接解除 `skip`、转换为 `_event.dds`（1700×1200 DXT5）后接入以下 TUR 事件：
+仓库同级母图目录 `../ffpa-art-src/scenes/` 中已有 **3 张先前已验收的备用母图**（已在 TUR 重铸中解除 `skip` 并转换）。已接入以下 TUR 事件，其中央地动态事件改用本轮专图：
 
-| 资产 ID | 画面主题 | 推荐接入目标 |
+| 资产 ID | 画面主题 | 已接入目标 |
 |---|---|---|
 | `ffpa_scene_village_school` | 安纳托利亚高原乡村学堂 | `ffpa_tur_flavor.21`（重议村庄学院）、`.111`（国民语言与扫盲网） |
-| `ffpa_scene_archive_registry` | 高大档案架与伏案抄录 | `ffpa_tur_flavor.1`（散佚宪档）、`.140–.143`（《中枢与行省》动态博弈）与 `.145`（国家行政大典） |
+| `ffpa_scene_archive_registry` | 高大档案架与伏案抄录 | `ffpa_tur_flavor.1`（散佚宪档）、`.145`（国家行政大典） |
 | `ffpa_scene_mandate_revoked` | 合上捆好的卷宗与熄灭台灯 | 10 条边疆前线主动撤回事件（`.77–.84`、`.165–.166`） |
 
 同时将 `ffpa_flavor.2`（安纳托利亚重建定线）、`ffpa_tur_flavor.40`（总规划大会）、`ffpa_tur_flavor.41`（新海峡公约）、`ffpa_tur_flavor.60`（边疆最高会议）四场宽屏事件统一改用已存在的 `_wide.dds`（`public_address`、`engineering_works`、`straits_passage`、`council_debate`），告别原版通用齿轮视频。
@@ -25,30 +25,34 @@
 
 ## 2. 新增美术资产需求规格
 
-全部新增资产须沿用 `2026-12-03` 基准规范：**19 世纪油画/水粉+轻版画笔触绘制 21 世纪重建场景**、**土耳其色板为主**（赭石 `#9C5B2E`、陶土红 `#A4442F`、高原橄榄 `#6B6B3A`、晨雾灰蓝 `#7E8C96` + 暖金/黄铜 `#A8873F`）、**禁止任何文字/伪文字、真实国旗国徽、可辨认面孔与赛博朋克/废土风格**。
+全部新增资产须沿用 `2026-12-03` 基准规范：**19 世纪油画/水粉+轻版画笔触绘制 21 世纪重建场景**、**土耳其色板为主**（赭石 `#9C5B2E`、陶土红 `#A4442F`、高原橄榄 `#6B6B3A`、晨雾灰蓝 `#7E8C96` + 暖金/黄铜 `#A8873F`）、**禁止任何文字/伪文字、真实国旗国徽、可辨认面孔与赛博朋克/废土风格**。E1 按基准规范 §6.1 执行唯一短铭文例外，E1/E2 采用真实工业铭牌与商品实物风格，不套用日志暖金图标范式。
 
-### 2.1 技术规格总表（全部经 V3 `1.15` 引擎核验）
+### 2.1 技术规格总表（按 V3 `1.15` 本地原版资产核对）
 
 | 类别 | 交付母图（PNG） | 游戏内目标路径与最终 DDS 规格 | 关键构图边界 |
 |---|---|---|---|
 | **B+ 日志图标** | `600×600` 透明 RGBA | `gfx/interface/icons/ffpa_icons/<id>.dds`<br>`150×150` 未压缩 BGRA32，带 mip，主体实心占比 25%–40% | 无自带圆框，24px 可辨认，暖金/黄铜金属 |
 | **C+ 事件场景图** | `2560×1440` 不透明 RGB | `gfx/event_pictures/ffpa/<id>_{event,wide}.dds`<br>`1700×1200` / `1920×756` DXT5，带 mip | 主体放 `x 230–1700`（避让宽屏右侧文字栏） |
 | **D 超事件里程碑大图** | `2560×1600` 不透明 RGB | `gfx/event_pictures/ffpa/ffpa_milestone_<id>.dds`<br>`1280×800` DXT5，带 mip | 右侧约 43% 被文字栏遮盖，**主体放 `x 0–1460`** |
-| **E1 公司徽章图标** | `512×512` 透明 RGBA | `gfx/interface/icons/company_icons/ffpa_<id>.dds`<br>**`256×256` 未压缩 BGRA32**（对齐原版 `ottoman_tobacco_regie.dds`） | 工业徽章/盾章或机械纹样，无文字，深浅底均清晰 |
-| **E2 名贵商品图标** | `512×512` 透明 RGBA | `gfx/interface/icons/goods_icons/prestige_goods/ffpa_<id>_prestige.dds`<br>**`256×256` 未压缩 BGRA32，带完整 mip 链**（对齐原版 `krupp_guns_prestige.dds`） | 单一实物居中+微弱金色荣誉光晕/镶边，32px 清晰可辨 |
+| **E1 公司徽章图标** | `512×512` 透明 RGBA | `gfx/interface/icons/company_icons/ffpa_company_<id>.dds`<br>**`256×256` 未压缩 BGRA32，完整 mip** | 做旧铸造金属/珐琅铭牌，极短准确铸字逐字母核对，深浅底均清晰 |
+| **E2 名贵商品图标** | `512×512` 透明 RGBA | `gfx/interface/icons/goods_icons/prestige_goods/ffpa_<id>_prestige.dds`<br>**`256×256` 未压缩 BGRA32，带完整 mip 链**（对齐原版 `krupp_guns_prestige.dds`） | 单一基础商品实物居中，不自画桂冠框，64px 原版 frame 合成与 32/24px 核验 |
 
 > **施工解耦红线**：在新增 `.dds` 交付并放进仓库之前，脚本不得直接引用尚未存在的自定义路径（避免触发 `tests/check_event_picture_sizes.py` 失败）；施工 Agent 须先使用既有已验证资源临时占位并标记 `# TODO(art): <asset_id>`，新图落位后统一替换并跑通校验。
 
-### 2.2 新增资产清单（按优先级）
+### 2.2 新增资产定稿清单（按优先级）
 
-#### P0：公司与名贵商品图标（4 件，总署陆桥与工业核心识别）
+**2026-12-10 定稿并接入：18 件 PNG → 22 份 DDS**（P0 六件、P1 四件、P2 八件）。母图在同级 `ffpa-art-src/`；DDS 接入与格式经静态校验，不等同于实机渲染。
 
-| 资产 ID | 类别 | 对应游戏对象 | 画面方向建议 |
+#### P0：公司与名贵商品图标（6 件，总署陆桥与工业核心识别）
+
+| 资产 ID | 类别 | 对应游戏对象 | 定稿画面 |
 |---|---|---|---|
-| `ffpa_company_sumer_eti` | E1 公司图标 | 苏美尔—埃蒂国家实业联合体 | 暖黄铜色高炉剪影与交错齿轮、铁砧纹样（对称稳重的国营重工徽章感） |
-| `ffpa_company_eurasian_corridor` | E1 公司图标 | 欧亚干线与能源总公司 | 双拱铁桥剪影下穿过铁轨与输电弧线，背景点缀海蓝与赭石色块 |
-| `ffpa_anatolian_alloy_steel_prestige` | E2 名贵商品 | 安纳托利亚特种合金钢（`steel`） | 堆叠的精轧特种工字钢与泛蓝银光泽的合金钢锭，外缘配精致暖金角饰 |
-| `ffpa_bosphorus_turbines_prestige` | E2 名贵商品 | 博斯普鲁斯重型涡轮机组（`engines`） | 精密多级黄铜与精钢燃气/水力涡轮转子（3/4 视角），配微弱暖金光晕 |
+| `ffpa_company_sumer_eti` | E1 公司图标 | 苏美尔—埃蒂国家实业联合体 | v4 绿珐琅黄铜圆铭牌，三环几何中心徽记，铸字 SÜMER-ETİ / ANKARA |
+| `ffpa_company_eurasian_corridor` | E1 公司图标 | 欧亚干线与能源总公司 | v4 蓝珐琅黄铜菱形铭牌，带翼车轮徽记，铸字 AVRASYA / ENERJİ |
+| `ffpa_anatolian_alloy_steel_prestige` | E2 名贵商品 | 安纳托利亚特种合金钢（`steel`） | v2 三层精轧合金钢板，无生铁锭或自带边框 |
+| `ffpa_bosphorus_turbines_prestige` | E2 名贵商品 | 博斯普鲁斯重型涡轮机组（`engines`） | v2 精密多级精钢涡轮转子（3/4 视角），无自带装饰 |
+| `ffpa_anatolian_precision_tools_prestige` | E2 名贵商品 | 安纳托利亚精密工具（`tools`） | v2 卡尺及精密刀具组合，同一工具主题 |
+| `ffpa_caucasus_refined_crude_prestige` | E2 名贵商品 | 高加索精制原油（`oil`） | v2 单一写实油桶（桶身工业色带，无外加桂冠） |
 
 #### P1：超事件里程碑大图（4 件，单局最多见 2 件）
 
@@ -59,18 +63,18 @@
 | `ffpa_milestone_tur_directorate_bridge` | `ffpa_tur_flavor.129`《欧亚动脉合龙》 | 跨越海峡的巨型公铁两用悬索桥与灯火通明的集装箱码头、高压电网绵延向远方山脉 |
 | `ffpa_milestone_tur_porte_sovereign` | `ffpa_tur_flavor.139`《两海与两陆之主》 | 暮色金色余晖下的海峡穹顶宫城与万帆/现代货轮云集的海面，气势恢宏庄严 |
 
-#### P2：新增日志图标与关键场景图（8 件，可按排期分批补齐）
+#### P2：新增日志图标与关键场景图（8 件，已定稿）
 
 - **日志图标（B+，4 件）**：
-  - `ffpa_icon_anatolian_precursor`（破碎高原前身：石拱桥连接起伏高原剪影）
-  - `ffpa_icon_six_arrows_reform`（共和国六矢纲领：六支汇聚向上的简约黄铜箭簇，无政治政党文字）
-  - `ffpa_icon_ankara_pact`（两海安全协约：橄榄枝环绕海峡双岸与盾徽）
-  - `ffpa_icon_eurasian_bridge`（欧亚大陆陆桥：跨越海峡的钢桁架大桥与输油管道剪影）
+  - `ffpa_icon_anatolian_precursor`（破碎高原前身：石拱桥连接起伏高原剪影；`je_ffpa_pre_anatolian_unification_v2`）
+  - `ffpa_icon_six_arrows_reform`（共和国六矢纲领：六支汇聚向上的黄铜箭簇；`je_ffpa_tur_republic_modernization_v2`）
+  - `ffpa_icon_ankara_pact`（两海安全协约：橄榄枝环绕海峡双岸与盾徽；`je_ffpa_tur_republic_regional_pact_v2`）
+  - `ffpa_icon_eurasian_bridge`（欧亚大陆陆桥：钢桁架大桥与输油管道；`je_ffpa_tur_directorate_landbridge_v2`）
 - **事件场景图（C+，4 件）**：
-  - `ffpa_scene_ankara_summit`（安卡拉多边峰会：长条外交圆桌、各色西装与制服代表远景、高窗透光）
-  - `ffpa_scene_caucasus_pipeline`（高加索能源走廊：雪峰峡谷间并行的油气管道、钻塔与电气化铁路）
-  - `ffpa_scene_red_sea_port`（汉志与红海港埠：赭红沙漠海岸旁的现代防波堤港口与老城白墙天际线）
-  - `ffpa_scene_center_provinces_hall`（中枢与行省议事：中央长案与各地行省代表地图推演，对比鲜明）
+  - `ffpa_scene_ankara_summit`（安卡拉多边峰会：外交圆桌与高窗透光；`ffpa_tur_flavor.115/.117/.118`）
+  - `ffpa_scene_caucasus_pipeline`（高加索能源走廊：雪峰峡谷、油气管道与铁路；`ffpa_tur_flavor.161/.178`）
+  - `ffpa_scene_red_sea_port`（汉志与红海港埠：赭红海岸与防波堤港口；`ffpa_tur_flavor.162/.179`）
+  - `ffpa_scene_center_provinces_hall`（中枢与行省议事：中央长案与各地行省代表地图；`ffpa_tur_flavor.140–143`；行政大典 .145 保留档案专图）
 
 ---
 

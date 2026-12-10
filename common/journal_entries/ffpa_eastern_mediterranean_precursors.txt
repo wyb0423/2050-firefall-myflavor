@@ -1,6 +1,6 @@
 
 je_ffpa_pre_anatolian_unification_v2 = {
-    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_anatolian_precursor.dds"
     group = je_group_historical_content
     scripted_progress_bar = ffpa_pre_anatolian_cores_bar_v2
     possible = { ffpa_pre_anatolian_eligible_v2 = yes }

@@ -22,6 +22,10 @@
       "wide": { "x": 360, "w": 2200 }
     },
     "ffpa_scene_archive_registry": {},
-    "ffpa_scene_mandate_revoked": {}
+    "ffpa_scene_mandate_revoked": {},
+    "ffpa_scene_ankara_summit": { "event": { "x": 0 } },
+    "ffpa_scene_caucasus_pipeline": { "event": { "x": 0 } },
+    "ffpa_scene_red_sea_port": { "event": { "x": 0 } },
+    "ffpa_scene_center_provinces_hall": { "event": { "x": 0 } }
   }
 }

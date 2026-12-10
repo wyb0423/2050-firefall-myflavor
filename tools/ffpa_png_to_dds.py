@@ -2,11 +2,11 @@
 """Convert FFPA source art (PNG) into game DDS textures and preview sheets.
 
 Run: python3 tools/ffpa_png_to_dds.py [--src DIR] [--out DIR] [--preview DIR]
-                                      [--only banners,icons,scenes,milestones] [--check]
+                                      [--only banners,icons,scenes,milestones,companies,prestige_goods] [--check]
 
 - Source defaults to ../ffpa-art-src next to this repository (kept outside the
-  mod so masters are never published). Only banners/ icons/ scenes/ milestones/
-  are read; previews/ (the artist's own sheets) is ignored.
+  mod so masters are never published). Only banners/ icons/ scenes/ milestones/ companies/
+  prestige_goods/ are read; previews/ (the artist's own sheets) is ignored.
 - Output defaults to the repository root; paths follow the asset spec §9.
 - DDS files carry a full mip chain that Pillow does not generate on its own:
   every level is resampled from level 0, encoded separately and concatenated.
@@ -38,6 +38,8 @@ KINDS = {
     'icons': dict(prefix='ffpa_icon_', size=(600, 600), mode='RGBA'),
     'scenes': dict(prefix='ffpa_scene_', size=(2560, 1440), mode='RGB'),
     'milestones': dict(prefix='ffpa_milestone_', size=(2560, 1600), mode='RGB'),
+    'companies': dict(prefix='ffpa_company_', size=(512, 512), mode='RGBA'),
+    'prestige_goods': dict(prefix='ffpa_', size=(512, 512), mode='RGBA', suffix='_prestige'),
 }
 NAME = re.compile(r'^[a-z0-9_-]+$')
 
@@ -46,6 +48,7 @@ ICON = (150, 150)
 WIDE = (1920, 756)
 EVENT = (1700, 1200)               # default event window picture, vanilla eventwindow size
 MILESTONE = (1280, 800)
+COMMERCIAL_ICON = (256, 256)
 SCENE_W, SCENE_H = KINDS['scenes']['size']
 WIDE_MIN_W = 2200
 EVENT_MIN_W = EVENT[0]
@@ -60,6 +63,8 @@ OUT_DIRS = {
     'icons': ('gfx/interface/icons/ffpa_icons', '*.dds'),
     'scenes': ('gfx/event_pictures/ffpa', 'ffpa_scene_*.dds'),
     'milestones': ('gfx/event_pictures/ffpa', 'ffpa_milestone_*.dds'),
+    'companies': ('gfx/interface/icons/company_icons', 'ffpa_company_*.dds'),
+    'prestige_goods': ('gfx/interface/icons/goods_icons/prestige_goods', 'ffpa_*_prestige.dds'),
 }
 
 
@@ -150,8 +155,10 @@ def scan(src, kinds):
         for f in sorted(folder.iterdir()):
             if f.name.startswith('.') or f.is_dir():
                 continue
-            if f.suffix != '.png' or not f.stem.startswith(spec['prefix']) or not NAME.match(f.stem):
-                problems.append(f'{kind}/{f.name}: expected {spec["prefix"]}<id>.png in lowercase')
+            suffix = spec.get('suffix', '')
+            if (f.suffix != '.png' or not f.stem.startswith(spec['prefix'])
+                    or not f.stem.endswith(suffix) or not NAME.match(f.stem)):
+                problems.append(f'{kind}/{f.name}: expected {spec["prefix"]}<id>{suffix}.png in lowercase')
                 continue
             with Image.open(f) as img:
                 if img.size != spec['size'] or img.mode != spec['mode']:
@@ -284,7 +291,7 @@ def milestone_cell(img):
 # ---------------------------------------------------------------------- main
 
 def build(found, crops):
-    outputs, previews = {}, {k: [] for k in ('banners', 'icons', 'scene_crops', 'scenes_wide', 'scenes_event', 'milestones')}
+    outputs, previews = {}, {k: [] for k in ('banners', 'icons', 'scene_crops', 'scenes_wide', 'scenes_event', 'milestones', 'companies', 'prestige_goods')}
     for f in found.get('banners', []):
         base = resample(Image.open(f).convert('RGB'), BANNER)
         data = encode(base, 'DXT5')
@@ -316,6 +323,12 @@ def build(found, crops):
         data = encode(base, 'DXT5')
         outputs[f'gfx/event_pictures/ffpa/{f.stem}.dds'] = data
         previews['milestones'].append((f.stem, milestone_cell(decode(data, base))))
+    for kind in ('companies', 'prestige_goods'):
+        for f in found.get(kind, []):
+            base = resample(Image.open(f).convert('RGBA'), COMMERCIAL_ICON)
+            data = encode(base, 'BGRA')
+            outputs[f'{OUT_DIRS[kind][0]}/{f.stem}.dds'] = data
+            previews[kind].append((f.stem, icon_cell(decode(data, base))))
     return outputs, previews
 
 
@@ -324,7 +337,7 @@ def write_previews(previews, folder):
     layout = {
         'banners': (1, 1108, 200), 'icons': (5, 194, 232), 'scene_crops': (2, 640, 360),
         'scenes_wide': (2, 960, 378), 'scenes_event': (4, 425, 300),
-        'milestones': (2, 640, 400),
+        'milestones': (2, 640, 400), 'companies': (2, 194, 232), 'prestige_goods': (2, 194, 232),
     }
     written = []
     for key, cells in previews.items():

@@ -196,33 +196,61 @@ def phase2_country(tag='TUR'):
     return s
 
 
+def assert_icon(body, path):
+    assert one(body, 'icon') == f'"{path}"' and (ROOT / path).is_file(), path
+
+
 def check_route_pillars(events, game_root):
     """Installed assets and keys, direct bloc consent, terminal single award."""
     from check_cmf_presentation import entries
     companies = read('company_types', 'ffpa_turkish_companies')
     goods = read('prestige_goods', 'ffpa_turkish_prestige_goods')
-    expected = (('company_ffpa_sumer_eti_combines', 'prestige_good_ffpa_anatolian_alloy_steel', 'steel'),
-                ('company_ffpa_eurasian_corridor_power', 'prestige_good_ffpa_bosphorus_turbines', 'engines'))
-    assert len(companies) == len(goods) == len(expected)
+    from validate_localization import parse as parse_loc
+    expected = {
+        'company_ffpa_sumer_eti_combines': ('sumer_eti', (
+            ('anatolian_alloy_steel', 'steel', 'building_steel_mill'),
+            ('anatolian_precision_tools', 'tools', 'building_tooling_workshop'))),
+        'company_ffpa_eurasian_corridor_power': ('eurasian_corridor', (
+            ('bosphorus_turbines', 'engines', 'building_motor_industry'),
+            ('caucasus_refined_crude', 'oil', 'building_oil_rig'))),
+    }
+    assert set(companies) == set(expected)
+    assert set(goods) == {'prestige_good_ffpa_' + slug for _, products in expected.values()
+                          for slug, _, _ in products}
+    for lang in ('english', 'simp_chinese'):
+        loc = ROOT / 'localization' / lang / f'ffpa_turkish_route_pillars_l_{lang}.yml'
+        assert loc.read_bytes().startswith(bytes.fromhex('efbbbf'))
+        keys = parse_loc(loc.read_text(encoding='utf-8-sig'), lang)
+        assert set(goods) | set(companies) | {c + '_desc' for c in companies} <= set(keys)
     if game_root:
         building_ids, modifier_ids = set(), set()
         for path in (game_root / 'common/buildings').glob('*.txt'):
             building_ids.update(definitions(path, allow_duplicates=True))
         for path in (game_root / 'common/modifier_type_definitions').glob('*.txt'):
             modifier_ids.update(definitions(path, allow_duplicates=True))
-    for company, good, base in expected:
-        body, product = companies[company], goods[good]
-        assert good in one(body, 'possible_prestige_goods')
-        assert one(product, 'base_good') == base
-        assert one(product, 'prestige_bonus') == '0.1'
+    for company, (logo, products) in expected.items():
+        body = companies[company]
+        assert one(body, 'possible_prestige_goods') == ['prestige_good_ffpa_' + slug for slug, _, _ in products]
         assert one(one(body, 'potential'), 'country_definition') == 'cd:TUR'
         assert 'ffpa_tur_landbridge_stage' in str(one(body, 'attainable'))
         assert fields(body, 'ai_construction_targets') and fields(body, 'prosperity_modifier')
+        assert_icon(body, f'gfx/interface/icons/company_icons/ffpa_company_{logo}.dds')
+        buildings = set(one(body, 'building_types') + one(body, 'extension_building_types'))
+        for slug, base, building in products:
+            product = goods['prestige_good_ffpa_' + slug]
+            assert building in buildings
+            assert one(product, 'base_good') == base
+            assert one(product, 'prestige_bonus') == '0.1'
+            assert one(product, 'possible') == ['has_dlc_feature', '=', 'mp1_content']
+            path = f'gfx/interface/icons/goods_icons/prestige_goods/ffpa_{slug}_prestige.dds'
+            assert one(product, 'texture') == f'"{path}"' and (ROOT / path).is_file()
         if game_root:
-            assert set(one(body, 'building_types') + one(body, 'extension_building_types')) <= building_ids
-            for asset in (one(body, 'icon'), one(body, 'background'), one(product, 'texture')):
-                assert (game_root / asset.strip('"')).is_file(), asset
+            assert buildings <= building_ids
+            assert (game_root / one(body, 'background').strip('"')).is_file()
             assert all(k in modifier_ids for k, _, _ in entries(one(body, 'prosperity_modifier')))
+    assert 'building_tooling_workshop' in one(companies['company_ffpa_sumer_eti_combines'], 'extension_building_types')
+    assert 'building_motor_industry' in one(companies['company_ffpa_eurasian_corridor_power'], 'extension_building_types')
+    assert 'building_oil_rig' in one(companies['company_ffpa_eurasian_corridor_power'], 'building_types')
     mods = read('static_modifiers', STEM + '_modifiers')
     legacy = mods['ffpa_tur_directorate_landbridge_legacy_v2']
     assert [one(legacy, key) for key in ('country_max_companies_add', 'country_company_throughput_bonus_add',
@@ -305,7 +333,7 @@ def check_route_pillars(events, game_root):
     assert v['ffpa_tur_reform_civil_code_complete_v2']==1
     s.run('ffpa_tur_monthly_modernization_v2')
     assert s.events==['ffpa_tur_flavor.110']
-    print('PASS: two companies and goods, installed art and modifier fields, bloc leadership/DLC guards, three partner directions, timer pause, sovereign treaty response and three mutually exclusive route finales.')
+    print('PASS: two companies with four prestige goods, bilingual keys, industry/installed art and modifier fields, bloc leadership/DLC guards, three partner directions, timer pause, sovereign treaty response and three mutually exclusive route finales.')
 
 
 def check_governance_phase2(game_root):
@@ -521,7 +549,7 @@ def check_projects_and_identity(events, eastern_events, game_root):
     for ids, image, source in [
         ((21, 111), 'village_school', events),
         ((1,), 'archive_registry', events),
-        ((140, 141, 142, 143, 145), 'archive_registry', gov_events),
+        ((145,), 'archive_registry', gov_events),
         ((*range(77, 85), 165, 166), 'mandate_revoked', events),
     ]:
         for n in ids:
@@ -597,7 +625,44 @@ def check_projects_and_identity(events, eastern_events, game_root):
             if name == 'custom_tooltip_no_bullet':
                 assert value in loc['english'] and value in loc['simp_chinese']
     assert set(loc['english']) == set(loc['simp_chinese'])
-    print('PASS: four engineering requirements, 10 strict TUR project completion hooks, 27 distinct 15-year regional institutions, 3 reserve/straits choices, 18 picture references, read-only stage states, 8 new dynamic names plus original, 13 shared party adapters.')
+    print('PASS: four engineering requirements, 10 strict TUR project completion hooks, 27 distinct 15-year regional institutions, 3 reserve/straits choices, existing picture references, read-only stage states, 8 new dynamic names plus original, 13 shared party adapters.')
+
+
+def check_tur_art(events):
+    journals = read('journal_entries', 'ffpa_eastern_mediterranean_precursors')
+    journals.update(read('journal_entries', 'ffpa_turkish_route_pillars'))
+    for journal, icon in (
+        ('je_ffpa_pre_anatolian_unification_v2', 'anatolian_precursor'),
+        ('je_ffpa_tur_republic_modernization_v2', 'six_arrows_reform'),
+        ('je_ffpa_tur_republic_regional_pact_v2', 'ankara_pact'),
+        ('je_ffpa_tur_directorate_landbridge_v2', 'eurasian_bridge'),
+    ):
+        assert_icon(journals[journal], f'gfx/interface/icons/ffpa_icons/ffpa_icon_{icon}.dds')
+    for n, slug in ((102, 'formation'), (119, 'republic_peace'),
+                    (129, 'directorate_bridge'), (139, 'porte_sovereign')):
+        b = events[f'ffpa_tur_flavor.{n}']
+        path = f'gfx/event_pictures/ffpa/ffpa_milestone_tur_{slug}.dds'
+        assert one(b, 'gui_window') == 'event_window_superevent_modern'
+        assert one(one(b, 'event_image'), 'texture') == f'"{path}"' and (ROOT / path).is_file()
+    gov_events = definitions(ROOT / 'events/ffpa_turkish_permanent_governance_events.txt')
+    for ids, image, source in [
+        ((115, 117, 118), 'ankara_summit', events),
+        ((161, 178), 'caucasus_pipeline', events),
+        ((162, 179), 'red_sea_port', events),
+        ((140, 141, 142, 143), 'center_provinces_hall', gov_events),
+    ]:
+        stem = f'gfx/event_pictures/ffpa/ffpa_scene_{image}'
+        assert (ROOT / (stem + '_wide.dds')).is_file()
+        assert (ROOT / (stem + '_event.dds')).is_file()
+        for n in ids:
+            b = source[f'ffpa_tur_flavor.{n}']
+            assert not fields(b, 'gui_window'), n
+            assert one(one(b, 'event_image'), 'texture') == f'"{stem}_event.dds"', n
+    for folder in ('common', 'events', 'gui', 'music'):
+        for path in (ROOT / folder).rglob('*'):
+            if path.suffix in ('.txt', '.gui'):
+                assert '# TODO(art)' not in path.read_text(encoding='utf-8-sig'), path
+    print('PASS: four journal icons, four milestone pictures, four dual-crop scene assets and 11 event references; no runtime art placeholders.')
 
 
 def check_tur_style_and_audio():
@@ -651,8 +716,9 @@ def main():
     check_route_pillars(events, args.game_root)
     check_governance_phase2(args.game_root)
     check_projects_and_identity(events, eastern_events, args.game_root)
+    check_tur_art(events)
     check_tur_style_and_audio()
-    print('NOT TESTED: native JE activation/timing, actual state splits, law reactions, engine-persisted save data or event rendering.')
+    print('NOT TESTED: native JE activation/timing, actual state splits, law reactions, engine-persisted save data, company prestige production or event rendering.')
 
 
 if __name__ == '__main__':

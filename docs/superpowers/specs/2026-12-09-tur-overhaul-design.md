@@ -35,12 +35,12 @@
 | 专属日志（不含 15 共享工程） | 12 活动 + 2 GRE | 20（含 8 条零收益前线） | **26+**（含 2 前身并行日志、三线政治/共同体、9 边疆前线、共和国双支柱、总署欧亚陆桥总纲、本土 4 工程、2 重铸常驻治理） |
 | 事件总量 | 40（含 GRE） | 48（含 24 空壳/模板） | **90+**（全量实质化 + 新增前身、建国、中枢动态博弈、首都民生、共和国外交峰会、总署陆桥与三线终局） |
 | 特殊事件窗 | 2 超事件 / 6 宽屏 | 0 超事件 / 1 宽屏 | **2 超事件**（建国 + 三线共享结构/路线终局超事件） + **4 宽屏事件**（安纳托利亚重建定线、边疆御前/最高会议、安纳托利亚总规划大会、新海峡公约盛会） |
-| 独有公司 & 名贵商品 | 0 | 0 | **2 家 TUR/总署专属新公司 + 2 种专属名贵商品**（配套公司上限/吞吐/建造效率红利） |
+| 独有公司 & 名贵商品 | 0 | 0 | **2 家 TUR/总署专属新公司 + 4 种专属名贵商品**（配套公司上限/吞吐/建造效率红利） |
 | 国家集团原生交互 | 仅候选名称 | 仅候选名称 | 安卡拉共和国事件直接授予**预配专属国家集团**（安全型/贸易型二选一，兼容已有集团） |
 | 日志内脚本按钮 | 16 | 6 | **25+**（9 前线日志内撤回 + 3 中枢政策杠杆 + 3 中枢行政改革 + 3 首都战略消耗 + 3 共和国外交峰会 + 共和国改革盘/总署陆桥交互） |
 | 原生进度条 | 14 | 5 | **18+**（3 共同体 + 9 前线已过月数警告红条 + 2 常驻主条 + 共和国安全网/改革进度 + 总署陆桥进度） |
 | 动态国名 / 旗帜 / 政党名 | 6 / 5 / 13 | 0 / 0 / 0 | **8 动态国名 / 7 旗帜定义（含 4 新 COA）/ 13 政党名（与 BYZ 共享安全扩展 SGUI）** |
-| 自定义音乐与美术 | 无音乐 / 10 场景 | 无音乐 / 6 场景 | 启用 3 张既有备用图 + 新增美术规格书 + 完整 V3 原生 `music/` 外部音源接入计划 |
+| 自定义音乐与美术 | 无音乐 / 10 场景 | 无音乐 / 6 场景 | 启用 3 张既有备用图 + 18 件新增母图（22 份 DDS，2026-12-10 定稿）+ 完整 V3 原生 `music/` 外部音源接入计划 |
 
 ---
 
@@ -74,7 +74,7 @@ Firefall 2050 东地中海开局共有 5 个可玩城邦：
 #### 2.1.2 TUR 建国超事件《新星月升起 / 安纳托利亚的再统一》（`ffpa_tur_flavor.102`）
 
 - **触发**：通过 `on_country_formed`（及旧档保护：已有 `ffpa_tur_rebuild_anatolia_complete` 的旧档不补弹，仅对新成立且未设 `ffpa_tur_formation_superevent_fired_v2` 的 `cd:TUR` 弹出）。
-- **窗口**：`gui_window = event_window_superevent_modern`（占全仓超事件第 3 席），配专属里程碑大图 `ffpa_milestone_tur_formation.dds`（或过渡期使用宽屏/场景图，见视听计划）与 `play_music_cue = ffpa_tur_cue_formation`（外部音乐就绪后触发）。
+- **窗口**：`gui_window = event_window_superevent_modern`（占全仓超事件第 3 席），配专属里程碑大图 `ffpa_milestone_tur_formation.dds`（已接入，见视听计划）与 `play_music_cue = ffpa_tur_cue_formation`（外部音乐就绪后触发）。
 - **效果**：
   - 幂等补齐 11 个成立核心州永久宣称（既有 `ffpa_ensure_tur_formation_core_claims_v1`）；
   - 若由米迪耶林镇或马拉蒂亚城邦成立，根据前身来源记录 `ffpa_tur_founder_origin_v2`（1=海峡商埠出身，2=高原东线出身，0=其他），给予对应的 5 年建国初政纪念修正（如海峡出身 `+10%` 贸易容量与 `+5%` 整合速度；高原出身 `+10%` 库尔德接纳与 `+5%` 陆军士气恢复）；
@@ -218,7 +218,7 @@ Firefall 2050 东地中海开局共有 5 个可玩城邦：
    - 条件：完成《六矢纲领》5 项中的至少 4 项 + 完成《和平协约》3 大方向 + 完成《西部国民誓约》与《摩苏尔问题》（两项《国民誓约》）。
    - 永久授予 `ffpa_tur_republic_golden_order_v2`（威望 `+20%`、合法性 `+8`、影响力 `+20%`、创新上限 `+20`、恶名衰减 `+25%`，并强化《中枢与行省》安全区容忍度）。
 
-#### 2.4.2 重建总署支柱：《欧亚大陆陆桥总纲》+ 2 家专属新公司 & 2 种名贵商品
+#### 2.4.2 重建总署支柱：《欧亚大陆陆桥总纲》+ 2 家专属新公司 & 4 种名贵商品
 
 1. **日志《欧亚大陆陆桥总纲》（`je_ffpa_tur_directorate_landbridge_v2`）**：
    - 解锁：总署路线终局定型（`ffpa_tur_directorate_settlement_choice_v1`）。
@@ -233,20 +233,24 @@ Firefall 2050 东地中海开局共有 5 个可玩城邦：
        - **`country_company_construction_efficiency_bonus_add = 0.10`**（公司建造效率 `+10%`）
        - 威望 `+20%`、基础设施建造效率 `+15%`、生产科技扩散 `+15%`。
 
-2. **新增 2 家 TUR/总署专属公司与 2 种独特名贵商品（参考 Victorian Century 与 Tech & Res 规格）**：
+2. **新增 2 家 TUR/总署专属公司与 4 种独特名贵商品（参考 Victorian Century 与 Tech & Res 规格）**：
    - 文件：`common/company_types/ffpa_turkish_companies.txt` 与 `common/prestige_goods/ffpa_turkish_prestige_goods.txt`。
    - **公司 1：`company_ffpa_sumer_eti_combines`（苏美尔—埃蒂国家实业联合体 / *Sümer-Eti Combined Works*）**
      - 解锁条件：`country_definition = cd:TUR` 且（已达总署陆桥阶段 1，或安纳托利亚规划大会选择了国营联合体 `ffpa_tur_anatolian_plan_congress_choice_v1 = 1`）。
      - 主营建筑：`building_steel_mill`、`building_motor_industry`、`building_iron_mine`、`building_coal_mine`；扩展建筑：`building_tooling_workshop`。
      - **专属名贵商品：`prestige_good_ffpa_anatolian_alloy_steel`（安纳托利亚特种合金钢 / *Anatolian Specialty Alloy Steel*）**
        - `base_good = steel`，`prestige_bonus = 0.1`，专属图标 `gfx/interface/icons/goods_icons/prestige_goods/ffpa_anatolian_alloy_steel_prestige.dds`（256×256 BGRA32 带 mip）。
+     - 第二种名贵商品：`prestige_good_ffpa_anatolian_precision_tools`（安纳托利亚精密工具 / *Anatolian Precision Tools*），`base_good = tools`，`prestige_bonus = 0.1`，由扩展产业工具工坊支持。
      - 繁荣修正：`building_group_bg_manufacturing_throughput_add = 0.08`、`state_construction_mult = 0.10`、`country_company_construction_efficiency_bonus_add = 0.05`。
    - **公司 2：`company_ffpa_eurasian_corridor_power`（欧亚干线与能源总公司 / *Eurasian Corridor & Power Corp.*）**
      - 解锁条件：`country_definition = cd:TUR` 且（已达总署陆桥阶段 2，或已完成《两洲之门》+《美索不达米亚水利》/《高加索能源走廊》）。
-     - 主营建筑：`building_railway`、`building_power_plant`、`building_oil_rig`、`building_port`；扩展建筑：`building_shipyard`。
+     - 主营建筑：`building_railway`、`building_power_plant`、`building_oil_rig`、`building_port`；扩展建筑：`building_motor_industry`、`building_shipyard`。
      - **专属名贵商品：`prestige_good_ffpa_bosphorus_turbines`（博斯普鲁斯重型涡轮机组 / *Bosphorus Heavy Turbines*）**
        - `base_good = engines`，`prestige_bonus = 0.1`，专属图标 `gfx/interface/icons/goods_icons/prestige_goods/ffpa_bosphorus_turbines_prestige.dds`（256×256 BGRA32 带 mip）。
+     - 第二种名贵商品：`prestige_good_ffpa_caucasus_refined_crude`（高加索精制原油 / *Caucasus Refined Crude*），`base_good = oil`，`prestige_bonus = 0.1`，由主营油井支持。
      - 繁荣修正：`building_group_bg_infrastructure_construction_efficiency_add = 0.15`、`state_infrastructure_mult = 0.10`、`country_company_throughput_bonus_add = 0.05`。
+
+   - 两家公司各有两个 `possible_prestige_goods`；原版 `companies.md` 明确列表语义，Tech & Res / Firefall 有双项先例。扩展产业依原生额外产业特许经营机制；不改既有公司解锁、繁荣或 DLC 门槛。四种商品、两枚 v4 铭牌和其余 12 件定稿 ID 见 [TUR 美术定稿清单](2026-12-09-tur-art-and-audio-plan.md#22-新增资产定稿清单按优先级)。
 
 #### 2.4.3 高门终局支柱：《两海与两陆之主》终局超事件
 

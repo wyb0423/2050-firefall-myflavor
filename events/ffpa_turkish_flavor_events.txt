@@ -2837,7 +2837,6 @@ ffpa_tur_flavor.101 = {
     option = { name = ffpa_tur_flavor.101.b if = { limit = { ffpa_pre_anatolian_eligible_v2 = yes has_variable = ffpa_pre_anatolian_stage_scheduled_v2 NOT = { has_variable = ffpa_pre_anatolian_stage_resolved_v2 } } set_variable = ffpa_pre_anatolian_stage_resolved_v2 add_modifier = { name = ffpa_pre_anatolian_local_v2 years = 5 } ffpa_pre_anatolian_frontier_integration_v2 = yes } ai_chance = { factor = 1 } }
 }
 
-# TODO(art): TUR formation milestone illustration pending.
 # play_music_cue = ffpa_tur_cue_formation (enable only after audio is installed)
 ffpa_tur_flavor.102 = {
     type = country_event
@@ -2845,7 +2844,7 @@ ffpa_tur_flavor.102 = {
     title = ffpa_tur_flavor.102.t
     desc = ffpa_tur_flavor.102.d
     flavor = ffpa_tur_flavor.102.f
-    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_public_address_wide.dds" }
+    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_milestone_tur_formation.dds" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -3023,7 +3022,7 @@ ffpa_tur_flavor.161 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.161.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_caucasus_pipeline_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3100,7 +3099,7 @@ ffpa_tur_flavor.178 = {
     title = ffpa_tur_postwar_title_v2
     desc = ffpa_tur_postwar_desc_v2
     flavor = ffpa_tur_postwar_flavor_v2
-    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_caucasus_pipeline_event.dds" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -3135,7 +3134,7 @@ ffpa_tur_flavor.162 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.162.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_red_sea_port_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3212,7 +3211,7 @@ ffpa_tur_flavor.179 = {
     title = ffpa_tur_postwar_title_v2
     desc = ffpa_tur_postwar_desc_v2
     flavor = ffpa_tur_postwar_flavor_v2
-    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_red_sea_port_event.dds" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
@@ -3305,7 +3304,7 @@ ffpa_tur_flavor.115 = {
 	title = ffpa_tur_flavor.115.t
 	desc = ffpa_tur_flavor.115.d
 	flavor = ffpa_tur_flavor.115.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3333,7 +3332,7 @@ ffpa_tur_flavor.117 = {
 	title = ffpa_tur_flavor.117.t
 	desc = ffpa_tur_flavor.117.d
 	flavor = ffpa_tur_flavor.117.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3408,7 +3407,7 @@ ffpa_tur_flavor.119 = {
 	title = ffpa_tur_flavor.119.t
 	desc = ffpa_tur_flavor.119.d
 	flavor = ffpa_tur_flavor.119.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_public_address_wide.dds" } # TODO(art): ffpa_milestone_tur_republic_peace
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_milestone_tur_republic_peace.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3425,7 +3424,7 @@ ffpa_tur_flavor.129 = {
 	title = ffpa_tur_flavor.129.t
 	desc = ffpa_tur_flavor.129.d
 	flavor = ffpa_tur_flavor.129.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_public_address_wide.dds" } # TODO(art): ffpa_milestone_tur_directorate_bridge
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_milestone_tur_directorate_bridge.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3442,7 +3441,7 @@ ffpa_tur_flavor.139 = {
 	title = ffpa_tur_flavor.139.t
 	desc = ffpa_tur_flavor.139.d
 	flavor = ffpa_tur_flavor.139.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_public_address_wide.dds" } # TODO(art): ffpa_milestone_tur_porte_sovereign
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_milestone_tur_porte_sovereign.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3460,7 +3459,7 @@ type = country_event
  title = ffpa_tur_flavor.118.t
  desc = ffpa_tur_flavor.118.d
  flavor = ffpa_tur_flavor.118.f
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
  duration = 3
  trigger = { scope:ffpa_tur_border_initiator_v2 ?= { ffpa_tur_pact_ready_v2 = yes } scope:ffpa_tur_border_target_v2 ?= { owner = root } }

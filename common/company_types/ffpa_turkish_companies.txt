@@ -1,11 +1,11 @@
 company_ffpa_sumer_eti_combines = {
-	icon = "gfx/interface/icons/company_icons/historical_company_icons/german_krupp.dds" # TODO(art): ffpa_company_sumer_eti
+	icon = "gfx/interface/icons/company_icons/ffpa_company_sumer_eti.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
 	flavored_company = yes
 	preferred_headquarters = { STATE_ANKARA }
 	building_types = { building_steel_mill building_motor_industry building_iron_mine building_coal_mine }
 	extension_building_types = { building_tooling_workshop }
-	possible_prestige_goods = { prestige_good_ffpa_anatolian_alloy_steel }
+	possible_prestige_goods = { prestige_good_ffpa_anatolian_alloy_steel prestige_good_ffpa_anatolian_precision_tools }
 	potential = { country_definition = cd:TUR }
 	attainable = { hidden_trigger = { OR = { has_variable = ffpa_tur_landbridge_stage1_v2 var:ffpa_tur_anatolian_plan_congress_choice_v1 = 1 } } }
 	possible = { any_scope_state = { is_incorporated = yes any_scope_building = { is_building_type = building_steel_mill level >= 5 } } }
@@ -16,13 +16,13 @@ company_ffpa_sumer_eti_combines = {
 }
 
 company_ffpa_eurasian_corridor_power = {
-	icon = "gfx/interface/icons/company_icons/historical_company_icons/trans_iranian_railway.dds" # TODO(art): ffpa_company_eurasian_corridor
+	icon = "gfx/interface/icons/company_icons/ffpa_company_eurasian_corridor.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_railways.dds"
 	flavored_company = yes
 	preferred_headquarters = { STATE_EASTERN_THRACE }
 	building_types = { building_railway building_power_plant building_oil_rig building_port }
 	extension_building_types = { building_motor_industry building_shipyard }
-	possible_prestige_goods = { prestige_good_ffpa_bosphorus_turbines }
+	possible_prestige_goods = { prestige_good_ffpa_bosphorus_turbines prestige_good_ffpa_caucasus_refined_crude }
 	potential = { country_definition = cd:TUR }
 	attainable = { hidden_trigger = { OR = { has_variable = ffpa_tur_landbridge_stage2_v2 AND = { has_variable = ffpa_tur_gate_of_two_continents_complete OR = { has_variable = ffpa_mesopotamian_waterworks_complete has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 } } } } }
 	possible = { any_scope_state = { is_incorporated = yes any_scope_building = { is_building_type = building_railway level >= 5 } } }
