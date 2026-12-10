@@ -350,7 +350,10 @@ bureaucracy >= 0 government_legitimacy >= 55 ffpa_tur_center_tax_waste_fraction_
 }
 
 ffpa_tur_center_reform_stage2_ready_v2 = {
-var:ffpa_tur_register_balance_v1 >= 20 var:ffpa_tur_register_balance_v1 <= 80 ffpa_tur_center_incorporated_states_v2_safe >= 10 radical_fraction < 0.25
+	var:ffpa_tur_register_balance_v1 >= 20
+	var:ffpa_tur_register_balance_v1 <= 80
+	ffpa_tur_center_incorporated_states_v2_safe >= 10
+	radical_fraction = { value < 0.25 }
 }
 
 ffpa_tur_center_reform_stage3_ready_v2 = {

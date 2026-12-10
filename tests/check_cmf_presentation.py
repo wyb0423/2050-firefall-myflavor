@@ -139,14 +139,25 @@ def arithmetic_checks():
             elif key == 'max': result = min(result, number(val, state))
             else: assert key == 'desc', key
         return result
-    count = 0
+    monthly_change = 'ffpa_tur_register_monthly_balance_change_v1'
+    bars = definitions(ROOT / 'common/scripted_progress_bars/ffpa_permanent_governance_progress_bars.txt')
+    forecast = definitions(ROOT / 'common/script_values/ffpa_journal_forecasts.txt')
+    effects = definitions(ROOT / 'common/scripted_effects/ffpa_permanent_governance_effects.txt')
+    monthly_bar = one(bars['ffpa_tur_register_balance_bar_v1'], 'monthly_progress')
+    assert one(one(monthly_bar, 'add'), 'value') == monthly_change
+    assert one(forecast['ffpa_tur_register_balance_bar_v1_monthly_total'], 'value') == monthly_change
+    register_tick = one(effects['ffpa_monthly_tur_register_v1'], 'if')
+    assert any(one(item, 'value') == monthly_change for item in fields(register_tick, 'set_variable')
+               if fields(item, 'name') == ['ffpa_tur_register_monthly_change_v1'])
+    assert number(monthly_change, {'has_modifier': {'ffpa_tur_register_audit_cost_v1'}}) == 0
+    count = 1
     for bureaucracy, legitimacy, default, radical, balance, stage, law, share in itertools.product(
             (-1, 0), (44, 45, 74, 75), ('yes', 'no'), (.14, .15, .25, .35),
             (10, 50, 90), (0, 1), ('other', 'law_type:law_autocracy'), (0, .2, .8)):
         state = {'bureaucracy': bureaucracy, 'government_legitimacy': legitimacy, 'in_default': default,
-                 'radical_fraction': radical, 'var:ffpa_tur_register_balance_v1': balance,
+                 'radical_fraction': {'value': radical}, 'var:ffpa_tur_register_balance_v1': balance,
                  'var:ffpa_tur_center_reform_stage_v2': stage, 'has_law_or_variant': {law},
-                 'has_variable': {'ffpa_tur_center_unincorporated_fraction_v2', 'ffpa_tur_center_tax_waste_fraction_v2'},
+                 'has_variable': {'ffpa_tur_register_balance_v1', 'ffpa_tur_center_unincorporated_fraction_v2', 'ffpa_tur_center_tax_waste_fraction_v2'},
                  'var:ffpa_tur_center_unincorporated_fraction_v2': share,
                  'var:ffpa_tur_center_tax_waste_fraction_v2': share}
         target = 50 + (12 if law.endswith('autocracy') else 0) + (4 if legitimacy >= 75 else -8 if legitimacy < 45 else 0)
@@ -155,7 +166,7 @@ def arithmetic_checks():
         target -= 15 if default == 'yes' else 12 if bureaucracy < 0 else 0
         target = max(0, min(100, target))
         assert abs(number('ffpa_tur_center_target_v2', state) - target) < 1e-8
-        assert abs(number('ffpa_tur_register_monthly_balance_change_v1', state) - max(-2.5, min(2.5, .15 * (target - balance)))) < 1e-8
+        assert abs(number(monthly_change, state) - max(-2.5, min(2.5, .15 * (target - balance)))) < 1e-8
         count += 1
     for stage, powerful, law, levies, compact, survey in itertools.product(range(4), ('yes','no'), ('other','law_type:law_serfdom','law_type:law_tenant_farmers'), (False,True), (False,True), range(3)):
         state = {'var:ffpa_byz_military_reform_stage_v1': stage, 'ig:ig_landowners': {'is_powerful': powerful},

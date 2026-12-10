@@ -1185,13 +1185,22 @@ if = { limit = { var:ffpa_tur_center_reform_stage_v2 = 3 NOT = { has_variable = 
 }
 
 ffpa_tur_center_events_v2 = {
-if = { limit = { NOT = { has_variable = ffpa_tur_center_event_cooldown_v2 } OR = { var:ffpa_tur_register_balance_v1 < 35 var:ffpa_tur_register_balance_v1 > 65 ffpa_tur_center_tax_waste_fraction_v2_safe >= 0.30 radical_fraction >= 0.25 } }
- set_variable = { name = ffpa_tur_center_event_cooldown_v2 months = 48 }
- if = { limit = { ffpa_tur_center_tax_waste_fraction_v2_safe >= 0.30 } trigger_event = { id = ffpa_tur_flavor.140 } }
- else_if = { limit = { var:ffpa_tur_register_balance_v1 < 35 } trigger_event = { id = ffpa_tur_flavor.141 } }
- else_if = { limit = { radical_fraction >= 0.25 } trigger_event = { id = ffpa_tur_flavor.142 } }
- else = { trigger_event = { id = ffpa_tur_flavor.143 } }
- }
+	if = {
+		limit = {
+			NOT = { has_variable = ffpa_tur_center_event_cooldown_v2 }
+			OR = {
+				var:ffpa_tur_register_balance_v1 < 35
+				var:ffpa_tur_register_balance_v1 > 65
+				ffpa_tur_center_tax_waste_fraction_v2_safe >= 0.30
+				radical_fraction = { value >= 0.25 }
+			}
+		}
+		set_variable = { name = ffpa_tur_center_event_cooldown_v2 months = 48 }
+		if = { limit = { ffpa_tur_center_tax_waste_fraction_v2_safe >= 0.30 } trigger_event = { id = ffpa_tur_flavor.140 } }
+		else_if = { limit = { var:ffpa_tur_register_balance_v1 < 35 } trigger_event = { id = ffpa_tur_flavor.141 } }
+		else_if = { limit = { radical_fraction = { value >= 0.25 } } trigger_event = { id = ffpa_tur_flavor.142 } }
+		else = { trigger_event = { id = ffpa_tur_flavor.143 } }
+	}
 }
 
 ffpa_tur_clear_capital_city_tiers_v2 = {

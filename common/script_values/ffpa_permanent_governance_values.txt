@@ -1,12 +1,16 @@
 # Country scope. The register drifts through lightweight country and capital
 # accessors; no building or state loop is needed.
 ffpa_tur_register_monthly_balance_change_v1 = {
-value = ffpa_tur_center_target_v2
- subtract = var:ffpa_tur_register_balance_v1
- multiply = 0.15
- add = ffpa_tur_center_policy_bias_v2
- min = -2.5
- max = 2.5
+	value = 0
+	if = {
+		limit = { has_variable = ffpa_tur_register_balance_v1 }
+		value = ffpa_tur_center_target_v2
+		subtract = var:ffpa_tur_register_balance_v1
+		multiply = 0.15
+		add = ffpa_tur_center_policy_bias_v2
+		min = -2.5
+		max = 2.5
+	}
 }
 
 # Country scope. Counts the four explicitly documented capital-supply
@@ -222,7 +226,10 @@ value = ffpa_tur_center_tax_waste_fraction_v2_safe multiply = -30 min = -18 if =
 }
 
 ffpa_tur_center_factor_radicals_v2 = {
-value = 0 if = { limit = { radical_fraction >= 0.35 } subtract = 22 } else_if = { limit = { radical_fraction >= 0.25 } subtract = 14 } else_if = { limit = { radical_fraction >= 0.15 } subtract = 6 }
+	value = 0
+	if = { limit = { radical_fraction = { value >= 0.35 } } subtract = 22 }
+	else_if = { limit = { radical_fraction = { value >= 0.25 } } subtract = 14 }
+	else_if = { limit = { radical_fraction = { value >= 0.15 } } subtract = 6 }
 }
 
 ffpa_tur_center_factor_fiscal_v2 = {

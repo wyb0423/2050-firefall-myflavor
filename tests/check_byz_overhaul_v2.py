@@ -55,6 +55,12 @@ class Country(ReformScript):
                 country = self.country if c is None else c
                 if not any(self.cond(value, movement, country) for movement in country.get('movements', [])):
                     return False
+            elif key == 'radical_fraction':
+                assert op == '=' and isinstance(value, list)
+                (field, comparison, threshold), = entries(value)
+                assert field == 'value'
+                if not super().cond([key, comparison, threshold], c, p):
+                    return False
             elif not super().cond([key, op, value], c, p):
                 return False
         return True

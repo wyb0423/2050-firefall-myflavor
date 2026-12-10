@@ -348,7 +348,14 @@ def check_governance_phase2(game_root):
     stage = 'ffpa_tur_center_reform_stage_v2'
     complete = 'ffpa_tur_center_reform_complete_v2'
     assert len(fields(values['ffpa_tur_center_target_v2'],'add'))==7
-    assert 'radical_fraction' in str(values['ffpa_tur_center_factor_radicals_v2'])
+    for fraction, penalty in ((.1499, 0), (.15, -6), (.2499, -6), (.25, -14), (.3499, -14), (.35, -22)):
+        s = phase2_country()
+        s.country['radical_fraction'] = fraction
+        s.country['variables'].update(ffpa_tur_register_balance_v1=50, ffpa_tur_center_incorporated_states_v2=12)
+        assert s.calc(values['ffpa_tur_center_factor_radicals_v2'], s.country) == penalty
+        assert s.cond(s.triggers['ffpa_tur_center_reform_stage2_ready_v2']) == (fraction < .25)
+        s.run(effects['ffpa_tur_center_events_v2'])
+        assert s.events == (['ffpa_tur_flavor.142'] if fraction >= .25 else [])
     scan = effects['ffpa_tur_scan_center_states_v2']
     assert sum(k=='every_scope_state' for k,v in walk_assignments(scan))==1
     assert {'tax_capacity','is_incorporated'} <= {k for k,v in walk_assignments(scan)}
