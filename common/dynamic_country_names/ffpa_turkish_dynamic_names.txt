@@ -1,0 +1,98 @@
+# Preserve the final upstream TUR monarchy name; add only higher-priority display variants.
+REPLACE_OR_CREATE:TUR = {
+	dynamic_country_name = {
+		name = dyn_c_ottoman_empire
+		adjective = dyn_c_ottoman_empire_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = { coa_def_monarchy_flag_trigger = yes }
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_ffpa_ottoman_constitutional
+		adjective = dyn_c_ffpa_ottoman_constitutional_adj
+		is_main_tag_only = yes
+		priority = 20
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 1 country_has_monarchy_law = yes country_has_voting_franchise = yes }
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_ffpa_ottoman_commonwealth
+		adjective = dyn_c_ffpa_ottoman_commonwealth_adj
+		is_main_tag_only = yes
+		priority = 30
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 1 has_variable = ffpa_tur_ottoman_commonwealth_complete OR = { country_has_voting_franchise = yes has_law_or_variant = law_type:law_multicultural } }
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_ffpa_turkish_republic
+		adjective = dyn_c_ffpa_turkish_republic_adj
+		is_main_tag_only = yes
+		priority = 20
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 2 OR = { has_law_or_variant = law_type:law_parliamentary_republic has_law_or_variant = law_type:law_presidential_republic } country_has_voting_franchise = yes NOT = { has_law_or_variant = law_type:law_single_party_state } }
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_ffpa_turkish_national_republic
+		adjective = dyn_c_ffpa_turkish_national_republic_adj
+		is_main_tag_only = yes
+		priority = 20
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 2 OR = { has_law_or_variant = law_type:law_presidential_republic has_law_or_variant = law_type:law_parliamentary_republic } OR = { country_has_voting_franchise = no has_law_or_variant = law_type:law_single_party_state } }
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_ffpa_anatolian_directorate
+		adjective = dyn_c_ffpa_anatolian_directorate_adj
+		is_main_tag_only = yes
+		priority = 25
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { OR = { AND = { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 3 } has_law_or_variant = law_type:law_technocracy } country_has_monarchy_law = no NOR = { has_law_or_variant = law_type:law_council_republic has_law_or_variant = law_type:law_theocracy has_law_or_variant = law_type:law_anarchy } }
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_ffpa_anatolian_commune
+		adjective = dyn_c_ffpa_anatolian_commune_adj
+		is_main_tag_only = yes
+		priority = 40
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_law_or_variant = law_type:law_council_republic }
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_ffpa_anatolian_free_communes
+		adjective = dyn_c_ffpa_anatolian_free_communes_adj
+		is_main_tag_only = yes
+		priority = 50
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_law_or_variant = law_type:law_anarchy }
+		}
+	}
+
+	dynamic_country_name = {
+		name = dyn_c_ffpa_anatolian_caliphate
+		adjective = dyn_c_ffpa_anatolian_caliphate_adj
+		is_main_tag_only = yes
+		priority = 40
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_law_or_variant = law_type:law_theocracy }
+		}
+	}
+}

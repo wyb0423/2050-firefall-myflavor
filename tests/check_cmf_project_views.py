@@ -5,13 +5,14 @@ import sys
 from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one, parse
 from check_cmf_presentation import entries
 sys.path.insert(0, str(ROOT / 'tools'))
-from generate_cmf_project_widgets import outputs
+from generate_cmf_project_widgets import outputs, TUR_PILLAR_BARS, TUR_CENTER_BAR, TUR_CAPITAL_BAR
 from validate_localization import parse as parse_localization
 
 
 def crisis_views():
     from check_usa_governance import Script
     sim = Script()
+    sim.triggers.update({k: v for k, v in definitions(ROOT / 'common/scripted_triggers/ffpa_permanent_governance_triggers.txt').items() if k.startswith('ffpa_tur_center_')})
     guards = {}
     panels = ''
     for stem in ('ffpa_permanent_governance_cmf', 'ffpa_usa_journal_presentation'):
@@ -22,8 +23,8 @@ def crisis_views():
         panels += (ROOT / 'gui' / (stem + '.gui')).read_text()
     # Metric, safe boundary, first dangerous value and failure duration.
     cases = (
-        ('tur_register_low', 'tur_register_balance', 10, 9, 24),
-        ('tur_register_high', 'tur_register_balance', 89, 90, 24),
+        ('tur_register_low', 'tur_register_balance', 15, 14, 24),
+        ('tur_register_high', 'tur_register_balance', 85, 86, 24),
         ('tur_capital_supply', 'tur_capital_reserve', 1, 0, 6),
         ('tur_capital_famine', 'tur_capital_reserve', 1, 0, 3),
         ('byz_public_all_broken', 'byz_public_broken_pillars', 2, 3, 6),
@@ -85,12 +86,25 @@ def main():
     values = definitions(ROOT / 'common/script_values/ffpa_journal_forecasts.txt')
     for path in (ROOT / 'common/scripted_progress_bars').glob('ffpa*.txt'):
         for bar, block in definitions(path).items():
-            if '_campaign_elapsed_bar' in bar or '_pillar_bar_' in bar:
-                assert bar + '_breakdown' not in forecasts  # Uses the native periodic breakdown.
+            if '_campaign_elapsed_bar' in bar or '_pillar_bar_' in bar or bar.endswith(('_cores_bar_v2', '_elapsed_bar_v2')) or bar in TUR_PILLAR_BARS:
+                assert bar + '_breakdown' not in forecasts  # Mirrored counters use their own native breakdown.
+                if bar.endswith(('_cores_bar_v2', '_elapsed_bar_v2')):
+                    assert fields(block, 'monthly_progress')
+                    for lang in ('english', 'simp_chinese'):
+                        catalog = parse_localization((ROOT / f'localization/{lang}/ffpa_turkish_flavor_l_{lang}.yml').read_text(encoding='utf-8-sig'), lang)
+                        caption = catalog[one(block, 'desc')]
+                        assert bar + '_tooltip' in caption and bar + '_tooltip' in catalog
+                        assert '|0]' in caption and '#tooltippable' not in caption
                 continue
             total = bar + '_monthly_total'
             body = one(forecasts[bar + '_breakdown'], 'effect')
-            assert one(fields(body, 'else')[-1], 'custom_tooltip_no_bullet') == total + '_on'
+            structural = bar in (TUR_CENTER_BAR, TUR_CAPITAL_BAR)
+            if structural:
+                assert fields(body, 'custom_tooltip_no_bullet')[-1] == total + '_on'
+                assert len(fields(body, 'if')) == 8
+                assert not fields(body, 'else')
+            else:
+                assert one(fields(body, 'else')[-1], 'custom_tooltip_no_bullet') == total + '_on'
             for lang in ('english', 'simp_chinese'):
                 filename = f'localization/{lang}/ffpa_journal_forecasts_l_{lang}.yml'
                 catalog = parse_localization(generated[filename].lstrip('\ufeff'), lang)
@@ -98,8 +112,11 @@ def main():
                 assert bar + '_breakdown' in caption and '#tooltippable' not in caption
                 assert 'JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)' in caption
                 assert 'Country.MakeScope' in catalog[bar + '_breakdown']
-                for factor in [*fields(values[total], 'add'), total]:
-                    assert catalog[factor + '_off'].removesuffix('#!').endswith('  +0')
+                factors = ([f'{bar}_delta_{i}' for i in range(1, (8 if bar == TUR_CENTER_BAR else 9))]
+                           if structural else fields(values[total], 'add'))
+                for factor in [*factors, total]:
+                    if not structural:
+                        assert catalog[factor + '_off'].removesuffix('#!').endswith('  +0')
                     sign = '-' if fields(block, 'is_inverted') else '+'
                     assert f'|{sign}=2]' in catalog[factor + '_on']
     journals = definitions(ROOT / 'common/journal_entries/ffpa_imperial_regional_development.txt')

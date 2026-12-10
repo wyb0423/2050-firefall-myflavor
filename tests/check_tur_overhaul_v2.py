@@ -1,0 +1,659 @@
+"""Read-only T1–T8 backend source and script-subset regression."""
+import argparse
+from itertools import product
+from pathlib import Path
+
+from check_byz_overhaul_v2 import Country
+from check_north_america_preflight import ROOT, definitions, fields, journal_outcome, one
+
+STEM = 'ffpa_turkish_flavor'
+FRONTS = dict(western_pact=180, mosul=180, rumelia=240, aegean_cyprus=240,
+              levant=240, mesopotamia=240, egypt=240, ifriqiya=240,
+              caucasus_corridor=240, hejaz_red_sea=240)
+
+
+def read(folder, filename):
+    return definitions(ROOT / 'common' / folder / (filename + '.txt'))
+
+
+def country(tag='TUR'):
+    s = Country(tag)
+    s.triggers.update(read('scripted_triggers', STEM + '_triggers'))
+    s.effects.update(read('scripted_effects', STEM + '_effects'))
+    s.values.update(read('script_values', 'ffpa_fiscal_values'))
+    s.country.update(is_at_war='no', is_diplomatic_play_committed_participant='no',
+                     bureaucracy=250, government_legitimacy=75, gdp=52000000)
+    return s
+
+
+def check_precursors(eastern_events, events):
+    tags = ('ZZZEASTERNTHRACEWOOD', 'ZZZDIYARBAKIRCITY', 'ZZZATTICAPORT',
+            'ZZZTHESSALIAWOOD', 'ZZZWESTERNTHRACECITY', 'TUR', 'GRE', 'BYZ')
+    for tag, choice in product(tags, (0, 1, 2)):
+        s = country(tag)
+        if choice:
+            s.country['variables']['ffpa_pre_midye_choice_v2'] = choice
+        east = s.cond(s.triggers['ffpa_pre_anatolian_eligible_v2'])
+        west = s.cond(s.triggers['ffpa_pre_aegean_eligible_v2'])
+        assert east == (tag == tags[1] or tag == tags[0] and choice == 1)
+        assert west == (tag in tags[2:5] or tag == tags[0] and choice == 2)
+        assert not (east and west)
+    for legacy, origin in product((False, True), (0, 1, 2)):
+        s = country()
+        if legacy:
+            s.country['variables']['ffpa_tur_rebuild_anatolia_complete'] = 1
+        s.country['variables']['ffpa_tur_founder_origin_v2'] = origin
+        s.run('ffpa_handle_tur_formation_v2')
+        assert s.events.count('ffpa_tur_flavor.102') == (0 if legacy else 1)
+        before = list(s.events)
+        s.run('ffpa_handle_tur_formation_v2')
+        assert s.events == before
+    assert one(events['ffpa_tur_flavor.102'], 'gui_window') == 'event_window_superevent_modern'
+    assert len(fields(eastern_events['ffpa_flavor.67'], 'option')) == 2
+    assert not any(fields(o, 'trigger') for o in fields(eastern_events['ffpa_flavor.2'], 'option'))
+    assert 'je_ffpa_tur_charter_of_the_porte' in str(fields(eastern_events['ffpa_flavor.2'], 'option')[0])
+
+
+def check_constitutions(events):
+    groups = (
+        (1, 'porte_charter', ('porte_central_charter', 'porte_vilayet_commonwealth',
+                              'porte_palace_bureaucracy')),
+        (2, 'republic_settlement', ('republic_assembly_settlement', 'republic_developmental_settlement',
+                                    'republic_guardian_settlement')),
+        (3, 'directorate_settlement', ('directorate_etatist_settlement',
+                                      'directorate_mixed_planning_settlement',
+                                      'directorate_local_compacts_settlement')),
+    )
+    for route, choice, names in groups:
+        for number, name in enumerate(names, 1):
+            s = country()
+            s.country['variables']['ffpa_tur_state_project_v1'] = route
+            s.country['variables']['ffpa_tur_porte_fundamental_law_choice_v1'] = 1
+            old, new = 'ffpa_tur_' + name + '_v1', 'ffpa_tur_' + name + '_v2'
+            s.country['modifiers'][old] = (float('inf'), 1)
+            s.run('ffpa_migrate_tur_overhaul_v2')
+            assert old not in s.country['modifiers']
+            assert s.country['variables']['ffpa_tur_' + choice + '_choice_v1'] == number
+            # Run the nine actual capstone branches, not unrelated engineering/IG recovery.
+            s.run(s.effects['ffpa_ensure_tur_permanent_flavor_rewards_v1'][:27])
+            assert new in s.country['modifiers']
+            assert 'ffpa_tur_porte_parliamentary_law_v2' in s.country['modifiers']
+            before = dict(s.country['modifiers'])
+            s.run('ffpa_migrate_tur_overhaul_v2')
+            assert s.country['modifiers'] == before and not s.events
+            assert all('transition' not in key for key in before)
+    s = country()
+    rate = 'ffpa_tur_commonwealth_administration_rate_v2'
+    for bureaucracy, legitimacy, choice in product((0, 250), (50, 75), (0, 1, 2, 3)):
+        s.country.update(bureaucracy=bureaucracy, government_legitimacy=legitimacy)
+        s.country['variables']['ffpa_tur_porte_charter_choice_v1'] = choice
+        assert s.value(rate, s.country) == (1.5 if (bureaucracy >= 250 and legitimacy >= 75) or choice in (1, 3) else 1)
+    for number in (10, 11, 12, 20, 21, 22, 30, 31, 32):
+        for option in fields(events[f'ffpa_tur_flavor.{number}'], 'option'):
+            guard = one(option, 'if')
+            mods = fields(guard, 'add_modifier')
+            assert any('transition_v2' in str(mod) for mod in mods)
+            assert any('transition_v2' not in str(mod) and '_v2' in str(mod) for mod in mods)
+
+
+def check_frontiers(events, roots):
+    journals = read('journal_entries', 'ffpa_turkish_frontier_recovery')
+    bars = read('scripted_progress_bars', 'ffpa_eastern_mediterranean_progress_bars')
+    buttons = read('scripted_buttons', 'ffpa_turkish_frontier_buttons')
+    modifiers = read('static_modifiers', STEM + '_modifiers')
+    s = country()
+    targets = {}
+    for index, (slug, deadline) in enumerate(FRONTS.items()):
+        prefix = 'ffpa_tur_front_' + slug
+        journal = journals['je_' + prefix]
+        assert not fields(journal, 'timeout')
+        assert one(journal, 'scripted_button') in buttons
+        bar = bars[one(journal, 'scripted_progress_bar')]
+        assert one(bar, 'default_bad') == 'yes'
+        assert one(bar, 'max_value') == str(deadline)
+        owned = s.triggers[prefix + '_owned_v1']
+        target = set(fields(owned, 'owns_entire_state_region'))
+        assert target
+        targets[slug] = target
+        prerequisite = s.triggers[f'ffpa_tur_front_prereq_{slug}_satisfied_v2']
+        s.country['variables'].clear()
+        s.owned = set()
+        assert not s.cond(prerequisite)
+        s.owned = target
+        assert s.cond(prerequisite)
+        s.owned = set()
+        s.country['variables'][prefix + '_complete_v1'] = 1
+        assert s.cond(prerequisite)
+        s.country['variables'].clear()
+        failure = one(journal_outcome(journal, 'fail'), 'trigger')
+        for months, war, play, complete in product((deadline-1, deadline), (False, True), (False, True), (False, True)):
+            s.country['variables'][prefix + '_months_v2'] = months
+            s.country['is_at_war'] = 'yes' if war else 'no'
+            s.country['is_diplomatic_play_committed_participant'] = 'yes' if play else 'no'
+            s.owned = target if complete else set()
+            assert s.cond(failure) == (months == deadline and not war and not play and not complete)
+        assert prefix + '_state_v2' in modifiers and prefix + '_country_v2' in modifiers
+        assert len(fields(events[f'ffpa_tur_flavor.{170 + index}'], 'option')) == 4
+        assert prefix + '_settlement_pending_v2' in str(events[f'ffpa_tur_flavor.{170 + index}'])
+        for tier, rate in ((1, .0025), (2, .005), (3, .0075)):
+            cost = prefix + f'_postwar_cost_{tier}_v2'
+            s.country['variables'].clear()
+            assert s.value(cost, s.country) == 52000000 * rate / 52
+            s.country['variables'].update({
+                'ffpa_tur_porte_charter_choice_v1': 1,
+                'ffpa_tur_porte_provincial_councils_choice_v1': 1,
+                prefix + '_settlement_choice_v2': 1,
+            })
+            assert abs(s.value(cost, s.country) - 52000000 * rate / 52 * .8 * .75) < 1e-8
+    assert targets['caucasus_corridor'] == {'STATE_ARMENIA', 'STATE_AZERBAIJAN', 'STATE_GREATER_CAUCASUS'}
+    assert targets['hejaz_red_sea'] == {'STATE_HEDJAZ', 'STATE_YEMEN'}
+    slot = s.triggers['ffpa_tur_frontier_slot_available_v1']
+    journal_keys = list(journals)
+    for mask in range(1 << len(journal_keys)):
+        s.country['journals'] = {key for i, key in enumerate(journal_keys) if mask & (1 << i)}
+        assert s.cond(slot) == (len(s.country['journals']) < 2)
+    for root in roots:
+        available = set()
+        for file in (root / 'map_data/state_regions').glob('*.txt'):
+            available.update(definitions(file))
+        assert set.union(*targets.values()) <= available, root
+    # Exact route restrictions and the pre-owned prerequisite are checked using the source triggers.
+    for route in (1, 2, 3):
+        s = country()
+        s.country['variables'].update(ffpa_tur_state_project_v1=route,
+                                      ffpa_tur_porte_charter_choice_v1=1,
+                                      ffpa_tur_republic_settlement_choice_v1=1,
+                                      ffpa_tur_directorate_settlement_choice_v1=1)
+        s.owned = targets['rumelia'] | targets['egypt'] | targets['levant']
+        assert s.cond(s.triggers['ffpa_tur_front_caucasus_corridor_available_v1']) == (route == 3)
+        assert s.cond(s.triggers['ffpa_tur_front_hejaz_red_sea_available_v1']) == (route == 1)
+
+
+
+def walk_assignments(block):
+    """Include native treaty's anonymous article lists."""
+    from check_cmf_presentation import entries
+    if block and isinstance(block[0], list):
+        for child in block:
+            yield from walk_assignments(child)
+        return
+    for key, op, value in entries(block):
+        yield key, value
+        if isinstance(value, list):
+            yield from walk_assignments(value)
+
+
+def phase2_country(tag='TUR'):
+    s = country(tag)
+    for folder, catalog in (('scripted_triggers', s.triggers),
+                            ('scripted_effects', s.effects),
+                            ('script_values', s.values)):
+        catalog.update(read(folder, 'ffpa_turkish_route_pillars'))
+    s.values.update(read('script_values', 'ffpa_permanent_governance_values'))
+    s.country.update(in_default='no', radical_fraction=.10, gold_reserves=100000,
+                     has_technology_researched={'central_archives'},
+                     has_law_or_variant=set(), country_rank=3)
+    return s
+
+
+def check_route_pillars(events, game_root):
+    """Installed assets and keys, direct bloc consent, terminal single award."""
+    from check_cmf_presentation import entries
+    companies = read('company_types', 'ffpa_turkish_companies')
+    goods = read('prestige_goods', 'ffpa_turkish_prestige_goods')
+    expected = (('company_ffpa_sumer_eti_combines', 'prestige_good_ffpa_anatolian_alloy_steel', 'steel'),
+                ('company_ffpa_eurasian_corridor_power', 'prestige_good_ffpa_bosphorus_turbines', 'engines'))
+    assert len(companies) == len(goods) == len(expected)
+    if game_root:
+        building_ids, modifier_ids = set(), set()
+        for path in (game_root / 'common/buildings').glob('*.txt'):
+            building_ids.update(definitions(path, allow_duplicates=True))
+        for path in (game_root / 'common/modifier_type_definitions').glob('*.txt'):
+            modifier_ids.update(definitions(path, allow_duplicates=True))
+    for company, good, base in expected:
+        body, product = companies[company], goods[good]
+        assert good in one(body, 'possible_prestige_goods')
+        assert one(product, 'base_good') == base
+        assert one(product, 'prestige_bonus') == '0.1'
+        assert one(one(body, 'potential'), 'country_definition') == 'cd:TUR'
+        assert 'ffpa_tur_landbridge_stage' in str(one(body, 'attainable'))
+        assert fields(body, 'ai_construction_targets') and fields(body, 'prosperity_modifier')
+        if game_root:
+            assert set(one(body, 'building_types') + one(body, 'extension_building_types')) <= building_ids
+            for asset in (one(body, 'icon'), one(body, 'background'), one(product, 'texture')):
+                assert (game_root / asset.strip('"')).is_file(), asset
+            assert all(k in modifier_ids for k, _, _ in entries(one(body, 'prosperity_modifier')))
+    mods = read('static_modifiers', STEM + '_modifiers')
+    legacy = mods['ffpa_tur_directorate_landbridge_legacy_v2']
+    assert [one(legacy, key) for key in ('country_max_companies_add', 'country_company_throughput_bonus_add',
+                                         'country_company_construction_efficiency_bonus_add')] == ['1','0.10','0.10']
+    if game_root:
+        for name, body in mods.items():
+            if name.startswith(('ffpa_tur_reform_', 'ffpa_tur_dir_stage', 'ffpa_tur_pact_', 'ffpa_tur_ankara_pact_',
+                                'ffpa_tur_directorate_landbridge_legacy', 'ffpa_tur_republic_golden_order',
+                                'ffpa_tur_porte_two_seas_sovereign')):
+                for k, _, val in entries(body):
+                    assert k == 'icon' or k in modifier_ids, (name, k)
+                    if k == 'icon':
+                        assert (game_root / val.strip('"')).exists(), val
+    options = fields(events['ffpa_tur_flavor.115'], 'option')
+    assert len(options) == 2
+    identities = []
+    for option in options:
+        writes = list(walk_assignments(option))
+        create = [v for k,v in writes if k == 'create_power_bloc']
+        assert len(create) == 1
+        identities.append(one(create[0], 'identity'))
+        guarded = [b for k,b in writes if k == 'if' and fields(b,'create_power_bloc')]
+        assert len(guarded) == 1
+        limit = one(guarded[0], 'limit')
+        assert one(limit,'is_power_bloc_leader') == one(limit,'is_in_power_bloc') == 'no'
+        assert any(k=='can_leave_power_bloc' for k,v in writes)
+        assert any(k=='has_dlc_feature' and v=='power_bloc_features' for k,v in writes)
+        assert 'ffpa_tur_ankara_pact_bloc_modifier_v2' in str(option)
+    assert identities == ['identity_military_treaty_organization','identity_trade_league']
+    response = list(walk_assignments(events['ffpa_tur_flavor.118']))
+    assert {v for k,v in response if k=='article'} == {'state_transfer','establish_protectorate'}
+    assert sum(k=='can_create_treaty' for k,v in response) >= 2
+    assert any(k=='set_variable' and v=='ffpa_tur_pact_cyprus_claim_requested_v2' for k,v in response)
+    s = phase2_country()
+    for key in ('balkans', 'black_sea', 'levant'):
+        b = s.triggers[f'ffpa_tur_pact_{key}_ready_v2']
+        assert any(k=='any_country' and ('count','>=','2') in list(entries(v)) for k,v in walk_assignments(b))
+        assert any(k=='owns_entire_state_region' for k,v in walk_assignments(b))
+    partner = dict(walk_assignments(s.triggers['ffpa_tur_pact_partner_v2']))
+    assert {'is_in_same_power_bloc','is_subject_of','has_treaty_alliance_with',
+            'has_treaty_defensive_pact_with','has_treaty_foreign_investment_rights_with','has_treaty_trade_privilege_with'} <= set(partner)
+    assert partner['relations:root'] == '50'
+    for route in (1,2,3):
+        c = phase2_country()
+        var = c.country['variables']
+        var.update(ffpa_tur_state_project_v1=route, ffpa_tur_porte_charter_choice_v1=1,
+                   ffpa_tur_republic_settlement_choice_v1=1, ffpa_tur_directorate_settlement_choice_v1=1,
+                   ffpa_tur_ottoman_commonwealth_complete=1, ffpa_tur_pact_complete_v2=1,
+                   ffpa_tur_landbridge_stage4_v2=1, ffpa_tur_landbridge_stage3_choice_v2=1)
+        for slug in FRONTS:
+            var[f'ffpa_tur_front_{slug}_complete_v1']=1
+        for slug in ('civil_code','literacy','equality','defense','tax'):
+            var[f'ffpa_tur_reform_{slug}_complete_v2']=1
+        event = {1:139,2:119,3:129}[route]
+        c.run('ffpa_tur_check_route_terminal_v2')
+        assert var['ffpa_tur_route_terminal_v2'] == route and c.events == [f'ffpa_tur_flavor.{event}']
+        assert one(events[f'ffpa_tur_flavor.{event}'],'gui_window')=='event_window_superevent_modern'
+        for next_route in (1,2,3):
+            var['ffpa_tur_state_project_v1']=next_route
+            c.run('ffpa_tur_check_route_terminal_v2')
+        assert c.events == [f'ffpa_tur_flavor.{event}']
+    # Verify real 12-month project transition independent of native law/building accessors.
+    s = phase2_country()
+    v = s.country['variables']
+    v.update(ffpa_tur_state_project_v1=2,ffpa_tur_republic_settlement_choice_v1=1,
+             ffpa_tur_reform_civil_code_active_v2=1,ffpa_tur_reform_civil_code_months_v2=0)
+    for slug in ('civil_code','literacy','equality','defense','tax'):
+        s.triggers[f'ffpa_tur_reform_{slug}_ready_v2']=['always','=','no']
+        s.triggers[f'ffpa_tur_reform_{slug}_manual_ready_v2']=['always','=','yes' if slug=='civil_code' else 'no']
+    for _ in range(11):
+        s.run('ffpa_tur_monthly_modernization_v2')
+    assert v['ffpa_tur_reform_civil_code_months_v2']==11 and not s.events
+    s.country['in_default']='yes'
+    s.run('ffpa_tur_monthly_modernization_v2')
+    assert v['ffpa_tur_reform_civil_code_months_v2']==11 and not s.events
+    s.country['in_default']='no'
+    s.run('ffpa_tur_monthly_modernization_v2')
+    assert s.events==['ffpa_tur_flavor.110']
+    s.run(one(events['ffpa_tur_flavor.110'],'option'))
+    assert v['ffpa_tur_reform_civil_code_complete_v2']==1
+    s.run('ffpa_tur_monthly_modernization_v2')
+    assert s.events==['ffpa_tur_flavor.110']
+    print('PASS: two companies and goods, installed art and modifier fields, bloc leadership/DLC guards, three partner directions, timer pause, sovereign treaty response and three mutually exclusive route finales.')
+
+
+def check_governance_phase2(game_root):
+    from check_cmf_presentation import entries
+    gov = 'ffpa_permanent_governance'
+    journals = read('journal_entries', gov+'_journals')
+    effects = read('scripted_effects', gov+'_effects')
+    buttons = read('scripted_buttons', gov+'_buttons')
+    values = read('script_values', gov+'_values')
+    events = definitions(ROOT/'events/ffpa_turkish_permanent_governance_events.txt')
+    reg = 'je_ffpa_tur_imperial_registers_v1'
+    stage = 'ffpa_tur_center_reform_stage_v2'
+    complete = 'ffpa_tur_center_reform_complete_v2'
+    assert len(fields(values['ffpa_tur_center_target_v2'],'add'))==7
+    assert 'radical_fraction' in str(values['ffpa_tur_center_factor_radicals_v2'])
+    scan = effects['ffpa_tur_scan_center_states_v2']
+    assert sum(k=='every_scope_state' for k,v in walk_assignments(scan))==1
+    assert {'tax_capacity','is_incorporated'} <= {k for k,v in walk_assignments(scan)}
+    assert not any(k in ('every_scope_pop','every_scope_building','every_pop') for k,v in walk_assignments(scan))
+    s = phase2_country()
+    s.country['states'] = [s.scope(is_incorporated='yes',tax_capacity=5,tax_capacity_usage=10),
+                           s.scope(is_incorporated='yes',tax_capacity=10,tax_capacity_usage=5),
+                           s.scope(is_incorporated='no',tax_capacity=0,tax_capacity_usage=1)]
+    s.run('ffpa_tur_scan_center_states_v2')
+    v = s.country['variables']
+    assert v['ffpa_tur_center_incorporated_states_v2']==2
+    assert abs(v['ffpa_tur_center_tax_waste_fraction_v2']-1/3)<1e-8
+    assert abs(v['ffpa_tur_center_unincorporated_fraction_v2']-1/3)<1e-8
+    for route in (1,2,3):
+        s = phase2_country()
+        v=s.country['variables']
+        v.update({stage:0,'ffpa_tur_state_project_v1':route,'ffpa_tur_register_balance_v1':50,
+                  'ffpa_tur_center_tax_waste_fraction_v2':.05,'ffpa_tur_center_incorporated_states_v2':12,
+                  'ffpa_tur_ottoman_commonwealth_complete':1,'ffpa_tur_pact_complete_v2':1,
+                  'ffpa_tur_landbridge_stage2_v2':1})
+        s.country['journals'].add(reg)
+        for i in range(1,4):
+            b=buttons[f'ffpa_tur_center_reform_stage{i}_button_v2']
+            assert s.cond(one(b,'possible'))
+            s.run(one(b,'effect'))
+            for _ in range(11):
+                s.run('ffpa_tur_monthly_center_reform_v2')
+            assert v[stage]==i-1 and v['ffpa_tur_center_reform_months_v2']==11
+            s.country['in_default']='yes'
+            s.run('ffpa_tur_monthly_center_reform_v2')
+            assert v[stage]==i-1
+            s.country['in_default']='no'
+            s.run('ffpa_tur_monthly_center_reform_v2')
+            assert v[stage]==i
+        assert s.events==['ffpa_tur_flavor.145']
+        options=fields(events['ffpa_tur_flavor.145'],'option')
+        eligible=[o for o in options if s.cond(one(o,'trigger'))]
+        assert len(eligible)==2
+        s.run(eligible[0])
+        assert v[complete]==1 and s.cond(one(journal_outcome(journals[reg],'complete'),'trigger'))
+        s.run('ffpa_tur_monthly_center_reform_v2')
+        assert s.events==['ffpa_tur_flavor.145']
+    # Test all actual cooldown/benefit branches, not old top-level only.
+    actions=(('register_audit','register_audit',(30,)),('register_provincial_roll','register_provincial',(30,)),
+             ('register_dual_ledgers','register_dual',(36,)),('capital_open_granaries','capital_granary',(24,)),
+             ('capital_emergency_rationing','capital_ration',(30,)),('capital_purchase','capital_purchase',(24,30)))
+    for action, lock, expected in actions:
+        body=effects['ffpa_tur_'+action+'_v1']; pairs=list(walk_assignments(body))
+        holds=[int(one(v,'months')) for k,v in pairs if k=='set_variable' and isinstance(v,list) and
+               fields(v,'name')==['ffpa_tur_'+lock+'_cooldown_v1']]
+        durations=[int(one(v,'months')) for k,v in pairs if k=='add_modifier' and isinstance(v,list) and fields(v,'months')]
+        assert tuple(sorted(set(holds)))==expected,(action,holds)
+        assert durations and min(holds)>max(durations),(action,holds,durations)
+    for side, ids in [('center',(140,141,142,143)),('capital',(146,147,148))]:
+        body=effects[f'ffpa_tur_{side}_events_v2']
+        assert any(k=='set_variable' and isinstance(v,list) and fields(v,'months')==['48'] for k,v in walk_assignments(body))
+        for n in ids:
+            assert len(fields(events[f'ffpa_tur_flavor.{n}'],'option'))==2
+    s=phase2_country()
+    s.country['variables'].update(ffpa_tur_overhaul_migrated_v2=1,ffpa_tur_register_balance_v1=37,
+                                  ffpa_tur_capital_reserve_v1=63,ffpa_tur_capital_granary_cooldown_v1=1)
+    s.run('ffpa_tur_migrate_governance_v2')
+    assert s.country['variables'][stage]==0
+    assert s.country['variables']['ffpa_tur_register_balance_v1']==37
+    assert s.country['variables']['ffpa_tur_capital_reserve_v1']==63
+    before=dict(s.country['variables'])
+    s.run('ffpa_tur_migrate_governance_v2')
+    assert s.country['variables']==before and not s.events
+    if game_root:
+        keys=set()
+        for path in (game_root/'common/modifier_type_definitions').glob('*.txt'):
+            keys.update(definitions(path,allow_duplicates=True))
+        for name,body in read('static_modifiers',gov+'_modifiers').items():
+            if name.startswith('ffpa_tur_'):
+                assert all(k=='icon' or k in keys for k,_,_ in entries(body)),name
+    # Localization blacklist is deliberately scoped to TUR's own rows; T6–T8
+    # owns the remaining shared prose audit.
+    import re
+    for path in (ROOT/'localization/simp_chinese').glob('*.yml'):
+        for line in path.read_text(encoding='utf-8-sig').splitlines():
+            if line.startswith((' ffpa_tur_', ' je_ffpa_tur_', ' ig_trait_ffpa_tur_', ' ffpa_ottoman_')):
+                assert not any(word in line for word in ('簿册','契约','地契')), (path,line)
+                if re.match(r' (?:ffpa_tur_flavor\.\d+\.[a-e]|ffpa_tur_\w+_button_v[12]):',line):
+                    assert '——' not in line, (path,line)
+    print('PASS: seven-factor equilibrium, one cached state scan, three 12-month reform projects with default pause and six route options, cooldowns longer than rewards, two shared event cooldowns, old-save preservation and scoped text blacklist.')
+
+
+def check_projects_and_identity(events, eastern_events, game_root):
+    from check_cmf_presentation import entries
+    from validate_localization import parse as parse_loc
+
+    projects = read('journal_entries', 'ffpa_turkish_reconstruction_programs')
+    project_requirements = {
+        'black_sea_lifeline': {
+            'STATE_TRABZON': {'port': 4, 'railway': 3, 'power_plant': 2},
+            'STATE_KASTAMONU': {'port': 2, 'railway': 2}},
+        'eastern_highlands_survey': {
+            'STATE_ERZURUM': {'railway': 3, 'power_plant': 2, 'government_administration': 3},
+            'STATE_KARS': {'railway': 2, 'government_administration': 2}},
+        'cukurova_euphrates_works': {
+            'STATE_ADANA': {'railway': 3, 'power_plant': 2, 'food_industry': 3},
+            'STATE_DIYARBAKIR': {'railway': 2, 'government_administration': 2}},
+        'new_straits_convention': {
+            'STATE_EASTERN_THRACE': {'port': 6, 'railway': 6, 'government_administration': 5,
+                                     'naval_administration': 2, 'naval_fortification': 1}},
+    }
+    mods = read('static_modifiers', STEM + '_modifiers')
+    new_keys = set()
+    for slug, required in project_requirements.items():
+        outcome = journal_outcome(projects['je_ffpa_tur_' + slug], 'complete')
+        effect = one(outcome, 'effect')
+        assert f'ffpa_tur_{slug}_complete_v1' in fields(effect, 'set_variable')
+        states = {}
+        for state in fields(one(outcome, 'trigger'), 'any_scope_state'):
+            tag = one(state, 'state_region').removeprefix('s:')
+            thresholds = {k: (op, value) for k, op, value in entries(state) if k in ('market_access', 'turmoil')}
+            assert thresholds == {
+                'market_access': ('>=', '0.95' if slug == 'new_straits_convention' else
+                                  '0.80' if tag in ('STATE_ERZURUM', 'STATE_KARS', 'STATE_DIYARBAKIR') else '0.85'),
+                'turmoil': ('<', '0.12' if slug == 'new_straits_convention' else '0.20')}
+            states[tag] = {one(b, 'is_building_type').removeprefix('building_'):
+                           int(next(v for k, _, v in entries(b) if k == 'level'))
+                           for b in fields(state, 'any_scope_building')}
+        assert states == required, (slug, states)
+        if slug != 'new_straits_convention':
+            assert one(one(effect, 'every_scope_state'), 'add_modifier') == f'ffpa_tur_{slug}_state_v1'
+            new_keys.add(f'ffpa_tur_{slug}_state_v1')
+    assert one(mods['ffpa_tur_black_sea_lifeline_state_v1'], 'state_trade_capacity_mult') == '0.2'
+    assert one(mods['ffpa_tur_eastern_highlands_survey_state_v1'], 'state_pop_qualifications_mult') == '0.18'
+    assert one(mods['ffpa_tur_cukurova_euphrates_works_state_v1'], 'building_group_bg_agriculture_throughput_add') == '0.2'
+    gate = fields(eastern_events['ffpa_flavor.4'], 'option')
+    assert len(gate) == 3 and not fields(gate[2], 'set_capital')
+    assert one(one(gate[2], 'every_scope_state'), 'add_modifier') == 'ffpa_tur_straits_industrial_metropolis_v2'
+    assert one(mods['ffpa_tur_straits_fortified_narrows_state_v2'], 'state_trade_capacity_mult') == '-0.05'
+    assert one(mods['ffpa_tur_straits_fortified_narrows_country_v2'], 'ship_suffered_hull_damage_mult') == '-0.08'
+    assert 'ffpa_tur_straits_fortified_narrows_state_v1' in mods
+    new_keys.update(('ffpa_tur_straits_fortified_narrows_state_v2', 'ffpa_tur_straits_fortified_narrows_country_v2'))
+    effects = read('scripted_effects', STEM + '_effects')
+    ensure = effects['ffpa_ensure_tur_permanent_flavor_rewards_v1']
+    assert 'ffpa_tur_straits_fortified_narrows_state_v2' in str(ensure)
+    assert 'ffpa_tur_straits_fortified_narrows_state_v1' in str(effects['ffpa_clear_tur_straits_doctrines_state_v1'])
+    country_branch = next(b for b in fields(ensure, 'if') if 'ffpa_tur_straits_fortified_narrows_country_v2' in b)
+    s = country()
+    s.country['variables']['ffpa_tur_straits_convention_choice_v1'] = 3
+    s.run(['if', '=', country_branch])
+    before = dict(s.country['modifiers'])
+    s.run(['if', '=', country_branch])
+    assert s.country['modifiers'] == before and 'ffpa_tur_straits_fortified_narrows_country_v2' in before
+
+    shared = read('journal_entries', 'ffpa_imperial_regional_development')
+    tur_shared = {'via_egnatia', 'danube_thrace_corridor', 'aegean_maritime_network', 'nile_works',
+                  'ifriqiya_coastal_network', 'anatolian_trunk_lines', 'levant_trade_corridor',
+                  'mesopotamian_waterworks', 'mauretanian_coastal_road', 'alexandria_sinai_axis'}
+    for key, journal in shared.items():
+        reward = one(journal_outcome(journal, 'complete'), 'effect')
+        hooks = [b for b in fields(reward, 'if') if 'ffpa_check_tur_post_reconstruction_events_v1' in b]
+        assert len(hooks) == (key.removeprefix('je_ffpa_') in tur_shared), key
+        if hooks:
+            assert one(hooks[0], 'limit') == ['country_definition', '=', 'cd:TUR']
+    conference_mods = set()
+    for n, region in [(50, 'rumelian'), (51, 'eastern'), (52, 'african')]:
+        options = fields(events[f'ffpa_tur_flavor.{n}'], 'option')
+        assert len(options) == 9
+        for idx, opt in enumerate(options):
+            s = country()
+            for route in range(1, 4):
+                s.country['variables']['ffpa_tur_state_project_v1'] = route
+                assert s.cond(one(opt, 'trigger')) == (route == idx // 3 + 1)
+            choice = f'ffpa_tur_{region}_settlement_model_v1'
+            s.country['variables'][choice] = 1
+            assert not s.cond(one(opt, 'trigger'))
+            state_effect = one(opt, 'every_scope_state')
+            assert all(m.startswith('ffpa_region_') for m in fields(one(one(state_effect, 'limit'), 'OR'), 'has_modifier'))
+            reward = one(state_effect, 'add_modifier')
+            name = one(reward, 'name')
+            assert one(reward, 'years') == '15' and name.startswith(f'ffpa_tur_{region}_')
+            assert name not in conference_mods and name in mods
+            conference_mods.add(name)
+            marker = one(one(state_effect, 'limit'), 'OR')
+            state = s.scope()
+            state['modifiers'][fields(marker, 'has_modifier')[0]] = (float('inf'), 1)
+            unrelated = s.scope()
+            s.country['states'] = [state, unrelated]
+            s.run(['every_scope_state', '=', state_effect])
+            assert name in state['modifiers'] and state['modifiers'][name][0] == s.now + 180
+            assert name not in unrelated['modifiers'] and name not in s.country['modifiers']
+            assert one(one(opt, 'set_variable'), 'value') == str(idx % 3 + 1)
+        assert not any('ffpa_apply_tur_settlement_' in str(opt) for opt in options)
+    assert len(conference_mods) == 27
+    assert 'ffpa_tur_capital_reserve_v1' in str(fields(events['ffpa_tur_flavor.52'], 'option')[4])
+    new_keys.update(conference_mods)
+
+    for number, image in [(40, 'engineering_works'), (41, 'straits_passage')]:
+        b = events[f'ffpa_tur_flavor.{number}']
+        assert one(b, 'gui_window') == 'event_window_widescreen_classic'
+        assert one(one(b, 'event_image'), 'texture').endswith(f'ffpa_scene_{image}_wide.dds"')
+    gov_events = definitions(ROOT / 'events/ffpa_turkish_permanent_governance_events.txt')
+    for ids, image, source in [
+        ((21, 111), 'village_school', events),
+        ((1,), 'archive_registry', events),
+        ((140, 141, 142, 143, 145), 'archive_registry', gov_events),
+        ((*range(77, 85), 165, 166), 'mandate_revoked', events),
+    ]:
+        for n in ids:
+            path = one(one(source[f'ffpa_tur_flavor.{n}'], 'event_image'), 'texture').strip('"')
+            assert path.endswith(f'ffpa_scene_{image}_event.dds') and (ROOT / path).is_file()
+
+    # Current unlocked landbridge milestone and completed decision must not overlap.
+    sguis = read('scripted_guis', 'ffpa_turkish_route_pillars')
+    for done in range(5):
+        for choice in (False, True):
+            s = phase2_country()
+            s.country['variables'].update(ffpa_tur_state_project_v1=3, ffpa_tur_directorate_settlement_choice_v1=1)
+            for i in range(1, done + 1):
+                s.country['variables'][f'ffpa_tur_landbridge_stage{i}_v2'] = 1
+            if choice:
+                s.country['variables']['ffpa_tur_landbridge_stage3_choice_v2'] = 1
+            if choice and done < 3 or done == 4 and not choice:
+                continue
+            for i in range(1, 5):
+                active = one(sguis[f'ffpa_tur_landbridge_stage{i}_in_progress'], 'is_valid')
+                complete = one(sguis[f'ffpa_tur_landbridge_stage{i}_v2_visible'], 'is_valid')
+                assert not fields(sguis[f'ffpa_tur_landbridge_stage{i}_in_progress'], 'effect')
+                finished = i <= done and (i != 3 or choice)
+                current = i == (min(done+1, 3) if not choice else done+1)
+                assert s.cond(complete) == finished
+                assert s.cond(active) == current
+    center = read('scripted_guis', 'ffpa_permanent_governance_cmf')
+    for stage, active in product(range(4), (False, True)):
+        s = country()
+        s.country['variables']['ffpa_tur_center_reform_stage_v2'] = stage
+        if active:
+            s.country['variables']['ffpa_tur_center_reform_active_v2'] = 1
+        for i in range(1, 4):
+            for suffix, expected in [('in_progress', active and stage == i-1), ('complete', stage >= i)]:
+                gui = center[f'ffpa_tur_center_reform_stage{i}_{suffix}']
+                assert not fields(gui, 'effect')
+                assert s.cond(one(gui, 'is_valid')) == expected
+
+    names = read('dynamic_country_names', 'ffpa_turkish_dynamic_names')
+    assert set(names) == {'REPLACE_OR_CREATE:TUR'}
+    variants = fields(names['REPLACE_OR_CREATE:TUR'], 'dynamic_country_name')
+    assert len(variants) == 9
+    assert one(variants[0], 'name') == 'dyn_c_ottoman_empire'
+    if game_root:
+        baseline = definitions(game_root / 'common/dynamic_country_names/00_dynamic_country_names.txt')['TUR']
+        original = one(baseline, 'dynamic_country_name')
+        assert {k: v for k, _, v in entries(variants[0])} == {k: v for k, _, v in entries(original)}
+        installed = set()
+        for path in (game_root / 'common/modifier_type_definitions').glob('*.txt'):
+            installed.update(definitions(path, allow_duplicates=True))
+        for key in new_keys:
+            assert all(k == 'icon' or k in installed for k, _, _ in entries(mods[key])), key
+
+    loc = {}
+    for lang in ('english', 'simp_chinese'):
+        loc[lang] = {}
+        for path in (ROOT / 'localization' / lang).glob('*.yml'):
+            rows = parse_loc(path.read_text(encoding='utf-8-sig'), lang)
+            assert not set(rows) & set(loc[lang]), path
+            loc[lang].update(rows)
+    for b in variants[1:]:
+        assert one(b, 'is_main_tag_only') == 'yes' and int(one(b, 'priority')) > 0
+        for key in (one(b, 'name'), one(b, 'adjective')):
+            assert key in loc['english'] and key in loc['simp_chinese']
+    parties = read('scripted_guis', 'ffpa_byzantium_party_names')
+    assert len(parties) == 13
+    for key, b in parties.items():
+        effect = one(b, 'effect')
+        assert one(one(effect, 'if'), 'limit') == ['this', '=', 'c:BYZ']
+        assert one(one(effect, 'else_if'), 'limit') == ['country_definition', '=', 'cd:TUR']
+        assert one(one(effect, 'else'), 'custom_tooltip_no_bullet').endswith('_fallback')
+        for name, value in walk_assignments(effect):
+            if name == 'custom_tooltip_no_bullet':
+                assert value in loc['english'] and value in loc['simp_chinese']
+    assert set(loc['english']) == set(loc['simp_chinese'])
+    print('PASS: four engineering requirements, 10 strict TUR project completion hooks, 27 distinct 15-year regional institutions, 3 reserve/straits choices, 18 picture references, read-only stage states, 8 new dynamic names plus original, 13 shared party adapters.')
+
+
+def check_tur_style_and_audio():
+    import re
+    from validate_localization import parse as parse_loc
+    dedicated = {'ffpa_turkish_flavor', 'ffpa_turkish_route_pillars', 'ffpa_tur_music'}
+    option_keys = {
+        one(option, 'name')
+        for path in (ROOT / 'events').glob('*.txt')
+        for event, body in definitions(path).items()
+        if event.startswith('ffpa_tur_flavor.') or event in ('ffpa_flavor.2', 'ffpa_flavor.3', 'ffpa_flavor.4')
+        for option in fields(body, 'option')
+    }
+    count = 0
+    for lang in ('english', 'simp_chinese'):
+        for path in (ROOT / 'localization' / lang).glob('*.yml'):
+            stem = path.name.removesuffix(f'_l_{lang}.yml')
+            for key, value in parse_loc(path.read_text(encoding='utf-8-sig'), lang).items():
+                tur = (stem in dedicated or
+                       re.search(r'(?:^|_)(?:tur|turkish|ottoman|anatolian|ankara|porte)(?:_|\.|$)', key) or
+                       key.startswith(('ffpa_pre_', 'ideology_ffpa_provincial_compact')) or
+                       re.match(r'ffpa_flavor\.[234]\.\w+$', key))
+                if not tur:
+                    continue
+                count += 1
+                if lang == 'simp_chinese':
+                    assert not re.search('核浩劫|铁血|殿堂|衙署|复归|大火|烈火|天火|地契|簿册|契约', value), (key, value)
+                else:
+                    assert not re.search(r'nuclear catastrophe|blood and iron|iron-blooded|from the ashes', value, re.I), (key, value)
+                if key in option_keys:
+                    assert '——' not in value and '—' not in value, (key, value)
+    for path in (ROOT/'music/ffpa_tur_music.txt', ROOT/'music/music_player_categories/ffpa_tur_music_category.txt'):
+        assert all(not l.strip() or l.lstrip().startswith('#') for l in path.read_text().splitlines())
+    assert len(re.findall(r'^# ffpa_tur_(?:mood|cue)_\w+ = \{', (ROOT/'music/ffpa_tur_music.txt').read_text(), re.M)) == 8
+    for path in (ROOT/'events').glob('*.txt'):
+        assert not re.search(r'(?m)^[^#\n]*play_music_cue\s*=\s*ffpa_tur_', path.read_text())
+    print(f'PASS: {count} TUR bilingual rows scanned; zero prohibited terms or em-dashes in {len(option_keys)} event options, eight disabled music templates and no active cue.')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--game-root', type=Path)
+    ap.add_argument('--firefall-root', type=Path)
+    args = ap.parse_args()
+    events = definitions(ROOT / 'events/ffpa_turkish_flavor_events.txt')
+    eastern_events = definitions(ROOT / 'events/ffpa_eastern_mediterranean_events.txt')
+    check_precursors(eastern_events, events)
+    check_constitutions(events)
+    check_frontiers(events, [p for p in (args.game_root, args.firefall_root) if p])
+    print('PASS: five mutually exclusive precursors, formation protection, free route choice, 9 capstone migrations, 16 administration acceleration cases, substantive debate options, ten frontiers, 160 deadline cases, 1,024 slot combinations, regional prerequisites and 30 GDP-scaled settlement costs.')
+    check_route_pillars(events, args.game_root)
+    check_governance_phase2(args.game_root)
+    check_projects_and_identity(events, eastern_events, args.game_root)
+    check_tur_style_and_audio()
+    print('NOT TESTED: native JE activation/timing, actual state splits, law reactions, engine-persisted save data or event rendering.')
+
+
+if __name__ == '__main__':
+    main()

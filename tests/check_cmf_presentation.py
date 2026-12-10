@@ -91,8 +91,12 @@ def arithmetic_checks():
     def number(v, state):
         if isinstance(v, list):
             return calc(v, state)
+        if v.startswith('root.'):
+            return number(v[5:], state.get('_root', state))
         if v in values:
             return calc(values[v], state)
+        if v.startswith('var:'):
+            return state.get(v, 0)
         return float(v)
     def condition(block, state):
         tests = []
@@ -100,17 +104,22 @@ def arithmetic_checks():
             if key in ('OR', 'AND', 'NOT'):
                 children = [condition([k, o, v], state) for k, o, v in entries(val)]
                 tests.append(any(children) if key == 'OR' else not all(children) if key == 'NOT' else all(children))
+            elif key == 'any_country':
+                tests.append(any(condition(val, item) for item in state.get('countries', [])))
+            elif key == 'ffpa_tur_capital_external_pressure_v2':
+                tests.append((state.get('is_at_war') == 'yes' or state.get('infamy', 0) >= 50 or state.get('embargo', False)) == (val == 'yes'))
             elif isinstance(val, list):
-                tests.append(condition(val, state[key]))
+                tests.append(condition(val, dict(state[key], _root=state.get('_root', state))))
             elif key in values:
-                tests.append(number(key, state) == number(val, state))
+                a, b = number(key, state), number(val, state)
+                tests.append({'=': a == b, '>=': a >= b, '<': a < b, '>': a > b, '<=': a <= b}[op])
             elif key in ('has_law_or_variant', 'has_variable', 'has_modifier', 'has_journal_entry'):
                 tests.append(val in state.get(key, set()))
             else:
-                actual = state[key]
-                wanted = val if val in ('yes', 'no') else float(val)
+                actual = state.get(key, 0)
+                wanted = val if val in ('yes', 'no') else number(val, state)
                 tests.append({'=': lambda: actual == wanted, '>=': lambda: actual >= wanted,
-                              '<': lambda: actual < wanted, '>': lambda: actual > wanted}[op]())
+                              '<': lambda: actual < wanted, '>': lambda: actual > wanted, '<=': lambda: actual <= wanted}[op]())
         return all(tests)
     def calc(block, state, result=0):
         taken = False
@@ -131,10 +140,22 @@ def arithmetic_checks():
             else: assert key == 'desc', key
         return result
     count = 0
-    for bureaucrat, legitimacy, default, access in itertools.product((-1, 0), (39, 40, 59, 60), ('yes', 'no'), (.84, .85)):
-        state = dict(bureaucracy=bureaucrat, government_legitimacy=legitimacy, in_default=default, capital={'market_access': access})
-        expected = max(-1, min(.75, (.25 if bureaucrat >= 0 else -.5) + (.25 if legitimacy >= 60 else -.25 if legitimacy < 40 else 0) - (.5 if default == 'yes' else 0) + (.25 if access >= .85 else -.25)))
-        assert calc(values['ffpa_tur_register_monthly_balance_change_v1'], state) == expected
+    for bureaucracy, legitimacy, default, radical, balance, stage, law, share in itertools.product(
+            (-1, 0), (44, 45, 74, 75), ('yes', 'no'), (.14, .15, .25, .35),
+            (10, 50, 90), (0, 1), ('other', 'law_type:law_autocracy'), (0, .2, .8)):
+        state = {'bureaucracy': bureaucracy, 'government_legitimacy': legitimacy, 'in_default': default,
+                 'radical_fraction': radical, 'var:ffpa_tur_register_balance_v1': balance,
+                 'var:ffpa_tur_center_reform_stage_v2': stage, 'has_law_or_variant': {law},
+                 'has_variable': {'ffpa_tur_center_unincorporated_fraction_v2', 'ffpa_tur_center_tax_waste_fraction_v2'},
+                 'var:ffpa_tur_center_unincorporated_fraction_v2': share,
+                 'var:ffpa_tur_center_tax_waste_fraction_v2': share}
+        target = 50 + (12 if law.endswith('autocracy') else 0) + (4 if legitimacy >= 75 else -8 if legitimacy < 45 else 0)
+        target -= min(24, share * 40) + min(18, share * 30) * (.6 if stage else 1)
+        target -= 22 if radical >= .35 else 14 if radical >= .25 else 6 if radical >= .15 else 0
+        target -= 15 if default == 'yes' else 12 if bureaucracy < 0 else 0
+        target = max(0, min(100, target))
+        assert abs(number('ffpa_tur_center_target_v2', state) - target) < 1e-8
+        assert abs(number('ffpa_tur_register_monthly_balance_change_v1', state) - max(-2.5, min(2.5, .15 * (target - balance)))) < 1e-8
         count += 1
     for stage, powerful, law, levies, compact, survey in itertools.product(range(4), ('yes','no'), ('other','law_type:law_serfdom','law_type:law_tenant_farmers'), (False,True), (False,True), range(3)):
         state = {'var:ffpa_byz_military_reform_stage_v1': stage, 'ig:ig_landowners': {'is_powerful': powerful},
@@ -152,19 +173,24 @@ def arithmetic_checks():
         expected += .70 - (.25 if survey == 1 else 0)
         assert abs(calc(values['ffpa_byz_dynatoi_monthly_pressure_gain_v1'], state) - expected) < 1e-8
         count += 1
-    for anomalies in itertools.product((False, True), repeat=4):
-        for famine in ('yes','no'):
-            grain, transport, electricity, access = anomalies
-            state = {'market_capital.market': {'mg:grain': {'market_goods_pricier': .26 if grain else .25}},
-                     'capital': {'sg:transportation': {'state_goods_pricier': .26 if transport else .25},
-                                 'sg:electricity': {'state_goods_pricier': .26 if electricity else .25},
-                                 'market_access': .84 if access else .85}, 'ffpa_tur_capital_has_famine_v1': famine}
-            assert calc(values['ffpa_tur_capital_supply_anomaly_count_v1'],state) == sum(anomalies)
-            actual = calc(values['ffpa_tur_capital_monthly_reserve_change_v1'],state)
-            assert actual == (3,1,-2,-5,-8)[sum(anomalies)] - (10 if famine == 'yes' else 0)
-            # Actual stored balances must still clamp at both ends.
-            for reserve in (0,1,50,99,100): assert 0 <= max(0,min(100,reserve+actual)) <= 100
-            count += 1
+    for anomalies, famine, completed, war, pressure in itertools.product(
+            itertools.product((False, True), repeat=4), ('yes', 'no'), (False, True), ('yes', 'no'), (False, True)):
+        grain, transport, electricity, access = anomalies
+        threshold = .35 if completed else .25
+        state = {'market_capital.market': {'mg:grain': {'market_goods_pricier': threshold+.01 if grain else threshold}},
+                 'capital': {'sg:transportation': {'state_goods_pricier': threshold+.01 if transport else threshold},
+                             'sg:electricity': {'state_goods_pricier': threshold+.01 if electricity else threshold},
+                             'market_access': .84 if access else .85}, 'ffpa_tur_capital_has_famine_v1': famine,
+                 'has_variable': {'ffpa_tur_black_sea_lifeline_complete_v1','ffpa_tur_gate_of_two_continents_complete'} if completed else set(),
+                 'is_at_war': war, 'infamy': 50 if pressure else 0}
+        assert calc(values['ffpa_tur_capital_supply_anomaly_count_v1'],state) == sum(anomalies)
+        actual = calc(values['ffpa_tur_capital_monthly_reserve_change_v1'],state)
+        expected = (3,1,-2,-5,-8)[sum(anomalies)] - (10 if famine == 'yes' else 0) + int(completed)
+        if war == 'yes' or pressure: expected = min(expected,0)-2
+        if war == 'yes': expected -= 1
+        assert actual == expected
+        for reserve in (0,1,50,99,100): assert 0 <= max(0,min(100,reserve+actual)) <= 100
+        count += 1
     pulse = definitions(ROOT/'common/scripted_effects/ffpa_permanent_governance_effects.txt')['ffpa_monthly_tur_capital_supply_v1']
     assert any(fields(v,'add') == ['ffpa_tur_capital_monthly_reserve_change_v1'] for v in fields(pulse,'change_variable'))
     return count
@@ -180,12 +206,14 @@ def governance_effect_checks(loc):
         assert f"GetTimedModifier('{mod}').GetTooltip" in gui
         covered.add(mod)
     state_mod = 'ffpa_tur_capital_supply_failure_state_v1'
+    state_mods = {state_mod} | {m for m in modifiers if m.startswith(('ffpa_tur_capital_city_', 'ffpa_tur_capital_granary_city_'))}
     assert 'State.GetTimedModifiers' in gui and f"Localize('{state_mod}')" in gui
     assert 'tooltip = "[TimedModifier.GetTooltip]"' in gui
-    assert set(modifiers) <= covered | {state_mod}, set(modifiers) - covered
+    assert all(f"Localize('{m}')" in gui for m in state_mods)
+    assert set(modifiers) <= covered | state_mods, set(modifiers) - covered - state_mods
     for lang in loc:
         assert len({m for m in modifiers if loc[lang][m] == loc[lang][state_mod]}) == 1
-    return len(covered) + 1
+    return len(covered | state_mods)
 
 
 def main():
@@ -245,10 +273,10 @@ def main():
                     native_journals.add(key)
                 else:
                     journal_count+=1;bar_count+=len(bars)
-    assert len(native_journals) == 18 and len(bar_modes) == 25
+    assert len(native_journals) == 33 and len(bar_modes) == 40
     assert native_modifiers == {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
                                 'je_ffpa_tur_reconstruction_directorate'}
-    assert len(banners) == 19 and not native_modifiers & banners
+    assert len(banners) == 32 and not native_modifiers & banners
     layout = (ROOT / 'gui/ffpa_journal_layout.gui').read_text()
     for required in ('size = { 560 120 }', 'JournalEntry.GetType.GetGroup.GetIllustration', 'JournalEntry.GetIcon',
                      'JournalEntry.IsProgressing', 'parentanchor = vcenter|right', 'wrap_count = 4', 'using = fade_left_simple',
@@ -261,6 +289,9 @@ def main():
                 event_count+=1
     expected = {'formation.3': 'event_window_superevent_modern', 'ffpa_flavor.65': 'event_window_superevent_modern'}
     expected.update({f'ffpa_flavor.{n}': 'event_window_widescreen_classic' for n in (2, 30, 31, 32, 33, 39, 45)})
+    expected.update({f'ffpa_tur_flavor.{n}': 'event_window_superevent_modern' for n in (119,129,139)})
+    expected['ffpa_tur_flavor.102'] = 'event_window_superevent_modern'
+    expected.update({f'ffpa_tur_flavor.{n}': 'event_window_widescreen_classic' for n in (40, 41, 60)})
     actual = {k: one(b, 'gui_window') for path in (ROOT/'events').glob('ffpa*.txt')
               for k,b in definitions(path).items() if fields(b, 'gui_window')}
     assert actual == expected
@@ -281,7 +312,7 @@ def main():
                 assert all(key in loc[lang] for lang in loc),key
             assert fields(block, 'monthly_progress'), bar
             assert '_crisis_bar' not in bar
-            if 'campaign_elapsed_bar' in bar or 'dynatoi_pressure' in bar or bar == 'ffpa_usa_gov_risk_bar':
+            if 'campaign_elapsed_bar' in bar or bar.endswith('_elapsed_bar_v2') or 'dynatoi_pressure' in bar or bar == 'ffpa_usa_gov_risk_bar':
                 assert one(block, 'default_bad') == one(block, 'is_inverted') == 'yes'
             if 'pillar_bar' in bar:
                 assert one(block, 'default_green') == 'yes' and one(block, 'max_value') == '100'

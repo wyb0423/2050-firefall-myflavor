@@ -82,3 +82,119 @@ ffpa_tur_flavor.92 = {
 		}
 	}
 }
+
+ffpa_tur_flavor.145 = {
+type = country_event
+placement = ROOT
+title = ffpa_tur_flavor.145.t
+desc = ffpa_tur_flavor.145.d
+flavor = ffpa_tur_flavor.145.f
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+duration = 3
+trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } has_variable = ffpa_tur_center_reform_pending_v2 var:ffpa_tur_center_reform_stage_v2 = 3 }
+option = { name = ffpa_tur_flavor.145.a default_option = yes trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes } if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } has_variable = ffpa_tur_center_reform_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes var:ffpa_tur_center_reform_stage_v2 = 3 } set_variable = ffpa_tur_center_reform_complete_v2 set_variable = { name = ffpa_tur_center_legacy_choice_v2 value = 1 } remove_variable = ffpa_tur_center_reform_pending_v2 add_modifier = ffpa_tur_center_legacy_1_v2 } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.145.b trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes } if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } has_variable = ffpa_tur_center_reform_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes var:ffpa_tur_center_reform_stage_v2 = 3 } set_variable = ffpa_tur_center_reform_complete_v2 set_variable = { name = ffpa_tur_center_legacy_choice_v2 value = 2 } remove_variable = ffpa_tur_center_reform_pending_v2 add_modifier = ffpa_tur_center_legacy_2_v2 } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.145.c trigger = { ffpa_tur_has_republican_state_project_v1 = yes } if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } has_variable = ffpa_tur_center_reform_pending_v2 ffpa_tur_has_republican_state_project_v1 = yes var:ffpa_tur_center_reform_stage_v2 = 3 } set_variable = ffpa_tur_center_reform_complete_v2 set_variable = { name = ffpa_tur_center_legacy_choice_v2 value = 3 } remove_variable = ffpa_tur_center_reform_pending_v2 add_modifier = ffpa_tur_center_legacy_3_v2 } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.145.d trigger = { ffpa_tur_has_republican_state_project_v1 = yes } if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } has_variable = ffpa_tur_center_reform_pending_v2 ffpa_tur_has_republican_state_project_v1 = yes var:ffpa_tur_center_reform_stage_v2 = 3 } set_variable = ffpa_tur_center_reform_complete_v2 set_variable = { name = ffpa_tur_center_legacy_choice_v2 value = 4 } remove_variable = ffpa_tur_center_reform_pending_v2 add_modifier = ffpa_tur_center_legacy_4_v2 } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.145.e trigger = { ffpa_tur_has_directorate_state_project_v1 = yes } if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } has_variable = ffpa_tur_center_reform_pending_v2 ffpa_tur_has_directorate_state_project_v1 = yes var:ffpa_tur_center_reform_stage_v2 = 3 } set_variable = ffpa_tur_center_reform_complete_v2 set_variable = { name = ffpa_tur_center_legacy_choice_v2 value = 5 } remove_variable = ffpa_tur_center_reform_pending_v2 add_modifier = ffpa_tur_center_legacy_5_v2 } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.145.f trigger = { ffpa_tur_has_directorate_state_project_v1 = yes } if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } has_variable = ffpa_tur_center_reform_pending_v2 ffpa_tur_has_directorate_state_project_v1 = yes var:ffpa_tur_center_reform_stage_v2 = 3 } set_variable = ffpa_tur_center_reform_complete_v2 set_variable = { name = ffpa_tur_center_legacy_choice_v2 value = 6 } remove_variable = ffpa_tur_center_reform_pending_v2 add_modifier = ffpa_tur_center_legacy_6_v2 } ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.140 = {
+type = country_event
+placement = ROOT
+title = ffpa_tur_flavor.140.t
+desc = ffpa_tur_flavor.140.d
+flavor = ffpa_tur_flavor.140.f
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+duration = 3
+trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+option = { name = ffpa_tur_flavor.140.a default_option = yes if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } } change_variable = { name = ffpa_tur_register_balance_v1 add = 8 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_center_dispute_140_a_v2 months = 12 } } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.140.b if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } } change_variable = { name = ffpa_tur_register_balance_v1 add = -8 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_center_dispute_140_b_v2 months = 12 } } ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.141 = {
+type = country_event
+placement = ROOT
+title = ffpa_tur_flavor.141.t
+desc = ffpa_tur_flavor.141.d
+flavor = ffpa_tur_flavor.141.f
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+duration = 3
+trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+option = { name = ffpa_tur_flavor.141.a default_option = yes if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } } change_variable = { name = ffpa_tur_register_balance_v1 add = 8 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_center_dispute_141_a_v2 months = 12 } } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.141.b if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } } change_variable = { name = ffpa_tur_register_balance_v1 add = -8 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_center_dispute_141_b_v2 months = 12 } } ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.142 = {
+type = country_event
+placement = ROOT
+title = ffpa_tur_flavor.142.t
+desc = ffpa_tur_flavor.142.d
+flavor = ffpa_tur_flavor.142.f
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+duration = 3
+trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+option = { name = ffpa_tur_flavor.142.a default_option = yes if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } } change_variable = { name = ffpa_tur_register_balance_v1 add = 8 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_center_dispute_142_a_v2 months = 12 } } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.142.b if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } } change_variable = { name = ffpa_tur_register_balance_v1 add = -8 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_center_dispute_142_b_v2 months = 12 } } ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.143 = {
+type = country_event
+placement = ROOT
+title = ffpa_tur_flavor.143.t
+desc = ffpa_tur_flavor.143.d
+flavor = ffpa_tur_flavor.143.f
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+duration = 3
+trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+option = { name = ffpa_tur_flavor.143.a default_option = yes if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } } change_variable = { name = ffpa_tur_register_balance_v1 add = 8 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_center_dispute_143_a_v2 months = 12 } } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.143.b if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_imperial_registers_v1 NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } } change_variable = { name = ffpa_tur_register_balance_v1 add = -8 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_center_dispute_143_b_v2 months = 12 } } ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.146 = {
+type = country_event
+placement = ROOT
+title = ffpa_tur_flavor.146.t
+desc = ffpa_tur_flavor.146.d
+flavor = ffpa_tur_flavor.146.f
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+duration = 3
+trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 }
+option = { name = ffpa_tur_flavor.146.a default_option = yes if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 } change_variable = { name = ffpa_tur_capital_reserve_v1 add = 8 } add_treasury = ffpa_tur_capital_event_cost_v2 clamp_variable = { name = ffpa_tur_capital_reserve_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_capital_dispute_146_a_v2 months = 12 } } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.146.b if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 } change_variable = { name = ffpa_tur_capital_reserve_v1 add = -8 } clamp_variable = { name = ffpa_tur_capital_reserve_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_capital_dispute_146_b_v2 months = 12 } } ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.147 = {
+type = country_event
+placement = ROOT
+title = ffpa_tur_flavor.147.t
+desc = ffpa_tur_flavor.147.d
+flavor = ffpa_tur_flavor.147.f
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+duration = 3
+trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 }
+option = { name = ffpa_tur_flavor.147.a default_option = yes if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 } change_variable = { name = ffpa_tur_capital_reserve_v1 add = 8 } add_treasury = ffpa_tur_capital_event_cost_v2 clamp_variable = { name = ffpa_tur_capital_reserve_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_capital_dispute_147_a_v2 months = 12 } } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.147.b if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 } change_variable = { name = ffpa_tur_capital_reserve_v1 add = -8 } clamp_variable = { name = ffpa_tur_capital_reserve_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_capital_dispute_147_b_v2 months = 12 } } ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.148 = {
+type = country_event
+placement = ROOT
+title = ffpa_tur_flavor.148.t
+desc = ffpa_tur_flavor.148.d
+flavor = ffpa_tur_flavor.148.f
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+duration = 3
+trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 }
+option = { name = ffpa_tur_flavor.148.a default_option = yes if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 } change_variable = { name = ffpa_tur_capital_reserve_v1 add = 8 } add_treasury = ffpa_tur_capital_event_cost_v2 clamp_variable = { name = ffpa_tur_capital_reserve_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_capital_dispute_148_a_v2 months = 12 } } ai_chance = { factor = 1 } }
+option = { name = ffpa_tur_flavor.148.b if = { limit = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 } change_variable = { name = ffpa_tur_capital_reserve_v1 add = -8 } clamp_variable = { name = ffpa_tur_capital_reserve_v1 min = 0 max = 100 } add_modifier = { name = ffpa_tur_capital_dispute_148_b_v2 months = 12 } } ai_chance = { factor = 1 } }
+}

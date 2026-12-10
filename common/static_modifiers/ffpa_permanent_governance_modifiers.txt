@@ -10,16 +10,24 @@ ffpa_tur_register_local_compacts_v1 = {
 }
 
 ffpa_tur_register_provincial_balance_v1 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	state_tax_capacity_mult = 0.03
-	country_bureaucracy_mult = 0.03
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+state_turmoil_effects_mult = -0.15
+country_radicals_from_conquest_mult = -0.15
+building_group_bg_agriculture_throughput_add = 0.06
+state_conscription_rate_mult = 0.10
+interest_group_ig_landowners_approval_add = 2
+interest_group_ig_rural_folk_approval_add = 2
+state_tax_capacity_mult = -0.06
+country_authority_add = -75
 }
 
 ffpa_tur_register_mediated_equilibrium_v1 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	state_tax_capacity_mult = 0.05
-	country_bureaucracy_mult = 0.06
-	country_legitimacy_base_add = 3
+icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+state_tax_capacity_mult = 0.10
+country_bureaucracy_mult = 0.10
+country_legitimacy_base_add = 6
+country_law_enactment_speed_mult = 0.06
+state_infrastructure_add = 3
 }
 
 ffpa_tur_register_admin_balance_v1 = {
@@ -30,27 +38,35 @@ ffpa_tur_register_admin_balance_v1 = {
 }
 
 ffpa_tur_register_direct_admin_v1 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	country_bureaucracy_mult = -0.05
-	country_authority_add = 150
-	state_tax_capacity_mult = 0.05
-	state_turmoil_effects_mult = 0.05
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+state_tax_capacity_mult = 0.14
+country_authority_add = 200
+state_incorporation_speed_mult = 0.18
+building_group_bg_heavy_industry_construction_efficiency_add = 0.08
+building_group_bg_light_industry_construction_efficiency_add = 0.08
+building_group_bg_infrastructure_construction_efficiency_add = 0.08
+country_bureaucracy_mult = -0.08
+state_turmoil_effects_mult = 0.10
 }
 
 ffpa_tur_register_audit_cost_v1 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	country_bureaucracy_mult = -0.03
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+state_tax_capacity_mult = 0.12
+country_bureaucracy_mult = 0.06
 }
 
 ffpa_tur_register_provincial_roll_cost_v1 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_authority_add = -100
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+state_incorporation_speed_mult = 0.20
+state_turmoil_effects_mult = -0.15
+country_legitimacy_base_add = 4
+country_authority_add = -75
 }
 
 ffpa_tur_register_dual_ledgers_cost_v1 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	country_bureaucracy_mult = -0.05
-	country_law_enactment_speed_mult = -0.05
+icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+country_law_enactment_success_add = 0.08
+country_radicals_from_legitimacy_mult = -0.10
 }
 
 ffpa_tur_register_local_capture_failure_v1 = {
@@ -75,19 +91,14 @@ ffpa_tur_register_paper_centralism_failure_v1 = {
 # --- TUR: bread and the capital ---
 
 ffpa_tur_capital_supply_secure_v1 = {
-	icon = gfx/interface/icons/event_icons/event_trade.dds
-	state_standard_of_living_add = 0.5
-	state_welfare_payments_add = 0.05
-	state_mortality_mult = -0.02
-	state_migration_pull_mult = 0.10
-	state_turmoil_effects_mult = -0.05
+icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+state_welfare_payments_add = 0.04
+state_mortality_mult = -0.03
 }
 
 ffpa_tur_capital_supply_serviceable_v1 = {
-	icon = gfx/interface/icons/event_icons/event_trade.dds
-	state_welfare_payments_add = 0.03
-	state_mortality_mult = -0.01
-	state_migration_pull_mult = 0.05
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+state_welfare_payments_add = 0.02
 }
 
 ffpa_tur_capital_supply_purchase_cost_v1 = {
@@ -96,10 +107,10 @@ ffpa_tur_capital_supply_purchase_cost_v1 = {
 }
 
 ffpa_tur_capital_granary_release_v1 = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
-	state_standard_of_living_add = 0.25
-	state_welfare_payments_add = 0.08
-	country_authority_add = -50
+icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+state_standard_of_living_add = 0.8
+state_turmoil_effects_mult = -0.12
+country_radicals_from_legitimacy_mult = -0.10
 }
 
 ffpa_tur_capital_emergency_rationing_v1 = {
@@ -320,4 +331,178 @@ ffpa_byz_dynatoi_village_redemption_expenses_v2 = {
 ffpa_byz_supply_veterans_reform_expenses_v2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	country_expenses_add = 1
+}
+
+ffpa_tur_center_local_crisis_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+state_tax_capacity_mult = -0.15
+country_bureaucracy_mult = -0.12
+country_authority_add = -150
+country_legitimacy_base_add = -6
+}
+
+ffpa_tur_center_central_crisis_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+country_bureaucracy_mult = -0.15
+country_law_enactment_speed_mult = -0.15
+state_turmoil_effects_mult = 0.18
+country_legitimacy_base_add = -6
+}
+
+ffpa_tur_center_reform_tax_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+state_tax_capacity_mult = 0.05
+}
+
+ffpa_tur_center_reform_audit_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+country_bureaucracy_mult = 0.06
+}
+
+ffpa_tur_center_legacy_1_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+country_bureaucracy_mult = 0.12
+country_authority_add = 150
+}
+
+ffpa_tur_center_legacy_2_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+state_incorporation_speed_mult = 0.25
+state_turmoil_effects_mult = -0.10
+}
+
+ffpa_tur_center_legacy_3_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+country_law_enactment_speed_mult = 0.15
+country_legitimacy_base_add = 5
+}
+
+ffpa_tur_center_legacy_4_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+state_tax_capacity_mult = 0.10
+state_turmoil_effects_mult = -0.15
+}
+
+ffpa_tur_center_legacy_5_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+country_company_construction_efficiency_bonus_add = 0.10
+country_bureaucracy_mult = 0.08
+}
+
+ffpa_tur_center_legacy_6_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+state_infrastructure_add = 6
+state_incorporation_speed_mult = 0.15
+}
+
+ffpa_tur_center_dispute_140_a_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+state_tax_capacity_mult = 0.10
+}
+
+ffpa_tur_center_dispute_140_b_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+state_turmoil_effects_mult = -0.12
+}
+
+ffpa_tur_center_dispute_141_a_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+country_bureaucracy_mult = 0.08
+}
+
+ffpa_tur_center_dispute_141_b_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+state_standard_of_living_add = 0.3
+}
+
+ffpa_tur_center_dispute_142_a_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+country_authority_add = 100
+}
+
+ffpa_tur_center_dispute_142_b_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+state_turmoil_effects_mult = -0.15
+}
+
+ffpa_tur_center_dispute_143_a_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+country_bureaucracy_mult = 0.10
+}
+
+ffpa_tur_center_dispute_143_b_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+country_law_enactment_speed_mult = 0.08
+}
+
+ffpa_tur_capital_city_secure_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+state_standard_of_living_add = 1.2
+state_migration_pull_mult = 0.25
+building_group_bg_manufacturing_throughput_add = 0.08
+}
+
+ffpa_tur_capital_city_stable_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+state_standard_of_living_add = 0.5
+state_migration_pull_mult = 0.10
+}
+
+ffpa_tur_capital_city_rationed_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+state_turmoil_effects_mult = 0.10
+}
+
+ffpa_tur_capital_city_crisis_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+state_standard_of_living_add = -0.8
+state_turmoil_effects_mult = 0.20
+}
+
+ffpa_tur_capital_dispatch_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+country_military_goods_cost_mult = -0.15
+unit_morale_recovery_mult = 0.15
+state_conscription_rate_mult = 0.15
+}
+
+ffpa_tur_capital_export_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+state_trade_capacity_mult = 0.15
+building_group_bg_manufacturing_throughput_add = 0.08
+}
+
+ffpa_tur_capital_granary_city_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+state_turmoil_effects_mult = -0.20
+}
+
+ffpa_tur_capital_dispute_146_a_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+state_trade_capacity_mult = 0.08
+}
+
+ffpa_tur_capital_dispute_146_b_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+state_standard_of_living_add = 0.4
+}
+
+ffpa_tur_capital_dispute_147_a_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+building_group_bg_agriculture_throughput_add = 0.06
+}
+
+ffpa_tur_capital_dispute_147_b_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+state_standard_of_living_add = 0.3
+}
+
+ffpa_tur_capital_dispute_148_a_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+building_power_plant_throughput_add = 0.10
+}
+
+ffpa_tur_capital_dispute_148_b_v2 = {
+icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+state_mortality_mult = -0.03
 }

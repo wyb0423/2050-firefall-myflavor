@@ -73,6 +73,10 @@ ffpa_clear_tur_porte_charter_rewards_v1 = {
 		limit = { has_modifier = ffpa_tur_porte_palace_bureaucracy_v1 }
 		remove_modifier = ffpa_tur_porte_palace_bureaucracy_v1
 	}
+
+	if = { limit = { has_modifier = ffpa_tur_porte_central_charter_v2 } remove_modifier = ffpa_tur_porte_central_charter_v2 }
+	if = { limit = { has_modifier = ffpa_tur_porte_vilayet_commonwealth_v2 } remove_modifier = ffpa_tur_porte_vilayet_commonwealth_v2 }
+	if = { limit = { has_modifier = ffpa_tur_porte_palace_bureaucracy_v2 } remove_modifier = ffpa_tur_porte_palace_bureaucracy_v2 }
 }
 
 
@@ -97,6 +101,7 @@ ffpa_initialize_tur_front_western_pact_predecessor_state_v1 = {
 ffpa_cleanup_tur_front_western_pact_predecessor_state_v1 = {
 	remove_variable = ffpa_tur_front_western_pact_owner_tracking_v1
 	remove_variable = ffpa_tur_front_western_pact_owner_snapshot_v1
+	remove_variable = ffpa_tur_western_pact_postwar_target_v2
 }
 
 ffpa_initialize_tur_front_western_pact_predecessor_tracking_v1 = {
@@ -140,6 +145,7 @@ ffpa_initialize_tur_front_mosul_predecessor_state_v1 = {
 ffpa_cleanup_tur_front_mosul_predecessor_state_v1 = {
 	remove_variable = ffpa_tur_front_mosul_owner_tracking_v1
 	remove_variable = ffpa_tur_front_mosul_owner_snapshot_v1
+	remove_variable = ffpa_tur_mosul_postwar_target_v2
 }
 
 ffpa_initialize_tur_front_mosul_predecessor_tracking_v1 = {
@@ -183,6 +189,7 @@ ffpa_initialize_tur_front_rumelia_predecessor_state_v1 = {
 ffpa_cleanup_tur_front_rumelia_predecessor_state_v1 = {
 	remove_variable = ffpa_tur_front_rumelia_owner_tracking_v1
 	remove_variable = ffpa_tur_front_rumelia_owner_snapshot_v1
+	remove_variable = ffpa_tur_rumelia_postwar_target_v2
 }
 
 ffpa_initialize_tur_front_rumelia_predecessor_tracking_v1 = {
@@ -236,6 +243,7 @@ ffpa_initialize_tur_front_aegean_cyprus_predecessor_state_v1 = {
 ffpa_cleanup_tur_front_aegean_cyprus_predecessor_state_v1 = {
 	remove_variable = ffpa_tur_front_aegean_cyprus_owner_tracking_v1
 	remove_variable = ffpa_tur_front_aegean_cyprus_owner_snapshot_v1
+	remove_variable = ffpa_tur_aegean_cyprus_postwar_target_v2
 }
 
 ffpa_initialize_tur_front_aegean_cyprus_predecessor_tracking_v1 = {
@@ -289,6 +297,7 @@ ffpa_initialize_tur_front_levant_predecessor_state_v1 = {
 ffpa_cleanup_tur_front_levant_predecessor_state_v1 = {
 	remove_variable = ffpa_tur_front_levant_owner_tracking_v1
 	remove_variable = ffpa_tur_front_levant_owner_snapshot_v1
+	remove_variable = ffpa_tur_levant_postwar_target_v2
 }
 
 ffpa_initialize_tur_front_levant_predecessor_tracking_v1 = {
@@ -340,6 +349,7 @@ ffpa_initialize_tur_front_mesopotamia_predecessor_state_v1 = {
 ffpa_cleanup_tur_front_mesopotamia_predecessor_state_v1 = {
 	remove_variable = ffpa_tur_front_mesopotamia_owner_tracking_v1
 	remove_variable = ffpa_tur_front_mesopotamia_owner_snapshot_v1
+	remove_variable = ffpa_tur_mesopotamia_postwar_target_v2
 }
 
 ffpa_initialize_tur_front_mesopotamia_predecessor_tracking_v1 = {
@@ -389,6 +399,7 @@ ffpa_initialize_tur_front_egypt_predecessor_state_v1 = {
 ffpa_cleanup_tur_front_egypt_predecessor_state_v1 = {
 	remove_variable = ffpa_tur_front_egypt_owner_tracking_v1
 	remove_variable = ffpa_tur_front_egypt_owner_snapshot_v1
+	remove_variable = ffpa_tur_egypt_postwar_target_v2
 }
 
 ffpa_initialize_tur_front_egypt_predecessor_tracking_v1 = {
@@ -440,6 +451,7 @@ ffpa_initialize_tur_front_ifriqiya_predecessor_state_v1 = {
 ffpa_cleanup_tur_front_ifriqiya_predecessor_state_v1 = {
 	remove_variable = ffpa_tur_front_ifriqiya_owner_tracking_v1
 	remove_variable = ffpa_tur_front_ifriqiya_owner_snapshot_v1
+	remove_variable = ffpa_tur_ifriqiya_postwar_target_v2
 }
 
 ffpa_initialize_tur_front_ifriqiya_predecessor_tracking_v1 = {
@@ -489,7 +501,9 @@ ffpa_track_tur_restoration_predecessors_on_owner_change_state_v1 = {
 				set_variable = { name = ffpa_tur_front_western_pact_completion_predecessor_v1 value = scope:ffpa_tur_front_western_pact_old_owner_scope }
 				set_variable = ffpa_tur_front_western_pact_completion_predecessor_ready_v1
 			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_western_pact } } set_variable = ffpa_tur_western_pact_postwar_target_v2 }
 		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_western_pact_postwar_target_v2 }
 		remove_variable = ffpa_tur_front_western_pact_owner_snapshot_v1
 		clear_saved_scope = ffpa_tur_front_western_pact_new_owner_scope
 		owner ?= { save_temporary_scope_as = ffpa_tur_front_western_pact_new_owner_scope }
@@ -516,7 +530,9 @@ ffpa_track_tur_restoration_predecessors_on_owner_change_state_v1 = {
 				set_variable = { name = ffpa_tur_front_mosul_completion_predecessor_v1 value = scope:ffpa_tur_front_mosul_old_owner_scope }
 				set_variable = ffpa_tur_front_mosul_completion_predecessor_ready_v1
 			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_mosul } } set_variable = ffpa_tur_mosul_postwar_target_v2 }
 		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_mosul_postwar_target_v2 }
 		remove_variable = ffpa_tur_front_mosul_owner_snapshot_v1
 		clear_saved_scope = ffpa_tur_front_mosul_new_owner_scope
 		owner ?= { save_temporary_scope_as = ffpa_tur_front_mosul_new_owner_scope }
@@ -543,7 +559,9 @@ ffpa_track_tur_restoration_predecessors_on_owner_change_state_v1 = {
 				set_variable = { name = ffpa_tur_front_rumelia_completion_predecessor_v1 value = scope:ffpa_tur_front_rumelia_old_owner_scope }
 				set_variable = ffpa_tur_front_rumelia_completion_predecessor_ready_v1
 			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_rumelia } } set_variable = ffpa_tur_rumelia_postwar_target_v2 }
 		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_rumelia_postwar_target_v2 }
 		remove_variable = ffpa_tur_front_rumelia_owner_snapshot_v1
 		clear_saved_scope = ffpa_tur_front_rumelia_new_owner_scope
 		owner ?= { save_temporary_scope_as = ffpa_tur_front_rumelia_new_owner_scope }
@@ -570,7 +588,9 @@ ffpa_track_tur_restoration_predecessors_on_owner_change_state_v1 = {
 				set_variable = { name = ffpa_tur_front_aegean_cyprus_completion_predecessor_v1 value = scope:ffpa_tur_front_aegean_cyprus_old_owner_scope }
 				set_variable = ffpa_tur_front_aegean_cyprus_completion_predecessor_ready_v1
 			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_aegean_cyprus } } set_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 }
 		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 }
 		remove_variable = ffpa_tur_front_aegean_cyprus_owner_snapshot_v1
 		clear_saved_scope = ffpa_tur_front_aegean_cyprus_new_owner_scope
 		owner ?= { save_temporary_scope_as = ffpa_tur_front_aegean_cyprus_new_owner_scope }
@@ -597,7 +617,9 @@ ffpa_track_tur_restoration_predecessors_on_owner_change_state_v1 = {
 				set_variable = { name = ffpa_tur_front_levant_completion_predecessor_v1 value = scope:ffpa_tur_front_levant_old_owner_scope }
 				set_variable = ffpa_tur_front_levant_completion_predecessor_ready_v1
 			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_levant } } set_variable = ffpa_tur_levant_postwar_target_v2 }
 		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_levant_postwar_target_v2 }
 		remove_variable = ffpa_tur_front_levant_owner_snapshot_v1
 		clear_saved_scope = ffpa_tur_front_levant_new_owner_scope
 		owner ?= { save_temporary_scope_as = ffpa_tur_front_levant_new_owner_scope }
@@ -624,7 +646,9 @@ ffpa_track_tur_restoration_predecessors_on_owner_change_state_v1 = {
 				set_variable = { name = ffpa_tur_front_mesopotamia_completion_predecessor_v1 value = scope:ffpa_tur_front_mesopotamia_old_owner_scope }
 				set_variable = ffpa_tur_front_mesopotamia_completion_predecessor_ready_v1
 			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_mesopotamia } } set_variable = ffpa_tur_mesopotamia_postwar_target_v2 }
 		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_mesopotamia_postwar_target_v2 }
 		remove_variable = ffpa_tur_front_mesopotamia_owner_snapshot_v1
 		clear_saved_scope = ffpa_tur_front_mesopotamia_new_owner_scope
 		owner ?= { save_temporary_scope_as = ffpa_tur_front_mesopotamia_new_owner_scope }
@@ -651,7 +675,9 @@ ffpa_track_tur_restoration_predecessors_on_owner_change_state_v1 = {
 				set_variable = { name = ffpa_tur_front_egypt_completion_predecessor_v1 value = scope:ffpa_tur_front_egypt_old_owner_scope }
 				set_variable = ffpa_tur_front_egypt_completion_predecessor_ready_v1
 			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_egypt } } set_variable = ffpa_tur_egypt_postwar_target_v2 }
 		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_egypt_postwar_target_v2 }
 		remove_variable = ffpa_tur_front_egypt_owner_snapshot_v1
 		clear_saved_scope = ffpa_tur_front_egypt_new_owner_scope
 		owner ?= { save_temporary_scope_as = ffpa_tur_front_egypt_new_owner_scope }
@@ -678,7 +704,9 @@ ffpa_track_tur_restoration_predecessors_on_owner_change_state_v1 = {
 				set_variable = { name = ffpa_tur_front_ifriqiya_completion_predecessor_v1 value = scope:ffpa_tur_front_ifriqiya_old_owner_scope }
 				set_variable = ffpa_tur_front_ifriqiya_completion_predecessor_ready_v1
 			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_ifriqiya } } set_variable = ffpa_tur_ifriqiya_postwar_target_v2 }
 		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_ifriqiya_postwar_target_v2 }
 		remove_variable = ffpa_tur_front_ifriqiya_owner_snapshot_v1
 		clear_saved_scope = ffpa_tur_front_ifriqiya_new_owner_scope
 		owner ?= { save_temporary_scope_as = ffpa_tur_front_ifriqiya_new_owner_scope }
@@ -699,6 +727,68 @@ ffpa_track_tur_restoration_predecessors_on_owner_change_state_v1 = {
 		ffpa_cleanup_tur_front_mesopotamia_predecessor_state_v1 = yes
 		ffpa_cleanup_tur_front_egypt_predecessor_state_v1 = yes
 		ffpa_cleanup_tur_front_ifriqiya_predecessor_state_v1 = yes
+	}
+
+
+	if = {
+		limit = { has_variable = ffpa_tur_front_caucasus_corridor_owner_tracking_v1 }
+		clear_saved_scope = ffpa_tur_front_caucasus_corridor_old_owner_scope
+		var:ffpa_tur_front_caucasus_corridor_owner_snapshot_v1 ?= { save_temporary_scope_as = ffpa_tur_front_caucasus_corridor_old_owner_scope }
+		if = {
+			limit = {
+				exists = scope:ffpa_tur_front_caucasus_corridor_old_owner_scope
+				owner ?= { country_definition = cd:TUR }
+				scope:ffpa_tur_front_caucasus_corridor_old_owner_scope = { NOT = { country_definition = cd:TUR } }
+			}
+			# State -> current owner country. The saved scope is the direct owner
+			# snapshot from before this owner-change on_action.
+			owner = {
+				set_variable = { name = ffpa_tur_front_caucasus_corridor_completion_predecessor_v1 value = scope:ffpa_tur_front_caucasus_corridor_old_owner_scope }
+				set_variable = ffpa_tur_front_caucasus_corridor_completion_predecessor_ready_v1
+			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_caucasus_corridor } } set_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 }
+		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 }
+		remove_variable = ffpa_tur_front_caucasus_corridor_owner_snapshot_v1
+		clear_saved_scope = ffpa_tur_front_caucasus_corridor_new_owner_scope
+		owner ?= { save_temporary_scope_as = ffpa_tur_front_caucasus_corridor_new_owner_scope }
+		if = {
+			limit = { exists = scope:ffpa_tur_front_caucasus_corridor_new_owner_scope }
+			set_variable = { name = ffpa_tur_front_caucasus_corridor_owner_snapshot_v1 value = scope:ffpa_tur_front_caucasus_corridor_new_owner_scope }
+		}
+		clear_saved_scope = ffpa_tur_front_caucasus_corridor_old_owner_scope
+		clear_saved_scope = ffpa_tur_front_caucasus_corridor_new_owner_scope
+	}
+
+
+	if = {
+		limit = { has_variable = ffpa_tur_front_hejaz_red_sea_owner_tracking_v1 }
+		clear_saved_scope = ffpa_tur_front_hejaz_red_sea_old_owner_scope
+		var:ffpa_tur_front_hejaz_red_sea_owner_snapshot_v1 ?= { save_temporary_scope_as = ffpa_tur_front_hejaz_red_sea_old_owner_scope }
+		if = {
+			limit = {
+				exists = scope:ffpa_tur_front_hejaz_red_sea_old_owner_scope
+				owner ?= { country_definition = cd:TUR }
+				scope:ffpa_tur_front_hejaz_red_sea_old_owner_scope = { NOT = { country_definition = cd:TUR } }
+			}
+			# State -> current owner country. The saved scope is the direct owner
+			# snapshot from before this owner-change on_action.
+			owner = {
+				set_variable = { name = ffpa_tur_front_hejaz_red_sea_completion_predecessor_v1 value = scope:ffpa_tur_front_hejaz_red_sea_old_owner_scope }
+				set_variable = ffpa_tur_front_hejaz_red_sea_completion_predecessor_ready_v1
+			}
+			if = { limit = { owner ?= { has_journal_entry = je_ffpa_tur_front_hejaz_red_sea } } set_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 }
+		}
+		if = { limit = { NOT = { owner ?= { country_definition = cd:TUR } } } remove_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 }
+		remove_variable = ffpa_tur_front_hejaz_red_sea_owner_snapshot_v1
+		clear_saved_scope = ffpa_tur_front_hejaz_red_sea_new_owner_scope
+		owner ?= { save_temporary_scope_as = ffpa_tur_front_hejaz_red_sea_new_owner_scope }
+		if = {
+			limit = { exists = scope:ffpa_tur_front_hejaz_red_sea_new_owner_scope }
+			set_variable = { name = ffpa_tur_front_hejaz_red_sea_owner_snapshot_v1 value = scope:ffpa_tur_front_hejaz_red_sea_new_owner_scope }
+		}
+		clear_saved_scope = ffpa_tur_front_hejaz_red_sea_old_owner_scope
+		clear_saved_scope = ffpa_tur_front_hejaz_red_sea_new_owner_scope
 	}
 }
 
@@ -798,6 +888,28 @@ ffpa_seed_tur_restoration_predecessors_on_state_created_v1 = {
 		}
 		ffpa_initialize_tur_front_ifriqiya_predecessor_state_v1 = yes
 	}
+
+
+	if = {
+		limit = {
+			c:TUR ?= { has_journal_entry = je_ffpa_tur_front_caucasus_corridor }
+			OR = {
+				state_region = s:STATE_ARMENIA state_region = s:STATE_AZERBAIJAN state_region = s:STATE_GREATER_CAUCASUS
+			}
+		}
+		ffpa_initialize_tur_front_caucasus_corridor_predecessor_state_v1 = yes
+	}
+
+
+	if = {
+		limit = {
+			c:TUR ?= { has_journal_entry = je_ffpa_tur_front_hejaz_red_sea }
+			OR = {
+				state_region = s:STATE_HEDJAZ state_region = s:STATE_YEMEN
+			}
+		}
+		ffpa_initialize_tur_front_hejaz_red_sea_predecessor_state_v1 = yes
+	}
 }
 
 ffpa_migrate_tur_restoration_predecessor_tracking_v1 = {
@@ -853,6 +965,10 @@ ffpa_clear_tur_republic_settlement_rewards_v1 = {
 		limit = { has_modifier = ffpa_tur_republic_guardian_settlement_v1 }
 		remove_modifier = ffpa_tur_republic_guardian_settlement_v1
 	}
+
+	if = { limit = { has_modifier = ffpa_tur_republic_assembly_settlement_v2 } remove_modifier = ffpa_tur_republic_assembly_settlement_v2 }
+	if = { limit = { has_modifier = ffpa_tur_republic_developmental_settlement_v2 } remove_modifier = ffpa_tur_republic_developmental_settlement_v2 }
+	if = { limit = { has_modifier = ffpa_tur_republic_guardian_settlement_v2 } remove_modifier = ffpa_tur_republic_guardian_settlement_v2 }
 }
 
 ffpa_clear_tur_directorate_settlement_rewards_v1 = {
@@ -868,6 +984,10 @@ ffpa_clear_tur_directorate_settlement_rewards_v1 = {
 		limit = { has_modifier = ffpa_tur_directorate_local_compacts_settlement_v1 }
 		remove_modifier = ffpa_tur_directorate_local_compacts_settlement_v1
 	}
+
+	if = { limit = { has_modifier = ffpa_tur_directorate_etatist_settlement_v2 } remove_modifier = ffpa_tur_directorate_etatist_settlement_v2 }
+	if = { limit = { has_modifier = ffpa_tur_directorate_mixed_planning_settlement_v2 } remove_modifier = ffpa_tur_directorate_mixed_planning_settlement_v2 }
+	if = { limit = { has_modifier = ffpa_tur_directorate_local_compacts_settlement_v2 } remove_modifier = ffpa_tur_directorate_local_compacts_settlement_v2 }
 }
 
 ffpa_clear_tur_anatolian_plan_rewards_v1 = {
@@ -898,6 +1018,11 @@ ffpa_clear_tur_straits_doctrines_state_v1 = {
 	if = {
 		limit = { has_modifier = ffpa_tur_straits_fortified_narrows_state_v1 }
 		remove_modifier = ffpa_tur_straits_fortified_narrows_state_v1
+	}
+
+	if = {
+		limit = { has_modifier = ffpa_tur_straits_fortified_narrows_state_v2 }
+		remove_modifier = ffpa_tur_straits_fortified_narrows_state_v2
 	}
 }
 
@@ -957,7 +1082,7 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 		}
 		if = {
 			limit = {
-				NOT = { has_variable = ffpa_tur_porte_fundamental_law_event_fired_v1 }
+				NOT = { has_variable = ffpa_tur_porte_fundamental_law_choice_v1 }
 				NOT = { has_variable = ffpa_tur_porte_fundamental_law_event_scheduled_v1 }
 			}
 			set_variable = ffpa_tur_porte_fundamental_law_event_scheduled_v1
@@ -965,8 +1090,8 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 		}
 		else_if = {
 			limit = {
-				has_variable = ffpa_tur_porte_fundamental_law_event_fired_v1
-				NOT = { has_variable = ffpa_tur_porte_provincial_councils_event_fired_v1 }
+				has_variable = ffpa_tur_porte_fundamental_law_choice_v1
+				NOT = { has_variable = ffpa_tur_porte_provincial_councils_choice_v1 }
 				NOT = { has_variable = ffpa_tur_porte_provincial_councils_event_scheduled_v1 }
 			}
 			set_variable = ffpa_tur_porte_provincial_councils_event_scheduled_v1
@@ -974,8 +1099,8 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 		}
 		else_if = {
 			limit = {
-				has_variable = ffpa_tur_porte_provincial_councils_event_fired_v1
-				NOT = { has_variable = ffpa_tur_porte_waqf_event_fired_v1 }
+				has_variable = ffpa_tur_porte_provincial_councils_choice_v1
+				NOT = { has_variable = ffpa_tur_porte_waqf_choice_v1 }
 				NOT = { has_variable = ffpa_tur_porte_waqf_event_scheduled_v1 }
 			}
 			set_variable = ffpa_tur_porte_waqf_event_scheduled_v1
@@ -991,7 +1116,7 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 		}
 		if = {
 			limit = {
-				NOT = { has_variable = ffpa_tur_republic_assembly_event_fired_v1 }
+				NOT = { has_variable = ffpa_tur_republic_assembly_choice_v1 }
 				NOT = { has_variable = ffpa_tur_republic_assembly_event_scheduled_v1 }
 			}
 			set_variable = ffpa_tur_republic_assembly_event_scheduled_v1
@@ -999,8 +1124,8 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 		}
 		else_if = {
 			limit = {
-				has_variable = ffpa_tur_republic_assembly_event_fired_v1
-				NOT = { has_variable = ffpa_tur_republic_education_event_fired_v1 }
+				has_variable = ffpa_tur_republic_assembly_choice_v1
+				NOT = { has_variable = ffpa_tur_republic_education_choice_v1 }
 				NOT = { has_variable = ffpa_tur_republic_education_event_scheduled_v1 }
 			}
 			set_variable = ffpa_tur_republic_education_event_scheduled_v1
@@ -1008,8 +1133,8 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 		}
 		else_if = {
 			limit = {
-				has_variable = ffpa_tur_republic_education_event_fired_v1
-				NOT = { has_variable = ffpa_tur_republic_civil_military_event_fired_v1 }
+				has_variable = ffpa_tur_republic_education_choice_v1
+				NOT = { has_variable = ffpa_tur_republic_civil_military_choice_v1 }
 				NOT = { has_variable = ffpa_tur_republic_civil_military_event_scheduled_v1 }
 			}
 			set_variable = ffpa_tur_republic_civil_military_event_scheduled_v1
@@ -1025,7 +1150,7 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 		}
 		if = {
 			limit = {
-				NOT = { has_variable = ffpa_tur_directorate_cadastre_event_fired_v1 }
+				NOT = { has_variable = ffpa_tur_directorate_cadastre_choice_v1 }
 				NOT = { has_variable = ffpa_tur_directorate_cadastre_event_scheduled_v1 }
 			}
 			set_variable = ffpa_tur_directorate_cadastre_event_scheduled_v1
@@ -1033,8 +1158,8 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 		}
 		else_if = {
 			limit = {
-				has_variable = ffpa_tur_directorate_cadastre_event_fired_v1
-				NOT = { has_variable = ffpa_tur_directorate_combines_event_fired_v1 }
+				has_variable = ffpa_tur_directorate_cadastre_choice_v1
+				NOT = { has_variable = ffpa_tur_directorate_combines_choice_v1 }
 				NOT = { has_variable = ffpa_tur_directorate_combines_event_scheduled_v1 }
 			}
 			set_variable = ffpa_tur_directorate_combines_event_scheduled_v1
@@ -1042,8 +1167,8 @@ ffpa_ensure_tur_route_event_chains_v1 = {
 		}
 		else_if = {
 			limit = {
-				has_variable = ffpa_tur_directorate_combines_event_fired_v1
-				NOT = { has_variable = ffpa_tur_directorate_technical_corps_event_fired_v1 }
+				has_variable = ffpa_tur_directorate_combines_choice_v1
+				NOT = { has_variable = ffpa_tur_directorate_technical_corps_choice_v1 }
 				NOT = { has_variable = ffpa_tur_directorate_technical_corps_event_scheduled_v1 }
 			}
 			set_variable = ffpa_tur_directorate_technical_corps_event_scheduled_v1
@@ -1057,75 +1182,75 @@ ffpa_ensure_tur_permanent_flavor_rewards_v1 = {
 		limit = {
 			has_variable = ffpa_tur_porte_charter_choice_v1
 			var:ffpa_tur_porte_charter_choice_v1 = 1
-			NOT = { has_modifier = ffpa_tur_porte_central_charter_v1 }
+			NOT = { has_modifier = ffpa_tur_porte_central_charter_v2 }
 		}
-		add_modifier = { name = ffpa_tur_porte_central_charter_v1 }
+		add_modifier = { name = ffpa_tur_porte_central_charter_v2 }
 	}
 	else_if = {
 		limit = {
 			has_variable = ffpa_tur_porte_charter_choice_v1
 			var:ffpa_tur_porte_charter_choice_v1 = 2
-			NOT = { has_modifier = ffpa_tur_porte_vilayet_commonwealth_v1 }
+			NOT = { has_modifier = ffpa_tur_porte_vilayet_commonwealth_v2 }
 		}
-		add_modifier = { name = ffpa_tur_porte_vilayet_commonwealth_v1 }
+		add_modifier = { name = ffpa_tur_porte_vilayet_commonwealth_v2 }
 	}
 	else_if = {
 		limit = {
 			has_variable = ffpa_tur_porte_charter_choice_v1
 			var:ffpa_tur_porte_charter_choice_v1 = 3
-			NOT = { has_modifier = ffpa_tur_porte_palace_bureaucracy_v1 }
+			NOT = { has_modifier = ffpa_tur_porte_palace_bureaucracy_v2 }
 		}
-		add_modifier = { name = ffpa_tur_porte_palace_bureaucracy_v1 }
+		add_modifier = { name = ffpa_tur_porte_palace_bureaucracy_v2 }
 	}
 
 	if = {
 		limit = {
 			has_variable = ffpa_tur_republic_settlement_choice_v1
 			var:ffpa_tur_republic_settlement_choice_v1 = 1
-			NOT = { has_modifier = ffpa_tur_republic_assembly_settlement_v1 }
+			NOT = { has_modifier = ffpa_tur_republic_assembly_settlement_v2 }
 		}
-		add_modifier = { name = ffpa_tur_republic_assembly_settlement_v1 }
+		add_modifier = { name = ffpa_tur_republic_assembly_settlement_v2 }
 	}
 	else_if = {
 		limit = {
 			has_variable = ffpa_tur_republic_settlement_choice_v1
 			var:ffpa_tur_republic_settlement_choice_v1 = 2
-			NOT = { has_modifier = ffpa_tur_republic_developmental_settlement_v1 }
+			NOT = { has_modifier = ffpa_tur_republic_developmental_settlement_v2 }
 		}
-		add_modifier = { name = ffpa_tur_republic_developmental_settlement_v1 }
+		add_modifier = { name = ffpa_tur_republic_developmental_settlement_v2 }
 	}
 	else_if = {
 		limit = {
 			has_variable = ffpa_tur_republic_settlement_choice_v1
 			var:ffpa_tur_republic_settlement_choice_v1 = 3
-			NOT = { has_modifier = ffpa_tur_republic_guardian_settlement_v1 }
+			NOT = { has_modifier = ffpa_tur_republic_guardian_settlement_v2 }
 		}
-		add_modifier = { name = ffpa_tur_republic_guardian_settlement_v1 }
+		add_modifier = { name = ffpa_tur_republic_guardian_settlement_v2 }
 	}
 
 	if = {
 		limit = {
 			has_variable = ffpa_tur_directorate_settlement_choice_v1
 			var:ffpa_tur_directorate_settlement_choice_v1 = 1
-			NOT = { has_modifier = ffpa_tur_directorate_etatist_settlement_v1 }
+			NOT = { has_modifier = ffpa_tur_directorate_etatist_settlement_v2 }
 		}
-		add_modifier = { name = ffpa_tur_directorate_etatist_settlement_v1 }
+		add_modifier = { name = ffpa_tur_directorate_etatist_settlement_v2 }
 	}
 	else_if = {
 		limit = {
 			has_variable = ffpa_tur_directorate_settlement_choice_v1
 			var:ffpa_tur_directorate_settlement_choice_v1 = 2
-			NOT = { has_modifier = ffpa_tur_directorate_mixed_planning_settlement_v1 }
+			NOT = { has_modifier = ffpa_tur_directorate_mixed_planning_settlement_v2 }
 		}
-		add_modifier = { name = ffpa_tur_directorate_mixed_planning_settlement_v1 }
+		add_modifier = { name = ffpa_tur_directorate_mixed_planning_settlement_v2 }
 	}
 	else_if = {
 		limit = {
 			has_variable = ffpa_tur_directorate_settlement_choice_v1
 			var:ffpa_tur_directorate_settlement_choice_v1 = 3
-			NOT = { has_modifier = ffpa_tur_directorate_local_compacts_settlement_v1 }
+			NOT = { has_modifier = ffpa_tur_directorate_local_compacts_settlement_v2 }
 		}
-		add_modifier = { name = ffpa_tur_directorate_local_compacts_settlement_v1 }
+		add_modifier = { name = ffpa_tur_directorate_local_compacts_settlement_v2 }
 	}
 
 	if = {
@@ -1196,12 +1321,18 @@ ffpa_ensure_tur_permanent_flavor_rewards_v1 = {
 			every_scope_state = {
 				limit = {
 					owner = ROOT
-					NOT = { has_modifier = ffpa_tur_straits_fortified_narrows_state_v1 }
+					NOT = { has_modifier = ffpa_tur_straits_fortified_narrows_state_v2 }
 				}
 				ffpa_clear_tur_straits_doctrines_state_v1 = yes
-				add_modifier = ffpa_tur_straits_fortified_narrows_state_v1
+				add_modifier = ffpa_tur_straits_fortified_narrows_state_v2
 			}
 		}
+	}
+
+	# The old choice is authoritative; migrate once without replaying the event.
+	if = {
+		limit = { has_variable = ffpa_tur_straits_convention_choice_v1 var:ffpa_tur_straits_convention_choice_v1 = 3 NOT = { has_modifier = ffpa_tur_straits_fortified_narrows_country_v2 } }
+		add_modifier = ffpa_tur_straits_fortified_narrows_country_v2
 	}
 
 	ffpa_apply_tur_route_interest_group_identity_v1 = yes
@@ -2650,46 +2781,42 @@ ffpa_start_tur_front_western_pact_v1 = {
 		ffpa_add_tur_front_western_pact_claims_v1 = yes
 		add_journal_entry = { type = je_ffpa_tur_front_western_pact }
 		ffpa_initialize_tur_front_western_pact_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
 	}
 }
 
 ffpa_complete_tur_front_western_pact_v1 = {
-	if = {
-		limit = { NOT = { has_variable = ffpa_tur_front_western_pact_complete_v1 } }
-		set_variable = ffpa_tur_front_western_pact_complete_v1
-		ffpa_cleanup_tur_front_western_pact_claims_v1 = yes
-		remove_variable = ffpa_tur_front_western_pact_resolution_pending_v1
-		trigger_event = { id = ffpa_tur_flavor.61 days = 1 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_western_pact_complete_v1 } }
+        set_variable = ffpa_tur_front_western_pact_complete_v1
+        ffpa_cleanup_tur_front_western_pact_claims_v1 = yes
+        remove_variable = ffpa_tur_front_western_pact_resolution_pending_v1
+        remove_variable = ffpa_tur_front_western_pact_months_v2
+        add_modifier = ffpa_tur_front_western_pact_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_WESTERN_THRACE } } add_modifier = ffpa_tur_front_western_pact_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_western_pact_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.61 days = 1 popup = yes }
+    }
 }
 
 ffpa_fail_tur_front_western_pact_v1 = {
-	ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_western_pact_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_western_pact_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_western_pact_claims_v1 = yes
-		remove_variable = ffpa_tur_front_western_pact_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_western_pact_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.69 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_western_pact_complete_v1 } NOT = { has_variable = ffpa_tur_front_western_pact_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_western_pact_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_western_pact_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.69 popup = yes }
+    }
 }
 
 ffpa_withdraw_tur_front_western_pact_v1 = {
-	ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_western_pact_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_western_pact_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_western_pact_claims_v1 = yes
-		remove_variable = ffpa_tur_front_western_pact_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_western_pact_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.77 popup = yes }
-	}
-	remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_western_pact_complete_v1 } NOT = { has_variable = ffpa_tur_front_western_pact_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_western_pact_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_western_pact_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.77 popup = yes }
+    }
 }
 
 ffpa_start_tur_front_mosul_v1 = {
@@ -2701,46 +2828,42 @@ ffpa_start_tur_front_mosul_v1 = {
 		ffpa_add_tur_front_mosul_claims_v1 = yes
 		add_journal_entry = { type = je_ffpa_tur_front_mosul }
 		ffpa_initialize_tur_front_mosul_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
 	}
 }
 
 ffpa_complete_tur_front_mosul_v1 = {
-	if = {
-		limit = { NOT = { has_variable = ffpa_tur_front_mosul_complete_v1 } }
-		set_variable = ffpa_tur_front_mosul_complete_v1
-		ffpa_cleanup_tur_front_mosul_claims_v1 = yes
-		remove_variable = ffpa_tur_front_mosul_resolution_pending_v1
-		trigger_event = { id = ffpa_tur_flavor.62 days = 1 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_mosul_complete_v1 } }
+        set_variable = ffpa_tur_front_mosul_complete_v1
+        ffpa_cleanup_tur_front_mosul_claims_v1 = yes
+        remove_variable = ffpa_tur_front_mosul_resolution_pending_v1
+        remove_variable = ffpa_tur_front_mosul_months_v2
+        add_modifier = ffpa_tur_front_mosul_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_MOSUL } } add_modifier = ffpa_tur_front_mosul_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_mosul_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.62 days = 1 popup = yes }
+    }
 }
 
 ffpa_fail_tur_front_mosul_v1 = {
-	ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_mosul_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_mosul_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_mosul_claims_v1 = yes
-		remove_variable = ffpa_tur_front_mosul_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_mosul_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.70 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_mosul_complete_v1 } NOT = { has_variable = ffpa_tur_front_mosul_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_mosul_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_mosul_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.70 popup = yes }
+    }
 }
 
 ffpa_withdraw_tur_front_mosul_v1 = {
-	ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_mosul_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_mosul_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_mosul_claims_v1 = yes
-		remove_variable = ffpa_tur_front_mosul_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_mosul_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.78 popup = yes }
-	}
-	remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_mosul_complete_v1 } NOT = { has_variable = ffpa_tur_front_mosul_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_mosul_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_mosul_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.78 popup = yes }
+    }
 }
 
 ffpa_start_tur_front_rumelia_v1 = {
@@ -2752,46 +2875,42 @@ ffpa_start_tur_front_rumelia_v1 = {
 		ffpa_add_tur_front_rumelia_claims_v1 = yes
 		add_journal_entry = { type = je_ffpa_tur_front_rumelia }
 		ffpa_initialize_tur_front_rumelia_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
 	}
 }
 
 ffpa_complete_tur_front_rumelia_v1 = {
-	if = {
-		limit = { NOT = { has_variable = ffpa_tur_front_rumelia_complete_v1 } }
-		set_variable = ffpa_tur_front_rumelia_complete_v1
-		ffpa_cleanup_tur_front_rumelia_claims_v1 = yes
-		remove_variable = ffpa_tur_front_rumelia_resolution_pending_v1
-		trigger_event = { id = ffpa_tur_flavor.63 days = 1 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_rumelia_complete_v1 } }
+        set_variable = ffpa_tur_front_rumelia_complete_v1
+        ffpa_cleanup_tur_front_rumelia_claims_v1 = yes
+        remove_variable = ffpa_tur_front_rumelia_resolution_pending_v1
+        remove_variable = ffpa_tur_front_rumelia_months_v2
+        add_modifier = ffpa_tur_front_rumelia_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_ALBANIA state_region = s:STATE_MACEDONIA state_region = s:STATE_WESTERN_THRACE state_region = s:STATE_BULGARIA state_region = s:STATE_DOBRUDJA state_region = s:STATE_NORTHERN_THRACE } } add_modifier = ffpa_tur_front_rumelia_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_rumelia_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.63 days = 1 popup = yes }
+    }
 }
 
 ffpa_fail_tur_front_rumelia_v1 = {
-	ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_rumelia_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_rumelia_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_rumelia_claims_v1 = yes
-		remove_variable = ffpa_tur_front_rumelia_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_rumelia_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.71 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_rumelia_complete_v1 } NOT = { has_variable = ffpa_tur_front_rumelia_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_rumelia_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_rumelia_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.71 popup = yes }
+    }
 }
 
 ffpa_withdraw_tur_front_rumelia_v1 = {
-	ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_rumelia_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_rumelia_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_rumelia_claims_v1 = yes
-		remove_variable = ffpa_tur_front_rumelia_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_rumelia_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.79 popup = yes }
-	}
-	remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_rumelia_complete_v1 } NOT = { has_variable = ffpa_tur_front_rumelia_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_rumelia_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_rumelia_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.79 popup = yes }
+    }
 }
 
 ffpa_start_tur_front_aegean_cyprus_v1 = {
@@ -2803,46 +2922,42 @@ ffpa_start_tur_front_aegean_cyprus_v1 = {
 		ffpa_add_tur_front_aegean_cyprus_claims_v1 = yes
 		add_journal_entry = { type = je_ffpa_tur_front_aegean_cyprus }
 		ffpa_initialize_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
 	}
 }
 
 ffpa_complete_tur_front_aegean_cyprus_v1 = {
-	if = {
-		limit = { NOT = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 } }
-		set_variable = ffpa_tur_front_aegean_cyprus_complete_v1
-		ffpa_cleanup_tur_front_aegean_cyprus_claims_v1 = yes
-		remove_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1
-		trigger_event = { id = ffpa_tur_flavor.64 days = 1 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 } }
+        set_variable = ffpa_tur_front_aegean_cyprus_complete_v1
+        ffpa_cleanup_tur_front_aegean_cyprus_claims_v1 = yes
+        remove_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1
+        remove_variable = ffpa_tur_front_aegean_cyprus_months_v2
+        add_modifier = ffpa_tur_front_aegean_cyprus_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_ATTICA state_region = s:STATE_CRETE state_region = s:STATE_EAST_AEGEAN_ISLANDS state_region = s:STATE_WEST_AEGEAN_ISLANDS state_region = s:STATE_IONIAN_ISLANDS state_region = s:STATE_CYPRUS } } add_modifier = ffpa_tur_front_aegean_cyprus_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.64 days = 1 popup = yes }
+    }
 }
 
 ffpa_fail_tur_front_aegean_cyprus_v1 = {
-	ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_aegean_cyprus_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_aegean_cyprus_claims_v1 = yes
-		remove_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_aegean_cyprus_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.72 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 } NOT = { has_variable = ffpa_tur_front_aegean_cyprus_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_aegean_cyprus_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_aegean_cyprus_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.72 popup = yes }
+    }
 }
 
 ffpa_withdraw_tur_front_aegean_cyprus_v1 = {
-	ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_aegean_cyprus_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_aegean_cyprus_claims_v1 = yes
-		remove_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_aegean_cyprus_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.80 popup = yes }
-	}
-	remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 } NOT = { has_variable = ffpa_tur_front_aegean_cyprus_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_aegean_cyprus_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_aegean_cyprus_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.80 popup = yes }
+    }
 }
 
 ffpa_start_tur_front_levant_v1 = {
@@ -2854,46 +2969,42 @@ ffpa_start_tur_front_levant_v1 = {
 		ffpa_add_tur_front_levant_claims_v1 = yes
 		add_journal_entry = { type = je_ffpa_tur_front_levant }
 		ffpa_initialize_tur_front_levant_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
 	}
 }
 
 ffpa_complete_tur_front_levant_v1 = {
-	if = {
-		limit = { NOT = { has_variable = ffpa_tur_front_levant_complete_v1 } }
-		set_variable = ffpa_tur_front_levant_complete_v1
-		ffpa_cleanup_tur_front_levant_claims_v1 = yes
-		remove_variable = ffpa_tur_front_levant_resolution_pending_v1
-		trigger_event = { id = ffpa_tur_flavor.65 days = 1 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_levant_complete_v1 } }
+        set_variable = ffpa_tur_front_levant_complete_v1
+        ffpa_cleanup_tur_front_levant_claims_v1 = yes
+        remove_variable = ffpa_tur_front_levant_resolution_pending_v1
+        remove_variable = ffpa_tur_front_levant_months_v2
+        add_modifier = ffpa_tur_front_levant_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_ALEPPO state_region = s:STATE_SYRIA state_region = s:STATE_LEBANON state_region = s:STATE_PALESTINE state_region = s:STATE_TRANSJORDAN } } add_modifier = ffpa_tur_front_levant_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_levant_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.65 days = 1 popup = yes }
+    }
 }
 
 ffpa_fail_tur_front_levant_v1 = {
-	ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_levant_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_levant_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_levant_claims_v1 = yes
-		remove_variable = ffpa_tur_front_levant_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_levant_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.73 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_levant_complete_v1 } NOT = { has_variable = ffpa_tur_front_levant_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_levant_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_levant_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.73 popup = yes }
+    }
 }
 
 ffpa_withdraw_tur_front_levant_v1 = {
-	ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_levant_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_levant_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_levant_claims_v1 = yes
-		remove_variable = ffpa_tur_front_levant_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_levant_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.81 popup = yes }
-	}
-	remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_levant_complete_v1 } NOT = { has_variable = ffpa_tur_front_levant_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_levant_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_levant_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.81 popup = yes }
+    }
 }
 
 ffpa_start_tur_front_mesopotamia_v1 = {
@@ -2905,46 +3016,42 @@ ffpa_start_tur_front_mesopotamia_v1 = {
 		ffpa_add_tur_front_mesopotamia_claims_v1 = yes
 		add_journal_entry = { type = je_ffpa_tur_front_mesopotamia }
 		ffpa_initialize_tur_front_mesopotamia_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
 	}
 }
 
 ffpa_complete_tur_front_mesopotamia_v1 = {
-	if = {
-		limit = { NOT = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 } }
-		set_variable = ffpa_tur_front_mesopotamia_complete_v1
-		ffpa_cleanup_tur_front_mesopotamia_claims_v1 = yes
-		remove_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1
-		trigger_event = { id = ffpa_tur_flavor.66 days = 1 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 } }
+        set_variable = ffpa_tur_front_mesopotamia_complete_v1
+        ffpa_cleanup_tur_front_mesopotamia_claims_v1 = yes
+        remove_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1
+        remove_variable = ffpa_tur_front_mesopotamia_months_v2
+        add_modifier = ffpa_tur_front_mesopotamia_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_MOSUL state_region = s:STATE_BAGHDAD state_region = s:STATE_DEIR_EZ_ZOR state_region = s:STATE_BASRA } } add_modifier = ffpa_tur_front_mesopotamia_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_mesopotamia_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.66 days = 1 popup = yes }
+    }
 }
 
 ffpa_fail_tur_front_mesopotamia_v1 = {
-	ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_mesopotamia_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_mesopotamia_claims_v1 = yes
-		remove_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_mesopotamia_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.74 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 } NOT = { has_variable = ffpa_tur_front_mesopotamia_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_mesopotamia_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_mesopotamia_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.74 popup = yes }
+    }
 }
 
 ffpa_withdraw_tur_front_mesopotamia_v1 = {
-	ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_mesopotamia_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_mesopotamia_claims_v1 = yes
-		remove_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_mesopotamia_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.82 popup = yes }
-	}
-	remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 } NOT = { has_variable = ffpa_tur_front_mesopotamia_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_mesopotamia_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_mesopotamia_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.82 popup = yes }
+    }
 }
 
 ffpa_start_tur_front_egypt_v1 = {
@@ -2956,46 +3063,42 @@ ffpa_start_tur_front_egypt_v1 = {
 		ffpa_add_tur_front_egypt_claims_v1 = yes
 		add_journal_entry = { type = je_ffpa_tur_front_egypt }
 		ffpa_initialize_tur_front_egypt_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
 	}
 }
 
 ffpa_complete_tur_front_egypt_v1 = {
-	if = {
-		limit = { NOT = { has_variable = ffpa_tur_front_egypt_complete_v1 } }
-		set_variable = ffpa_tur_front_egypt_complete_v1
-		ffpa_cleanup_tur_front_egypt_claims_v1 = yes
-		remove_variable = ffpa_tur_front_egypt_resolution_pending_v1
-		trigger_event = { id = ffpa_tur_flavor.67 days = 1 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_egypt_complete_v1 } }
+        set_variable = ffpa_tur_front_egypt_complete_v1
+        ffpa_cleanup_tur_front_egypt_claims_v1 = yes
+        remove_variable = ffpa_tur_front_egypt_resolution_pending_v1
+        remove_variable = ffpa_tur_front_egypt_months_v2
+        add_modifier = ffpa_tur_front_egypt_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_LOWER_EGYPT state_region = s:STATE_MIDDLE_EGYPT state_region = s:STATE_UPPER_EGYPT state_region = s:STATE_SINAI state_region = s:STATE_MATRUH } } add_modifier = ffpa_tur_front_egypt_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_egypt_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.67 days = 1 popup = yes }
+    }
 }
 
 ffpa_fail_tur_front_egypt_v1 = {
-	ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_egypt_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_egypt_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_egypt_claims_v1 = yes
-		remove_variable = ffpa_tur_front_egypt_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_egypt_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.75 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_egypt_complete_v1 } NOT = { has_variable = ffpa_tur_front_egypt_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_egypt_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_egypt_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.75 popup = yes }
+    }
 }
 
 ffpa_withdraw_tur_front_egypt_v1 = {
-	ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_egypt_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_egypt_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_egypt_claims_v1 = yes
-		remove_variable = ffpa_tur_front_egypt_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_egypt_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.83 popup = yes }
-	}
-	remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_egypt_complete_v1 } NOT = { has_variable = ffpa_tur_front_egypt_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_egypt_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_egypt_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.83 popup = yes }
+    }
 }
 
 ffpa_start_tur_front_ifriqiya_v1 = {
@@ -3007,46 +3110,42 @@ ffpa_start_tur_front_ifriqiya_v1 = {
 		ffpa_add_tur_front_ifriqiya_claims_v1 = yes
 		add_journal_entry = { type = je_ffpa_tur_front_ifriqiya }
 		ffpa_initialize_tur_front_ifriqiya_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
 	}
 }
 
 ffpa_complete_tur_front_ifriqiya_v1 = {
-	if = {
-		limit = { NOT = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 } }
-		set_variable = ffpa_tur_front_ifriqiya_complete_v1
-		ffpa_cleanup_tur_front_ifriqiya_claims_v1 = yes
-		remove_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1
-		trigger_event = { id = ffpa_tur_flavor.68 days = 1 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 } }
+        set_variable = ffpa_tur_front_ifriqiya_complete_v1
+        ffpa_cleanup_tur_front_ifriqiya_claims_v1 = yes
+        remove_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1
+        remove_variable = ffpa_tur_front_ifriqiya_months_v2
+        add_modifier = ffpa_tur_front_ifriqiya_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_LIBYA state_region = s:STATE_TRIPOLI state_region = s:STATE_TUNISIA } } add_modifier = ffpa_tur_front_ifriqiya_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_ifriqiya_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.68 days = 1 popup = yes }
+    }
 }
 
 ffpa_fail_tur_front_ifriqiya_v1 = {
-	ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_ifriqiya_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_ifriqiya_claims_v1 = yes
-		remove_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_ifriqiya_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.76 popup = yes }
-	}
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 } NOT = { has_variable = ffpa_tur_front_ifriqiya_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_ifriqiya_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_ifriqiya_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.76 popup = yes }
+    }
 }
 
 ffpa_withdraw_tur_front_ifriqiya_v1 = {
-	ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes
-	if = {
-		limit = {
-			NOT = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 }
-			NOT = { has_variable = ffpa_tur_front_ifriqiya_retry_cooldown_v1 }
-		}
-		ffpa_cleanup_tur_front_ifriqiya_claims_v1 = yes
-		remove_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1
-		set_variable = { name = ffpa_tur_front_ifriqiya_retry_cooldown_v1 years = 5 }
-		trigger_event = { id = ffpa_tur_flavor.84 popup = yes }
-	}
-	remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 } NOT = { has_variable = ffpa_tur_front_ifriqiya_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_ifriqiya_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_ifriqiya_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.84 popup = yes }
+    }
 }
 
 ffpa_ensure_tur_active_front_claims_v1 = {
@@ -3082,79 +3181,23 @@ ffpa_ensure_tur_active_front_claims_v1 = {
 		limit = { has_journal_entry = je_ffpa_tur_front_ifriqiya }
 		ffpa_ensure_tur_front_ifriqiya_claims_v1 = yes
 	}
+
+	if = { limit = { has_journal_entry = je_ffpa_tur_front_caucasus_corridor } ffpa_ensure_tur_front_caucasus_corridor_claims_v1 = yes }
+
+	if = { limit = { has_journal_entry = je_ffpa_tur_front_hejaz_red_sea } ffpa_ensure_tur_front_hejaz_red_sea_claims_v1 = yes }
 }
 
 ffpa_resolve_tur_pending_fronts_v1 = {
-	if = {
-		limit = {
-			is_at_war = no
-			is_diplomatic_play_committed_participant = no
-		}
-		if = {
-			limit = { has_variable = ffpa_tur_front_western_pact_resolution_pending_v1 }
-			if = {
-				limit = { ffpa_tur_front_western_pact_owned_v1 = yes }
-				ffpa_complete_tur_front_western_pact_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_western_pact_v1 = yes }
-		}
-		if = {
-			limit = { has_variable = ffpa_tur_front_mosul_resolution_pending_v1 }
-			if = {
-				limit = { ffpa_tur_front_mosul_owned_v1 = yes }
-				ffpa_complete_tur_front_mosul_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_mosul_v1 = yes }
-		}
-		if = {
-			limit = { has_variable = ffpa_tur_front_rumelia_resolution_pending_v1 }
-			if = {
-				limit = { ffpa_tur_front_rumelia_owned_v1 = yes }
-				ffpa_complete_tur_front_rumelia_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_rumelia_v1 = yes }
-		}
-		if = {
-			limit = { has_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1 }
-			if = {
-				limit = { ffpa_tur_front_aegean_cyprus_owned_v1 = yes }
-				ffpa_complete_tur_front_aegean_cyprus_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_aegean_cyprus_v1 = yes }
-		}
-		if = {
-			limit = { has_variable = ffpa_tur_front_levant_resolution_pending_v1 }
-			if = {
-				limit = { ffpa_tur_front_levant_owned_v1 = yes }
-				ffpa_complete_tur_front_levant_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_levant_v1 = yes }
-		}
-		if = {
-			limit = { has_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1 }
-			if = {
-				limit = { ffpa_tur_front_mesopotamia_owned_v1 = yes }
-				ffpa_complete_tur_front_mesopotamia_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_mesopotamia_v1 = yes }
-		}
-		if = {
-			limit = { has_variable = ffpa_tur_front_egypt_resolution_pending_v1 }
-			if = {
-				limit = { ffpa_tur_front_egypt_owned_v1 = yes }
-				ffpa_complete_tur_front_egypt_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_egypt_v1 = yes }
-		}
-		if = {
-			limit = { has_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1 }
-			if = {
-				limit = { ffpa_tur_front_ifriqiya_owned_v1 = yes }
-				ffpa_complete_tur_front_ifriqiya_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_ifriqiya_v1 = yes }
-		}
-	}
+    if = { limit = { has_variable = ffpa_tur_front_western_pact_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_western_pact } } add_journal_entry = { type = je_ffpa_tur_front_western_pact } } remove_variable = ffpa_tur_front_western_pact_resolution_pending_v1 }
+    if = { limit = { has_variable = ffpa_tur_front_mosul_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_mosul } } add_journal_entry = { type = je_ffpa_tur_front_mosul } } remove_variable = ffpa_tur_front_mosul_resolution_pending_v1 }
+    if = { limit = { has_variable = ffpa_tur_front_rumelia_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_rumelia } } add_journal_entry = { type = je_ffpa_tur_front_rumelia } } remove_variable = ffpa_tur_front_rumelia_resolution_pending_v1 }
+    if = { limit = { has_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_aegean_cyprus } } add_journal_entry = { type = je_ffpa_tur_front_aegean_cyprus } } remove_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1 }
+    if = { limit = { has_variable = ffpa_tur_front_levant_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_levant } } add_journal_entry = { type = je_ffpa_tur_front_levant } } remove_variable = ffpa_tur_front_levant_resolution_pending_v1 }
+    if = { limit = { has_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_mesopotamia } } add_journal_entry = { type = je_ffpa_tur_front_mesopotamia } } remove_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1 }
+    if = { limit = { has_variable = ffpa_tur_front_egypt_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_egypt } } add_journal_entry = { type = je_ffpa_tur_front_egypt } } remove_variable = ffpa_tur_front_egypt_resolution_pending_v1 }
+    if = { limit = { has_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_ifriqiya } } add_journal_entry = { type = je_ffpa_tur_front_ifriqiya } } remove_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1 }
+    if = { limit = { has_variable = ffpa_tur_front_caucasus_corridor_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_caucasus_corridor } } add_journal_entry = { type = je_ffpa_tur_front_caucasus_corridor } } remove_variable = ffpa_tur_front_caucasus_corridor_resolution_pending_v1 }
+    if = { limit = { has_variable = ffpa_tur_front_hejaz_red_sea_resolution_pending_v1 } if = { limit = { NOT = { has_journal_entry = je_ffpa_tur_front_hejaz_red_sea } } add_journal_entry = { type = je_ffpa_tur_front_hejaz_red_sea } } remove_variable = ffpa_tur_front_hejaz_red_sea_resolution_pending_v1 }
 }
 
 ffpa_migrate_tur_frontier_recovery_v1 = {
@@ -3273,6 +3316,66 @@ ffpa_cleanup_tur_frontier_on_tag_change_v1 = {
 	ffpa_cleanup_tur_front_ifriqiya_claims_v1 = yes
 	remove_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1
 	remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+
+    ffpa_cleanup_tur_front_western_pact_runtime_v2 = yes
+    ffpa_cleanup_tur_front_mosul_runtime_v2 = yes
+    ffpa_cleanup_tur_front_rumelia_runtime_v2 = yes
+    ffpa_cleanup_tur_front_aegean_cyprus_runtime_v2 = yes
+    ffpa_cleanup_tur_front_levant_runtime_v2 = yes
+    ffpa_cleanup_tur_front_mesopotamia_runtime_v2 = yes
+    ffpa_cleanup_tur_front_egypt_runtime_v2 = yes
+    ffpa_cleanup_tur_front_ifriqiya_runtime_v2 = yes
+    ffpa_cleanup_tur_front_caucasus_corridor_runtime_v2 = yes
+    ffpa_cleanup_tur_front_hejaz_red_sea_runtime_v2 = yes
+    if = { limit = { has_modifier = ffpa_tur_front_western_pact_country_v2 } remove_modifier = ffpa_tur_front_western_pact_country_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_mosul_country_v2 } remove_modifier = ffpa_tur_front_mosul_country_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_rumelia_country_v2 } remove_modifier = ffpa_tur_front_rumelia_country_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_aegean_cyprus_country_v2 } remove_modifier = ffpa_tur_front_aegean_cyprus_country_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_levant_country_v2 } remove_modifier = ffpa_tur_front_levant_country_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_mesopotamia_country_v2 } remove_modifier = ffpa_tur_front_mesopotamia_country_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_egypt_country_v2 } remove_modifier = ffpa_tur_front_egypt_country_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_ifriqiya_country_v2 } remove_modifier = ffpa_tur_front_ifriqiya_country_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_caucasus_corridor_country_v2 } remove_modifier = ffpa_tur_front_caucasus_corridor_country_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_hejaz_red_sea_country_v2 } remove_modifier = ffpa_tur_front_hejaz_red_sea_country_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_western_pact_postwar_administration_v2 } remove_modifier = ffpa_tur_front_western_pact_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_western_pact_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_western_pact_postwar_expenses_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_mosul_postwar_administration_v2 } remove_modifier = ffpa_tur_front_mosul_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_mosul_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_mosul_postwar_expenses_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_rumelia_postwar_administration_v2 } remove_modifier = ffpa_tur_front_rumelia_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_rumelia_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_rumelia_postwar_expenses_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_aegean_cyprus_postwar_administration_v2 } remove_modifier = ffpa_tur_front_aegean_cyprus_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_aegean_cyprus_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_aegean_cyprus_postwar_expenses_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_levant_postwar_administration_v2 } remove_modifier = ffpa_tur_front_levant_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_levant_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_levant_postwar_expenses_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_mesopotamia_postwar_administration_v2 } remove_modifier = ffpa_tur_front_mesopotamia_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_mesopotamia_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_mesopotamia_postwar_expenses_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_egypt_postwar_administration_v2 } remove_modifier = ffpa_tur_front_egypt_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_egypt_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_egypt_postwar_expenses_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_ifriqiya_postwar_administration_v2 } remove_modifier = ffpa_tur_front_ifriqiya_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_ifriqiya_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_ifriqiya_postwar_expenses_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_caucasus_corridor_postwar_administration_v2 } remove_modifier = ffpa_tur_front_caucasus_corridor_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_caucasus_corridor_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_caucasus_corridor_postwar_expenses_v2 }
+
+    if = { limit = { has_modifier = ffpa_tur_front_hejaz_red_sea_postwar_administration_v2 } remove_modifier = ffpa_tur_front_hejaz_red_sea_postwar_administration_v2 }
+    if = { limit = { has_modifier = ffpa_tur_front_hejaz_red_sea_postwar_expenses_v2 } remove_modifier = ffpa_tur_front_hejaz_red_sea_postwar_expenses_v2 }
+
+    remove_modifier = ffpa_tur_frontier_mobilization_v2
+    remove_modifier = ffpa_tur_vilayet_autonomy_bonus_v2
+    remove_modifier = ffpa_tur_frontier_settlement_1_v2
+    remove_modifier = ffpa_tur_frontier_settlement_2_v2
+    remove_modifier = ffpa_tur_frontier_settlement_3_v2
+    remove_modifier = ffpa_tur_frontier_settlement_4_v2
+    remove_modifier = ffpa_tur_frontier_settlement_5_v2
+    remove_modifier = ffpa_tur_frontier_settlement_6_v2
 }
 
 ffpa_ensure_tur_frontier_recovery_v1 = {
@@ -3281,6 +3384,7 @@ ffpa_ensure_tur_frontier_recovery_v1 = {
 	ffpa_migrate_tur_restoration_predecessor_tracking_v1 = yes
 	ffpa_ensure_tur_active_front_claims_v1 = yes
 	ffpa_resolve_tur_pending_fronts_v1 = yes
+	ffpa_migrate_tur_frontier_v2 = yes
 	ffpa_migrate_tur_frontier_recovery_v1 = yes
 	if = {
 		limit = { has_variable = ffpa_tur_ztr_collapse_cleanup_pending_v1 }
@@ -3292,6 +3396,7 @@ ffpa_ensure_tur_flavor_v1 = {
 	if = {
 		limit = { ROOT = { country_definition = cd:TUR } }
 		ffpa_ensure_tur_frontier_recovery_v1 = yes
+		set_variable = ffpa_tur_formation_superevent_fired_v2
 
 		# Infer only outcomes that leave an unambiguous persistent trace. The
 		# expired pragmatic modifier cannot be reconstructed safely, so unresolved
@@ -3323,6 +3428,8 @@ ffpa_ensure_tur_flavor_v1 = {
 			}
 		}
 
+		ffpa_migrate_tur_overhaul_v2 = yes
+
 		if = {
 			limit = {
 				country_has_primary_culture = cu:ffpa_ottoman
@@ -3341,9 +3448,8 @@ ffpa_ensure_tur_flavor_v1 = {
 				}
 				add_journal_entry = { type = je_ffpa_tur_ottoman_commonwealth }
 			}
-			else_if = {
+			if = {
 				limit = {
-					has_variable = ffpa_tur_ottoman_commonwealth_complete
 					NOT = { has_variable = ffpa_tur_porte_charter_complete_v1 }
 					NOT = { has_journal_entry = je_ffpa_tur_charter_of_the_porte }
 				}
@@ -3413,6 +3519,7 @@ ffpa_ensure_tur_flavor_v1 = {
 
 		ffpa_ensure_tur_permanent_flavor_rewards_v1 = yes
 		ffpa_check_tur_post_reconstruction_events_v1 = yes
+		ffpa_tur_ensure_route_pillars_v2 = yes
 	}
 }
 
@@ -3423,6 +3530,7 @@ ffpa_handle_tur_flavor_country_formed_v1 = {
 	if = {
 		limit = { ROOT = { country_definition = cd:TUR } }
 		ffpa_ensure_tur_flavor_v1 = yes
+        ffpa_ensure_tur_overhaul_country_rewards_v2 = yes
 	}
 	else_if = {
 		limit = {
@@ -3449,6 +3557,63 @@ ffpa_handle_tur_flavor_country_formed_v1 = {
 			}
 		}
 		ffpa_cleanup_tur_frontier_on_tag_change_v1 = yes
+        ffpa_tur_cleanup_route_pillars_v2 = yes
+        remove_modifier = ffpa_tur_rep_village_school_expenses_v2
+        remove_modifier = ffpa_tur_dir_technical_service_expenses_v2
+		if = { limit = { has_modifier = ffpa_tur_porte_parliamentary_law_v2 } remove_modifier = ffpa_tur_porte_parliamentary_law_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_parliamentary_law_transition_v2 } remove_modifier = ffpa_tur_porte_parliamentary_law_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_imperial_prerogative_v2 } remove_modifier = ffpa_tur_porte_imperial_prerogative_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_imperial_prerogative_transition_v2 } remove_modifier = ffpa_tur_porte_imperial_prerogative_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_direct_vali_v2 } remove_modifier = ffpa_tur_porte_direct_vali_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_direct_vali_transition_v2 } remove_modifier = ffpa_tur_porte_direct_vali_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_vilayet_assemblies_v2 } remove_modifier = ffpa_tur_porte_vilayet_assemblies_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_vilayet_assemblies_transition_v2 } remove_modifier = ffpa_tur_porte_vilayet_assemblies_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_notable_mediation_v2 } remove_modifier = ffpa_tur_porte_notable_mediation_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_notable_mediation_transition_v2 } remove_modifier = ffpa_tur_porte_notable_mediation_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_waqf_autonomy_v2 } remove_modifier = ffpa_tur_porte_waqf_autonomy_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_waqf_autonomy_transition_v2 } remove_modifier = ffpa_tur_porte_waqf_autonomy_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_municipal_waqf_v2 } remove_modifier = ffpa_tur_porte_municipal_waqf_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_municipal_waqf_transition_v2 } remove_modifier = ffpa_tur_porte_municipal_waqf_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_public_endowment_v2 } remove_modifier = ffpa_tur_porte_public_endowment_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_public_endowment_transition_v2 } remove_modifier = ffpa_tur_porte_public_endowment_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_parliamentary_supremacy_v2 } remove_modifier = ffpa_tur_rep_parliamentary_supremacy_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_parliamentary_supremacy_transition_v2 } remove_modifier = ffpa_tur_rep_parliamentary_supremacy_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_executive_presidency_v2 } remove_modifier = ffpa_tur_rep_executive_presidency_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_executive_presidency_transition_v2 } remove_modifier = ffpa_tur_rep_executive_presidency_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_village_institutes_v2 } remove_modifier = ffpa_tur_rep_village_institutes_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_village_institutes_transition_v2 } remove_modifier = ffpa_tur_rep_village_institutes_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_urban_polytechnics_v2 } remove_modifier = ffpa_tur_rep_urban_polytechnics_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_urban_polytechnics_transition_v2 } remove_modifier = ffpa_tur_rep_urban_polytechnics_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_civilian_supremacy_v2 } remove_modifier = ffpa_tur_rep_civilian_supremacy_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_civilian_supremacy_transition_v2 } remove_modifier = ffpa_tur_rep_civilian_supremacy_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_guardian_doctrine_v2 } remove_modifier = ffpa_tur_rep_guardian_doctrine_v2 }
+		if = { limit = { has_modifier = ffpa_tur_rep_guardian_doctrine_transition_v2 } remove_modifier = ffpa_tur_rep_guardian_doctrine_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_national_cadastre_v2 } remove_modifier = ffpa_tur_dir_national_cadastre_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_national_cadastre_transition_v2 } remove_modifier = ffpa_tur_dir_national_cadastre_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_municipal_cadastre_v2 } remove_modifier = ffpa_tur_dir_municipal_cadastre_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_municipal_cadastre_transition_v2 } remove_modifier = ffpa_tur_dir_municipal_cadastre_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_state_combines_doctrine_v2 } remove_modifier = ffpa_tur_dir_state_combines_doctrine_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_state_combines_doctrine_transition_v2 } remove_modifier = ffpa_tur_dir_state_combines_doctrine_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_mixed_enterprises_v2 } remove_modifier = ffpa_tur_dir_mixed_enterprises_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_mixed_enterprises_transition_v2 } remove_modifier = ffpa_tur_dir_mixed_enterprises_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_regional_coops_v2 } remove_modifier = ffpa_tur_dir_regional_coops_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_regional_coops_transition_v2 } remove_modifier = ffpa_tur_dir_regional_coops_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_central_corps_v2 } remove_modifier = ffpa_tur_dir_central_corps_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_central_corps_transition_v2 } remove_modifier = ffpa_tur_dir_central_corps_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_provincial_institutes_v2 } remove_modifier = ffpa_tur_dir_provincial_institutes_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_provincial_institutes_transition_v2 } remove_modifier = ffpa_tur_dir_provincial_institutes_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_guild_standards_v2 } remove_modifier = ffpa_tur_dir_guild_standards_v2 }
+		if = { limit = { has_modifier = ffpa_tur_dir_guild_standards_transition_v2 } remove_modifier = ffpa_tur_dir_guild_standards_transition_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_central_charter_v2 } remove_modifier = ffpa_tur_porte_central_charter_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_vilayet_commonwealth_v2 } remove_modifier = ffpa_tur_porte_vilayet_commonwealth_v2 }
+		if = { limit = { has_modifier = ffpa_tur_porte_palace_bureaucracy_v2 } remove_modifier = ffpa_tur_porte_palace_bureaucracy_v2 }
+		if = { limit = { has_modifier = ffpa_tur_republic_assembly_settlement_v2 } remove_modifier = ffpa_tur_republic_assembly_settlement_v2 }
+		if = { limit = { has_modifier = ffpa_tur_republic_developmental_settlement_v2 } remove_modifier = ffpa_tur_republic_developmental_settlement_v2 }
+		if = { limit = { has_modifier = ffpa_tur_republic_guardian_settlement_v2 } remove_modifier = ffpa_tur_republic_guardian_settlement_v2 }
+		if = { limit = { has_modifier = ffpa_tur_directorate_etatist_settlement_v2 } remove_modifier = ffpa_tur_directorate_etatist_settlement_v2 }
+		if = { limit = { has_modifier = ffpa_tur_directorate_mixed_planning_settlement_v2 } remove_modifier = ffpa_tur_directorate_mixed_planning_settlement_v2 }
+		if = { limit = { has_modifier = ffpa_tur_directorate_local_compacts_settlement_v2 } remove_modifier = ffpa_tur_directorate_local_compacts_settlement_v2 }
+
 		ffpa_cleanup_tur_delayed_events_v1 = yes
 		ffpa_clear_tur_porte_charter_rewards_v1 = yes
 		ffpa_clear_tur_republic_settlement_rewards_v1 = yes
@@ -3467,4 +3632,703 @@ ffpa_handle_tur_flavor_country_formed_v1 = {
 			remove_modifier = ffpa_tur_settlement_development_authority_v1
 		}
 	}
+}
+
+ffpa_pre_anatolian_cleanup_v2 = { if = { limit = { has_modifier = ffpa_pre_midye_trade_v2 } remove_modifier = ffpa_pre_midye_trade_v2 } if = { limit = { has_modifier = ffpa_pre_highland_v2 } remove_modifier = ffpa_pre_highland_v2 } if = { limit = { has_modifier = ffpa_pre_anatolian_roads_v2 } remove_modifier = ffpa_pre_anatolian_roads_v2 } if = { limit = { has_modifier = ffpa_pre_anatolian_local_v2 } remove_modifier = ffpa_pre_anatolian_local_v2 }  remove_variable = ffpa_pre_anatolian_stage_scheduled_v2 }
+
+ffpa_pre_aegean_cleanup_v2 = { if = { limit = { has_modifier = ffpa_pre_aegean_ports_v2 } remove_modifier = ffpa_pre_aegean_ports_v2 } if = { limit = { has_modifier = ffpa_pre_aegean_defence_v2 } remove_modifier = ffpa_pre_aegean_defence_v2 }  remove_variable = ffpa_pre_aegean_stage_scheduled_v2 }
+
+# Startup and save recovery share an idempotent country-scoped entry.
+ffpa_ensure_eastern_precursors_v2 = {
+    if = {
+        limit = { country_definition = cd:ZZZEASTERNTHRACEWOOD NOT = { has_variable = ffpa_pre_midye_choice_v2 } NOT = { has_variable = ffpa_pre_midye_scheduled_v2 } }
+        set_variable = { name = ffpa_tur_founder_origin_v2 value = 1 }
+        set_variable = ffpa_pre_midye_scheduled_v2
+        trigger_event = { id = ffpa_tur_flavor.100 days = 14 }
+    }
+    if = {
+        limit = { ffpa_pre_anatolian_eligible_v2 = yes NOT = { has_variable = ffpa_pre_anatolian_initialized_v2 } }
+        set_variable = ffpa_pre_anatolian_initialized_v2
+        if = { limit = { country_definition = cd:ZZZDIYARBAKIRCITY }
+            set_variable = { name = ffpa_tur_founder_origin_v2 value = 2 }
+            add_modifier = { name = ffpa_pre_highland_v2 years = 5 }
+        }
+        else = { add_modifier = { name = ffpa_pre_midye_trade_v2 years = 5 } }
+    }
+    if = { limit = { ffpa_pre_anatolian_eligible_v2 = yes NOT = { has_journal_entry = je_ffpa_pre_anatolian_unification_v2 } }
+        add_journal_entry = { type = je_ffpa_pre_anatolian_unification_v2 }
+    }
+    if = { limit = { ffpa_pre_aegean_eligible_v2 = yes NOT = { has_journal_entry = je_ffpa_pre_aegean_unification_v2 } }
+        add_journal_entry = { type = je_ffpa_pre_aegean_unification_v2 }
+    }
+}
+ffpa_handle_tur_formation_v2 = {
+    if = {
+        limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_formation_superevent_fired_v2 } }
+        set_variable = ffpa_tur_formation_superevent_fired_v2
+        if = {
+            limit = { NOT = { OR = { has_variable = ffpa_tur_rebuild_anatolia_complete has_variable = ffpa_tur_state_project_v1 } } }
+            if = { limit = { NOT = { has_variable = ffpa_tur_founder_origin_v2 } } set_variable = { name = ffpa_tur_founder_origin_v2 value = 0 } }
+            set_variable = ffpa_tur_frontier_recovery_migrated_v1
+            ffpa_ensure_tur_formation_core_claims_v1 = yes
+            if = { limit = { var:ffpa_tur_founder_origin_v2 = 1 } add_modifier = { name = ffpa_tur_founder_straits_v2 years = 5 } }
+            else_if = { limit = { var:ffpa_tur_founder_origin_v2 = 2 } add_modifier = { name = ffpa_tur_founder_highlands_v2 years = 5 } }
+            trigger_event = { id = ffpa_tur_flavor.102 popup = yes }
+        }
+    }
+}
+ffpa_pre_anatolian_frontier_integration_v2 = {
+    # Only owned, split core states adjacent to another owned state qualify.
+    # Draw up to two distinct existing state instances; no effect on foreign states.
+    random_scope_state = {
+        limit = { ffpa_is_tur_reconstruction_core_state_v1 = yes is_split_state = yes is_incorporated = no
+            any_neighbouring_state = { owner = root }
+            NOT = { has_modifier = ffpa_pre_anatolian_integration_v2 } }
+        add_modifier = { name = ffpa_pre_anatolian_integration_v2 years = 5 }
+    }
+    random_scope_state = {
+        limit = { ffpa_is_tur_reconstruction_core_state_v1 = yes is_split_state = yes is_incorporated = no
+            any_neighbouring_state = { owner = root }
+            NOT = { has_modifier = ffpa_pre_anatolian_integration_v2 } }
+        add_modifier = { name = ffpa_pre_anatolian_integration_v2 years = 5 }
+    }
+}
+
+# Permanent clauses derive from the preserved v1 choices; no old save receives finite transition rewards again.
+
+ffpa_migrate_tur_overhaul_v2 = {
+if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_overhaul_migrated_v2 } }
+    if = { limit = { has_modifier = ffpa_tur_porte_central_charter_v1 }
+        if = { limit = { NOT = { has_variable = ffpa_tur_state_project_v1 } } ffpa_set_tur_state_project_ottoman_v1 = yes }
+        if = { limit = { ffpa_tur_has_ottoman_state_project_v1 = yes NOT = { has_variable = ffpa_tur_porte_charter_choice_v1 } } set_variable = { name = ffpa_tur_porte_charter_choice_v1 value = 1 } set_variable = ffpa_tur_porte_charter_complete_v1 }
+        remove_modifier = ffpa_tur_porte_central_charter_v1
+    }
+    if = { limit = { has_modifier = ffpa_tur_porte_vilayet_commonwealth_v1 }
+        if = { limit = { NOT = { has_variable = ffpa_tur_state_project_v1 } } ffpa_set_tur_state_project_ottoman_v1 = yes }
+        if = { limit = { ffpa_tur_has_ottoman_state_project_v1 = yes NOT = { has_variable = ffpa_tur_porte_charter_choice_v1 } } set_variable = { name = ffpa_tur_porte_charter_choice_v1 value = 2 } set_variable = ffpa_tur_porte_charter_complete_v1 }
+        remove_modifier = ffpa_tur_porte_vilayet_commonwealth_v1
+    }
+    if = { limit = { has_modifier = ffpa_tur_porte_palace_bureaucracy_v1 }
+        if = { limit = { NOT = { has_variable = ffpa_tur_state_project_v1 } } ffpa_set_tur_state_project_ottoman_v1 = yes }
+        if = { limit = { ffpa_tur_has_ottoman_state_project_v1 = yes NOT = { has_variable = ffpa_tur_porte_charter_choice_v1 } } set_variable = { name = ffpa_tur_porte_charter_choice_v1 value = 3 } set_variable = ffpa_tur_porte_charter_complete_v1 }
+        remove_modifier = ffpa_tur_porte_palace_bureaucracy_v1
+    }
+    if = { limit = { has_modifier = ffpa_tur_republic_assembly_settlement_v1 }
+        if = { limit = { NOT = { has_variable = ffpa_tur_state_project_v1 } } ffpa_set_tur_state_project_republic_v1 = yes }
+        if = { limit = { ffpa_tur_has_republican_state_project_v1 = yes NOT = { has_variable = ffpa_tur_republic_settlement_choice_v1 } } set_variable = { name = ffpa_tur_republic_settlement_choice_v1 value = 1 } set_variable = ffpa_tur_second_foundation_complete_v1 }
+        remove_modifier = ffpa_tur_republic_assembly_settlement_v1
+    }
+    if = { limit = { has_modifier = ffpa_tur_republic_developmental_settlement_v1 }
+        if = { limit = { NOT = { has_variable = ffpa_tur_state_project_v1 } } ffpa_set_tur_state_project_republic_v1 = yes }
+        if = { limit = { ffpa_tur_has_republican_state_project_v1 = yes NOT = { has_variable = ffpa_tur_republic_settlement_choice_v1 } } set_variable = { name = ffpa_tur_republic_settlement_choice_v1 value = 2 } set_variable = ffpa_tur_second_foundation_complete_v1 }
+        remove_modifier = ffpa_tur_republic_developmental_settlement_v1
+    }
+    if = { limit = { has_modifier = ffpa_tur_republic_guardian_settlement_v1 }
+        if = { limit = { NOT = { has_variable = ffpa_tur_state_project_v1 } } ffpa_set_tur_state_project_republic_v1 = yes }
+        if = { limit = { ffpa_tur_has_republican_state_project_v1 = yes NOT = { has_variable = ffpa_tur_republic_settlement_choice_v1 } } set_variable = { name = ffpa_tur_republic_settlement_choice_v1 value = 3 } set_variable = ffpa_tur_second_foundation_complete_v1 }
+        remove_modifier = ffpa_tur_republic_guardian_settlement_v1
+    }
+    if = { limit = { has_modifier = ffpa_tur_directorate_etatist_settlement_v1 }
+        if = { limit = { NOT = { has_variable = ffpa_tur_state_project_v1 } } ffpa_set_tur_state_project_directorate_v1 = yes }
+        if = { limit = { ffpa_tur_has_directorate_state_project_v1 = yes NOT = { has_variable = ffpa_tur_directorate_settlement_choice_v1 } } set_variable = { name = ffpa_tur_directorate_settlement_choice_v1 value = 1 } set_variable = ffpa_tur_reconstruction_directorate_complete_v1 }
+        remove_modifier = ffpa_tur_directorate_etatist_settlement_v1
+    }
+    if = { limit = { has_modifier = ffpa_tur_directorate_mixed_planning_settlement_v1 }
+        if = { limit = { NOT = { has_variable = ffpa_tur_state_project_v1 } } ffpa_set_tur_state_project_directorate_v1 = yes }
+        if = { limit = { ffpa_tur_has_directorate_state_project_v1 = yes NOT = { has_variable = ffpa_tur_directorate_settlement_choice_v1 } } set_variable = { name = ffpa_tur_directorate_settlement_choice_v1 value = 2 } set_variable = ffpa_tur_reconstruction_directorate_complete_v1 }
+        remove_modifier = ffpa_tur_directorate_mixed_planning_settlement_v1
+    }
+    if = { limit = { has_modifier = ffpa_tur_directorate_local_compacts_settlement_v1 }
+        if = { limit = { NOT = { has_variable = ffpa_tur_state_project_v1 } } ffpa_set_tur_state_project_directorate_v1 = yes }
+        if = { limit = { ffpa_tur_has_directorate_state_project_v1 = yes NOT = { has_variable = ffpa_tur_directorate_settlement_choice_v1 } } set_variable = { name = ffpa_tur_directorate_settlement_choice_v1 value = 3 } set_variable = ffpa_tur_reconstruction_directorate_complete_v1 }
+        remove_modifier = ffpa_tur_directorate_local_compacts_settlement_v1
+    }
+    if = { limit = { NOT = { ffpa_tur_has_frontier_route_terminal_v1 = yes } } set_variable = ffpa_tur_frontier_recovery_migrated_v1 }
+    ffpa_migrate_tur_frontier_rewards_v2 = yes
+    ffpa_ensure_tur_commonwealth_frontier_integration_v2 = yes
+
+    ffpa_ensure_tur_overhaul_country_rewards_v2 = yes
+    set_variable = ffpa_tur_overhaul_migrated_v2
+  }
+
+ ffpa_tur_migrate_governance_v2 = yes
+}
+
+ffpa_add_tur_temporary_claim_armenia_v1 = {
+	if = {
+		limit = {
+			NOT = { owns_entire_state_region = STATE_ARMENIA }
+			NOT = { has_claim = s:STATE_ARMENIA }
+		}
+		s:STATE_ARMENIA = { add_claim = ROOT }
+		set_variable = ffpa_tur_temporary_claim_armenia_v1
+	}
+}
+
+ffpa_ensure_tur_temporary_claim_armenia_v1 = {
+	if = {
+		limit = {
+			has_variable = ffpa_tur_temporary_claim_armenia_v1
+			NOT = { owns_entire_state_region = STATE_ARMENIA }
+			NOT = { has_claim = s:STATE_ARMENIA }
+		}
+		s:STATE_ARMENIA = { add_claim = ROOT }
+	}
+}
+
+ffpa_cleanup_tur_temporary_claim_armenia_v1 = {
+	if = {
+		limit = { has_variable = ffpa_tur_temporary_claim_armenia_v1 }
+		if = {
+			limit = {
+				NOT = { owns_entire_state_region = STATE_ARMENIA }
+				has_claim = s:STATE_ARMENIA
+			}
+			s:STATE_ARMENIA = { remove_claim = ROOT }
+		}
+		remove_variable = ffpa_tur_temporary_claim_armenia_v1
+	}
+}
+
+ffpa_add_tur_temporary_claim_azerbaijan_v1 = {
+	if = {
+		limit = {
+			NOT = { owns_entire_state_region = STATE_AZERBAIJAN }
+			NOT = { has_claim = s:STATE_AZERBAIJAN }
+		}
+		s:STATE_AZERBAIJAN = { add_claim = ROOT }
+		set_variable = ffpa_tur_temporary_claim_azerbaijan_v1
+	}
+}
+
+ffpa_ensure_tur_temporary_claim_azerbaijan_v1 = {
+	if = {
+		limit = {
+			has_variable = ffpa_tur_temporary_claim_azerbaijan_v1
+			NOT = { owns_entire_state_region = STATE_AZERBAIJAN }
+			NOT = { has_claim = s:STATE_AZERBAIJAN }
+		}
+		s:STATE_AZERBAIJAN = { add_claim = ROOT }
+	}
+}
+
+ffpa_cleanup_tur_temporary_claim_azerbaijan_v1 = {
+	if = {
+		limit = { has_variable = ffpa_tur_temporary_claim_azerbaijan_v1 }
+		if = {
+			limit = {
+				NOT = { owns_entire_state_region = STATE_AZERBAIJAN }
+				has_claim = s:STATE_AZERBAIJAN
+			}
+			s:STATE_AZERBAIJAN = { remove_claim = ROOT }
+		}
+		remove_variable = ffpa_tur_temporary_claim_azerbaijan_v1
+	}
+}
+
+ffpa_add_tur_temporary_claim_greater_caucasus_v1 = {
+	if = {
+		limit = {
+			NOT = { owns_entire_state_region = STATE_GREATER_CAUCASUS }
+			NOT = { has_claim = s:STATE_GREATER_CAUCASUS }
+		}
+		s:STATE_GREATER_CAUCASUS = { add_claim = ROOT }
+		set_variable = ffpa_tur_temporary_claim_greater_caucasus_v1
+	}
+}
+
+ffpa_ensure_tur_temporary_claim_greater_caucasus_v1 = {
+	if = {
+		limit = {
+			has_variable = ffpa_tur_temporary_claim_greater_caucasus_v1
+			NOT = { owns_entire_state_region = STATE_GREATER_CAUCASUS }
+			NOT = { has_claim = s:STATE_GREATER_CAUCASUS }
+		}
+		s:STATE_GREATER_CAUCASUS = { add_claim = ROOT }
+	}
+}
+
+ffpa_cleanup_tur_temporary_claim_greater_caucasus_v1 = {
+	if = {
+		limit = { has_variable = ffpa_tur_temporary_claim_greater_caucasus_v1 }
+		if = {
+			limit = {
+				NOT = { owns_entire_state_region = STATE_GREATER_CAUCASUS }
+				has_claim = s:STATE_GREATER_CAUCASUS
+			}
+			s:STATE_GREATER_CAUCASUS = { remove_claim = ROOT }
+		}
+		remove_variable = ffpa_tur_temporary_claim_greater_caucasus_v1
+	}
+}
+
+ffpa_add_tur_front_caucasus_corridor_claims_v1 = { ffpa_add_tur_temporary_claim_armenia_v1 = yes ffpa_add_tur_temporary_claim_azerbaijan_v1 = yes ffpa_add_tur_temporary_claim_greater_caucasus_v1 = yes }
+
+ffpa_ensure_tur_front_caucasus_corridor_claims_v1 = { ffpa_ensure_tur_temporary_claim_armenia_v1 = yes ffpa_ensure_tur_temporary_claim_azerbaijan_v1 = yes ffpa_ensure_tur_temporary_claim_greater_caucasus_v1 = yes }
+
+ffpa_cleanup_tur_front_caucasus_corridor_claims_v1 = { ffpa_cleanup_tur_temporary_claim_armenia_v1 = yes ffpa_cleanup_tur_temporary_claim_azerbaijan_v1 = yes ffpa_cleanup_tur_temporary_claim_greater_caucasus_v1 = yes }
+
+ffpa_initialize_tur_front_caucasus_corridor_predecessor_state_v1 = {
+	set_variable = ffpa_tur_front_caucasus_corridor_owner_tracking_v1
+	remove_variable = ffpa_tur_front_caucasus_corridor_owner_snapshot_v1
+	clear_saved_scope = ffpa_tur_front_caucasus_corridor_new_owner_scope
+	owner ?= { save_temporary_scope_as = ffpa_tur_front_caucasus_corridor_new_owner_scope }
+	if = {
+		limit = { exists = scope:ffpa_tur_front_caucasus_corridor_new_owner_scope }
+		set_variable = { name = ffpa_tur_front_caucasus_corridor_owner_snapshot_v1 value = scope:ffpa_tur_front_caucasus_corridor_new_owner_scope }
+	}
+	clear_saved_scope = ffpa_tur_front_caucasus_corridor_new_owner_scope
+}
+
+ffpa_initialize_tur_front_caucasus_corridor_predecessor_tracking_v1 = {
+	remove_variable = ffpa_tur_front_caucasus_corridor_completion_predecessor_v1
+	remove_variable = ffpa_tur_front_caucasus_corridor_completion_predecessor_ready_v1
+	every_state_region = {
+		limit = {
+			OR = {
+			this = s:STATE_ARMENIA this = s:STATE_AZERBAIJAN this = s:STATE_GREATER_CAUCASUS
+			}
+		}
+		every_scope_state = { ffpa_initialize_tur_front_caucasus_corridor_predecessor_state_v1 = yes }
+	}
+}
+
+ffpa_cleanup_tur_front_caucasus_corridor_predecessor_state_v1 = {
+	remove_variable = ffpa_tur_front_caucasus_corridor_owner_tracking_v1
+	remove_variable = ffpa_tur_front_caucasus_corridor_owner_snapshot_v1
+	remove_variable = ffpa_tur_caucasus_corridor_postwar_target_v2
+}
+
+ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = {
+	every_state_region = {
+		limit = {
+			OR = {
+			this = s:STATE_ARMENIA this = s:STATE_AZERBAIJAN this = s:STATE_GREATER_CAUCASUS
+			}
+		}
+		every_scope_state = { ffpa_cleanup_tur_front_caucasus_corridor_predecessor_state_v1 = yes }
+	}
+	remove_variable = ffpa_tur_front_caucasus_corridor_completion_predecessor_v1
+	remove_variable = ffpa_tur_front_caucasus_corridor_completion_predecessor_ready_v1
+}
+
+ffpa_start_tur_front_caucasus_corridor_v1 = {
+	if = {
+		limit = {
+			ffpa_tur_frontier_slot_available_v1 = yes
+			ffpa_tur_front_caucasus_corridor_available_v1 = yes
+		}
+		ffpa_add_tur_front_caucasus_corridor_claims_v1 = yes
+		add_journal_entry = { type = je_ffpa_tur_front_caucasus_corridor }
+		ffpa_initialize_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
+	}
+}
+
+ffpa_complete_tur_front_caucasus_corridor_v1 = {
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 } }
+        set_variable = ffpa_tur_front_caucasus_corridor_complete_v1
+        ffpa_cleanup_tur_front_caucasus_corridor_claims_v1 = yes
+        remove_variable = ffpa_tur_front_caucasus_corridor_resolution_pending_v1
+        remove_variable = ffpa_tur_front_caucasus_corridor_months_v2
+        add_modifier = ffpa_tur_front_caucasus_corridor_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_ARMENIA state_region = s:STATE_AZERBAIJAN state_region = s:STATE_GREATER_CAUCASUS } } add_modifier = ffpa_tur_front_caucasus_corridor_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.161 days = 1 popup = yes }
+    }
+}
+
+ffpa_fail_tur_front_caucasus_corridor_v1 = {
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 } NOT = { has_variable = ffpa_tur_front_caucasus_corridor_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_caucasus_corridor_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_caucasus_corridor_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.163 popup = yes }
+    }
+}
+
+ffpa_withdraw_tur_front_caucasus_corridor_v1 = {
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 } NOT = { has_variable = ffpa_tur_front_caucasus_corridor_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_caucasus_corridor_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_caucasus_corridor_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.165 popup = yes }
+    }
+}
+
+ffpa_add_tur_temporary_claim_hedjaz_v1 = {
+	if = {
+		limit = {
+			NOT = { owns_entire_state_region = STATE_HEDJAZ }
+			NOT = { has_claim = s:STATE_HEDJAZ }
+		}
+		s:STATE_HEDJAZ = { add_claim = ROOT }
+		set_variable = ffpa_tur_temporary_claim_hedjaz_v1
+	}
+}
+
+ffpa_ensure_tur_temporary_claim_hedjaz_v1 = {
+	if = {
+		limit = {
+			has_variable = ffpa_tur_temporary_claim_hedjaz_v1
+			NOT = { owns_entire_state_region = STATE_HEDJAZ }
+			NOT = { has_claim = s:STATE_HEDJAZ }
+		}
+		s:STATE_HEDJAZ = { add_claim = ROOT }
+	}
+}
+
+ffpa_cleanup_tur_temporary_claim_hedjaz_v1 = {
+	if = {
+		limit = { has_variable = ffpa_tur_temporary_claim_hedjaz_v1 }
+		if = {
+			limit = {
+				NOT = { owns_entire_state_region = STATE_HEDJAZ }
+				has_claim = s:STATE_HEDJAZ
+			}
+			s:STATE_HEDJAZ = { remove_claim = ROOT }
+		}
+		remove_variable = ffpa_tur_temporary_claim_hedjaz_v1
+	}
+}
+
+ffpa_add_tur_temporary_claim_yemen_v1 = {
+	if = {
+		limit = {
+			NOT = { owns_entire_state_region = STATE_YEMEN }
+			NOT = { has_claim = s:STATE_YEMEN }
+		}
+		s:STATE_YEMEN = { add_claim = ROOT }
+		set_variable = ffpa_tur_temporary_claim_yemen_v1
+	}
+}
+
+ffpa_ensure_tur_temporary_claim_yemen_v1 = {
+	if = {
+		limit = {
+			has_variable = ffpa_tur_temporary_claim_yemen_v1
+			NOT = { owns_entire_state_region = STATE_YEMEN }
+			NOT = { has_claim = s:STATE_YEMEN }
+		}
+		s:STATE_YEMEN = { add_claim = ROOT }
+	}
+}
+
+ffpa_cleanup_tur_temporary_claim_yemen_v1 = {
+	if = {
+		limit = { has_variable = ffpa_tur_temporary_claim_yemen_v1 }
+		if = {
+			limit = {
+				NOT = { owns_entire_state_region = STATE_YEMEN }
+				has_claim = s:STATE_YEMEN
+			}
+			s:STATE_YEMEN = { remove_claim = ROOT }
+		}
+		remove_variable = ffpa_tur_temporary_claim_yemen_v1
+	}
+}
+
+ffpa_add_tur_front_hejaz_red_sea_claims_v1 = { ffpa_add_tur_temporary_claim_hedjaz_v1 = yes ffpa_add_tur_temporary_claim_yemen_v1 = yes }
+
+ffpa_ensure_tur_front_hejaz_red_sea_claims_v1 = { ffpa_ensure_tur_temporary_claim_hedjaz_v1 = yes ffpa_ensure_tur_temporary_claim_yemen_v1 = yes }
+
+ffpa_cleanup_tur_front_hejaz_red_sea_claims_v1 = { ffpa_cleanup_tur_temporary_claim_hedjaz_v1 = yes ffpa_cleanup_tur_temporary_claim_yemen_v1 = yes }
+
+ffpa_initialize_tur_front_hejaz_red_sea_predecessor_state_v1 = {
+	set_variable = ffpa_tur_front_hejaz_red_sea_owner_tracking_v1
+	remove_variable = ffpa_tur_front_hejaz_red_sea_owner_snapshot_v1
+	clear_saved_scope = ffpa_tur_front_hejaz_red_sea_new_owner_scope
+	owner ?= { save_temporary_scope_as = ffpa_tur_front_hejaz_red_sea_new_owner_scope }
+	if = {
+		limit = { exists = scope:ffpa_tur_front_hejaz_red_sea_new_owner_scope }
+		set_variable = { name = ffpa_tur_front_hejaz_red_sea_owner_snapshot_v1 value = scope:ffpa_tur_front_hejaz_red_sea_new_owner_scope }
+	}
+	clear_saved_scope = ffpa_tur_front_hejaz_red_sea_new_owner_scope
+}
+
+ffpa_initialize_tur_front_hejaz_red_sea_predecessor_tracking_v1 = {
+	remove_variable = ffpa_tur_front_hejaz_red_sea_completion_predecessor_v1
+	remove_variable = ffpa_tur_front_hejaz_red_sea_completion_predecessor_ready_v1
+	every_state_region = {
+		limit = {
+			OR = {
+			this = s:STATE_HEDJAZ this = s:STATE_YEMEN
+			}
+		}
+		every_scope_state = { ffpa_initialize_tur_front_hejaz_red_sea_predecessor_state_v1 = yes }
+	}
+}
+
+ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_state_v1 = {
+	remove_variable = ffpa_tur_front_hejaz_red_sea_owner_tracking_v1
+	remove_variable = ffpa_tur_front_hejaz_red_sea_owner_snapshot_v1
+	remove_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2
+}
+
+ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = {
+	every_state_region = {
+		limit = {
+			OR = {
+			this = s:STATE_HEDJAZ this = s:STATE_YEMEN
+			}
+		}
+		every_scope_state = { ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_state_v1 = yes }
+	}
+	remove_variable = ffpa_tur_front_hejaz_red_sea_completion_predecessor_v1
+	remove_variable = ffpa_tur_front_hejaz_red_sea_completion_predecessor_ready_v1
+}
+
+ffpa_start_tur_front_hejaz_red_sea_v1 = {
+	if = {
+		limit = {
+			ffpa_tur_frontier_slot_available_v1 = yes
+			ffpa_tur_front_hejaz_red_sea_available_v1 = yes
+		}
+		ffpa_add_tur_front_hejaz_red_sea_claims_v1 = yes
+		add_journal_entry = { type = je_ffpa_tur_front_hejaz_red_sea }
+		ffpa_initialize_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes
+		if = { limit = { has_modifier = ffpa_tur_frontier_mobilization_v2 } remove_modifier = ffpa_tur_frontier_mobilization_v2 }
+		add_modifier = { name = ffpa_tur_frontier_mobilization_v2 years = 8 }
+	}
+}
+
+ffpa_complete_tur_front_hejaz_red_sea_v1 = {
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1 } }
+        set_variable = ffpa_tur_front_hejaz_red_sea_complete_v1
+        ffpa_cleanup_tur_front_hejaz_red_sea_claims_v1 = yes
+        remove_variable = ffpa_tur_front_hejaz_red_sea_resolution_pending_v1
+        remove_variable = ffpa_tur_front_hejaz_red_sea_months_v2
+        add_modifier = ffpa_tur_front_hejaz_red_sea_country_v2
+        every_scope_state = { limit = { OR = { state_region = s:STATE_HEDJAZ state_region = s:STATE_YEMEN } } add_modifier = ffpa_tur_front_hejaz_red_sea_state_v2
+            if = { limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } root = { has_variable = ffpa_tur_ottoman_commonwealth_complete ffpa_tur_has_ottoman_state_project_v1 = yes } } add_modifier = ffpa_tur_commonwealth_frontier_integration_v2 }
+        }
+        set_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2
+        trigger_event = { id = ffpa_tur_flavor.162 days = 1 popup = yes }
+    }
+}
+
+ffpa_fail_tur_front_hejaz_red_sea_v1 = {
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1 } NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_hejaz_red_sea_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_hejaz_red_sea_retry_cooldown_v1 years = 5 }
+        add_modifier = { name = ffpa_tur_frontier_failure_v2 years = 6 }
+        trigger_event = { id = ffpa_tur_flavor.164 popup = yes }
+    }
+}
+
+ffpa_withdraw_tur_front_hejaz_red_sea_v1 = {
+    if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1 } NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_retry_cooldown_v1 } }
+        ffpa_cleanup_tur_front_hejaz_red_sea_runtime_v2 = yes
+        set_variable = { name = ffpa_tur_front_hejaz_red_sea_retry_cooldown_v1 years = 3 }
+        add_modifier = { name = ffpa_tur_frontier_withdrawal_v2 years = 3 }
+        trigger_event = { id = ffpa_tur_flavor.166 popup = yes }
+    }
+}
+
+ffpa_apply_tur_frontier_settlement_1_v2 = { add_modifier = { name = ffpa_tur_frontier_settlement_1_v2 years = 5 } if = { limit = { has_variable = ffpa_tur_register_balance_v1 } change_variable = { name = ffpa_tur_register_balance_v1 add = 8 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } ffpa_sync_permanent_governance_progress_bars_v1 = yes } }
+
+ffpa_apply_tur_frontier_settlement_2_v2 = { add_modifier = { name = ffpa_tur_frontier_settlement_2_v2 years = 5 } if = { limit = { has_variable = ffpa_tur_register_balance_v1 } change_variable = { name = ffpa_tur_register_balance_v1 add = -6 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } ffpa_sync_permanent_governance_progress_bars_v1 = yes }  if = { limit = { var:ffpa_tur_porte_charter_choice_v1 = 2 } add_modifier = { name = ffpa_tur_vilayet_autonomy_bonus_v2 years = 5 } } }
+
+ffpa_apply_tur_frontier_settlement_3_v2 = { add_modifier = { name = ffpa_tur_frontier_settlement_3_v2 years = 5 } if = { limit = { has_variable = ffpa_tur_register_balance_v1 } change_variable = { name = ffpa_tur_register_balance_v1 add = 6 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } ffpa_sync_permanent_governance_progress_bars_v1 = yes } }
+
+ffpa_apply_tur_frontier_settlement_4_v2 = { add_modifier = { name = ffpa_tur_frontier_settlement_4_v2 years = 5 } if = { limit = { has_variable = ffpa_tur_register_balance_v1 } change_variable = { name = ffpa_tur_register_balance_v1 add = -4 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } ffpa_sync_permanent_governance_progress_bars_v1 = yes } }
+
+ffpa_apply_tur_frontier_settlement_5_v2 = { add_modifier = { name = ffpa_tur_frontier_settlement_5_v2 years = 5 } if = { limit = { has_variable = ffpa_tur_register_balance_v1 } change_variable = { name = ffpa_tur_register_balance_v1 add = -3 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } ffpa_sync_permanent_governance_progress_bars_v1 = yes } }
+
+ffpa_apply_tur_frontier_settlement_6_v2 = { add_modifier = { name = ffpa_tur_frontier_settlement_6_v2 years = 5 } if = { limit = { has_variable = ffpa_tur_register_balance_v1 } change_variable = { name = ffpa_tur_register_balance_v1 add = 5 } clamp_variable = { name = ffpa_tur_register_balance_v1 min = 0 max = 100 } ffpa_sync_permanent_governance_progress_bars_v1 = yes } }
+
+ffpa_apply_tur_western_pact_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_western_pact_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_western_pact_postwar_target_v2 } } remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_western_pact_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_western_pact_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_western_pact_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_western_pact_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_western_pact_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_western_pact_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_western_pact_postwar_target_v2 } } remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_western_pact_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_western_pact_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_western_pact_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_western_pact_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_western_pact_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_western_pact_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_western_pact_postwar_target_v2 } } remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_western_pact_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_western_pact_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_western_pact_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_western_pact_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_western_pact_runtime_v2 = { ffpa_cleanup_tur_front_western_pact_claims_v1 = yes ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_western_pact_months_v2 remove_variable = ffpa_tur_front_western_pact_withdrawn_v2 remove_variable = ffpa_tur_front_western_pact_resolution_pending_v1 remove_variable = ffpa_tur_front_western_pact_result_pending_v2 remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2 }
+
+ffpa_apply_tur_mosul_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mosul_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_mosul_postwar_target_v2 } } remove_variable = ffpa_tur_front_mosul_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_mosul_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_mosul_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_mosul_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_mosul_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_mosul_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mosul_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_mosul_postwar_target_v2 } } remove_variable = ffpa_tur_front_mosul_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_mosul_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_mosul_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_mosul_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_mosul_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_mosul_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mosul_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_mosul_postwar_target_v2 } } remove_variable = ffpa_tur_front_mosul_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_mosul_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_mosul_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_mosul_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_mosul_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_mosul_runtime_v2 = { ffpa_cleanup_tur_front_mosul_claims_v1 = yes ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_mosul_months_v2 remove_variable = ffpa_tur_front_mosul_withdrawn_v2 remove_variable = ffpa_tur_front_mosul_resolution_pending_v1 remove_variable = ffpa_tur_front_mosul_result_pending_v2 remove_variable = ffpa_tur_front_mosul_settlement_pending_v2 }
+
+ffpa_apply_tur_rumelia_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_rumelia_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } } remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_rumelia_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_rumelia_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_rumelia_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_rumelia_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_rumelia_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } } remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_rumelia_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_rumelia_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_rumelia_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_rumelia_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_rumelia_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } } remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_rumelia_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_rumelia_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_rumelia_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_rumelia_runtime_v2 = { ffpa_cleanup_tur_front_rumelia_claims_v1 = yes ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_rumelia_months_v2 remove_variable = ffpa_tur_front_rumelia_withdrawn_v2 remove_variable = ffpa_tur_front_rumelia_resolution_pending_v1 remove_variable = ffpa_tur_front_rumelia_result_pending_v2 remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2 }
+
+ffpa_apply_tur_aegean_cyprus_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 } } remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_aegean_cyprus_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_aegean_cyprus_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_aegean_cyprus_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_aegean_cyprus_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 } } remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_aegean_cyprus_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_aegean_cyprus_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_aegean_cyprus_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_aegean_cyprus_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 } } remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_aegean_cyprus_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_aegean_cyprus_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_aegean_cyprus_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_aegean_cyprus_runtime_v2 = { ffpa_cleanup_tur_front_aegean_cyprus_claims_v1 = yes ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_aegean_cyprus_months_v2 remove_variable = ffpa_tur_front_aegean_cyprus_withdrawn_v2 remove_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1 remove_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2 remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 }
+
+ffpa_apply_tur_levant_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_levant_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_levant_postwar_target_v2 } } remove_variable = ffpa_tur_front_levant_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_levant_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_levant_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_levant_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_levant_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_levant_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_levant_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_levant_postwar_target_v2 } } remove_variable = ffpa_tur_front_levant_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_levant_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_levant_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_levant_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_levant_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_levant_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_levant_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_levant_postwar_target_v2 } } remove_variable = ffpa_tur_front_levant_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_levant_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_levant_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_levant_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_levant_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_levant_runtime_v2 = { ffpa_cleanup_tur_front_levant_claims_v1 = yes ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_levant_months_v2 remove_variable = ffpa_tur_front_levant_withdrawn_v2 remove_variable = ffpa_tur_front_levant_resolution_pending_v1 remove_variable = ffpa_tur_front_levant_result_pending_v2 remove_variable = ffpa_tur_front_levant_settlement_pending_v2 }
+
+ffpa_apply_tur_mesopotamia_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } } remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_mesopotamia_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_mesopotamia_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_mesopotamia_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_mesopotamia_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } } remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_mesopotamia_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_mesopotamia_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_mesopotamia_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_mesopotamia_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } } remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_mesopotamia_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_mesopotamia_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_mesopotamia_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_mesopotamia_runtime_v2 = { ffpa_cleanup_tur_front_mesopotamia_claims_v1 = yes ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_mesopotamia_months_v2 remove_variable = ffpa_tur_front_mesopotamia_withdrawn_v2 remove_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1 remove_variable = ffpa_tur_front_mesopotamia_result_pending_v2 remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 }
+
+ffpa_apply_tur_egypt_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_egypt_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_egypt_postwar_target_v2 } } remove_variable = ffpa_tur_front_egypt_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_egypt_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_egypt_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_egypt_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_egypt_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_egypt_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_egypt_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_egypt_postwar_target_v2 } } remove_variable = ffpa_tur_front_egypt_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_egypt_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_egypt_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_egypt_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_egypt_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_egypt_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_egypt_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_egypt_postwar_target_v2 } } remove_variable = ffpa_tur_front_egypt_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_egypt_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_egypt_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_egypt_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_egypt_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_egypt_runtime_v2 = { ffpa_cleanup_tur_front_egypt_claims_v1 = yes ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_egypt_months_v2 remove_variable = ffpa_tur_front_egypt_withdrawn_v2 remove_variable = ffpa_tur_front_egypt_resolution_pending_v1 remove_variable = ffpa_tur_front_egypt_result_pending_v2 remove_variable = ffpa_tur_front_egypt_settlement_pending_v2 }
+
+ffpa_apply_tur_ifriqiya_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 } } remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_ifriqiya_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_ifriqiya_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_ifriqiya_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_ifriqiya_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 } } remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_ifriqiya_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_ifriqiya_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_ifriqiya_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_ifriqiya_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 } } remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_ifriqiya_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_ifriqiya_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_ifriqiya_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_ifriqiya_runtime_v2 = { ffpa_cleanup_tur_front_ifriqiya_claims_v1 = yes ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_ifriqiya_months_v2 remove_variable = ffpa_tur_front_ifriqiya_withdrawn_v2 remove_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1 remove_variable = ffpa_tur_front_ifriqiya_result_pending_v2 remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 }
+
+ffpa_apply_tur_caucasus_corridor_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 } } remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_caucasus_corridor_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_caucasus_corridor_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_caucasus_corridor_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_caucasus_corridor_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 } } remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_caucasus_corridor_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_caucasus_corridor_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_caucasus_corridor_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_caucasus_corridor_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 } } remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_caucasus_corridor_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_caucasus_corridor_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_caucasus_corridor_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_caucasus_corridor_runtime_v2 = { ffpa_cleanup_tur_front_caucasus_corridor_claims_v1 = yes ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_caucasus_corridor_months_v2 remove_variable = ffpa_tur_front_caucasus_corridor_withdrawn_v2 remove_variable = ffpa_tur_front_caucasus_corridor_resolution_pending_v1 remove_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2 remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 }
+
+ffpa_apply_tur_hejaz_red_sea_postwar_v2_1 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 } } remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_hejaz_red_sea_postwar_administration_v2 years = 5 multiplier = 0.08 } add_modifier = { name = ffpa_tur_front_hejaz_red_sea_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_hejaz_red_sea_postwar_cost_1_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_1_state_v2 years = 10 } } ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_hejaz_red_sea_postwar_v2_2 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 } } remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_hejaz_red_sea_postwar_administration_v2 years = 5 multiplier = 0.12 } add_modifier = { name = ffpa_tur_front_hejaz_red_sea_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_hejaz_red_sea_postwar_cost_2_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_2_state_v2 years = 10 } } ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes } }
+
+ffpa_apply_tur_hejaz_red_sea_postwar_v2_3 = { if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 any_scope_state = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 } } remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 add_modifier = { name = ffpa_tur_front_hejaz_red_sea_postwar_administration_v2 years = 5 multiplier = 0.16 } add_modifier = { name = ffpa_tur_front_hejaz_red_sea_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_front_hejaz_red_sea_postwar_cost_3_v2 } every_scope_state = { limit = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 } add_modifier = { name = ffpa_tur_postwar_3_state_v2 years = 10 } } ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes } }
+
+ffpa_cleanup_tur_front_hejaz_red_sea_runtime_v2 = { ffpa_cleanup_tur_front_hejaz_red_sea_claims_v1 = yes ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes remove_variable = ffpa_tur_front_hejaz_red_sea_months_v2 remove_variable = ffpa_tur_front_hejaz_red_sea_withdrawn_v2 remove_variable = ffpa_tur_front_hejaz_red_sea_resolution_pending_v1 remove_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2 remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 }
+
+ffpa_migrate_tur_frontier_v2 = {
+ if = { limit = { NOT = { has_variable = ffpa_tur_frontier_postwar_migrated_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_western_pact } every_scope_state = { limit = { OR = { state_region = s:STATE_WESTERN_THRACE } is_incorporated = no } set_variable = ffpa_tur_western_pact_postwar_target_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_mosul } every_scope_state = { limit = { OR = { state_region = s:STATE_MOSUL } is_incorporated = no } set_variable = ffpa_tur_mosul_postwar_target_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_rumelia } every_scope_state = { limit = { OR = { state_region = s:STATE_ALBANIA state_region = s:STATE_MACEDONIA state_region = s:STATE_WESTERN_THRACE state_region = s:STATE_BULGARIA state_region = s:STATE_DOBRUDJA state_region = s:STATE_NORTHERN_THRACE } is_incorporated = no } set_variable = ffpa_tur_rumelia_postwar_target_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_aegean_cyprus } every_scope_state = { limit = { OR = { state_region = s:STATE_ATTICA state_region = s:STATE_CRETE state_region = s:STATE_EAST_AEGEAN_ISLANDS state_region = s:STATE_WEST_AEGEAN_ISLANDS state_region = s:STATE_IONIAN_ISLANDS state_region = s:STATE_CYPRUS } is_incorporated = no } set_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_levant } every_scope_state = { limit = { OR = { state_region = s:STATE_ALEPPO state_region = s:STATE_SYRIA state_region = s:STATE_LEBANON state_region = s:STATE_PALESTINE state_region = s:STATE_TRANSJORDAN } is_incorporated = no } set_variable = ffpa_tur_levant_postwar_target_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_mesopotamia } every_scope_state = { limit = { OR = { state_region = s:STATE_MOSUL state_region = s:STATE_BAGHDAD state_region = s:STATE_DEIR_EZ_ZOR state_region = s:STATE_BASRA } is_incorporated = no } set_variable = ffpa_tur_mesopotamia_postwar_target_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_egypt } every_scope_state = { limit = { OR = { state_region = s:STATE_LOWER_EGYPT state_region = s:STATE_MIDDLE_EGYPT state_region = s:STATE_UPPER_EGYPT state_region = s:STATE_SINAI state_region = s:STATE_MATRUH } is_incorporated = no } set_variable = ffpa_tur_egypt_postwar_target_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_ifriqiya } every_scope_state = { limit = { OR = { state_region = s:STATE_LIBYA state_region = s:STATE_TRIPOLI state_region = s:STATE_TUNISIA } is_incorporated = no } set_variable = ffpa_tur_ifriqiya_postwar_target_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_caucasus_corridor } every_scope_state = { limit = { OR = { state_region = s:STATE_ARMENIA state_region = s:STATE_AZERBAIJAN state_region = s:STATE_GREATER_CAUCASUS } is_incorporated = no } set_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 } }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_hejaz_red_sea } every_scope_state = { limit = { OR = { state_region = s:STATE_HEDJAZ state_region = s:STATE_YEMEN } is_incorporated = no } set_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 } }
+    set_variable = ffpa_tur_frontier_postwar_migrated_v2
+ }
+ if = { limit = { has_variable = ffpa_tur_frontier_withdraw_requested_v1 ffpa_tur_frontier_peace_v2 = yes }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_western_pact ffpa_tur_front_western_pact_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_western_pact_withdrawn_v2 }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_mosul ffpa_tur_front_mosul_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_mosul_withdrawn_v2 }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_rumelia ffpa_tur_front_rumelia_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_rumelia_withdrawn_v2 }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_aegean_cyprus ffpa_tur_front_aegean_cyprus_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_aegean_cyprus_withdrawn_v2 }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_levant ffpa_tur_front_levant_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_levant_withdrawn_v2 }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_mesopotamia ffpa_tur_front_mesopotamia_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_mesopotamia_withdrawn_v2 }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_egypt ffpa_tur_front_egypt_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_egypt_withdrawn_v2 }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_ifriqiya ffpa_tur_front_ifriqiya_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_ifriqiya_withdrawn_v2 }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_caucasus_corridor ffpa_tur_front_caucasus_corridor_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_caucasus_corridor_withdrawn_v2 }
+    if = { limit = { has_journal_entry = je_ffpa_tur_front_hejaz_red_sea ffpa_tur_front_hejaz_red_sea_owned_v1 = no ffpa_tur_frontier_peace_v2 = yes } set_variable = ffpa_tur_front_hejaz_red_sea_withdrawn_v2 }
+    remove_variable = ffpa_tur_frontier_withdraw_requested_v1
+ }
+}
+
+ffpa_migrate_tur_frontier_rewards_v2 = {
+ if = { limit = { NOT = { has_variable = ffpa_tur_frontier_rewards_migrated_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_western_pact_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_western_pact_country_v2 } } add_modifier = ffpa_tur_front_western_pact_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_WESTERN_THRACE } NOT = { has_modifier = ffpa_tur_front_western_pact_state_v2 } } add_modifier = ffpa_tur_front_western_pact_state_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_mosul_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_mosul_country_v2 } } add_modifier = ffpa_tur_front_mosul_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_MOSUL } NOT = { has_modifier = ffpa_tur_front_mosul_state_v2 } } add_modifier = ffpa_tur_front_mosul_state_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_rumelia_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_rumelia_country_v2 } } add_modifier = ffpa_tur_front_rumelia_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_ALBANIA state_region = s:STATE_MACEDONIA state_region = s:STATE_WESTERN_THRACE state_region = s:STATE_BULGARIA state_region = s:STATE_DOBRUDJA state_region = s:STATE_NORTHERN_THRACE } NOT = { has_modifier = ffpa_tur_front_rumelia_state_v2 } } add_modifier = ffpa_tur_front_rumelia_state_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_aegean_cyprus_country_v2 } } add_modifier = ffpa_tur_front_aegean_cyprus_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_ATTICA state_region = s:STATE_CRETE state_region = s:STATE_EAST_AEGEAN_ISLANDS state_region = s:STATE_WEST_AEGEAN_ISLANDS state_region = s:STATE_IONIAN_ISLANDS state_region = s:STATE_CYPRUS } NOT = { has_modifier = ffpa_tur_front_aegean_cyprus_state_v2 } } add_modifier = ffpa_tur_front_aegean_cyprus_state_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_levant_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_levant_country_v2 } } add_modifier = ffpa_tur_front_levant_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_ALEPPO state_region = s:STATE_SYRIA state_region = s:STATE_LEBANON state_region = s:STATE_PALESTINE state_region = s:STATE_TRANSJORDAN } NOT = { has_modifier = ffpa_tur_front_levant_state_v2 } } add_modifier = ffpa_tur_front_levant_state_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_mesopotamia_country_v2 } } add_modifier = ffpa_tur_front_mesopotamia_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_MOSUL state_region = s:STATE_BAGHDAD state_region = s:STATE_DEIR_EZ_ZOR state_region = s:STATE_BASRA } NOT = { has_modifier = ffpa_tur_front_mesopotamia_state_v2 } } add_modifier = ffpa_tur_front_mesopotamia_state_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_egypt_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_egypt_country_v2 } } add_modifier = ffpa_tur_front_egypt_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_LOWER_EGYPT state_region = s:STATE_MIDDLE_EGYPT state_region = s:STATE_UPPER_EGYPT state_region = s:STATE_SINAI state_region = s:STATE_MATRUH } NOT = { has_modifier = ffpa_tur_front_egypt_state_v2 } } add_modifier = ffpa_tur_front_egypt_state_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_ifriqiya_country_v2 } } add_modifier = ffpa_tur_front_ifriqiya_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_LIBYA state_region = s:STATE_TRIPOLI state_region = s:STATE_TUNISIA } NOT = { has_modifier = ffpa_tur_front_ifriqiya_state_v2 } } add_modifier = ffpa_tur_front_ifriqiya_state_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_caucasus_corridor_country_v2 } } add_modifier = ffpa_tur_front_caucasus_corridor_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_ARMENIA state_region = s:STATE_AZERBAIJAN state_region = s:STATE_GREATER_CAUCASUS } NOT = { has_modifier = ffpa_tur_front_caucasus_corridor_state_v2 } } add_modifier = ffpa_tur_front_caucasus_corridor_state_v2 } }
+    if = { limit = { has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1 } if = { limit = { NOT = { has_modifier = ffpa_tur_front_hejaz_red_sea_country_v2 } } add_modifier = ffpa_tur_front_hejaz_red_sea_country_v2 } every_scope_state = { limit = { OR = { state_region = s:STATE_HEDJAZ state_region = s:STATE_YEMEN } NOT = { has_modifier = ffpa_tur_front_hejaz_red_sea_state_v2 } } add_modifier = ffpa_tur_front_hejaz_red_sea_state_v2 } }
+    set_variable = ffpa_tur_frontier_rewards_migrated_v2
+ }
+}
+
+ffpa_restore_tur_western_pact_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_western_pact_complete_v1 NOT = { has_modifier = ffpa_tur_front_western_pact_country_v2 } } add_modifier = ffpa_tur_front_western_pact_country_v2 } }
+
+ffpa_restore_tur_mosul_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_mosul_complete_v1 NOT = { has_modifier = ffpa_tur_front_mosul_country_v2 } } add_modifier = ffpa_tur_front_mosul_country_v2 } }
+
+ffpa_restore_tur_rumelia_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_rumelia_complete_v1 NOT = { has_modifier = ffpa_tur_front_rumelia_country_v2 } } add_modifier = ffpa_tur_front_rumelia_country_v2 } }
+
+ffpa_restore_tur_aegean_cyprus_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 NOT = { has_modifier = ffpa_tur_front_aegean_cyprus_country_v2 } } add_modifier = ffpa_tur_front_aegean_cyprus_country_v2 } }
+
+ffpa_restore_tur_levant_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_levant_complete_v1 NOT = { has_modifier = ffpa_tur_front_levant_country_v2 } } add_modifier = ffpa_tur_front_levant_country_v2 } }
+
+ffpa_restore_tur_mesopotamia_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 NOT = { has_modifier = ffpa_tur_front_mesopotamia_country_v2 } } add_modifier = ffpa_tur_front_mesopotamia_country_v2 } }
+
+ffpa_restore_tur_egypt_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_egypt_complete_v1 NOT = { has_modifier = ffpa_tur_front_egypt_country_v2 } } add_modifier = ffpa_tur_front_egypt_country_v2 } }
+
+ffpa_restore_tur_ifriqiya_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 NOT = { has_modifier = ffpa_tur_front_ifriqiya_country_v2 } } add_modifier = ffpa_tur_front_ifriqiya_country_v2 } }
+
+ffpa_restore_tur_caucasus_corridor_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 NOT = { has_modifier = ffpa_tur_front_caucasus_corridor_country_v2 } } add_modifier = ffpa_tur_front_caucasus_corridor_country_v2 } }
+
+ffpa_restore_tur_hejaz_red_sea_country_reward_v2 = { if = { limit = { has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1 NOT = { has_modifier = ffpa_tur_front_hejaz_red_sea_country_v2 } } add_modifier = ffpa_tur_front_hejaz_red_sea_country_v2 } }
+
+ffpa_ensure_tur_commonwealth_frontier_integration_v2 = {
+    if = {
+        limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_ottoman_commonwealth_complete NOT = { has_variable = ffpa_tur_commonwealth_frontier_synergy_migrated_v2 } }
+        every_scope_state = {
+            limit = { NOT = { has_modifier = ffpa_tur_commonwealth_frontier_integration_v2 } OR = { has_modifier = ffpa_tur_front_western_pact_state_v2 has_modifier = ffpa_tur_front_mosul_state_v2 has_modifier = ffpa_tur_front_rumelia_state_v2 has_modifier = ffpa_tur_front_aegean_cyprus_state_v2 has_modifier = ffpa_tur_front_levant_state_v2 has_modifier = ffpa_tur_front_mesopotamia_state_v2 has_modifier = ffpa_tur_front_egypt_state_v2 has_modifier = ffpa_tur_front_ifriqiya_state_v2 has_modifier = ffpa_tur_front_caucasus_corridor_state_v2 has_modifier = ffpa_tur_front_hejaz_red_sea_state_v2 } }
+            add_modifier = ffpa_tur_commonwealth_frontier_integration_v2
+        }
+        set_variable = ffpa_tur_commonwealth_frontier_synergy_migrated_v2
+    }
+}
+
+ffpa_ensure_tur_overhaul_country_rewards_v2 = {
+  if = { limit = { country_definition = cd:TUR }
+    if = { limit = { has_variable = ffpa_tur_porte_fundamental_law_choice_v1 var:ffpa_tur_porte_fundamental_law_choice_v1 = 1 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_porte_parliamentary_law_v2 } } add_modifier = ffpa_tur_porte_parliamentary_law_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_porte_fundamental_law_choice_v1 var:ffpa_tur_porte_fundamental_law_choice_v1 = 2 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_porte_imperial_prerogative_v2 } } add_modifier = ffpa_tur_porte_imperial_prerogative_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_porte_provincial_councils_choice_v1 var:ffpa_tur_porte_provincial_councils_choice_v1 = 1 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_porte_direct_vali_v2 } } add_modifier = ffpa_tur_porte_direct_vali_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_porte_provincial_councils_choice_v1 var:ffpa_tur_porte_provincial_councils_choice_v1 = 2 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_porte_vilayet_assemblies_v2 } } add_modifier = ffpa_tur_porte_vilayet_assemblies_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_porte_provincial_councils_choice_v1 var:ffpa_tur_porte_provincial_councils_choice_v1 = 3 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_porte_notable_mediation_v2 } } add_modifier = ffpa_tur_porte_notable_mediation_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_porte_waqf_choice_v1 var:ffpa_tur_porte_waqf_choice_v1 = 1 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_porte_waqf_autonomy_v2 } } add_modifier = ffpa_tur_porte_waqf_autonomy_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_porte_waqf_choice_v1 var:ffpa_tur_porte_waqf_choice_v1 = 2 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_porte_municipal_waqf_v2 } } add_modifier = ffpa_tur_porte_municipal_waqf_v2 } if = { limit = { NOT = { has_variable = ffpa_tur_porte_municipal_waqf_v2_ideology_applied_v2 } } ig:ig_devout ?= { if = { limit = { has_ideology = ideology:ideology_moralist } remove_ideology = ideology_moralist } if = { limit = { has_ideology = ideology:ideology_ffpa_global_ig_moralist } remove_ideology = ideology_ffpa_global_ig_moralist } if = { limit = { NOT = { has_ideology = ideology:ideology_ffpa_tur_public_charity_v2 } } add_ideology = ideology_ffpa_tur_public_charity_v2 } } set_variable = ffpa_tur_porte_municipal_waqf_v2_ideology_applied_v2 } }
+    if = { limit = { has_variable = ffpa_tur_porte_waqf_choice_v1 var:ffpa_tur_porte_waqf_choice_v1 = 3 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_porte_public_endowment_v2 } } add_modifier = ffpa_tur_porte_public_endowment_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_republic_assembly_choice_v1 var:ffpa_tur_republic_assembly_choice_v1 = 1 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_rep_parliamentary_supremacy_v2 } } add_modifier = ffpa_tur_rep_parliamentary_supremacy_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_republic_assembly_choice_v1 var:ffpa_tur_republic_assembly_choice_v1 = 2 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_rep_executive_presidency_v2 } } add_modifier = ffpa_tur_rep_executive_presidency_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_republic_education_choice_v1 var:ffpa_tur_republic_education_choice_v1 = 1 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_rep_village_institutes_v2 } } add_modifier = ffpa_tur_rep_village_institutes_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_republic_education_choice_v1 var:ffpa_tur_republic_education_choice_v1 = 2 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_rep_urban_polytechnics_v2 } } add_modifier = ffpa_tur_rep_urban_polytechnics_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_republic_civil_military_choice_v1 var:ffpa_tur_republic_civil_military_choice_v1 = 1 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_rep_civilian_supremacy_v2 } } add_modifier = ffpa_tur_rep_civilian_supremacy_v2 } if = { limit = { NOT = { has_variable = ffpa_tur_rep_civilian_supremacy_v2_ideology_applied_v2 } } ig:ig_armed_forces ?= { if = { limit = { has_ideology = ideology:ideology_ffpa_anatolian_reconstructionism } remove_ideology = ideology_ffpa_anatolian_reconstructionism } if = { limit = { has_ideology = ideology:ideology_jingoist } remove_ideology = ideology_jingoist } if = { limit = { NOT = { has_ideology = ideology:ideology_ffpa_tur_civilian_republicanism_v2 } } add_ideology = ideology_ffpa_tur_civilian_republicanism_v2 } } set_variable = ffpa_tur_rep_civilian_supremacy_v2_ideology_applied_v2 } }
+    if = { limit = { has_variable = ffpa_tur_republic_civil_military_choice_v1 var:ffpa_tur_republic_civil_military_choice_v1 = 2 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_rep_guardian_doctrine_v2 } } add_modifier = ffpa_tur_rep_guardian_doctrine_v2 } if = { limit = { NOT = { has_variable = ffpa_tur_rep_guardian_doctrine_v2_ideology_applied_v2 } } ig:ig_armed_forces ?= { if = { limit = { has_ideology = ideology:ideology_ffpa_anatolian_reconstructionism } remove_ideology = ideology_ffpa_anatolian_reconstructionism } if = { limit = { has_ideology = ideology:ideology_jingoist } remove_ideology = ideology_jingoist } if = { limit = { NOT = { has_ideology = ideology:ideology_ffpa_tur_constitutional_guardianship_v2 } } add_ideology = ideology_ffpa_tur_constitutional_guardianship_v2 } } set_variable = ffpa_tur_rep_guardian_doctrine_v2_ideology_applied_v2 } }
+    if = { limit = { has_variable = ffpa_tur_directorate_cadastre_choice_v1 var:ffpa_tur_directorate_cadastre_choice_v1 = 1 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_dir_national_cadastre_v2 } } add_modifier = ffpa_tur_dir_national_cadastre_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_directorate_cadastre_choice_v1 var:ffpa_tur_directorate_cadastre_choice_v1 = 2 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_dir_municipal_cadastre_v2 } } add_modifier = ffpa_tur_dir_municipal_cadastre_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_directorate_combines_choice_v1 var:ffpa_tur_directorate_combines_choice_v1 = 1 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_dir_state_combines_doctrine_v2 } } add_modifier = ffpa_tur_dir_state_combines_doctrine_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_directorate_combines_choice_v1 var:ffpa_tur_directorate_combines_choice_v1 = 2 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_dir_mixed_enterprises_v2 } } add_modifier = ffpa_tur_dir_mixed_enterprises_v2 } if = { limit = { NOT = { has_variable = ffpa_tur_dir_mixed_enterprises_v2_ideology_applied_v2 } } ig:ig_industrialists ?= { if = { limit = { has_ideology = ideology:ideology_ffpa_tur_state_developmentalism } remove_ideology = ideology_ffpa_tur_state_developmentalism } if = { limit = { NOT = { has_ideology = ideology:ideology_ffpa_tur_mixed_planning_v2 } } add_ideology = ideology_ffpa_tur_mixed_planning_v2 } } set_variable = ffpa_tur_dir_mixed_enterprises_v2_ideology_applied_v2 } }
+    if = { limit = { has_variable = ffpa_tur_directorate_combines_choice_v1 var:ffpa_tur_directorate_combines_choice_v1 = 3 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_dir_regional_coops_v2 } } add_modifier = ffpa_tur_dir_regional_coops_v2 } if = { limit = { NOT = { has_variable = ffpa_tur_dir_regional_coops_v2_ideology_applied_v2 } } ig:ig_trade_unions ?= { if = { limit = { has_ideology = ideology:ideology_proletarian } remove_ideology = ideology_proletarian } if = { limit = { has_ideology = ideology:ideology_ffpa_global_ig_proletarian } remove_ideology = ideology_ffpa_global_ig_proletarian } if = { limit = { NOT = { has_ideology = ideology:ideology_ffpa_tur_regional_cooperation_v2 } } add_ideology = ideology_ffpa_tur_regional_cooperation_v2 } } ig:ig_rural_folk ?= { if = { limit = { has_ideology = ideology:ideology_agrarian } remove_ideology = ideology_agrarian } if = { limit = { NOT = { has_ideology = ideology:ideology_ffpa_tur_regional_cooperation_v2 } } add_ideology = ideology_ffpa_tur_regional_cooperation_v2 } } set_variable = ffpa_tur_dir_regional_coops_v2_ideology_applied_v2 } }
+    if = { limit = { has_variable = ffpa_tur_directorate_technical_corps_choice_v1 var:ffpa_tur_directorate_technical_corps_choice_v1 = 1 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_dir_central_corps_v2 } } add_modifier = ffpa_tur_dir_central_corps_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_directorate_technical_corps_choice_v1 var:ffpa_tur_directorate_technical_corps_choice_v1 = 2 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_dir_provincial_institutes_v2 } } add_modifier = ffpa_tur_dir_provincial_institutes_v2 }  }
+    if = { limit = { has_variable = ffpa_tur_directorate_technical_corps_choice_v1 var:ffpa_tur_directorate_technical_corps_choice_v1 = 3 } if = { limit = { country_definition = cd:TUR NOT = { has_modifier = ffpa_tur_dir_guild_standards_v2 } } add_modifier = ffpa_tur_dir_guild_standards_v2 }  }
+    ffpa_restore_tur_hejaz_red_sea_country_reward_v2 = yes
+    ffpa_restore_tur_caucasus_corridor_country_reward_v2 = yes
+    ffpa_restore_tur_ifriqiya_country_reward_v2 = yes
+    ffpa_restore_tur_egypt_country_reward_v2 = yes
+    ffpa_restore_tur_mesopotamia_country_reward_v2 = yes
+    ffpa_restore_tur_levant_country_reward_v2 = yes
+    ffpa_restore_tur_aegean_cyprus_country_reward_v2 = yes
+    ffpa_restore_tur_rumelia_country_reward_v2 = yes
+    ffpa_restore_tur_mosul_country_reward_v2 = yes
+    ffpa_restore_tur_western_pact_country_reward_v2 = yes
+  }
 }

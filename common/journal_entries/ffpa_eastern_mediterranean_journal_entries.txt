@@ -116,7 +116,7 @@ je_ffpa_tur_ottoman_commonwealth = {
 
 			if = {
 				limit = { ffpa_tur_commonwealth_administration_conditions = yes }
-				change_variable = { name = ffpa_tur_commonwealth_administration_v2 add = 1 }
+				change_variable = { name = ffpa_tur_commonwealth_administration_v2 add = ffpa_tur_commonwealth_administration_rate_v2 }
 			}
 			else = {
 				change_variable = { name = ffpa_tur_commonwealth_administration_v2 subtract = 1 }
@@ -125,14 +125,14 @@ je_ffpa_tur_ottoman_commonwealth = {
 
 			if = {
 				limit = { ffpa_tur_commonwealth_civic_conditions = yes }
-				change_variable = { name = ffpa_tur_commonwealth_civic_v2 add = 1 }
+				change_variable = { name = ffpa_tur_commonwealth_civic_v2 add = ffpa_tur_commonwealth_civic_rate_v2 }
 			}
 			else = { change_variable = { name = ffpa_tur_commonwealth_civic_v2 subtract = 1 } }
 			clamp_variable = { name = ffpa_tur_commonwealth_civic_v2 min = 0 max = 60 }
 
 			if = {
 				limit = { ffpa_tur_commonwealth_stability_conditions = yes }
-				change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = 1 }
+				change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = ffpa_tur_commonwealth_stability_rate_v2 }
 			}
 			else = { change_variable = { name = ffpa_tur_commonwealth_stability_v2 subtract = 1 } }
 			clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }

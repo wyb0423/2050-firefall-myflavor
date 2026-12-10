@@ -336,3 +336,27 @@ ffpa_byz_general_staff_ready_v2 = {
 	gold_reserves > 0
 	bureaucracy >= 0
 }
+
+ffpa_tur_center_low_crisis_v2 = {
+OR = { AND = { var:ffpa_tur_center_reform_stage_v2 < 2 NOT = { has_modifier = ffpa_tur_republic_golden_order_v2 } var:ffpa_tur_register_balance_v1 < 15 } AND = { OR = { var:ffpa_tur_center_reform_stage_v2 >= 2 has_modifier = ffpa_tur_republic_golden_order_v2 } var:ffpa_tur_register_balance_v1 < 10 } }
+}
+
+ffpa_tur_center_high_crisis_v2 = {
+OR = { AND = { var:ffpa_tur_center_reform_stage_v2 < 2 NOT = { has_modifier = ffpa_tur_republic_golden_order_v2 } var:ffpa_tur_register_balance_v1 > 85 } AND = { OR = { var:ffpa_tur_center_reform_stage_v2 >= 2 has_modifier = ffpa_tur_republic_golden_order_v2 } var:ffpa_tur_register_balance_v1 > 90 } }
+}
+
+ffpa_tur_center_reform_stage1_ready_v2 = {
+bureaucracy >= 0 government_legitimacy >= 55 ffpa_tur_center_tax_waste_fraction_v2_safe < 0.30 has_technology_researched = central_archives
+}
+
+ffpa_tur_center_reform_stage2_ready_v2 = {
+var:ffpa_tur_register_balance_v1 >= 20 var:ffpa_tur_register_balance_v1 <= 80 ffpa_tur_center_incorporated_states_v2_safe >= 10 radical_fraction < 0.25
+}
+
+ffpa_tur_center_reform_stage3_ready_v2 = {
+var:ffpa_tur_register_balance_v1 >= 30 var:ffpa_tur_register_balance_v1 <= 70 gold_reserves > 0 OR = { AND = { ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_ottoman_commonwealth_complete } AND = { ffpa_tur_has_republican_state_project_v1 = yes OR = { ffpa_tur_modernization_count_v2 >= 4 has_variable = ffpa_tur_pact_complete_v2 } } AND = { ffpa_tur_has_directorate_state_project_v1 = yes has_variable = ffpa_tur_landbridge_stage2_v2 } }
+}
+
+ffpa_tur_capital_external_pressure_v2 = {
+OR = { is_at_war = yes infamy >= 50 any_country = { has_diplomatic_pact = { who = root type = embargo } } }
+}

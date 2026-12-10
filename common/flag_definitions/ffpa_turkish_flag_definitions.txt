@@ -1,0 +1,125 @@
+# Keeps the six vanilla TUR base definitions verbatim, then adds higher-priority route and government variants.
+# Conditions mirror common/dynamic_country_names/ffpa_turkish_dynamic_names.txt.
+REPLACE_OR_CREATE:TUR = {
+	flag_definition = {
+		coa = TUR
+		subject_canton = TUR
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = TUR_subject
+		priority = 1
+	}
+	flag_definition = {
+		coa = TUR_monarchy
+		subject_canton = TUR_monarchy
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = TUR_subject
+		priority = 5
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TUR
+		subject_canton = TUR
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = TUR_subject
+		priority = 20
+		trigger = {
+			coa_def_absolute_monarchy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TUR_republic
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = TUR_republic_subject
+		priority = 10
+		trigger = {
+			coa_def_republic_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TUR_dictatorship
+		subject_canton = TUR_dictatorship
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = TUR_republic_subject
+		priority = 20
+		trigger = {
+			coa_def_dictatorship_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TUR_theocracy
+		subject_canton = TUR_theocracy
+		priority = 20
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TUR_subject_GBR
+		allow_overlord_canton = yes
+		priority = 50
+		trigger = {
+			coa_def_british_ensign_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TUR_subject
+		allow_overlord_canton = yes
+		overlord_canton_offset = { 0.01 0.015 }
+		overlord_canton_scale = { 0.48 0.47 }
+		priority = 50
+		trigger = {
+			coa_def_french_ensign_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TUR_subject_GBR
+		subject_canton = TUR
+		allow_overlord_canton = yes
+		priority = 50
+		trigger = {
+			coa_def_spanish_ensign_trigger = yes
+		}
+	}
+	flag_definition = {
+		coa = TUR_ffpa_porte_commonwealth
+		subject_canton = TUR_ffpa_porte_commonwealth
+		allow_overlord_canton = yes
+		priority = 60
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 1 has_variable = ffpa_tur_ottoman_commonwealth_complete }
+		}
+	}
+	flag_definition = {
+		coa = TUR_ffpa_ankara_republic
+		subject_canton = TUR_ffpa_ankara_republic
+		allow_overlord_canton = yes
+		priority = 60
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 2 OR = { has_law_or_variant = law_type:law_parliamentary_republic has_law_or_variant = law_type:law_presidential_republic } }
+		}
+	}
+	flag_definition = {
+		coa = TUR_ffpa_directorate
+		subject_canton = TUR_ffpa_directorate
+		allow_overlord_canton = yes
+		priority = 65
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { OR = { AND = { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 3 } has_law_or_variant = law_type:law_technocracy } country_has_monarchy_law = no NOR = { has_law_or_variant = law_type:law_council_republic has_law_or_variant = law_type:law_theocracy has_law_or_variant = law_type:law_anarchy } }
+		}
+	}
+	flag_definition = {
+		coa = TUR_ffpa_commune
+		subject_canton = TUR_ffpa_commune
+		allow_overlord_canton = yes
+		priority = 100
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= { has_law_or_variant = law_type:law_council_republic }
+		}
+	}
+}

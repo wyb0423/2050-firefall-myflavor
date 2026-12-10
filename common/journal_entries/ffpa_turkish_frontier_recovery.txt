@@ -1,578 +1,531 @@
-# Route-limited TUR frontier mandates. Claims are granted only by the council
-# start effects. Each JE observes direct ownership, expires after its fixed
-# mandate, and delegates all result and cleanup work to idempotent effects.
+# Route-limited frontier programs. The JE owns the clock and all ending paths.
 
 je_ffpa_tur_front_western_pact = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
-	group = je_group_ffpa_turkish_frontier_recovery
-
-	outcome = {
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { hidden invalid_outcome }
-		trigger = {
-			OR = {
-				NOT = { country_definition = cd:TUR }
-				has_variable = ffpa_tur_frontier_withdraw_requested_v1
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					country_definition = cd:TUR
-					has_variable = ffpa_tur_frontier_withdraw_requested_v1
-				}
-				ffpa_withdraw_tur_front_western_pact_v1 = yes
-			}
-			else = {
-				ffpa_cleanup_tur_front_western_pact_claims_v1 = yes
-				remove_variable = ffpa_tur_front_western_pact_resolution_pending_v1
-			}
-		}
-	}
-	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { ffpa_tur_front_western_pact_owned_v1 = yes }
-		effect = { ffpa_complete_tur_front_western_pact_v1 = yes }
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_western_pact_completion_preview } } }
-	}
-	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
-		effect = {
-			# Full ownership wins the same-day complete/timeout race.
-			if = {
-				limit = { ffpa_tur_front_western_pact_owned_v1 = yes }
-				ffpa_complete_tur_front_western_pact_v1 = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_at_war = yes
-						is_diplomatic_play_committed_participant = yes
-					}
-				}
-				set_variable = ffpa_tur_front_western_pact_resolution_pending_v1
-				ffpa_ensure_tur_front_western_pact_claims_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_western_pact_v1 = yes }
-		}
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_western_pact_failure_preview } } }
-	}
-
-
-	timeout = 5475
-
-
-	progressbar = no
-	weight = 120
-	should_be_pinned_by_default_uninvolved_or_context = yes
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_western_pact_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_western_pact_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_western_pact_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_western_pact_months_v2 value = 180 } }
+        else = { set_variable = { name = ffpa_tur_front_western_pact_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_western_pact_elapsed_bar_v2 value = root.var:ffpa_tur_front_western_pact_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_western_pact_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_western_pact_withdrawn_v2 } ffpa_withdraw_tur_front_western_pact_v1 = yes remove_variable = ffpa_tur_front_western_pact_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_western_pact_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_western_pact_withdrawn_v2 } } ffpa_tur_front_western_pact_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_western_pact_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_western_pact_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_western_pact_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_western_pact_deadline_v2 var:ffpa_tur_front_western_pact_months_v2 >= 180 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_western_pact_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_western_pact_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_western_pact_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_western_pact_months_v2 } } set_variable = { name = ffpa_tur_front_western_pact_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_western_pact_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_western_pact_months_v2 min = 0 max = 180 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_western_pact_elapsed_bar_v2 value = root.var:ffpa_tur_front_western_pact_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_western_pact_months_v2 >= 180 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
 }
+
 je_ffpa_tur_front_mosul = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
-	group = je_group_ffpa_turkish_frontier_recovery
-
-	outcome = {
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { hidden invalid_outcome }
-		trigger = {
-			OR = {
-				NOT = { country_definition = cd:TUR }
-				has_variable = ffpa_tur_frontier_withdraw_requested_v1
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					country_definition = cd:TUR
-					has_variable = ffpa_tur_frontier_withdraw_requested_v1
-				}
-				ffpa_withdraw_tur_front_mosul_v1 = yes
-			}
-			else = {
-				ffpa_cleanup_tur_front_mosul_claims_v1 = yes
-				remove_variable = ffpa_tur_front_mosul_resolution_pending_v1
-			}
-		}
-	}
-	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { ffpa_tur_front_mosul_owned_v1 = yes }
-		effect = { ffpa_complete_tur_front_mosul_v1 = yes }
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mosul_completion_preview } } }
-	}
-	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
-		effect = {
-			# Full ownership wins the same-day complete/timeout race.
-			if = {
-				limit = { ffpa_tur_front_mosul_owned_v1 = yes }
-				ffpa_complete_tur_front_mosul_v1 = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_at_war = yes
-						is_diplomatic_play_committed_participant = yes
-					}
-				}
-				set_variable = ffpa_tur_front_mosul_resolution_pending_v1
-				ffpa_ensure_tur_front_mosul_claims_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_mosul_v1 = yes }
-		}
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mosul_failure_preview } } }
-	}
-
-
-	timeout = 5475
-
-
-	progressbar = no
-	weight = 120
-	should_be_pinned_by_default_uninvolved_or_context = yes
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_mosul_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_mosul_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_mosul_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_mosul_months_v2 value = 180 } }
+        else = { set_variable = { name = ffpa_tur_front_mosul_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_mosul_elapsed_bar_v2 value = root.var:ffpa_tur_front_mosul_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_mosul_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mosul_withdrawn_v2 } ffpa_withdraw_tur_front_mosul_v1 = yes remove_variable = ffpa_tur_front_mosul_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_mosul_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_mosul_withdrawn_v2 } } ffpa_tur_front_mosul_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_mosul_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mosul_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_mosul_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_mosul_deadline_v2 var:ffpa_tur_front_mosul_months_v2 >= 180 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_mosul_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_mosul_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mosul_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_mosul_months_v2 } } set_variable = { name = ffpa_tur_front_mosul_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_mosul_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_mosul_months_v2 min = 0 max = 180 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_mosul_elapsed_bar_v2 value = root.var:ffpa_tur_front_mosul_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_mosul_months_v2 >= 180 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_front_rumelia = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
-	group = je_group_ffpa_turkish_frontier_recovery
-
-	outcome = {
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { hidden invalid_outcome }
-		trigger = {
-			OR = {
-				NOT = { country_definition = cd:TUR }
-				has_variable = ffpa_tur_frontier_withdraw_requested_v1
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					country_definition = cd:TUR
-					has_variable = ffpa_tur_frontier_withdraw_requested_v1
-				}
-				ffpa_withdraw_tur_front_rumelia_v1 = yes
-			}
-			else = {
-				ffpa_cleanup_tur_front_rumelia_claims_v1 = yes
-				remove_variable = ffpa_tur_front_rumelia_resolution_pending_v1
-			}
-		}
-	}
-	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { ffpa_tur_front_rumelia_owned_v1 = yes }
-		effect = { ffpa_complete_tur_front_rumelia_v1 = yes }
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_rumelia_completion_preview } } }
-	}
-	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
-		effect = {
-			# Full ownership wins the same-day complete/timeout race.
-			if = {
-				limit = { ffpa_tur_front_rumelia_owned_v1 = yes }
-				ffpa_complete_tur_front_rumelia_v1 = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_at_war = yes
-						is_diplomatic_play_committed_participant = yes
-					}
-				}
-				set_variable = ffpa_tur_front_rumelia_resolution_pending_v1
-				ffpa_ensure_tur_front_rumelia_claims_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_rumelia_v1 = yes }
-		}
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_rumelia_failure_preview } } }
-	}
-
-
-	timeout = 7300
-
-
-	progressbar = no
-	weight = 120
-	should_be_pinned_by_default_uninvolved_or_context = yes
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_rumelia_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_rumelia_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_rumelia_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_rumelia_months_v2 value = 240 } }
+        else = { set_variable = { name = ffpa_tur_front_rumelia_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_rumelia_elapsed_bar_v2 value = root.var:ffpa_tur_front_rumelia_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_rumelia_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_rumelia_withdrawn_v2 } ffpa_withdraw_tur_front_rumelia_v1 = yes remove_variable = ffpa_tur_front_rumelia_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_rumelia_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_rumelia_withdrawn_v2 } } ffpa_tur_front_rumelia_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_rumelia_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_rumelia_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_rumelia_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_rumelia_deadline_v2 var:ffpa_tur_front_rumelia_months_v2 >= 240 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_rumelia_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_rumelia_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_rumelia_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_rumelia_months_v2 } } set_variable = { name = ffpa_tur_front_rumelia_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_rumelia_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_rumelia_months_v2 min = 0 max = 240 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_rumelia_elapsed_bar_v2 value = root.var:ffpa_tur_front_rumelia_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_rumelia_months_v2 >= 240 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_front_aegean_cyprus = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
-	group = je_group_ffpa_turkish_frontier_recovery
-
-	outcome = {
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { hidden invalid_outcome }
-		trigger = {
-			OR = {
-				NOT = { country_definition = cd:TUR }
-				has_variable = ffpa_tur_frontier_withdraw_requested_v1
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					country_definition = cd:TUR
-					has_variable = ffpa_tur_frontier_withdraw_requested_v1
-				}
-				ffpa_withdraw_tur_front_aegean_cyprus_v1 = yes
-			}
-			else = {
-				ffpa_cleanup_tur_front_aegean_cyprus_claims_v1 = yes
-				remove_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1
-			}
-		}
-	}
-	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { ffpa_tur_front_aegean_cyprus_owned_v1 = yes }
-		effect = { ffpa_complete_tur_front_aegean_cyprus_v1 = yes }
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_aegean_cyprus_completion_preview } } }
-	}
-	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
-		effect = {
-			# Full ownership wins the same-day complete/timeout race.
-			if = {
-				limit = { ffpa_tur_front_aegean_cyprus_owned_v1 = yes }
-				ffpa_complete_tur_front_aegean_cyprus_v1 = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_at_war = yes
-						is_diplomatic_play_committed_participant = yes
-					}
-				}
-				set_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1
-				ffpa_ensure_tur_front_aegean_cyprus_claims_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_aegean_cyprus_v1 = yes }
-		}
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_aegean_cyprus_failure_preview } } }
-	}
-
-
-	timeout = 7300
-
-
-	progressbar = no
-	weight = 120
-	should_be_pinned_by_default_uninvolved_or_context = yes
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_aegean_cyprus_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_aegean_cyprus_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_aegean_cyprus_months_v2 value = 240 } }
+        else = { set_variable = { name = ffpa_tur_front_aegean_cyprus_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_aegean_cyprus_elapsed_bar_v2 value = root.var:ffpa_tur_front_aegean_cyprus_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_aegean_cyprus_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_aegean_cyprus_withdrawn_v2 } ffpa_withdraw_tur_front_aegean_cyprus_v1 = yes remove_variable = ffpa_tur_front_aegean_cyprus_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_aegean_cyprus_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_aegean_cyprus_withdrawn_v2 } } ffpa_tur_front_aegean_cyprus_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_aegean_cyprus_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_aegean_cyprus_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_aegean_cyprus_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_aegean_cyprus_deadline_v2 var:ffpa_tur_front_aegean_cyprus_months_v2 >= 240 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_aegean_cyprus_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_aegean_cyprus_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_aegean_cyprus_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_aegean_cyprus_months_v2 } } set_variable = { name = ffpa_tur_front_aegean_cyprus_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_aegean_cyprus_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_aegean_cyprus_months_v2 min = 0 max = 240 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_aegean_cyprus_elapsed_bar_v2 value = root.var:ffpa_tur_front_aegean_cyprus_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_aegean_cyprus_months_v2 >= 240 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_front_levant = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
-	group = je_group_ffpa_turkish_frontier_recovery
-
-	outcome = {
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { hidden invalid_outcome }
-		trigger = {
-			OR = {
-				NOT = { country_definition = cd:TUR }
-				has_variable = ffpa_tur_frontier_withdraw_requested_v1
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					country_definition = cd:TUR
-					has_variable = ffpa_tur_frontier_withdraw_requested_v1
-				}
-				ffpa_withdraw_tur_front_levant_v1 = yes
-			}
-			else = {
-				ffpa_cleanup_tur_front_levant_claims_v1 = yes
-				remove_variable = ffpa_tur_front_levant_resolution_pending_v1
-			}
-		}
-	}
-	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { ffpa_tur_front_levant_owned_v1 = yes }
-		effect = { ffpa_complete_tur_front_levant_v1 = yes }
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_levant_completion_preview } } }
-	}
-	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
-		effect = {
-			# Full ownership wins the same-day complete/timeout race.
-			if = {
-				limit = { ffpa_tur_front_levant_owned_v1 = yes }
-				ffpa_complete_tur_front_levant_v1 = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_at_war = yes
-						is_diplomatic_play_committed_participant = yes
-					}
-				}
-				set_variable = ffpa_tur_front_levant_resolution_pending_v1
-				ffpa_ensure_tur_front_levant_claims_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_levant_v1 = yes }
-		}
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_levant_failure_preview } } }
-	}
-
-
-	timeout = 7300
-
-
-	progressbar = no
-	weight = 120
-	should_be_pinned_by_default_uninvolved_or_context = yes
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_levant_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_levant_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_levant_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_levant_months_v2 value = 240 } }
+        else = { set_variable = { name = ffpa_tur_front_levant_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_levant_elapsed_bar_v2 value = root.var:ffpa_tur_front_levant_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_levant_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_levant_withdrawn_v2 } ffpa_withdraw_tur_front_levant_v1 = yes remove_variable = ffpa_tur_front_levant_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_levant_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_levant_withdrawn_v2 } } ffpa_tur_front_levant_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_levant_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_levant_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_levant_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_levant_deadline_v2 var:ffpa_tur_front_levant_months_v2 >= 240 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_levant_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_levant_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_levant_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_levant_months_v2 } } set_variable = { name = ffpa_tur_front_levant_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_levant_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_levant_months_v2 min = 0 max = 240 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_levant_elapsed_bar_v2 value = root.var:ffpa_tur_front_levant_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_levant_months_v2 >= 240 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_front_mesopotamia = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
-	group = je_group_ffpa_turkish_frontier_recovery
-
-	outcome = {
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { hidden invalid_outcome }
-		trigger = {
-			OR = {
-				NOT = { country_definition = cd:TUR }
-				has_variable = ffpa_tur_frontier_withdraw_requested_v1
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					country_definition = cd:TUR
-					has_variable = ffpa_tur_frontier_withdraw_requested_v1
-				}
-				ffpa_withdraw_tur_front_mesopotamia_v1 = yes
-			}
-			else = {
-				ffpa_cleanup_tur_front_mesopotamia_claims_v1 = yes
-				remove_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1
-			}
-		}
-	}
-	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { ffpa_tur_front_mesopotamia_owned_v1 = yes }
-		effect = { ffpa_complete_tur_front_mesopotamia_v1 = yes }
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mesopotamia_completion_preview } } }
-	}
-	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
-		effect = {
-			# Full ownership wins the same-day complete/timeout race.
-			if = {
-				limit = { ffpa_tur_front_mesopotamia_owned_v1 = yes }
-				ffpa_complete_tur_front_mesopotamia_v1 = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_at_war = yes
-						is_diplomatic_play_committed_participant = yes
-					}
-				}
-				set_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1
-				ffpa_ensure_tur_front_mesopotamia_claims_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_mesopotamia_v1 = yes }
-		}
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mesopotamia_failure_preview } } }
-	}
-
-
-	timeout = 7300
-
-
-	progressbar = no
-	weight = 120
-	should_be_pinned_by_default_uninvolved_or_context = yes
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_mesopotamia_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_mesopotamia_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_mesopotamia_months_v2 value = 240 } }
+        else = { set_variable = { name = ffpa_tur_front_mesopotamia_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_mesopotamia_elapsed_bar_v2 value = root.var:ffpa_tur_front_mesopotamia_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_mesopotamia_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mesopotamia_withdrawn_v2 } ffpa_withdraw_tur_front_mesopotamia_v1 = yes remove_variable = ffpa_tur_front_mesopotamia_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_mesopotamia_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_mesopotamia_withdrawn_v2 } } ffpa_tur_front_mesopotamia_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_mesopotamia_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mesopotamia_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_mesopotamia_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_mesopotamia_deadline_v2 var:ffpa_tur_front_mesopotamia_months_v2 >= 240 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_mesopotamia_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_mesopotamia_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_mesopotamia_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_mesopotamia_months_v2 } } set_variable = { name = ffpa_tur_front_mesopotamia_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_mesopotamia_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_mesopotamia_months_v2 min = 0 max = 240 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_mesopotamia_elapsed_bar_v2 value = root.var:ffpa_tur_front_mesopotamia_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_mesopotamia_months_v2 >= 240 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_front_egypt = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
-	group = je_group_ffpa_turkish_frontier_recovery
-
-	outcome = {
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { hidden invalid_outcome }
-		trigger = {
-			OR = {
-				NOT = { country_definition = cd:TUR }
-				has_variable = ffpa_tur_frontier_withdraw_requested_v1
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					country_definition = cd:TUR
-					has_variable = ffpa_tur_frontier_withdraw_requested_v1
-				}
-				ffpa_withdraw_tur_front_egypt_v1 = yes
-			}
-			else = {
-				ffpa_cleanup_tur_front_egypt_claims_v1 = yes
-				remove_variable = ffpa_tur_front_egypt_resolution_pending_v1
-			}
-		}
-	}
-	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { ffpa_tur_front_egypt_owned_v1 = yes }
-		effect = { ffpa_complete_tur_front_egypt_v1 = yes }
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_egypt_completion_preview } } }
-	}
-	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
-		effect = {
-			# Full ownership wins the same-day complete/timeout race.
-			if = {
-				limit = { ffpa_tur_front_egypt_owned_v1 = yes }
-				ffpa_complete_tur_front_egypt_v1 = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_at_war = yes
-						is_diplomatic_play_committed_participant = yes
-					}
-				}
-				set_variable = ffpa_tur_front_egypt_resolution_pending_v1
-				ffpa_ensure_tur_front_egypt_claims_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_egypt_v1 = yes }
-		}
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_egypt_failure_preview } } }
-	}
-
-
-	timeout = 7300
-
-
-	progressbar = no
-	weight = 120
-	should_be_pinned_by_default_uninvolved_or_context = yes
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_egypt_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_egypt_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_egypt_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_egypt_months_v2 value = 240 } }
+        else = { set_variable = { name = ffpa_tur_front_egypt_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_egypt_elapsed_bar_v2 value = root.var:ffpa_tur_front_egypt_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_egypt_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_egypt_withdrawn_v2 } ffpa_withdraw_tur_front_egypt_v1 = yes remove_variable = ffpa_tur_front_egypt_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_egypt_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_egypt_withdrawn_v2 } } ffpa_tur_front_egypt_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_egypt_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_egypt_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_egypt_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_egypt_deadline_v2 var:ffpa_tur_front_egypt_months_v2 >= 240 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_egypt_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_egypt_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_egypt_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_egypt_months_v2 } } set_variable = { name = ffpa_tur_front_egypt_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_egypt_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_egypt_months_v2 min = 0 max = 240 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_egypt_elapsed_bar_v2 value = root.var:ffpa_tur_front_egypt_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_egypt_months_v2 >= 240 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_front_ifriqiya = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
-	group = je_group_ffpa_turkish_frontier_recovery
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_ifriqiya_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_ifriqiya_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_ifriqiya_months_v2 value = 240 } }
+        else = { set_variable = { name = ffpa_tur_front_ifriqiya_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_ifriqiya_elapsed_bar_v2 value = root.var:ffpa_tur_front_ifriqiya_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_ifriqiya_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_ifriqiya_withdrawn_v2 } ffpa_withdraw_tur_front_ifriqiya_v1 = yes remove_variable = ffpa_tur_front_ifriqiya_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_ifriqiya_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_ifriqiya_withdrawn_v2 } } ffpa_tur_front_ifriqiya_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_ifriqiya_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_ifriqiya_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_ifriqiya_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_ifriqiya_deadline_v2 var:ffpa_tur_front_ifriqiya_months_v2 >= 240 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_ifriqiya_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_ifriqiya_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_ifriqiya_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_ifriqiya_months_v2 } } set_variable = { name = ffpa_tur_front_ifriqiya_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_ifriqiya_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_ifriqiya_months_v2 min = 0 max = 240 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_ifriqiya_elapsed_bar_v2 value = root.var:ffpa_tur_front_ifriqiya_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_ifriqiya_months_v2 >= 240 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
+}
 
-	outcome = {
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { hidden invalid_outcome }
-		trigger = {
-			OR = {
-				NOT = { country_definition = cd:TUR }
-				has_variable = ffpa_tur_frontier_withdraw_requested_v1
-			}
-		}
-		effect = {
-			if = {
-				limit = {
-					country_definition = cd:TUR
-					has_variable = ffpa_tur_frontier_withdraw_requested_v1
-				}
-				ffpa_withdraw_tur_front_ifriqiya_v1 = yes
-			}
-			else = {
-				ffpa_cleanup_tur_front_ifriqiya_claims_v1 = yes
-				remove_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1
-			}
-		}
-	}
-	outcome = {
-		header = je_standard_completion_header
-		effect_header = je_standard_on_completion_header
-		color = "gold_positive"
-		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { ffpa_tur_front_ifriqiya_owned_v1 = yes }
-		effect = { ffpa_complete_tur_front_ifriqiya_v1 = yes }
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_ifriqiya_completion_preview } } }
-	}
-	outcome = {
-		header = je_standard_failure_header
-		effect_header = je_standard_on_failure_header
-		color = "blue_negative"
-		conclusion_desc = je_standard_failure_conclusion_desc
-		flags = { timeout fails_subgoal }
-		effect = {
-			# Full ownership wins the same-day complete/timeout race.
-			if = {
-				limit = { ffpa_tur_front_ifriqiya_owned_v1 = yes }
-				ffpa_complete_tur_front_ifriqiya_v1 = yes
-			}
-			else_if = {
-				limit = {
-					OR = {
-						is_at_war = yes
-						is_diplomatic_play_committed_participant = yes
-					}
-				}
-				set_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1
-				ffpa_ensure_tur_front_ifriqiya_claims_v1 = yes
-			}
-			else = { ffpa_fail_tur_front_ifriqiya_v1 = yes }
-		}
-		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_ifriqiya_failure_preview } } }
-	}
+je_ffpa_tur_front_caucasus_corridor = {
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_caucasus_corridor_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_caucasus_corridor_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_caucasus_corridor_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_caucasus_corridor_months_v2 value = 240 } }
+        else = { set_variable = { name = ffpa_tur_front_caucasus_corridor_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_caucasus_corridor_elapsed_bar_v2 value = root.var:ffpa_tur_front_caucasus_corridor_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_caucasus_corridor_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_caucasus_corridor_withdrawn_v2 } ffpa_withdraw_tur_front_caucasus_corridor_v1 = yes remove_variable = ffpa_tur_front_caucasus_corridor_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_caucasus_corridor_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_caucasus_corridor_withdrawn_v2 } } ffpa_tur_front_caucasus_corridor_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_caucasus_corridor_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_caucasus_corridor_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_caucasus_corridor_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_caucasus_corridor_deadline_v2 var:ffpa_tur_front_caucasus_corridor_months_v2 >= 240 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_caucasus_corridor_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_caucasus_corridor_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_caucasus_corridor_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_caucasus_corridor_months_v2 } } set_variable = { name = ffpa_tur_front_caucasus_corridor_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_caucasus_corridor_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_caucasus_corridor_months_v2 min = 0 max = 240 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_caucasus_corridor_elapsed_bar_v2 value = root.var:ffpa_tur_front_caucasus_corridor_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_caucasus_corridor_months_v2 >= 240 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
+}
 
-
-	timeout = 7300
-
-
-	progressbar = no
-	weight = 120
-	should_be_pinned_by_default_uninvolved_or_context = yes
+je_ffpa_tur_front_hejaz_red_sea = {
+    widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
+    group = je_group_ffpa_turkish_frontier_recovery
+    scripted_progress_bar = ffpa_tur_front_hejaz_red_sea_elapsed_bar_v2
+    scripted_button = ffpa_tur_front_hejaz_red_sea_withdraw_button_v2
+    immediate = {
+        if = { limit = { has_variable = ffpa_tur_front_hejaz_red_sea_resolution_pending_v1 } set_variable = { name = ffpa_tur_front_hejaz_red_sea_months_v2 value = 240 } }
+        else = { set_variable = { name = ffpa_tur_front_hejaz_red_sea_months_v2 value = 0 } }
+        scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_hejaz_red_sea_elapsed_bar_v2 value = root.var:ffpa_tur_front_hejaz_red_sea_months_v2 } }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { OR = { NOT = { country_definition = cd:TUR } has_variable = ffpa_tur_front_hejaz_red_sea_withdrawn_v2 } }
+        effect = {
+            if = { limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_hejaz_red_sea_withdrawn_v2 } ffpa_withdraw_tur_front_hejaz_red_sea_v1 = yes remove_variable = ffpa_tur_front_hejaz_red_sea_withdrawn_v2 }
+            else = { ffpa_cleanup_tur_front_hejaz_red_sea_runtime_v2 = yes }
+        }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_withdrawn_v2 } } ffpa_tur_front_hejaz_red_sea_owned_v1 = yes }
+        effect = { ffpa_complete_tur_front_hejaz_red_sea_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_hejaz_red_sea_completion_preview } } }
+    }
+    outcome = {
+        header = je_standard_failure_header
+        effect_header = je_standard_on_failure_header
+        color = "blue_negative"
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { fails_subgoal }
+        trigger = { country_definition = cd:TUR hidden_trigger = { NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_withdrawn_v2 } } custom_tooltip = { text = ffpa_ui_ffpa_tur_front_hejaz_red_sea_deadline_v2 var:ffpa_tur_front_hejaz_red_sea_months_v2 >= 240 } ffpa_tur_frontier_peace_v2 = yes ffpa_tur_front_hejaz_red_sea_owned_v1 = no }
+        effect = { ffpa_fail_tur_front_hejaz_red_sea_v1 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_front_hejaz_red_sea_failure_preview } } }
+    }
+    on_monthly_pulse = { effect = {
+        if = { limit = { country_definition = cd:TUR }
+            if = { limit = { NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_months_v2 } } set_variable = { name = ffpa_tur_front_hejaz_red_sea_months_v2 value = { value = scope:journal_entry.journal_entry_age divide = 30.4375 floor = yes } } }
+            else = { change_variable = { name = ffpa_tur_front_hejaz_red_sea_months_v2 add = 1 } }
+            clamp_variable = { name = ffpa_tur_front_hejaz_red_sea_months_v2 min = 0 max = 240 }
+            scope:journal_entry = { set_bar_progress = { name = ffpa_tur_front_hejaz_red_sea_elapsed_bar_v2 value = root.var:ffpa_tur_front_hejaz_red_sea_months_v2 } }
+        }
+    } }
+    status_desc = { first_valid = { triggered_desc = { trigger = { var:ffpa_tur_front_hejaz_red_sea_months_v2 >= 240 ffpa_tur_frontier_peace_v2 = no } desc = ffpa_tur_frontier_deferred_v2 } } }
+    progressbar = no
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
 }

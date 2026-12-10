@@ -1,0 +1,72 @@
+ffpa_tur_reform_civil_code_button_v2 = {
+name = "ffpa_tur_reform_civil_code_button_v2"
+ desc = "ffpa_tur_reform_civil_code_button_v2_desc"
+ visible = { NOT = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } NOT = { has_variable = ffpa_tur_reform_civil_code_active_v2 } NOT = { has_variable = ffpa_tur_reform_civil_code_pending_v2 } }
+ possible = { hidden_trigger = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } NOT = { has_variable = ffpa_tur_reform_civil_code_active_v2 } NOT = { has_variable = ffpa_tur_reform_civil_code_pending_v2 } } in_default = no ffpa_tur_reform_civil_code_manual_ready_v2 = yes NOT = { ffpa_tur_reform_civil_code_ready_v2 = yes } }
+ ai_chance = { value = 35 }
+ effect = { if = { limit = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } NOT = { has_variable = ffpa_tur_reform_civil_code_active_v2 } NOT = { has_variable = ffpa_tur_reform_civil_code_pending_v2 } in_default = no ffpa_tur_reform_civil_code_manual_ready_v2 = yes NOT = { ffpa_tur_reform_civil_code_ready_v2 = yes } } set_variable = ffpa_tur_reform_civil_code_active_v2 set_variable = { name = ffpa_tur_reform_civil_code_months_v2 value = 0 } } }
+}
+
+ffpa_tur_reform_literacy_button_v2 = {
+name = "ffpa_tur_reform_literacy_button_v2"
+ desc = "ffpa_tur_reform_literacy_button_v2_desc"
+ visible = { NOT = { has_variable = ffpa_tur_reform_literacy_complete_v2 } NOT = { has_variable = ffpa_tur_reform_literacy_active_v2 } NOT = { has_variable = ffpa_tur_reform_literacy_pending_v2 } }
+ possible = { hidden_trigger = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_literacy_complete_v2 } NOT = { has_variable = ffpa_tur_reform_literacy_active_v2 } NOT = { has_variable = ffpa_tur_reform_literacy_pending_v2 } } in_default = no ffpa_tur_reform_literacy_manual_ready_v2 = yes NOT = { ffpa_tur_reform_literacy_ready_v2 = yes } }
+ ai_chance = { value = 35 }
+ effect = { if = { limit = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_literacy_complete_v2 } NOT = { has_variable = ffpa_tur_reform_literacy_active_v2 } NOT = { has_variable = ffpa_tur_reform_literacy_pending_v2 } in_default = no ffpa_tur_reform_literacy_manual_ready_v2 = yes NOT = { ffpa_tur_reform_literacy_ready_v2 = yes } } set_variable = ffpa_tur_reform_literacy_active_v2 set_variable = { name = ffpa_tur_reform_literacy_months_v2 value = 0 } } }
+}
+
+ffpa_tur_reform_equality_button_v2 = {
+name = "ffpa_tur_reform_equality_button_v2"
+ desc = "ffpa_tur_reform_equality_button_v2_desc"
+ visible = { NOT = { has_variable = ffpa_tur_reform_equality_complete_v2 } NOT = { has_variable = ffpa_tur_reform_equality_active_v2 } NOT = { has_variable = ffpa_tur_reform_equality_pending_v2 } }
+ possible = { hidden_trigger = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_equality_complete_v2 } NOT = { has_variable = ffpa_tur_reform_equality_active_v2 } NOT = { has_variable = ffpa_tur_reform_equality_pending_v2 } } in_default = no ffpa_tur_reform_equality_manual_ready_v2 = yes NOT = { ffpa_tur_reform_equality_ready_v2 = yes } }
+ ai_chance = { value = 35 }
+ effect = { if = { limit = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_equality_complete_v2 } NOT = { has_variable = ffpa_tur_reform_equality_active_v2 } NOT = { has_variable = ffpa_tur_reform_equality_pending_v2 } in_default = no ffpa_tur_reform_equality_manual_ready_v2 = yes NOT = { ffpa_tur_reform_equality_ready_v2 = yes } } set_variable = ffpa_tur_reform_equality_active_v2 set_variable = { name = ffpa_tur_reform_equality_months_v2 value = 0 } } }
+}
+
+ffpa_tur_reform_defense_button_v2 = {
+name = "ffpa_tur_reform_defense_button_v2"
+ desc = "ffpa_tur_reform_defense_button_v2_desc"
+ visible = { NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } NOT = { has_variable = ffpa_tur_reform_defense_active_v2 } NOT = { has_variable = ffpa_tur_reform_defense_pending_v2 } }
+ possible = { hidden_trigger = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } NOT = { has_variable = ffpa_tur_reform_defense_active_v2 } NOT = { has_variable = ffpa_tur_reform_defense_pending_v2 } } in_default = no ffpa_tur_reform_defense_manual_ready_v2 = yes NOT = { ffpa_tur_reform_defense_ready_v2 = yes } }
+ ai_chance = { value = 35 }
+ effect = { if = { limit = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } NOT = { has_variable = ffpa_tur_reform_defense_active_v2 } NOT = { has_variable = ffpa_tur_reform_defense_pending_v2 } in_default = no ffpa_tur_reform_defense_manual_ready_v2 = yes NOT = { ffpa_tur_reform_defense_ready_v2 = yes } } set_variable = ffpa_tur_reform_defense_active_v2 set_variable = { name = ffpa_tur_reform_defense_months_v2 value = 0 } } }
+}
+
+ffpa_tur_reform_tax_button_v2 = {
+name = "ffpa_tur_reform_tax_button_v2"
+ desc = "ffpa_tur_reform_tax_button_v2_desc"
+ visible = { NOT = { has_variable = ffpa_tur_reform_tax_complete_v2 } NOT = { has_variable = ffpa_tur_reform_tax_active_v2 } NOT = { has_variable = ffpa_tur_reform_tax_pending_v2 } }
+ possible = { hidden_trigger = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_tax_complete_v2 } NOT = { has_variable = ffpa_tur_reform_tax_active_v2 } NOT = { has_variable = ffpa_tur_reform_tax_pending_v2 } } in_default = no ffpa_tur_reform_tax_manual_ready_v2 = yes NOT = { ffpa_tur_reform_tax_ready_v2 = yes } }
+ ai_chance = { value = 35 }
+ effect = { if = { limit = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_tax_complete_v2 } NOT = { has_variable = ffpa_tur_reform_tax_active_v2 } NOT = { has_variable = ffpa_tur_reform_tax_pending_v2 } in_default = no ffpa_tur_reform_tax_manual_ready_v2 = yes NOT = { ffpa_tur_reform_tax_ready_v2 = yes } } set_variable = ffpa_tur_reform_tax_active_v2 set_variable = { name = ffpa_tur_reform_tax_months_v2 value = 0 } } }
+}
+
+ffpa_tur_pact_summit_button_v2 = {
+name = "ffpa_tur_pact_summit_button_v2" desc = "ffpa_tur_pact_summit_button_v2_desc" visible = { always = yes } possible = { hidden_trigger = { ffpa_tur_pact_ready_v2 = yes } custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_tur_pact_summit_cooldown_v2 } } in_default = no } ai_chance = { value = 15 } effect = { set_variable = { name = ffpa_tur_pact_summit_cooldown_v2 months = 30 } trigger_event = { id = ffpa_tur_flavor.117 } }
+}
+
+ffpa_tur_pact_advisers_button_v2 = {
+name = "ffpa_tur_pact_advisers_button_v2" desc = "ffpa_tur_pact_advisers_button_v2_desc" visible = { always = yes } possible = { hidden_trigger = { ffpa_tur_pact_ready_v2 = yes } custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_tur_pact_advisers_cooldown_v2 } } in_default = no } ai_chance = { value = 15 } effect = { set_variable = { name = ffpa_tur_pact_advisers_cooldown_v2 months = 24 } every_country = { limit = { ffpa_tur_pact_regional_country_v2 = yes relations:root >= 0 } change_relations = { country = root value = 15 } } add_modifier = { name = ffpa_tur_pact_advisers_v2 months = 12 } ffpa_tur_pact_adviser_cost_v2 = yes if = { limit = { is_power_bloc_leader = yes } power_bloc ?= { add_modifier = { name = ffpa_tur_pact_advisers_bloc_v2 months = 12 } } } }
+}
+
+ffpa_tur_pact_border_button_v2 = {
+name = "ffpa_tur_pact_border_button_v2" desc = "ffpa_tur_pact_border_button_v2_desc" visible = { always = yes } possible = { hidden_trigger = { ffpa_tur_pact_ready_v2 = yes } custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_tur_pact_border_cooldown_v2 } } in_default = no } ai_chance = { value = 15 } effect = { set_variable = { name = ffpa_tur_pact_border_cooldown_v2 months = 36 } trigger_event = { id = ffpa_tur_flavor.116 } }
+}
+
+ffpa_tur_landbridge_stage1_button_v2 = {
+name = "ffpa_tur_landbridge_stage1_button_v2" desc = "ffpa_tur_landbridge_stage1_button_v2_desc" visible = { NOT = { has_variable = ffpa_tur_landbridge_stage1_v2 }  } possible = { ffpa_tur_landbridge_stage1_ready_v2 = yes } ai_chance = { value = 50 } effect = { ffpa_tur_landbridge_accept_stage1_v2 = yes }
+}
+
+ffpa_tur_landbridge_stage2_button_v2 = {
+name = "ffpa_tur_landbridge_stage2_button_v2" desc = "ffpa_tur_landbridge_stage2_button_v2_desc" visible = { NOT = { has_variable = ffpa_tur_landbridge_stage2_v2 } has_variable = ffpa_tur_landbridge_stage1_v2 } possible = { ffpa_tur_landbridge_stage2_ready_v2 = yes } ai_chance = { value = 50 } effect = { ffpa_tur_landbridge_accept_stage2_v2 = yes }
+}
+
+ffpa_tur_landbridge_stage3_button_v2 = {
+name = "ffpa_tur_landbridge_stage3_button_v2" desc = "ffpa_tur_landbridge_stage3_button_v2_desc" visible = { NOT = { has_variable = ffpa_tur_landbridge_stage3_v2 } has_variable = ffpa_tur_landbridge_stage2_v2 } possible = { ffpa_tur_landbridge_stage3_ready_v2 = yes } ai_chance = { value = 50 } effect = { ffpa_tur_landbridge_accept_stage3_v2 = yes }
+}
+
+ffpa_tur_landbridge_stage4_button_v2 = {
+name = "ffpa_tur_landbridge_stage4_button_v2" desc = "ffpa_tur_landbridge_stage4_button_v2_desc" visible = { NOT = { has_variable = ffpa_tur_landbridge_stage4_v2 } has_variable = ffpa_tur_landbridge_stage3_v2 } possible = { ffpa_tur_landbridge_stage4_ready_v2 = yes } ai_chance = { value = 50 } effect = { ffpa_tur_landbridge_accept_stage4_v2 = yes }
+}

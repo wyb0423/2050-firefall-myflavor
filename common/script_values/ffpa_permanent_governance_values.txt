@@ -1,51 +1,32 @@
 # Country scope. The register drifts through lightweight country and capital
 # accessors; no building or state loop is needed.
 ffpa_tur_register_monthly_balance_change_v1 = {
-	value = 0
-	if = {
-		limit = { bureaucracy >= 0 }
-		add = { value = 0.25 desc = ffpa_tur_register_monthly_balance_change_v1_factor_1 }
-	}
-	else = { subtract = { value = 0.50 desc = ffpa_tur_register_monthly_balance_change_v1_factor_2 } }
-	if = {
-		limit = { government_legitimacy >= 60 }
-		add = { value = 0.25 desc = ffpa_tur_register_monthly_balance_change_v1_factor_3 }
-	}
-	else_if = {
-		limit = { government_legitimacy < 40 }
-		subtract = { value = 0.25 desc = ffpa_tur_register_monthly_balance_change_v1_factor_4 }
-	}
-	if = {
-		limit = { in_default = yes }
-		subtract = { value = 0.50 desc = ffpa_tur_register_monthly_balance_change_v1_factor_5 }
-	}
-	if = {
-		limit = { capital = { market_access >= 0.85 } }
-		add = { value = 0.25 desc = ffpa_tur_register_monthly_balance_change_v1_factor_6 }
-	}
-	else = { subtract = { value = 0.25 desc = ffpa_tur_register_monthly_balance_change_v1_factor_7 } }
-	min = -1
-	max = 0.75
+value = ffpa_tur_center_target_v2
+ subtract = var:ffpa_tur_register_balance_v1
+ multiply = 0.15
+ add = ffpa_tur_center_policy_bias_v2
+ min = -2.5
+ max = 2.5
 }
 
 # Country scope. Counts the four explicitly documented capital-supply
 # anomalies without iterating states, pops, or buildings.
 ffpa_tur_capital_supply_anomaly_count_v1 = {
-	value = 0
+value = 0
 	if = {
 		limit = {
 			market_capital.market = {
-				mg:grain = { market_goods_pricier > 0.25 }
+				mg:grain = { market_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 }
 			}
 		}
 		add = { value = 1 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_1 }
 	}
 	if = {
-		limit = { capital = { sg:transportation = { state_goods_pricier > 0.25 } } }
+		limit = { capital = { sg:transportation = { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } }
 		add = { value = 1 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_2 }
 	}
 	if = {
-		limit = { capital = { sg:electricity = { state_goods_pricier > 0.25 } } }
+		limit = { capital = { sg:electricity = { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } }
 		add = { value = 1 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_3 }
 	}
 	if = {
@@ -80,13 +61,17 @@ ffpa_byz_dynatoi_monthly_pressure_gain_v1 = {
 
 # Country scope. Same 0/1/2/3/4-anomaly brackets as the existing monthly pulse.
 ffpa_tur_capital_monthly_reserve_change_v1 = {
- value = 0
+value = 0
  if = { limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 0 } add = { value = 3 desc = ffpa_tur_capital_anomaly_bracket_0 } }
  else_if = { limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 1 } add = { value = 1 desc = ffpa_tur_capital_anomaly_bracket_1 } }
  else_if = { limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 2 } add = { value = -2 desc = ffpa_tur_capital_anomaly_bracket_2 } }
  else_if = { limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 3 } add = { value = -5 desc = ffpa_tur_capital_anomaly_bracket_3 } }
  else_if = { limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 4 } add = { value = -8 desc = ffpa_tur_capital_anomaly_bracket_4 } }
  if = { limit = { ffpa_tur_capital_has_famine_v1 = yes } subtract = { value = 10 desc = ffpa_tur_capital_famine_factor } }
+
+ if = { limit = { ffpa_tur_capital_engineering_count_v2 >= 2 } add = 1 }
+ if = { limit = { ffpa_tur_capital_external_pressure_v2 = yes } max = 0 subtract = 2 }
+ if = { limit = { is_at_war = yes } subtract = 1 }
 }
 
 # Read-only zero fallback: repair counters exist only after a repair starts.
@@ -200,3 +185,78 @@ ffpa_byz_public_recognition_solidity = {
  min = 0
  max = 100
 }
+
+ffpa_tur_center_unincorporated_fraction_v2_safe = {
+value = 0 if = { limit = { has_variable = ffpa_tur_center_unincorporated_fraction_v2 } value = var:ffpa_tur_center_unincorporated_fraction_v2 }
+}
+
+ffpa_tur_center_tax_waste_fraction_v2_safe = {
+value = 0 if = { limit = { has_variable = ffpa_tur_center_tax_waste_fraction_v2 } value = var:ffpa_tur_center_tax_waste_fraction_v2 }
+}
+
+ffpa_tur_center_incorporated_states_v2_safe = {
+value = 0 if = { limit = { has_variable = ffpa_tur_center_incorporated_states_v2 } value = var:ffpa_tur_center_incorporated_states_v2 }
+}
+
+ffpa_tur_center_factor_centralization_v2 = {
+value = 0 if = { limit = { OR = { has_law_or_variant = law_type:law_autocracy has_law_or_variant = law_type:law_single_party_state has_law_or_variant = law_type:law_technocracy } } add = 12 }
+}
+
+ffpa_tur_center_factor_charter_v2 = {
+value = 0
+ if = { limit = { OR = { var:ffpa_tur_porte_charter_choice_v1 = 1 var:ffpa_tur_porte_charter_choice_v1 = 3 var:ffpa_tur_republic_settlement_choice_v1 = 3 var:ffpa_tur_directorate_settlement_choice_v1 = 1 } } add = 8 }
+ if = { limit = { OR = { var:ffpa_tur_porte_provincial_councils_choice_v1 = 1 var:ffpa_tur_directorate_cadastre_choice_v1 = 1 } } add = 6 }
+ if = { limit = { OR = { var:ffpa_tur_porte_charter_choice_v1 = 2 var:ffpa_tur_porte_provincial_councils_choice_v1 = 2 var:ffpa_tur_directorate_settlement_choice_v1 = 3 } } subtract = 8 }
+}
+
+ffpa_tur_center_factor_legitimacy_v2 = {
+value = 0 if = { limit = { government_legitimacy >= 75 } add = 4 } else_if = { limit = { government_legitimacy < 45 } subtract = 8 }
+}
+
+ffpa_tur_center_factor_unincorporated_v2 = {
+value = ffpa_tur_center_unincorporated_fraction_v2_safe multiply = -40 min = -24
+}
+
+ffpa_tur_center_factor_tax_waste_v2 = {
+value = ffpa_tur_center_tax_waste_fraction_v2_safe multiply = -30 min = -18 if = { limit = { var:ffpa_tur_center_reform_stage_v2 >= 1 } multiply = 0.6 }
+}
+
+ffpa_tur_center_factor_radicals_v2 = {
+value = 0 if = { limit = { radical_fraction >= 0.35 } subtract = 22 } else_if = { limit = { radical_fraction >= 0.25 } subtract = 14 } else_if = { limit = { radical_fraction >= 0.15 } subtract = 6 }
+}
+
+ffpa_tur_center_factor_fiscal_v2 = {
+value = 0 if = { limit = { in_default = yes } subtract = 15 } else_if = { limit = { bureaucracy < 0 } subtract = 12 }
+}
+
+ffpa_tur_center_target_v2 = {
+value = 50
+add = ffpa_tur_center_factor_centralization_v2
+add = ffpa_tur_center_factor_charter_v2
+add = ffpa_tur_center_factor_legitimacy_v2
+add = ffpa_tur_center_factor_unincorporated_v2
+add = ffpa_tur_center_factor_tax_waste_v2
+add = ffpa_tur_center_factor_radicals_v2
+add = ffpa_tur_center_factor_fiscal_v2
+min = 0 max = 100
+}
+
+ffpa_tur_capital_engineering_count_v2 = {
+value = 0
+if = { limit = { has_variable = ffpa_tur_black_sea_lifeline_complete_v1 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_cukurova_euphrates_works_complete_v1 } add = 1 }
+if = { limit = { has_variable = ffpa_anatolian_trunk_lines_complete } add = 1 }
+if = { limit = { has_variable = ffpa_tur_gate_of_two_continents_complete } add = 1 }
+}
+
+ffpa_tur_capital_price_threshold_v2 = {
+value = 0.25 if = { limit = { ffpa_tur_capital_engineering_count_v2 >= 2 } value = 0.35 }
+}
+
+ffpa_tur_capital_refund_v2 = {
+value = gdp multiply = 0.0005
+}
+
+ffpa_tur_center_policy_bias_v2 = { value = 0 if = { limit = { has_modifier = ffpa_tur_register_audit_cost_v1 } add = 0.25 } if = { limit = { has_modifier = ffpa_tur_register_provincial_roll_cost_v1 } subtract = 0.25 } }
+
+ffpa_tur_capital_event_cost_v2 = { value = gdp multiply = -0.0005 }

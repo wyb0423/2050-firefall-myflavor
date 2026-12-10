@@ -1,0 +1,13 @@
+prestige_good_ffpa_anatolian_alloy_steel = {
+	possible = { has_dlc_feature = mp1_content }
+	base_good = steel
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/sheffield_steel_prestige.dds" # TODO(art): ffpa_anatolian_alloy_steel_prestige
+}
+
+prestige_good_ffpa_bosphorus_turbines = {
+	possible = { has_dlc_feature = mp1_content }
+	base_good = engines
+	prestige_bonus = 0.1
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/schichau_engines_prestige.dds" # TODO(art): ffpa_bosphorus_turbines_prestige
+}

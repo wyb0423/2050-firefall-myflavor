@@ -1,0 +1,78 @@
+ffpa_tur_reform_civil_code_complete_v2_visible = {
+scope = country
+ is_valid = { has_variable = ffpa_tur_reform_civil_code_complete_v2 }
+}
+
+ffpa_tur_reform_literacy_complete_v2_visible = {
+scope = country
+ is_valid = { has_variable = ffpa_tur_reform_literacy_complete_v2 }
+}
+
+ffpa_tur_reform_equality_complete_v2_visible = {
+scope = country
+ is_valid = { has_variable = ffpa_tur_reform_equality_complete_v2 }
+}
+
+ffpa_tur_reform_defense_complete_v2_visible = {
+scope = country
+ is_valid = { has_variable = ffpa_tur_reform_defense_complete_v2 }
+}
+
+ffpa_tur_reform_tax_complete_v2_visible = {
+scope = country
+ is_valid = { has_variable = ffpa_tur_reform_tax_complete_v2 }
+}
+
+ffpa_tur_landbridge_stage1_v2_visible = {
+scope = country
+ is_valid = { has_variable = ffpa_tur_landbridge_stage1_v2 }
+}
+
+ffpa_tur_landbridge_stage2_v2_visible = {
+scope = country
+ is_valid = { has_variable = ffpa_tur_landbridge_stage2_v2 }
+}
+
+ffpa_tur_landbridge_stage3_v2_visible = {
+scope = country
+ is_valid = { has_variable = ffpa_tur_landbridge_stage3_v2 has_variable = ffpa_tur_landbridge_stage3_choice_v2 }
+}
+
+ffpa_tur_landbridge_stage4_v2_visible = {
+scope = country
+ is_valid = { has_variable = ffpa_tur_landbridge_stage4_v2 }
+}
+
+ffpa_tur_republic_modernization_cmf_icons_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_tur_reform_civil_code_v2 has_modifier = ffpa_tur_reform_literacy_v2 has_modifier = ffpa_tur_reform_equality_v2 has_modifier = ffpa_tur_reform_defense_v2 has_modifier = ffpa_tur_reform_defense_industry_v2 has_modifier = ffpa_tur_reform_tax_v2 has_modifier = ffpa_tur_reform_civil_code_transition_v2 has_modifier = ffpa_tur_reform_equality_transition_v2 } } }
+ffpa_tur_reform_civil_code_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_reform_civil_code_v2 } }
+ffpa_tur_reform_literacy_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_reform_literacy_v2 } }
+ffpa_tur_reform_equality_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_reform_equality_v2 } }
+ffpa_tur_reform_defense_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_reform_defense_v2 } }
+ffpa_tur_reform_defense_industry_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_reform_defense_industry_v2 } }
+ffpa_tur_reform_tax_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_reform_tax_v2 } }
+ffpa_tur_reform_civil_code_transition_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_reform_civil_code_transition_v2 } }
+ffpa_tur_reform_equality_transition_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_reform_equality_transition_v2 } }
+
+ffpa_tur_republic_regional_pact_cmf_icons_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_tur_pact_summit_v2 has_modifier = ffpa_tur_pact_advisers_v2 has_modifier = ffpa_tur_pact_pressure_v2 has_modifier = ffpa_tur_pact_adviser_expenses_v2 } } }
+ffpa_tur_pact_summit_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_pact_summit_v2 } }
+ffpa_tur_pact_advisers_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_pact_advisers_v2 } }
+ffpa_tur_pact_pressure_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_pact_pressure_v2 } }
+ffpa_tur_pact_adviser_expenses_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_pact_adviser_expenses_v2 } }
+
+ffpa_tur_directorate_landbridge_cmf_icons_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_tur_dir_stage1_v2 has_modifier = ffpa_tur_dir_stage2_v2 has_modifier = ffpa_tur_dir_stage3_v2 has_modifier = ffpa_tur_dir_stage3_international_v2 has_modifier = ffpa_tur_directorate_landbridge_legacy_v2 } } }
+ffpa_tur_dir_stage1_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_dir_stage1_v2 } }
+ffpa_tur_dir_stage2_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_dir_stage2_v2 } }
+ffpa_tur_dir_stage3_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_dir_stage3_v2 } }
+ffpa_tur_dir_stage3_international_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_dir_stage3_international_v2 } }
+ffpa_tur_directorate_landbridge_legacy_v2_pillar_visible = { scope = country is_valid = { has_modifier = ffpa_tur_directorate_landbridge_legacy_v2 } }
+ffpa_tur_reform_civil_code_in_progress_visible = { scope = country is_valid = { NOT = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } OR = { has_variable = ffpa_tur_reform_civil_code_active_v2 has_variable = ffpa_tur_reform_civil_code_pending_v2 } } }
+ffpa_tur_reform_literacy_in_progress_visible = { scope = country is_valid = { NOT = { has_variable = ffpa_tur_reform_literacy_complete_v2 } OR = { has_variable = ffpa_tur_reform_literacy_active_v2 has_variable = ffpa_tur_reform_literacy_pending_v2 } } }
+ffpa_tur_reform_equality_in_progress_visible = { scope = country is_valid = { NOT = { has_variable = ffpa_tur_reform_equality_complete_v2 } OR = { has_variable = ffpa_tur_reform_equality_active_v2 has_variable = ffpa_tur_reform_equality_pending_v2 } } }
+ffpa_tur_reform_defense_in_progress_visible = { scope = country is_valid = { NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } OR = { has_variable = ffpa_tur_reform_defense_active_v2 has_variable = ffpa_tur_reform_defense_pending_v2 } } }
+ffpa_tur_reform_tax_in_progress_visible = { scope = country is_valid = { NOT = { has_variable = ffpa_tur_reform_tax_complete_v2 } OR = { has_variable = ffpa_tur_reform_tax_active_v2 has_variable = ffpa_tur_reform_tax_pending_v2 } } }
+
+# The next unlocked milestone is under development; acceptance remains a button action.
+ffpa_tur_landbridge_stage1_in_progress = { scope = country is_valid = { ffpa_tur_landbridge_ready_v2 = yes NOT = { has_variable = ffpa_tur_landbridge_stage1_v2 } } }
+ffpa_tur_landbridge_stage2_in_progress = { scope = country is_valid = { ffpa_tur_landbridge_ready_v2 = yes has_variable = ffpa_tur_landbridge_stage1_v2 NOT = { has_variable = ffpa_tur_landbridge_stage2_v2 } } }
+ffpa_tur_landbridge_stage3_in_progress = { scope = country is_valid = { ffpa_tur_landbridge_ready_v2 = yes has_variable = ffpa_tur_landbridge_stage2_v2 NOT = { has_variable = ffpa_tur_landbridge_stage3_choice_v2 } } }
+ffpa_tur_landbridge_stage4_in_progress = { scope = country is_valid = { ffpa_tur_landbridge_ready_v2 = yes has_variable = ffpa_tur_landbridge_stage3_v2 has_variable = ffpa_tur_landbridge_stage3_choice_v2 NOT = { has_variable = ffpa_tur_landbridge_stage4_v2 } } }

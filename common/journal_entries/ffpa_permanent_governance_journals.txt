@@ -4,7 +4,7 @@
 # ratcheting structural pressure.
 
 je_ffpa_tur_imperial_registers_v1 = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_register_cmf_icons" container = "custom_widget_container_je_icon" }
+widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_register_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_registers.dds"
 	group = je_group_ffpa_tur_permanent_governance
 	scripted_progress_bar = ffpa_tur_register_balance_bar_v1
@@ -12,18 +12,22 @@ je_ffpa_tur_imperial_registers_v1 = {
 	scripted_button = ffpa_tur_register_audit_button_v1
 	scripted_button = ffpa_tur_register_provincial_roll_button_v1
 	scripted_button = ffpa_tur_register_dual_ledgers_button_v1
+ scripted_button = ffpa_tur_center_reform_stage1_button_v2 scripted_button = ffpa_tur_center_reform_stage2_button_v2 scripted_button = ffpa_tur_center_reform_stage3_button_v2
+ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_cmf_center_reform_phases" container = "custom_widget_container_2" }
 
 	is_shown_when_inactive = {
 		ffpa_tur_permanent_governance_ready_v1 = yes
+ hidden_trigger = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
 		NOT = { has_variable = ffpa_tur_register_failure_cooldown_v1 }
 	}
 
 	possible = {
 		ffpa_tur_permanent_governance_ready_v1 = yes
+ hidden_trigger = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
 		custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_tur_register_failure_cooldown_v1 } }
 	}
 
-	immediate = { ffpa_initialize_tur_register_v1 = yes }
+	immediate = { ffpa_initialize_tur_register_v1 = yes ffpa_tur_scan_center_states_v2 = yes }
 
 	on_monthly_pulse = {
 		effect = { ffpa_monthly_tur_register_v1 = yes }
@@ -40,7 +44,8 @@ je_ffpa_tur_imperial_registers_v1 = {
 		effect_header = je_standard_on_completion_header
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
-		trigger = { always = no }
+		trigger = { custom_tooltip = { text = ffpa_tur_center_reform_complete_v2_tt has_variable = ffpa_tur_center_reform_complete_v2 } }
+ effect = { ffpa_clear_tur_register_tier_modifiers_v1 = yes remove_variable = ffpa_tur_register_low_months_v1 remove_variable = ffpa_tur_register_high_months_v1 }
 	}
 	outcome = {
 		header = je_standard_failure_header
@@ -60,12 +65,10 @@ je_ffpa_tur_imperial_registers_v1 = {
 
 	status_desc = {
 		first_valid = {
-			triggered_desc = { trigger = { var:ffpa_tur_register_balance_v1 <= 9 } desc = je_ffpa_tur_imperial_registers_v1_status_low_extreme }
-			triggered_desc = { trigger = { var:ffpa_tur_register_balance_v1 <= 24 } desc = je_ffpa_tur_imperial_registers_v1_status_local }
-			triggered_desc = { trigger = { var:ffpa_tur_register_balance_v1 <= 34 } desc = je_ffpa_tur_imperial_registers_v1_status_provincial }
+			triggered_desc = { trigger = { ffpa_tur_center_low_crisis_v2 = yes } desc = je_ffpa_tur_imperial_registers_v1_status_low_extreme }
+			triggered_desc = { trigger = { var:ffpa_tur_register_balance_v1 < 35 } desc = je_ffpa_tur_imperial_registers_v1_status_provincial }
 			triggered_desc = { trigger = { var:ffpa_tur_register_balance_v1 <= 65 } desc = je_ffpa_tur_imperial_registers_v1_status_equilibrium }
-			triggered_desc = { trigger = { var:ffpa_tur_register_balance_v1 <= 74 } desc = je_ffpa_tur_imperial_registers_v1_status_admin }
-			triggered_desc = { trigger = { var:ffpa_tur_register_balance_v1 <= 89 } desc = je_ffpa_tur_imperial_registers_v1_status_direct }
+			triggered_desc = { trigger = { ffpa_tur_center_high_crisis_v2 = no } desc = je_ffpa_tur_imperial_registers_v1_status_direct }
 			desc = je_ffpa_tur_imperial_registers_v1_status_high_extreme
 		}
 	}
@@ -76,7 +79,7 @@ je_ffpa_tur_imperial_registers_v1 = {
 }
 
 je_ffpa_tur_bread_and_capital_v1 = {
- widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_capital_cmf_icons" container = "custom_widget_container_je_icon" }
+widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_capital_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_bread.dds"
 	group = je_group_ffpa_tur_permanent_governance
 	scripted_progress_bar = ffpa_tur_capital_reserve_bar_v1
@@ -134,9 +137,9 @@ je_ffpa_tur_bread_and_capital_v1 = {
 
 	status_desc = {
 		first_valid = {
-			triggered_desc = { trigger = { var:ffpa_tur_capital_reserve_v1 >= 70 } desc = je_ffpa_tur_bread_and_capital_v1_status_secure }
-			triggered_desc = { trigger = { var:ffpa_tur_capital_reserve_v1 >= 30 } desc = je_ffpa_tur_bread_and_capital_v1_status_serviceable }
-			triggered_desc = { trigger = { var:ffpa_tur_capital_reserve_v1 > 0 } desc = je_ffpa_tur_bread_and_capital_v1_status_rationed }
+			triggered_desc = { trigger = { var:ffpa_tur_capital_reserve_v1 >= 80 } desc = je_ffpa_tur_bread_and_capital_v1_status_secure }
+			triggered_desc = { trigger = { var:ffpa_tur_capital_reserve_v1 >= 40 } desc = je_ffpa_tur_bread_and_capital_v1_status_serviceable }
+			triggered_desc = { trigger = { var:ffpa_tur_capital_reserve_v1 >= 15 } desc = je_ffpa_tur_bread_and_capital_v1_status_rationed }
 			desc = je_ffpa_tur_bread_and_capital_v1_status_empty
 		}
 	}

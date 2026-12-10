@@ -1,0 +1,62 @@
+
+je_ffpa_pre_anatolian_unification_v2 = {
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
+    group = je_group_historical_content
+    scripted_progress_bar = ffpa_pre_anatolian_cores_bar_v2
+    possible = { ffpa_pre_anatolian_eligible_v2 = yes }
+    immediate = { scope:journal_entry = { set_bar_progress = { name = ffpa_pre_anatolian_cores_bar_v2 value = root.ffpa_pre_anatolian_core_count_v2 } } }
+    on_monthly_pulse = { effect = {
+        scope:journal_entry = { set_bar_progress = { name = ffpa_pre_anatolian_cores_bar_v2 value = root.ffpa_pre_anatolian_core_count_v2 } }
+        if = { limit = { ffpa_pre_anatolian_eligible_v2 = yes ffpa_pre_anatolian_core_count_v2 >= 3 NOT = { OR = { has_variable = ffpa_pre_anatolian_stage_scheduled_v2 has_variable = ffpa_pre_anatolian_stage_resolved_v2 } } }
+            set_variable = ffpa_pre_anatolian_stage_scheduled_v2
+            trigger_event = { id = ffpa_tur_flavor.101 popup = yes }
+        }
+    } }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { NOT = { OR = { ffpa_pre_anatolian_eligible_v2 = yes country_definition = cd:TUR } } }
+        effect = { ffpa_pre_anatolian_cleanup_v2 = yes }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR }
+        effect = { set_variable = ffpa_pre_anatolian_unification_complete_v2 ffpa_pre_anatolian_cleanup_v2 = yes }
+    }
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_ffpa_pre_aegean_unification_v2 = {
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_islands_mainland.dds"
+    group = je_group_historical_content
+    scripted_progress_bar = ffpa_pre_aegean_cores_bar_v2
+    possible = { ffpa_pre_aegean_eligible_v2 = yes }
+    immediate = { scope:journal_entry = { set_bar_progress = { name = ffpa_pre_aegean_cores_bar_v2 value = root.ffpa_pre_aegean_core_count_v2 } } }
+    on_monthly_pulse = { effect = {
+        scope:journal_entry = { set_bar_progress = { name = ffpa_pre_aegean_cores_bar_v2 value = root.ffpa_pre_aegean_core_count_v2 } }
+        if = { limit = { ffpa_pre_aegean_eligible_v2 = yes ffpa_pre_aegean_core_count_v2 >= 3 NOT = { OR = { has_variable = ffpa_pre_aegean_stage_scheduled_v2 has_variable = ffpa_pre_aegean_stage_resolved_v2 } } }
+            set_variable = ffpa_pre_aegean_stage_scheduled_v2
+            trigger_event = { id = ffpa_flavor.67 popup = yes }
+        }
+    } }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { NOT = { OR = { ffpa_pre_aegean_eligible_v2 = yes country_definition = cd:GRE } } }
+        effect = { ffpa_pre_aegean_cleanup_v2 = yes }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:GRE }
+        effect = { set_variable = ffpa_pre_aegean_unification_complete_v2 ffpa_pre_aegean_cleanup_v2 = yes }
+    }
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
+}

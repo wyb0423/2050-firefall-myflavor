@@ -1,0 +1,15 @@
+# Enable together with the corresponding licensed tracks.
+# category = {
+#	id = "ffpa_tur_soundtrack"
+#	name = "ffpa_tur_soundtrack"
+#	tracks = {
+#		"ffpa_tur_mood_anatolia_dawn"
+#		"ffpa_tur_mood_porte_court"
+#		"ffpa_tur_mood_ankara_modern"
+#		"ffpa_tur_mood_directorate_steel"
+#		"ffpa_tur_mood_frontier_march"
+#		"ffpa_tur_cue_formation"
+#		"ffpa_tur_cue_republic_directorate_finale"
+#		"ffpa_tur_cue_porte_finale"
+#	}
+# }

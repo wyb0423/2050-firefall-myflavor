@@ -22,11 +22,12 @@ ffpa_tur_commonwealth_administration_bar = {
 			add = { desc = ffpa_commonwealth_progress_increasing value = 1 }
 			else = { add = { desc = ffpa_commonwealth_progress_increasing value = 0 } }
 		}
-		progress_condition = {
-			limit = { ffpa_tur_commonwealth_administration_conditions = no }
-			subtract = { desc = ffpa_commonwealth_progress_decreasing value = 1 }
-			else = { add = { desc = ffpa_commonwealth_progress_decreasing value = 0 } }
-		}
+		progress_condition = { limit = {  ffpa_tur_commonwealth_administration_conditions_factor_1 = no } subtract = { desc = ffpa_tur_commonwealth_administration_blocked_1_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_administration_blocked_1_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_1 = yes ffpa_tur_commonwealth_administration_conditions_factor_2 = no } subtract = { desc = ffpa_tur_commonwealth_administration_blocked_2_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_administration_blocked_2_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_1 = yes ffpa_tur_commonwealth_administration_conditions_factor_2 = yes ffpa_tur_commonwealth_administration_conditions_factor_3 = no } subtract = { desc = ffpa_tur_commonwealth_administration_blocked_3_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_administration_blocked_3_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_1 = yes ffpa_tur_commonwealth_administration_conditions_factor_2 = yes ffpa_tur_commonwealth_administration_conditions_factor_3 = yes ffpa_tur_commonwealth_administration_conditions_factor_4 = no } subtract = { desc = ffpa_tur_commonwealth_administration_blocked_4_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_administration_blocked_4_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_1 = yes ffpa_tur_commonwealth_administration_conditions_factor_2 = yes ffpa_tur_commonwealth_administration_conditions_factor_3 = yes ffpa_tur_commonwealth_administration_conditions_factor_4 = yes ffpa_tur_commonwealth_administration_conditions_factor_5 = no } subtract = { desc = ffpa_tur_commonwealth_administration_blocked_5_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_administration_blocked_5_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_administration_conditions = yes ffpa_tur_commonwealth_administration_rate_v2 > 1 } add = { desc = ffpa_tur_commonwealth_administration_accelerate_v2 value = 0.5 } else = { add = { desc = ffpa_tur_commonwealth_administration_accelerate_v2 value = 0 } } }
 	}
 }
 
@@ -53,11 +54,12 @@ ffpa_tur_commonwealth_civic_bar = {
 			add = { desc = ffpa_commonwealth_progress_increasing value = 1 }
 			else = { add = { desc = ffpa_commonwealth_progress_increasing value = 0 } }
 		}
-		progress_condition = {
-			limit = { ffpa_tur_commonwealth_civic_conditions = no }
-			subtract = { desc = ffpa_commonwealth_progress_decreasing value = 1 }
-			else = { add = { desc = ffpa_commonwealth_progress_decreasing value = 0 } }
-		}
+		progress_condition = { limit = {  ffpa_tur_commonwealth_civic_conditions_factor_1 = no } subtract = { desc = ffpa_tur_commonwealth_civic_blocked_1_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_civic_blocked_1_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_1 = yes ffpa_tur_commonwealth_civic_conditions_factor_2 = no } subtract = { desc = ffpa_tur_commonwealth_civic_blocked_2_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_civic_blocked_2_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_1 = yes ffpa_tur_commonwealth_civic_conditions_factor_2 = yes ffpa_tur_commonwealth_civic_conditions_factor_3 = no } subtract = { desc = ffpa_tur_commonwealth_civic_blocked_3_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_civic_blocked_3_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_1 = yes ffpa_tur_commonwealth_civic_conditions_factor_2 = yes ffpa_tur_commonwealth_civic_conditions_factor_3 = yes ffpa_tur_commonwealth_civic_conditions_factor_4 = no } subtract = { desc = ffpa_tur_commonwealth_civic_blocked_4_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_civic_blocked_4_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_1 = yes ffpa_tur_commonwealth_civic_conditions_factor_2 = yes ffpa_tur_commonwealth_civic_conditions_factor_3 = yes ffpa_tur_commonwealth_civic_conditions_factor_4 = yes ffpa_tur_commonwealth_civic_conditions_factor_5 = no } subtract = { desc = ffpa_tur_commonwealth_civic_blocked_5_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_civic_blocked_5_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_civic_conditions = yes ffpa_tur_commonwealth_civic_rate_v2 > 1 } add = { desc = ffpa_tur_commonwealth_civic_accelerate_v2 value = 0.5 } else = { add = { desc = ffpa_tur_commonwealth_civic_accelerate_v2 value = 0 } } }
 	}
 }
 
@@ -84,11 +86,12 @@ ffpa_tur_commonwealth_stability_bar = {
 			add = { desc = ffpa_commonwealth_progress_increasing value = 1 }
 			else = { add = { desc = ffpa_commonwealth_progress_increasing value = 0 } }
 		}
-		progress_condition = {
-			limit = { ffpa_tur_commonwealth_stability_conditions = no }
-			subtract = { desc = ffpa_commonwealth_progress_decreasing value = 1 }
-			else = { add = { desc = ffpa_commonwealth_progress_decreasing value = 0 } }
-		}
+		progress_condition = { limit = {  ffpa_tur_commonwealth_stability_conditions_factor_1 = no } subtract = { desc = ffpa_tur_commonwealth_stability_blocked_1_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_stability_blocked_1_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_1 = yes ffpa_tur_commonwealth_stability_conditions_factor_2 = no } subtract = { desc = ffpa_tur_commonwealth_stability_blocked_2_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_stability_blocked_2_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_1 = yes ffpa_tur_commonwealth_stability_conditions_factor_2 = yes ffpa_tur_commonwealth_stability_conditions_factor_3 = no } subtract = { desc = ffpa_tur_commonwealth_stability_blocked_3_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_stability_blocked_3_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_1 = yes ffpa_tur_commonwealth_stability_conditions_factor_2 = yes ffpa_tur_commonwealth_stability_conditions_factor_3 = yes ffpa_tur_commonwealth_stability_conditions_factor_4 = no } subtract = { desc = ffpa_tur_commonwealth_stability_blocked_4_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_stability_blocked_4_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_1 = yes ffpa_tur_commonwealth_stability_conditions_factor_2 = yes ffpa_tur_commonwealth_stability_conditions_factor_3 = yes ffpa_tur_commonwealth_stability_conditions_factor_4 = yes ffpa_tur_commonwealth_stability_conditions_factor_5 = no } subtract = { desc = ffpa_tur_commonwealth_stability_blocked_5_v2 value = 1 } else = { add = { desc = ffpa_tur_commonwealth_stability_blocked_5_v2 value = 0 } } }
+		progress_condition = { limit = { ffpa_tur_commonwealth_stability_conditions = yes ffpa_tur_commonwealth_stability_rate_v2 > 1 } add = { desc = ffpa_tur_commonwealth_stability_accelerate_v2 value = 0.5 } else = { add = { desc = ffpa_tur_commonwealth_stability_accelerate_v2 value = 0 } } }
 	}
 }
 
@@ -384,4 +387,146 @@ ffpa_byz_spania_campaign_elapsed_bar = {
    add = { desc = ffpa_byz_campaign_deferred_v2 value = 0 }
   }
  }
+}
+
+ffpa_pre_anatolian_cores_bar_v2 = {
+    name = ffpa_pre_anatolian_cores_bar_v2_name
+    desc = ffpa_pre_anatolian_cores_bar_v2_caption
+    default_green = yes
+    start_value = 0
+    min_value = 0
+    max_value = 8
+    monthly_progress = { add = { desc = ffpa_pre_anatolian_cores_bar_v2_name value = 0 } }
+}
+
+ffpa_pre_aegean_cores_bar_v2 = {
+    name = ffpa_pre_aegean_cores_bar_v2_name
+    desc = ffpa_pre_aegean_cores_bar_v2_caption
+    default_green = yes
+    start_value = 0
+    min_value = 0
+    max_value = 6
+    monthly_progress = { add = { desc = ffpa_pre_aegean_cores_bar_v2_name value = 0 } }
+}
+
+ffpa_tur_front_western_pact_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_western_pact_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 180
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_western_pact_months_v2 < 180 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_front_mosul_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_mosul_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 180
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_mosul_months_v2 < 180 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_front_rumelia_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_rumelia_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 240
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_rumelia_months_v2 < 240 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_front_aegean_cyprus_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_aegean_cyprus_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 240
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_aegean_cyprus_months_v2 < 240 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_front_levant_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_levant_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 240
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_levant_months_v2 < 240 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_front_mesopotamia_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_mesopotamia_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 240
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_mesopotamia_months_v2 < 240 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_front_egypt_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_egypt_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 240
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_egypt_months_v2 < 240 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_front_ifriqiya_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_ifriqiya_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 240
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_ifriqiya_months_v2 < 240 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_front_caucasus_corridor_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_caucasus_corridor_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 240
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_caucasus_corridor_months_v2 < 240 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_front_hejaz_red_sea_elapsed_bar_v2 = {
+    name = ffpa_tur_frontier_elapsed_v2
+    desc = ffpa_tur_front_hejaz_red_sea_elapsed_bar_v2_caption
+    default_bad = yes
+    is_inverted = yes
+    start_value = 0
+    min_value = 0
+    max_value = 240
+    monthly_progress = { if = { limit = { var:ffpa_tur_front_hejaz_red_sea_months_v2 < 240 } add = { desc = ffpa_tur_frontier_month_tick_v2 value = 1 } } }
+}
+
+ffpa_tur_modernization_bar_v2 = {
+name = ffpa_tur_modernization_bar_v2_range desc = ffpa_tur_modernization_bar_v2_caption progress_texture = "gfx/interface/progressbar/progressbar_gold.dds" background_texture = "gfx/interface/progressbar/progressbar_bad.dds" marker = yes default_green = yes start_value = 0 min_value = 0 max_value = 5 monthly_progress = { add = { value = 0 desc = ffpa_tur_modernization_bar_v2_mirror } }
+}
+
+ffpa_tur_pact_bar_v2 = {
+name = ffpa_tur_pact_bar_v2_range desc = ffpa_tur_pact_bar_v2_caption progress_texture = "gfx/interface/progressbar/progressbar_gold.dds" background_texture = "gfx/interface/progressbar/progressbar_bad.dds" marker = yes default_green = yes start_value = 0 min_value = 0 max_value = 3 monthly_progress = { add = { value = 0 desc = ffpa_tur_pact_bar_v2_mirror } }
+}
+
+ffpa_tur_landbridge_bar_v2 = {
+name = ffpa_tur_landbridge_bar_v2_range desc = ffpa_tur_landbridge_bar_v2_caption progress_texture = "gfx/interface/progressbar/progressbar_gold.dds" background_texture = "gfx/interface/progressbar/progressbar_bad.dds" marker = yes default_green = yes start_value = 0 min_value = 0 max_value = 4 monthly_progress = { add = { value = 0 desc = ffpa_tur_landbridge_bar_v2_mirror } }
 }

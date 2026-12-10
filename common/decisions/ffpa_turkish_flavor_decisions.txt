@@ -59,13 +59,12 @@ ffpa_tur_convene_frontier_council = {
 	}
 }
 
-# Victoria 3 1.13 exposes no remove_journal_entry effect. The decision marks a
-# withdrawal request; the sole active JE then invalidates itself and performs
-# its own provenance-safe cleanup and five-year cooldown in on_invalid.
+# Kept for save compatibility. New withdrawals use the corresponding JE button,
+# so two concurrent frontiers cannot be accidentally terminated together.
 ffpa_tur_withdraw_frontier_mandate = {
 	is_shown = {
 		country_definition = cd:TUR
-		ffpa_tur_any_front_active_v1 = yes
+		always = no
 	}
 
 	possible = {

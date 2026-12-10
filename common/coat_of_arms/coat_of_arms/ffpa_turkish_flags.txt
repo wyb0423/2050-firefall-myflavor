@@ -1,0 +1,71 @@
+# Four TUR route and government variants. Only vanilla textures and named colors are used.
+# Porte Commonwealth: sober ochre-gold on a deep red field; the crescent survives, the star marks the commonwealth.
+TUR_ffpa_porte_commonwealth = {
+	pattern = "pattern_solid.tga"
+	color1 = "red_dark"
+	color2 = "golden"
+
+	colored_emblem = {
+		texture = "ce_crescent.dds"
+		color1 = color2
+		color2 = color2
+		instance = { scale = { 0.66 0.66 } position = { 0.36 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_08.dds"
+		color1 = color2
+		color2 = color2
+		instance = { scale = { 0.34 0.34 } position = { 0.62 0.5 } }
+	}
+}
+
+# Ankara Republic: white field with one red crescent-and-star, minimal and legible at small sizes.
+TUR_ffpa_ankara_republic = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+	color2 = "red"
+
+	colored_emblem = {
+		texture = "ce_crescent_star_turkey.dds"
+		color1 = color2
+		color2 = color2
+		instance = { scale = { 0.66 0.66 } position = { 0.4 0.5 } }
+	}
+}
+
+# Directorate: steel grey with a brass star-and-gear; deliberately no crescent for the technocratic state.
+TUR_ffpa_directorate = {
+	pattern = "pattern_solid.tga"
+	color1 = "grey"
+	color2 = "yellow_dark"
+
+	colored_emblem = {
+		texture = "ce_star_and_gear.dds"
+		color1 = color2
+		color2 = color2
+		instance = { scale = { 0.7 0.7 } position = { 0.5 0.5 } }
+	}
+}
+
+# Commune: red field, one gold star at the centre and four small stars at the corners.
+TUR_ffpa_commune = {
+	pattern = "pattern_solid.tga"
+	color1 = "red"
+	color2 = "yellow"
+
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = color2
+		color2 = color2
+		instance = { scale = { 0.42 0.42 } position = { 0.5 0.5 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = color2
+		color2 = color2
+		instance = { position = { 0.14 0.2 } scale = { 0.12 0.12 } }
+		instance = { position = { 0.86 0.2 } scale = { 0.12 0.12 } }
+		instance = { position = { 0.14 0.8 } scale = { 0.12 0.12 } }
+		instance = { position = { 0.86 0.8 } scale = { 0.12 0.12 } }
+	}
+}

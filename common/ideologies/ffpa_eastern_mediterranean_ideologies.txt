@@ -394,3 +394,13 @@ ideology_ffpa_rhomaic_civic_universalism = {
 		law_public_universities = strongly_approve
 	}
 }
+
+ideology_ffpa_tur_public_charity_v2 = { icon = "gfx/interface/icons/ideology_icons/reactionary.dds" lawgroup_church_and_state = { law_state_religion = neutral law_freedom_of_conscience = strongly_approve law_total_separation = approve } }
+
+ideology_ffpa_tur_civilian_republicanism_v2 = { icon = "gfx/interface/icons/ideology_icons/reactionary.dds" lawgroup_governance_principles = { law_monarchy = disapprove law_presidential_republic = approve law_parliamentary_republic = strongly_approve law_theocracy = disapprove } lawgroup_army_model = { law_professional_army = strongly_approve law_mass_conscription = approve law_peasant_levies = disapprove } }
+
+ideology_ffpa_tur_constitutional_guardianship_v2 = { icon = "gfx/interface/icons/ideology_icons/reactionary.dds" lawgroup_governance_principles = { law_monarchy = disapprove law_presidential_republic = strongly_approve law_parliamentary_republic = approve law_theocracy = disapprove } lawgroup_army_model = { law_professional_army = strongly_approve law_mass_conscription = strongly_approve law_peasant_levies = disapprove } }
+
+ideology_ffpa_tur_mixed_planning_v2 = { icon = "gfx/interface/icons/ideology_icons/reactionary.dds" lawgroup_economic_system = { law_interventionism = strongly_approve law_laissez_faire = approve law_command_economy = disapprove law_cooperative_ownership = neutral law_traditionalism = strongly_disapprove } }
+
+ideology_ffpa_tur_regional_cooperation_v2 = { icon = "gfx/interface/icons/ideology_icons/reactionary.dds" lawgroup_economic_system = { law_cooperative_ownership = strongly_approve law_interventionism = approve law_laissez_faire = disapprove law_command_economy = disapprove law_traditionalism = neutral } }

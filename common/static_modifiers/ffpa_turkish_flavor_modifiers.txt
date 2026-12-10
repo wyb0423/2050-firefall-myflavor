@@ -113,23 +113,27 @@ ffpa_tur_directorate_local_compacts_settlement_v1 = {
 # Permanent physical results of the three Anatolian reconstruction projects.
 ffpa_tur_black_sea_lifeline_state_v1 = {
 	icon = gfx/interface/icons/event_icons/event_trade.dds
-	state_infrastructure_add = 8
-	state_trade_capacity_mult = 0.10
-	state_migration_pull_mult = 0.05
+	state_infrastructure_add = 10
+	state_trade_capacity_mult = 0.2
+	state_migration_pull_mult = 0.1
+	building_port_throughput_add = 0.12
+	building_shipyard_throughput_add = 0.12
 }
 
 ffpa_tur_eastern_highlands_survey_state_v1 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	state_infrastructure_add = 6
-	state_pop_qualifications_mult = 0.10
-	state_tax_capacity_mult = 0.08
+	state_infrastructure_add = 8
+	state_pop_qualifications_mult = 0.18
+	state_tax_capacity_mult = 0.15
+	building_group_bg_mining_throughput_add = 0.1
 }
 
 ffpa_tur_cukurova_euphrates_works_state_v1 = {
 	icon = gfx/interface/icons/event_icons/event_industry.dds
-	building_group_bg_agriculture_throughput_add = 0.10
-	state_infrastructure_add = 6
-	state_migration_pull_mult = 0.05
+	building_group_bg_agriculture_throughput_add = 0.2
+	state_infrastructure_add = 8
+	state_migration_pull_mult = 0.1
+	building_food_industry_throughput_add = 0.12
 }
 
 # Mutually exclusive national models chosen after three Anatolian projects.
@@ -138,6 +142,7 @@ ffpa_tur_anatolian_state_combines_v1 = {
 	building_group_bg_manufacturing_throughput_add = 0.05
 	building_group_bg_infrastructure_construction_efficiency_add = 0.08
 	country_bureaucracy_mult = -0.05
+	country_company_throughput_bonus_add = 0.05
 }
 
 ffpa_tur_anatolian_village_institutes_v1 = {
@@ -146,6 +151,7 @@ ffpa_tur_anatolian_village_institutes_v1 = {
 	state_pop_qualifications_mult = 0.10
 	building_group_bg_agriculture_throughput_add = 0.04
 	country_authority_add = -100
+	country_company_construction_efficiency_bonus_add = 0.05
 }
 
 ffpa_tur_anatolian_development_banks_v1 = {
@@ -153,6 +159,7 @@ ffpa_tur_anatolian_development_banks_v1 = {
 	state_infrastructure_add = 4
 	state_trade_capacity_mult = 0.10
 	interest_group_ig_industrialists_approval_add = 2
+	country_company_construction_efficiency_bonus_add = 0.1
 }
 
 # Permanent state doctrines for the Straits. They remain attached to Eastern
@@ -200,4 +207,1032 @@ ffpa_tur_settlement_development_authority_v1 = {
 	state_construction_mult = 0.05
 	state_infrastructure_add = 4
 	interest_group_ig_industrialists_approval_add = 2
+}
+
+ffpa_pre_midye_trade_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_colony_growth_speed_mult = 0.15 state_infrastructure_add = 4 country_bureaucracy_add = 50
+}
+
+ffpa_pre_highland_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	unit_army_offense_mult = 0.05 unit_army_defense_mult = 0.05 state_colony_growth_speed_mult = 0.15 country_kurdish_cultural_acceptance_add = 10
+}
+
+ffpa_pre_anatolian_roads_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_colony_growth_speed_mult = 0.15 state_infrastructure_add = 3
+}
+
+ffpa_pre_anatolian_local_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	unit_army_defense_mult = 0.05 country_kurdish_cultural_acceptance_add = 10
+}
+
+ffpa_pre_anatolian_integration_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_incorporation_speed_mult = 0.2
+}
+
+ffpa_pre_aegean_ports_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_trade_capacity_mult = 0.1 state_colony_growth_speed_mult = 0.15
+}
+
+ffpa_pre_aegean_defence_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	unit_army_defense_mult = 0.05 state_colony_growth_speed_mult = 0.1 country_bureaucracy_add = 50
+}
+
+ffpa_tur_founder_straits_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_trade_capacity_mult = 0.1 state_incorporation_speed_mult = 0.05
+}
+
+ffpa_tur_founder_highlands_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_kurdish_cultural_acceptance_add = 10 unit_morale_recovery_mult = 0.05
+}
+
+ffpa_tur_porte_parliamentary_law_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_law_enactment_success_add = 0.06
+	country_legitimacy_base_add = 4
+}
+
+ffpa_tur_porte_parliamentary_law_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_authority_add = -100
+	country_law_enactment_speed_mult = 0.10
+}
+
+ffpa_tur_porte_imperial_prerogative_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_authority_add = 150
+	country_legitimacy_headofstate_add = 8
+	country_law_enactment_speed_mult = -0.06
+}
+
+ffpa_tur_porte_imperial_prerogative_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_authority_add = 150
+}
+
+ffpa_tur_porte_direct_vali_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_tax_capacity_mult = 0.08
+	state_incorporation_speed_mult = 0.12
+}
+
+ffpa_tur_porte_direct_vali_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_bureaucracy_mult = -0.06
+}
+
+ffpa_tur_porte_vilayet_assemblies_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_turmoil_effects_mult = -0.10
+	state_migration_pull_mult = 0.08
+	country_legitimacy_base_add = 3
+}
+
+ffpa_tur_porte_vilayet_assemblies_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_tax_capacity_mult = -0.04
+	state_turmoil_effects_mult = -0.10
+}
+
+ffpa_tur_porte_notable_mediation_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.06
+	state_conscription_rate_mult = 0.10
+	state_tax_capacity_mult = -0.04
+}
+
+ffpa_tur_porte_notable_mediation_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_authority_add = -75
+}
+
+ffpa_tur_porte_waqf_autonomy_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_welfare_payments_mult = 0.04
+	interest_group_ig_devout_approval_add = 2
+	state_mortality_mult = -0.02
+}
+
+ffpa_tur_porte_waqf_autonomy_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_tax_capacity_mult = -0.03
+}
+
+ffpa_tur_porte_municipal_waqf_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_education_access_add = 0.08
+	state_tax_capacity_mult = 0.06
+}
+
+ffpa_tur_porte_municipal_waqf_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_authority_add = -100
+	state_education_access_add = 0.08
+}
+
+ffpa_tur_porte_public_endowment_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_education_access_add = 0.05
+	state_welfare_payments_mult = 0.03
+	country_bureaucracy_mult = 0.04
+}
+
+ffpa_tur_porte_public_endowment_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_bureaucracy_mult = -0.04
+}
+
+ffpa_tur_rep_parliamentary_supremacy_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_legitimacy_base_add = 6
+	country_law_enactment_speed_mult = 0.10
+	country_authority_add = -75
+}
+
+ffpa_tur_rep_parliamentary_supremacy_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_authority_add = -100
+}
+
+ffpa_tur_rep_executive_presidency_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_authority_add = 175
+	country_bureaucracy_mult = 0.08
+	country_law_enactment_success_add = -0.04
+}
+
+ffpa_tur_rep_executive_presidency_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_legitimacy_base_add = -5
+	building_group_bg_infrastructure_construction_efficiency_add = 0.08
+}
+
+ffpa_tur_rep_village_institutes_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_education_access_add = 0.10
+	building_group_bg_agriculture_throughput_add = 0.06
+	state_pop_qualifications_mult = 0.10
+}
+
+ffpa_tur_rep_village_institutes_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_bureaucracy_mult = -0.04
+}
+
+ffpa_tur_rep_urban_polytechnics_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_weekly_innovation_max_add = 15
+	country_tech_spread_mult = 0.12
+	building_group_bg_manufacturing_throughput_add = 0.05
+}
+
+ffpa_tur_rep_urban_polytechnics_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_pop_qualifications_mult = 0.08
+}
+
+ffpa_tur_rep_civilian_supremacy_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = 0.10
+	country_military_goods_cost_mult = -0.05
+}
+
+ffpa_tur_rep_civilian_supremacy_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_training_rate_mult = -0.10
+}
+
+ffpa_tur_rep_guardian_doctrine_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	unit_army_offense_mult = 0.06
+	unit_army_defense_mult = 0.06
+	building_training_rate_mult = 0.12
+	country_authority_add = 125
+	country_law_enactment_speed_mult = -0.06
+}
+
+ffpa_tur_rep_guardian_doctrine_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	interest_group_ig_intelligentsia_approval_add = -2
+}
+
+ffpa_tur_dir_national_cadastre_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_tax_capacity_mult = 0.10
+	state_infrastructure_add = 5
+	state_incorporation_speed_mult = 0.10
+}
+
+ffpa_tur_dir_national_cadastre_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_bureaucracy_mult = -0.06
+}
+
+ffpa_tur_dir_municipal_cadastre_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.06
+	state_turmoil_effects_mult = -0.08
+	state_tax_capacity_mult = 0.05
+}
+
+ffpa_tur_dir_municipal_cadastre_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_tax_capacity_mult = -0.04
+	state_turmoil_effects_mult = -0.10
+}
+
+ffpa_tur_dir_state_combines_doctrine_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_heavy_industry_construction_efficiency_add = 0.12
+	building_group_bg_infrastructure_construction_efficiency_add = 0.12
+	building_group_bg_manufacturing_throughput_add = 0.06
+	country_bureaucracy_mult = -0.05
+}
+
+ffpa_tur_dir_state_combines_doctrine_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_bureaucracy_mult = -0.06
+}
+
+ffpa_tur_dir_mixed_enterprises_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_company_construction_efficiency_bonus_add = 0.08
+	state_capitalists_investment_pool_efficiency_mult = 0.10
+	state_trade_capacity_mult = 0.08
+}
+
+ffpa_tur_dir_mixed_enterprises_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.10
+}
+
+ffpa_tur_dir_regional_coops_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_standard_of_living_add = 0.4
+	building_group_bg_agriculture_throughput_add = 0.05
+	building_group_bg_manufacturing_throughput_add = 0.05
+	state_welfare_payments_mult = 0.04
+}
+
+ffpa_tur_dir_regional_coops_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	interest_group_ig_trade_unions_approval_add = 2
+	interest_group_ig_rural_folk_approval_add = 2
+}
+
+ffpa_tur_dir_central_corps_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_infrastructure_add = 6
+	building_construction_sector_throughput_add = 0.08
+	building_group_bg_military_industry_throughput_add = 0.08
+	building_railway_throughput_add = 0.08
+}
+
+ffpa_tur_dir_central_corps_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_infrastructure_mult = 0.10
+}
+
+ffpa_tur_dir_provincial_institutes_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_pop_qualifications_mult = 0.15
+	country_production_tech_spread_mult = 0.12
+	state_education_access_add = 0.05
+}
+
+ffpa_tur_dir_provincial_institutes_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_education_access_add = 0.06
+	country_bureaucracy_mult = -0.04
+}
+
+ffpa_tur_dir_guild_standards_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.06
+	state_trade_capacity_mult = 0.10
+}
+
+ffpa_tur_dir_guild_standards_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	interest_group_ig_industrialists_approval_add = 2
+	interest_group_ig_petty_bourgeoisie_approval_add = 2
+}
+
+ffpa_tur_porte_central_charter_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_bureaucracy_mult = 0.14
+	state_tax_capacity_mult = 0.12
+	country_authority_add = 150
+	state_incorporation_speed_mult = 0.12
+	interest_group_ig_landowners_approval_add = -2
+}
+
+ffpa_tur_porte_vilayet_commonwealth_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_legitimacy_base_add = 8
+	state_turmoil_effects_mult = -0.15
+	country_loyalism_increases_second_rate_citizen_mult = 0.15
+	state_migration_pull_mult = 0.12
+	country_authority_add = -75
+	interest_group_ig_landowners_approval_add = 2
+	interest_group_ig_devout_approval_add = 2
+}
+
+ffpa_tur_porte_palace_bureaucracy_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_authority_add = 300
+	country_legitimacy_headofstate_add = 12
+	unit_army_defense_mult = 0.10
+	building_training_rate_mult = 0.10
+	country_influence_mult = 0.10
+	interest_group_ig_intelligentsia_approval_add = -2
+}
+
+ffpa_tur_republic_assembly_settlement_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_legitimacy_base_add = 10
+	country_law_enactment_speed_mult = 0.12
+	country_law_enactment_success_add = 0.08
+	country_influence_mult = 0.15
+	country_authority_add = -75
+}
+
+ffpa_tur_republic_developmental_settlement_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.10
+	state_pop_qualifications_mult = 0.15
+	building_group_bg_infrastructure_construction_efficiency_add = 0.08
+	country_bureaucracy_mult = -0.05
+	country_company_throughput_bonus_add = 0.05
+}
+
+ffpa_tur_republic_guardian_settlement_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_authority_add = 250
+	country_legitimacy_headofstate_add = 8
+	unit_army_offense_mult = 0.08
+	unit_army_defense_mult = 0.08
+	building_training_rate_mult = 0.15
+	country_military_goods_cost_mult = -0.08
+	interest_group_ig_intelligentsia_approval_add = -2
+	country_infamy_generation_mult = -0.10
+}
+
+ffpa_tur_directorate_etatist_settlement_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_infrastructure_construction_efficiency_add = 0.18
+	building_group_bg_manufacturing_throughput_add = 0.08
+	state_infrastructure_add = 6
+	country_bureaucracy_mult = -0.08
+}
+
+ffpa_tur_directorate_mixed_planning_settlement_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.06
+	state_capitalists_investment_pool_efficiency_mult = 0.12
+	state_trade_capacity_mult = 0.12
+	state_infrastructure_add = 5
+	country_company_construction_efficiency_bonus_add = 0.08
+}
+
+ffpa_tur_directorate_local_compacts_settlement_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.10
+	state_tax_capacity_mult = 0.10
+	state_incorporation_speed_mult = 0.15
+	state_turmoil_effects_mult = -0.10
+	country_authority_add = -75
+}
+
+ffpa_tur_frontier_mobilization_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+    unit_army_offense_mult = 0.05
+    building_training_rate_mult = 0.15
+    country_military_goods_cost_mult = -0.08
+}
+
+ffpa_tur_frontier_withdrawal_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+    country_prestige_mult = -0.03
+    country_legitimacy_base_add = -2
+}
+
+ffpa_tur_frontier_failure_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+    country_prestige_mult = -0.06
+    country_legitimacy_base_add = -5
+    country_bureaucracy_mult = -0.05
+}
+
+ffpa_tur_commonwealth_frontier_integration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_incorporation_speed_mult = 0.15
+}
+
+ffpa_tur_frontier_settlement_1_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_tax_capacity_mult = 0.08
+    state_incorporation_speed_mult = 0.2
+    interest_group_ig_landowners_approval_add = -2
+}
+
+ffpa_tur_frontier_settlement_2_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_infamy_decay_mult = 0.4
+    country_radicals_from_conquest_mult = -0.25
+    state_tax_capacity_mult = -0.03
+}
+
+ffpa_tur_frontier_settlement_3_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    building_group_bg_infrastructure_construction_efficiency_add = 0.12
+    building_group_bg_manufacturing_throughput_add = 0.05
+    country_bureaucracy_mult = -0.04
+}
+
+ffpa_tur_frontier_settlement_4_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_infamy_decay_mult = 0.3
+    state_turmoil_effects_mult = -0.15
+}
+
+ffpa_tur_frontier_settlement_5_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_infamy_decay_mult = 0.45
+    country_influence_mult = 0.15
+}
+
+ffpa_tur_frontier_settlement_6_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    unit_army_defense_mult = 0.08
+    state_conscription_rate_mult = 0.1
+}
+
+ffpa_tur_postwar_1_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_incorporation_speed_mult = 0.2
+    state_migration_pull_mult = 0.1
+    state_radicals_from_political_movements_mult = -0.2
+}
+
+ffpa_tur_postwar_2_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_incorporation_speed_mult = 0.35
+    state_migration_pull_mult = 0.2
+    state_radicals_from_political_movements_mult = -0.35
+}
+
+ffpa_tur_postwar_3_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_incorporation_speed_mult = 0.5
+    state_migration_pull_mult = 0.3
+    state_radicals_from_political_movements_mult = -0.5
+}
+
+ffpa_tur_front_western_pact_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_trade_capacity_mult = 0.15
+    state_infrastructure_add = 6
+    state_incorporation_speed_mult = 0.2
+}
+
+ffpa_tur_front_western_pact_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.04
+    country_legitimacy_base_add = 3
+}
+
+ffpa_tur_front_western_pact_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_western_pact_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_front_mosul_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    building_group_bg_mining_throughput_add = 0.15
+    building_group_bg_oil_extraction_throughput_add = 0.15
+    state_infrastructure_add = 6
+    state_tax_capacity_mult = 0.1
+}
+
+ffpa_tur_front_mosul_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.04
+    building_group_bg_manufacturing_throughput_add = 0.03
+}
+
+ffpa_tur_front_mosul_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_mosul_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_front_rumelia_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_tax_capacity_mult = 0.12
+    state_conscription_rate_mult = 0.1
+    state_infrastructure_add = 5
+}
+
+ffpa_tur_front_rumelia_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.04
+    country_bureaucracy_mult = 0.04
+}
+
+ffpa_tur_front_rumelia_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_rumelia_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_front_aegean_cyprus_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    building_port_throughput_add = 0.15
+    building_shipyard_throughput_add = 0.15
+    state_trade_capacity_mult = 0.2
+    building_training_rate_mult = 0.1
+}
+
+ffpa_tur_front_aegean_cyprus_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.04
+    unit_offense_water_mult = 0.06
+    unit_defense_water_mult = 0.06
+}
+
+ffpa_tur_front_aegean_cyprus_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_aegean_cyprus_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_front_levant_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_trade_capacity_mult = 0.2
+    state_migration_pull_mult = 0.15
+    state_tax_capacity_mult = 0.08
+}
+
+ffpa_tur_front_levant_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.04
+    country_influence_mult = 0.06
+}
+
+ffpa_tur_front_levant_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_levant_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_front_mesopotamia_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    building_group_bg_mining_throughput_add = 0.15
+    building_group_bg_oil_extraction_throughput_add = 0.15
+    building_group_bg_agriculture_throughput_add = 0.12
+    state_infrastructure_add = 6
+}
+
+ffpa_tur_front_mesopotamia_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.04
+    building_group_bg_extraction_throughput_add = 0.04
+}
+
+ffpa_tur_front_mesopotamia_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_mesopotamia_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_front_egypt_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    building_group_bg_agriculture_throughput_add = 0.15
+    state_infrastructure_add = 8
+}
+
+ffpa_tur_front_egypt_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.05
+    state_mortality_mult = -0.02
+}
+
+ffpa_tur_front_egypt_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_egypt_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_front_ifriqiya_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_trade_capacity_mult = 0.18
+    building_shipyard_throughput_add = 0.12
+    state_incorporation_speed_mult = 0.2
+}
+
+ffpa_tur_front_ifriqiya_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.04
+    unit_defense_water_mult = 0.06
+}
+
+ffpa_tur_front_ifriqiya_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_ifriqiya_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_front_caucasus_corridor_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    building_group_bg_oil_extraction_throughput_add = 0.18
+    building_group_bg_mining_throughput_add = 0.18
+    state_infrastructure_add = 8
+    building_railway_throughput_add = 0.1
+}
+
+ffpa_tur_front_caucasus_corridor_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.04
+    building_group_bg_heavy_industry_throughput_add = 0.05
+}
+
+ffpa_tur_front_caucasus_corridor_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_caucasus_corridor_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_front_hejaz_red_sea_state_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    state_trade_capacity_mult = 0.2
+    state_infrastructure_add = 6
+    state_turmoil_effects_mult = -0.1
+}
+
+ffpa_tur_front_hejaz_red_sea_country_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+    country_prestige_mult = 0.06
+    country_authority_add = 150
+    country_legitimacy_base_add = 4
+}
+
+ffpa_tur_front_hejaz_red_sea_postwar_administration_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+    country_bureaucracy_mult = -1
+}
+
+ffpa_tur_front_hejaz_red_sea_postwar_expenses_v2 = {
+    icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+    country_expenses_add = 1
+}
+
+ffpa_tur_rep_village_school_expenses_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_expenses_add = 1
+}
+
+ffpa_tur_dir_technical_service_expenses_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_expenses_add = 1
+}
+
+ffpa_tur_vilayet_autonomy_bonus_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_infamy_decay_mult = 0.20
+}
+
+ffpa_tur_reform_civil_code_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_speed_mult = 0.10
+	state_education_access_add = 0.08
+	interest_group_ig_intelligentsia_approval_add = 2
+}
+
+ffpa_tur_reform_civil_code_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_devout_approval_add = -3
+}
+
+ffpa_tur_reform_literacy_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_pop_qualifications_mult = 0.15
+	state_assimilation_mult = 0.15
+	country_weekly_innovation_max_add = 15
+}
+
+ffpa_tur_reform_equality_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_working_adult_ratio_add = 0.05
+	state_standard_of_living_add = 0.5
+}
+
+ffpa_tur_reform_equality_transition_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_landowners_approval_add = -3
+}
+
+ffpa_tur_reform_defense_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 4
+	country_bureaucracy_mult = 0.05
+}
+
+ffpa_tur_reform_defense_industry_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_military_industry_throughput_add = 0.08
+	country_legitimacy_base_add = 3
+}
+
+ffpa_tur_reform_tax_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.12
+	country_bureaucracy_mult = 0.08
+	state_capitalists_investment_pool_efficiency_mult = 0.08
+}
+
+ffpa_tur_ankara_pact_bloc_modifier_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	power_bloc_cohesion_add = 10
+	power_bloc_invite_acceptance_add = 10
+}
+
+ffpa_tur_pact_summit_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.15
+	country_prestige_mult = 0.05
+}
+
+ffpa_tur_pact_advisers_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.10
+	state_capitalists_investment_pool_efficiency_mult = 0.05
+}
+
+ffpa_tur_pact_pressure_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_infamy_generation_mult = -0.15
+	country_diplomatic_play_maneuvers_add = 15
+}
+
+ffpa_tur_pact_adviser_expenses_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ffpa_tur_dir_stage1_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_company_construction_efficiency_bonus_add = 0.05
+}
+
+ffpa_tur_dir_stage2_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_company_throughput_bonus_add = 0.05
+	state_infrastructure_add = 6
+}
+
+ffpa_tur_dir_stage3_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.10
+}
+
+ffpa_tur_directorate_landbridge_legacy_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_max_companies_add = 1
+	country_company_throughput_bonus_add = 0.10
+	country_company_construction_efficiency_bonus_add = 0.10
+	country_prestige_mult = 0.20
+	building_group_bg_infrastructure_construction_efficiency_add = 0.15
+	country_production_tech_spread_mult = 0.15
+}
+
+ffpa_tur_republic_golden_order_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_mult = 0.20
+	country_legitimacy_base_add = 8
+	country_influence_mult = 0.20
+	country_weekly_innovation_max_add = 20
+	country_infamy_decay_mult = 0.25
+}
+
+ffpa_tur_porte_two_seas_sovereign_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_prestige_mult = 0.22
+	country_authority_add = 250
+	country_legitimacy_base_add = 8
+	country_infamy_decay_mult = 0.25
+	state_incorporation_speed_mult = 0.25
+	state_turmoil_effects_mult = -0.15
+}
+
+ffpa_tur_dir_stage3_international_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.15
+	state_trade_capacity_mult = 0.10
+}
+ffpa_tur_pact_summit_bloc_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+ power_bloc_invite_acceptance_add = 15
+ power_bloc_cohesion_add = 5
+}
+ffpa_tur_pact_advisers_bloc_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ power_bloc_cohesion_add = 10
+}
+
+# The state keeps its physical doctrine; the national legacy follows the government.
+ffpa_tur_straits_fortified_narrows_state_v2 = {
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	state_trade_capacity_mult = -0.05
+	state_infrastructure_add = 5
+	state_building_naval_fortification_max_level_add = 3
+	building_naval_administration_training_rate_mult = 0.20
+}
+ffpa_tur_straits_fortified_narrows_country_v2 = {
+	icon = gfx/interface/icons/event_icons/event_military.dds
+	ship_suffered_hull_damage_mult = -0.08
+	country_prestige_mult = 0.05
+}
+
+# Fifteen-year conference institutions; only completed regional project states receive these.
+ffpa_tur_rumelian_porte_governorship_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.15
+	state_conscription_rate_add = 0.01
+}
+ffpa_tur_rumelian_porte_provincial_charter_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.10
+	state_migration_pull_mult = 0.10
+}
+ffpa_tur_rumelian_porte_customs_union_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.18
+	building_railway_throughput_add = 0.08
+}
+ffpa_tur_rumelian_republic_civil_service_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.10
+	state_education_access_add = 0.05
+}
+ffpa_tur_rumelian_republic_municipal_council_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.15
+	state_pop_qualifications_mult = 0.10
+}
+ffpa_tur_rumelian_republic_rail_union_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_railway_throughput_add = 0.18
+	state_infrastructure_add = 4
+}
+ffpa_tur_rumelian_directorate_survey_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.08
+	state_construction_mult = 0.08
+}
+ffpa_tur_rumelian_directorate_regional_board_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_pop_qualifications_mult = 0.12
+	building_railway_throughput_add = 0.10
+}
+ffpa_tur_rumelian_directorate_corridor_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_railway_throughput_add = 0.15
+	state_infrastructure_add = 6
+}
+ffpa_tur_eastern_porte_governorship_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.18
+	state_trade_capacity_mult = 0.05
+}
+ffpa_tur_eastern_porte_water_council_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.12
+	state_turmoil_effects_mult = -0.08
+}
+ffpa_tur_eastern_porte_trade_commission_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.15
+	building_group_bg_agriculture_throughput_add = 0.08
+}
+ffpa_tur_eastern_republic_civil_service_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.12
+	state_pop_qualifications_mult = 0.08
+}
+ffpa_tur_eastern_republic_basin_assembly_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.16
+	state_migration_pull_mult = 0.06
+}
+ffpa_tur_eastern_republic_development_board_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.12
+	building_group_bg_oil_extraction_throughput_add = 0.12
+}
+ffpa_tur_eastern_directorate_water_survey_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.10
+	building_group_bg_oil_extraction_throughput_add = 0.08
+}
+ffpa_tur_eastern_directorate_water_board_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.10
+	building_power_plant_throughput_add = 0.10
+}
+ffpa_tur_eastern_directorate_corridor_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_oil_extraction_throughput_add = 0.16
+	building_railway_throughput_add = 0.08
+}
+ffpa_tur_african_porte_governorship_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.12
+	building_naval_administration_training_rate_mult = 0.12
+}
+ffpa_tur_african_porte_municipal_charter_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.12
+	state_migration_pull_mult = 0.10
+}
+ffpa_tur_african_porte_maritime_office_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_port_throughput_add = 0.15
+	building_shipyard_throughput_add = 0.08
+}
+ffpa_tur_african_republic_civil_service_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.10
+	state_education_access_add = 0.04
+}
+ffpa_tur_african_republic_grain_board_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.18
+	building_food_industry_throughput_add = 0.08
+}
+ffpa_tur_african_republic_shipping_board_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_port_throughput_add = 0.18
+	state_trade_capacity_mult = 0.08
+}
+ffpa_tur_african_directorate_survey_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.10
+	state_infrastructure_add = 4
+}
+ffpa_tur_african_directorate_utility_board_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_power_plant_throughput_add = 0.12
+	state_migration_pull_mult = 0.08
+}
+ffpa_tur_african_directorate_corridor_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_shipyard_throughput_add = 0.15
+	building_port_throughput_add = 0.12
 }

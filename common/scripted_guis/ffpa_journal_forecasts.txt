@@ -7,6 +7,11 @@ ffpa_tur_commonwealth_administration_bar_breakdown = { scope = country effect = 
  if = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_5 = yes } custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_conditions_factor_5_status_yes_gate } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_conditions_factor_5_status_no_gate }
  if = { limit = { ffpa_tur_commonwealth_administration_bar_delta_11 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_11_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_11_on }
  if = { limit = { ffpa_tur_commonwealth_administration_bar_delta_12 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_12_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_12_on }
+ if = { limit = { ffpa_tur_commonwealth_administration_bar_delta_13 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_13_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_13_on }
+ if = { limit = { ffpa_tur_commonwealth_administration_bar_delta_14 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_14_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_14_on }
+ if = { limit = { ffpa_tur_commonwealth_administration_bar_delta_15 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_15_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_15_on }
+ if = { limit = { ffpa_tur_commonwealth_administration_bar_delta_16 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_16_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_16_on }
+ if = { limit = { ffpa_tur_commonwealth_administration_bar_delta_17 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_17_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_delta_17_on }
  if = { limit = { ffpa_tur_commonwealth_administration_bar_monthly_total = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_monthly_total_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_administration_bar_monthly_total_on }
 } }
 ffpa_tur_commonwealth_civic_bar_breakdown = { scope = country effect = {
@@ -17,6 +22,11 @@ ffpa_tur_commonwealth_civic_bar_breakdown = { scope = country effect = {
  if = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_5 = yes } custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_conditions_factor_5_status_yes_gate } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_conditions_factor_5_status_no_gate }
  if = { limit = { ffpa_tur_commonwealth_civic_bar_delta_11 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_11_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_11_on }
  if = { limit = { ffpa_tur_commonwealth_civic_bar_delta_12 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_12_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_12_on }
+ if = { limit = { ffpa_tur_commonwealth_civic_bar_delta_13 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_13_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_13_on }
+ if = { limit = { ffpa_tur_commonwealth_civic_bar_delta_14 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_14_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_14_on }
+ if = { limit = { ffpa_tur_commonwealth_civic_bar_delta_15 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_15_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_15_on }
+ if = { limit = { ffpa_tur_commonwealth_civic_bar_delta_16 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_16_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_16_on }
+ if = { limit = { ffpa_tur_commonwealth_civic_bar_delta_17 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_17_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_delta_17_on }
  if = { limit = { ffpa_tur_commonwealth_civic_bar_monthly_total = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_monthly_total_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_civic_bar_monthly_total_on }
 } }
 ffpa_tur_commonwealth_stability_bar_breakdown = { scope = country effect = {
@@ -27,6 +37,11 @@ ffpa_tur_commonwealth_stability_bar_breakdown = { scope = country effect = {
  if = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_5 = yes } custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_conditions_factor_5_status_yes_gate } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_conditions_factor_5_status_no_gate }
  if = { limit = { ffpa_tur_commonwealth_stability_bar_delta_11 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_11_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_11_on }
  if = { limit = { ffpa_tur_commonwealth_stability_bar_delta_12 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_12_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_12_on }
+ if = { limit = { ffpa_tur_commonwealth_stability_bar_delta_13 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_13_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_13_on }
+ if = { limit = { ffpa_tur_commonwealth_stability_bar_delta_14 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_14_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_14_on }
+ if = { limit = { ffpa_tur_commonwealth_stability_bar_delta_15 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_15_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_15_on }
+ if = { limit = { ffpa_tur_commonwealth_stability_bar_delta_16 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_16_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_16_on }
+ if = { limit = { ffpa_tur_commonwealth_stability_bar_delta_17 = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_17_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_delta_17_on }
  if = { limit = { ffpa_tur_commonwealth_stability_bar_monthly_total = 0 } custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_monthly_total_off } else = { custom_tooltip_no_bullet = ffpa_tur_commonwealth_stability_bar_monthly_total_on }
 } }
 ffpa_byz_commonwealth_administration_bar_breakdown = { scope = country effect = {
@@ -112,23 +127,27 @@ ffpa_usa_gov_risk_bar_breakdown = { scope = country effect = {
  if = { limit = { ffpa_usa_gov_risk_bar_monthly_total = 0 } custom_tooltip_no_bullet = ffpa_usa_gov_risk_bar_monthly_total_off } else = { custom_tooltip_no_bullet = ffpa_usa_gov_risk_bar_monthly_total_on }
 } }
 ffpa_tur_register_balance_bar_v1_breakdown = { scope = country effect = {
- if = { limit = { ffpa_tur_register_balance_bar_v1_delta_1 = 0 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_1_off } else_if = { limit = { var:ffpa_tur_register_balance_v1 > 50 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_1_upper } else = { custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_1_on }
- if = { limit = { ffpa_tur_register_balance_bar_v1_delta_2 = 0 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_2_off } else_if = { limit = { var:ffpa_tur_register_balance_v1 > 50 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_2_upper } else = { custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_2_on }
- if = { limit = { ffpa_tur_register_balance_bar_v1_delta_3 = 0 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_3_off } else_if = { limit = { var:ffpa_tur_register_balance_v1 > 50 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_3_upper } else = { custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_3_on }
- if = { limit = { ffpa_tur_register_balance_bar_v1_delta_4 = 0 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_4_off } else_if = { limit = { var:ffpa_tur_register_balance_v1 > 50 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_4_upper } else = { custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_4_on }
- if = { limit = { ffpa_tur_register_balance_bar_v1_delta_5 = 0 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_5_off } else_if = { limit = { var:ffpa_tur_register_balance_v1 > 50 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_5_upper } else = { custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_5_on }
- if = { limit = { ffpa_tur_register_balance_bar_v1_delta_6 = 0 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_6_off } else_if = { limit = { var:ffpa_tur_register_balance_v1 > 50 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_6_upper } else = { custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_6_on }
- if = { limit = { ffpa_tur_register_balance_bar_v1_delta_7 = 0 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_7_off } else_if = { limit = { var:ffpa_tur_register_balance_v1 > 50 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_7_upper } else = { custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_7_on }
- if = { limit = { ffpa_tur_register_balance_bar_v1_monthly_total = 0 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_monthly_total_off } else_if = { limit = { var:ffpa_tur_register_balance_v1 > 50 } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_monthly_total_upper } else = { custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_monthly_total_on }
+ if = { limit = { NOT = { ffpa_tur_register_balance_bar_v1_delta_1 = 0 } } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_1_on }
+ if = { limit = { NOT = { ffpa_tur_register_balance_bar_v1_delta_2 = 0 } } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_2_on }
+ if = { limit = { NOT = { ffpa_tur_register_balance_bar_v1_delta_3 = 0 } } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_3_on }
+ if = { limit = { NOT = { ffpa_tur_register_balance_bar_v1_delta_4 = 0 } } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_4_on }
+ if = { limit = { NOT = { ffpa_tur_register_balance_bar_v1_delta_5 = 0 } } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_5_on }
+ if = { limit = { NOT = { ffpa_tur_register_balance_bar_v1_delta_6 = 0 } } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_6_on }
+ if = { limit = { NOT = { ffpa_tur_register_balance_bar_v1_delta_7 = 0 } } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_delta_7_on }
+ custom_tooltip_no_bullet = ffpa_tur_center_target_forecast_v2
+ if = { limit = { NOT = { ffpa_tur_register_balance_bar_v1_policy_bias_v2 = 0 } } custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_policy_bias_v2_on }
+ custom_tooltip_no_bullet = ffpa_tur_register_balance_bar_v1_monthly_total_on
 } }
 ffpa_tur_capital_reserve_bar_v1_breakdown = { scope = country effect = {
- if = { limit = { ffpa_tur_capital_reserve_bar_v1_delta_1 = 0 } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_1_off } else = { custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_1_on }
- if = { limit = { ffpa_tur_capital_reserve_bar_v1_delta_2 = 0 } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_2_off } else = { custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_2_on }
- if = { limit = { ffpa_tur_capital_reserve_bar_v1_delta_3 = 0 } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_3_off } else = { custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_3_on }
- if = { limit = { ffpa_tur_capital_reserve_bar_v1_delta_4 = 0 } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_4_off } else = { custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_4_on }
- if = { limit = { ffpa_tur_capital_reserve_bar_v1_delta_5 = 0 } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_5_off } else = { custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_5_on }
- if = { limit = { ffpa_tur_capital_reserve_bar_v1_delta_6 = 0 } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_6_off } else = { custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_6_on }
- if = { limit = { ffpa_tur_capital_reserve_bar_v1_monthly_total = 0 } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_monthly_total_off } else = { custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_monthly_total_on }
+ if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_1 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_1_on }
+ if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_2 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_2_on }
+ if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_3 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_3_on }
+ if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_4 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_4_on }
+ if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_5 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_5_on }
+ if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_6 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_6_on }
+ if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_7 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_7_on }
+ if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_8 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_8_on }
+ custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_monthly_total_on
 } }
 ffpa_byz_dynatoi_pressure_bar_v1_breakdown = { scope = country effect = {
  if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_delta_1 = 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_1_off } else = { custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_1_on }

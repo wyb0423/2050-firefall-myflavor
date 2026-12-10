@@ -79,11 +79,18 @@ class Country(ReformScript):
             for key, op, value in entries(block):
                 self.run([key, op, value], c, p)
         elif fields(block, 'root'):
+            # A root-scope statement must not split subsequent if/else chains.
+            pending = []
             for key, op, value in entries(block):
                 if key == 'root':
+                    if pending:
+                        self.run(pending, c, p)
+                        pending = []
                     self.run(value, self.country, c)
                 else:
-                    self.run([key, op, value], c, p)
+                    pending.extend((key, op, value))
+            if pending:
+                self.run(pending, c, p)
         else:
             super().run(block, c, p)
 
@@ -439,12 +446,6 @@ def governance():
             assert abs(before + predicted - model.value(base+'_solidity', c)) < 1e-8
 
     for action, cooldown, months in (
-        ('tur_register_audit', 'tur_register_audit', 24),
-        ('tur_register_provincial_roll', 'tur_register_provincial', 24),
-        ('tur_register_dual_ledgers', 'tur_register_dual', 36),
-        ('tur_capital_purchase', 'tur_capital_purchase', 18),
-        ('tur_capital_open_granaries', 'tur_capital_granary', 18),
-        ('tur_capital_emergency_rationing', 'tur_capital_ration', 24),
         ('byz_dynatoi_court_audit', 'byz_dynatoi_audit', 24),
         ('byz_dynatoi_village_redemption', 'byz_dynatoi_redemption', 24),
         ('byz_dynatoi_allelengyon', 'byz_dynatoi_allelengyon', 36),

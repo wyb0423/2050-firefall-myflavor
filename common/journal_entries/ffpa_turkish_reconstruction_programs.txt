@@ -9,13 +9,11 @@ je_ffpa_tur_charter_of_the_porte = {
 
 	is_shown_when_inactive = {
 		ffpa_tur_has_ottoman_state_project_v1 = yes
-		has_variable = ffpa_tur_ottoman_commonwealth_complete
 		NOT = { has_variable = ffpa_tur_porte_charter_complete_v1 }
 	}
 
 	possible = {
 		ffpa_tur_has_ottoman_state_project_v1 = yes
-		custom_tooltip = { text = ffpa_ui_tur_ottoman_commonwealth_complete_tt has_variable = ffpa_tur_ottoman_commonwealth_complete }
 		hidden_trigger = { NOT = { has_variable = ffpa_tur_porte_charter_complete_v1 } }
 	}
 
@@ -131,6 +129,7 @@ je_ffpa_tur_reconstruction_directorate = {
 }
 
 je_ffpa_tur_black_sea_lifeline = {
+ widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_tur_black_sea_lifeline_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_lifeline.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -162,15 +161,14 @@ je_ffpa_tur_black_sea_lifeline = {
 			any_scope_state = {
 				state_region = s:STATE_KASTAMONU
 				market_access >= 0.85
-				turmoil < 0.18
+				turmoil < 0.20
 				any_scope_building = { is_building_type = building_port level >= 2 }
-				any_scope_building = { is_building_type = building_railway level >= 3 }
-				any_scope_building = { is_building_type = building_power_plant level >= 2 }
+				any_scope_building = { is_building_type = building_railway level >= 2 }
 			}
 			any_scope_state = {
 				state_region = s:STATE_TRABZON
 				market_access >= 0.85
-				turmoil < 0.18
+				turmoil < 0.20
 				any_scope_building = { is_building_type = building_port level >= 4 }
 				any_scope_building = { is_building_type = building_railway level >= 3 }
 				any_scope_building = { is_building_type = building_power_plant level >= 2 }
@@ -199,6 +197,7 @@ je_ffpa_tur_black_sea_lifeline = {
 }
 
 je_ffpa_tur_eastern_highlands_survey = {
+ widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_tur_eastern_highlands_survey_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_survey.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -240,9 +239,7 @@ je_ffpa_tur_eastern_highlands_survey = {
 				state_region = s:STATE_KARS
 				market_access >= 0.80
 				turmoil < 0.20
-				devastation < 0.15
 				any_scope_building = { is_building_type = building_railway level >= 2 }
-				any_scope_building = { is_building_type = building_power_plant level >= 2 }
 				any_scope_building = { is_building_type = building_government_administration level >= 2 }
 			}
 		}
@@ -269,6 +266,7 @@ je_ffpa_tur_eastern_highlands_survey = {
 }
 
 je_ffpa_tur_cukurova_euphrates_works = {
+ widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_tur_cukurova_euphrates_works_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_waterworks.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -300,19 +298,17 @@ je_ffpa_tur_cukurova_euphrates_works = {
 			any_scope_state = {
 				state_region = s:STATE_ADANA
 				market_access >= 0.85
-				turmoil < 0.18
-				any_scope_building = { is_building_type = building_railway level >= 4 }
-				any_scope_building = { is_building_type = building_power_plant level >= 3 }
-				any_scope_building = { is_building_type = building_food_industry level >= 4 }
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 3 }
+				any_scope_building = { is_building_type = building_power_plant level >= 2 }
+				any_scope_building = { is_building_type = building_food_industry level >= 3 }
 			}
 			any_scope_state = {
 				state_region = s:STATE_DIYARBAKIR
 				market_access >= 0.80
 				turmoil < 0.20
-				any_scope_building = { is_building_type = building_railway level >= 3 }
-				any_scope_building = { is_building_type = building_power_plant level >= 3 }
-				any_scope_building = { is_building_type = building_food_industry level >= 3 }
-				any_scope_building = { is_building_type = building_government_administration level >= 3 }
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				any_scope_building = { is_building_type = building_government_administration level >= 2 }
 			}
 		}
 		effect = {
@@ -338,6 +334,7 @@ je_ffpa_tur_cukurova_euphrates_works = {
 }
 
 je_ffpa_tur_new_straits_convention = {
+ widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_tur_new_straits_convention_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_straits.dds"
 	group = je_group_ffpa_turkish_reconstruction
 
@@ -372,11 +369,11 @@ je_ffpa_tur_new_straits_convention = {
 				market_access >= 0.95
 				turmoil < 0.12
 				devastation < 0.05
-				any_scope_building = { is_building_type = building_port level >= 8 }
-				any_scope_building = { is_building_type = building_railway level >= 8 }
-				any_scope_building = { is_building_type = building_government_administration level >= 6 }
-				any_scope_building = { is_building_type = building_naval_administration level >= 3 }
-				any_scope_building = { is_building_type = building_naval_fortification level >= 2 }
+				any_scope_building = { is_building_type = building_port level >= 6 }
+				any_scope_building = { is_building_type = building_railway level >= 6 }
+				any_scope_building = { is_building_type = building_government_administration level >= 5 }
+				any_scope_building = { is_building_type = building_naval_administration level >= 2 }
+				any_scope_building = { is_building_type = building_naval_fortification level >= 1 }
 			}
 		}
 		effect = {

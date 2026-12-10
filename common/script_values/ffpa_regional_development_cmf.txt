@@ -2,6 +2,8 @@
 ffpa_region_cmf_building_food_industry_levels = { value = 0 every_scope_building = { limit = { is_building_type = building_food_industry } min = this.level } }
 ffpa_region_cmf_building_government_administration_levels = { value = 0 every_scope_building = { limit = { is_building_type = building_government_administration } min = this.level } }
 ffpa_region_cmf_building_motor_industry_levels = { value = 0 every_scope_building = { limit = { is_building_type = building_motor_industry } min = this.level } }
+ffpa_region_cmf_building_naval_administration_levels = { value = 0 every_scope_building = { limit = { is_building_type = building_naval_administration } min = this.level } }
+ffpa_region_cmf_building_naval_fortification_levels = { value = 0 every_scope_building = { limit = { is_building_type = building_naval_fortification } min = this.level } }
 ffpa_region_cmf_building_port_levels = { value = 0 every_scope_building = { limit = { is_building_type = building_port } min = this.level } }
 ffpa_region_cmf_building_power_plant_levels = { value = 0 every_scope_building = { limit = { is_building_type = building_power_plant } min = this.level } }
 ffpa_region_cmf_building_railway_levels = { value = 0 every_scope_building = { limit = { is_building_type = building_railway } min = this.level } }

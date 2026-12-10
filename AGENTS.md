@@ -123,9 +123,12 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - `common/government_types/00_ffpa_byzantine_governments.txt`
 - `common/government_types/00_ffpa_turkish_governments.txt`
 - `common/dynamic_country_names/ffpa_byzantium_dynamic_names.txt`
+- `common/dynamic_country_names/ffpa_turkish_dynamic_names.txt`
 - `common/power_bloc_names/ffpa_eastern_mediterranean_power_bloc_names.txt`
 - `common/flag_definitions/ffpa_byzantine_flag_definitions.txt`
 - `common/coat_of_arms/coat_of_arms/ffpa_byzantine_flags.txt`
+- `common/flag_definitions/ffpa_turkish_flag_definitions.txt`（TUR 旗帜：保留原版 6 组基础定义，追加 4 套路线/政体变体，条件与 `ffpa_turkish_dynamic_names.txt` 对齐）
+- `common/coat_of_arms/coat_of_arms/ffpa_turkish_flags.txt`（`TUR_ffpa_porte_commonwealth`、`TUR_ffpa_ankara_republic`、`TUR_ffpa_directorate`、`TUR_ffpa_commune`，仅用原版纹理与命名颜色）
 - `common/scripted_guis/ffpa_byzantium_party_names.txt`
 - `common/modifier_type_definitions/ffpa_cultural_acceptance_modifier_types.txt`
 - `common/ideologies/ffpa_eastern_mediterranean_ideologies.txt`
@@ -150,7 +153,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 形成 BYZ 后保留已有宣称的约定不可在身份重构时丢失。
 - 十四个 trait 技术 ID 是存档对象；不得通过覆盖原版 `interest_group` 的 `on_enable` 重新实现其分配。
 - 十五个 `ffpa_tur_*` / `ffpa_byz_*` 国家集团名称是普通新增顶层键，不得覆盖原版名称、绑定集团效果或通过周期逻辑强制改名。
-- 不要为了 TUR 风味复制或替换原版 TUR 国家定义、旗帜或政体视觉。
+- 不复制或替换上游 TUR 国家定义与成立定义。动态国名独立使用 `REPLACE_OR_CREATE:TUR`，保留上游奥斯曼帝国名称，新增八个优先级变体；13 个共享政党 SGUI 仅新增严格 TUR 分支，不重复覆盖通用党名键或改变 BYZ/其他国家回退。旗帜纹章的独立兼容实现归视觉交接卡。
 
 **内部所有权**
 
@@ -164,6 +167,12 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - `common/journal_entries/ffpa_eastern_mediterranean_journal_entries.txt`
 - `common/journal_entries/ffpa_byzantine_restoration_campaigns.txt`
 - `common/journal_entries/ffpa_turkish_reconstruction_programs.txt`
+- `common/journal_entries/ffpa_eastern_mediterranean_precursors.txt`、`common/journal_entries/ffpa_turkish_route_pillars.txt`
+- `common/{script_values,scripted_buttons,scripted_triggers,scripted_effects,scripted_guis}/ffpa_turkish_route_pillars*.txt`（含单独命名的 `ffpa_turkish_route_pillar_buttons.txt`）
+- `common/scripted_buttons/ffpa_turkish_frontier_buttons.txt`
+- `common/company_types/ffpa_turkish_companies.txt`、`common/prestige_goods/ffpa_turkish_prestige_goods.txt`
+- `gui/ffpa_turkish_route_pillars.gui`、两份 `ffpa_turkish_route_pillars_l_*.yml`
+- `music/ffpa_tur_music.txt`、`music/music_player_categories/ffpa_tur_music_category.txt`、双语 `ffpa_tur_music_l_*.yml`（音源缺失时全部曲目与 cue 保持注释）
 - `common/journal_entries/ffpa_turkish_frontier_recovery.txt`
 - `common/journal_entries/ffpa_permanent_governance_journals.txt`
 - `common/journal_entries/zzzz_ffpa_techres_ottoman_collapse_override.txt`
@@ -196,7 +205,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 两份本地化文件中的 `ffpa_flavor.*`、TUR/BYZ 日志与修正键
 - `localization/english/ffpa_turkish_flavor_l_english.yml`
 - `localization/simp_chinese/ffpa_turkish_flavor_l_simp_chinese.yml`
-- `tests/check_byz_overhaul_v2.py`
+- `tests/check_byz_overhaul_v2.py`、`tests/check_tur_overhaul_v2.py`
 - `localization/english/ffpa_permanent_governance_l_english.yml`
 - `localization/simp_chinese/ffpa_permanent_governance_l_simp_chinese.yml`
 
@@ -205,9 +214,14 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - GRE 自有双路线日志 `je_ffpa_gre_hellenic_destiny_v1`（`ffpa_flavor.60` / `.61`，现代希腊 `ffpa_gre_modern_hellas_v1` 与不锁君主制的新罗马雄心 `ffpa_gre_new_rome_ambition_v2`，静默停用原版 `je_greek_nationalism` 与 `greece.5` 人口撤离）；TUR 与 BYZ 的重建、共同体、首都工程和有限政治经济事件。
 - BYZ《新罗马再加冕》去重后专注首都与内政稳态，终局事件 `ffpa_flavor.6` 提供三条互斥政体路线（`ffpa_byz_polity_route_v2 = 1/2/3`：紫袍与牧首座、元老院与公法、军区与将帅），三线均开放《罗马人的共同体》；共同体三轴按 `ffpa_eastern_mediterranean_values.txt` 支持 `+0.5/月` 加速。
 - TUR 的三条互斥建国路线、高门/共和国/重建总署事件链、三项安纳托利亚工程、计划大会、新海峡公约与三场地区治理会议。
+- TUR 重铸 T1–T8：五个东地中海前身及建国超事件；三路线选择不按政体排除，高门共同体与宪章并行，九次中段选择与九项终局制度通过 `ffpa_tur_overhaul_migrated_v2` 兼容旧档。十前线新增高加索与汉志，逐月时钟、战时顺延、三年撤回/五年超时冷却、安置与前身叙事保持原标记；已有完整领土可满足前线链前置。
+- 共和国五项现代化改革与区域协约、总署四阶段陆桥与两家公司、三线唯一终局 `ffpa_tur_route_terminal_v2`、`ffpa_tur_*_v2` 进度/选择/事件票据及治理三阶段均属存档 API。央地七因子与首都储备只由已有调度推进；展示适配器只读。
+- 三项本土工程沿用完成标记与强化永久州修正；海峡防务选择复用原 `ffpa_tur_straits_convention_choice_v1 = 3` 幂等迁移州 v1 修正至 v2，补发一次永久国家修正。三场治理会议 27 项地区×路线制度仅对实际工程州结算十五年修正，原 `*_settlement_model_v1` 值 1/2/3 与 fired 标记不变，既有八年修正保留而不重放。
+- 陆桥阶段只读 `ffpa_tur_landbridge_stage{1,2,3,4}_in_progress`/既有 `*_v2_visible`：当前已解锁未验收或阶段三待议定时在进行；第四阶段需第三阶段选择落定。央地 `ffpa_tur_center_reform_stage{1,2,3}_{in_progress,complete}` 映射当前活动变量与已完成阶段，不增加存档变量。四项工程的 CMF 逐州定位 GUI、纹章与裁切复核由独立视觉交接卡完成。
+- T6–T8 后端验证须运行 `tests/check_tur_overhaul_v2.py --game-root GAME --firefall-root FIREFALL`（含四项工程、三会议、动态国名、13 SGUI、双语禁词及音频入口）。静态解释不代替引擎验收；详见 [TUR 重铸规约](docs/superpowers/specs/2026-12-09-tur-overhaul-design.md)。
 - 共和国与重建总署路线在终局后分别获得两项利益集团名称和三个专属 trait；两个身份包不按终局细分选项继续分支。
-- TUR 的 11 州成立核心永久宣称，以及按建国路线分层、一次一条、15–20 年限期的八条边疆收复前线；临时宣称使用逐州来源标记，超时或撤回后只清理未实现的自有宣称。
-- TUR 路线终局后的“帝国簿册与行省中介”“面包与首都”，以及 BYZ 双重重建终局后的“罗马人的公共体”与提前解锁（再加冕完成或开战区即启）的“军役户与权门”四项治理日志；四者分别使用平衡、消耗性储备、三支柱独立修复与 24 月冷却双模按钮、以及带胜利闭环的单向结构压力，不共享统一模板。
+- TUR 的 11 州成立核心永久宣称，以及按建国路线分层、一次一条、15–20 年限期的十条边疆收复前线；临时宣称使用逐州来源标记，超时或撤回后只清理未实现的自有宣称。
+- TUR 路线终局后的“中枢与行省”“面包与首都”，以及 BYZ 双重重建终局后的“罗马人的公共体”与提前解锁（再加冕完成或开战区即启）的“军役户与权门”四项治理日志；四者分别使用平衡、消耗性储备、三支柱独立修复与 24 月冷却双模按钮、以及带胜利闭环的单向结构压力，不共享统一模板。
 - BYZ 军户日志包含扩张与现代压力源及三阶段 12 个月硬门槛改革：军役户籍立即落实职业军队或大规模征兵，田产清丈减半结构压力，三阶段总参谋部与军需安置院完工后永久提供全国福利金修正、触发《帝国军制大典》（`ffpa_flavor.66`）二选一永久遗产，并设置 `ffpa_byz_military_reform_complete_v2` 正式胜利关闭日志。
 - 通过完整替换 Tech & Res `je_ottoman_empire_collapse`，只对 FFPA 管理的 TUR 排除旧奥斯曼崩溃并迁移活动实例；未标记 TUR 保留上游行为。
 - BYZ 七大战区收复的御前会议入口（`ffpa_flavor.39`）：巴尔干/安纳托利亚使用建国核心宣称，外围五战区开线按州授予并清理未取得的自有临时宣称；采用月度计时（并镜像至各战区已过月数警告进度条）配合战时/博弈延缓到期与和平期主动撤回按钮（`ffpa_flavor.64`），每战区提供差异化永久州与国家奖励及重做 5 年和议/凯旋选择与分档行省安置，七战区全部收复触发超事件《重铸地中海秩序》（`ffpa_flavor.65`）。
@@ -221,8 +235,8 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 变量名带 `_v1` / `_v2` 的键都是存档 API，不是可清理的命名噪音。
 - `ffpa_tur_state_project_v1` 的值 1/2/3 分别固定表示高门、共和国、重建总署；路线终局、工程、海峡和地区治理选择变量同样属于存档 API。后续政体变化不得自动重写建国路线。
 - `ffpa_tur_republic_interest_group_identity_v1` 与 `ffpa_tur_directorate_interest_group_identity_v1` 是路线身份包的旧档补发门控；只能在严格 TUR、匹配路线且终局选择已存在时设置。
-- `ffpa_tur_front_<front>_complete_v1`、`ffpa_tur_front_<front>_retry_cooldown_v1`、`ffpa_tur_front_<front>_resolution_pending_v1`、`ffpa_tur_temporary_claim_<state>_v1`、八条前线 JE 与 `ffpa_tur_flavor.60–84` 都是存档 API；州范围或状态语义变化时必须版本化迁移。
-- TUR 八条前线与 BYZ 七场光复战役的 `*_owner_tracking_v1`、`*_owner_snapshot_v1`、`*_completion_predecessor_v1`、`*_completion_predecessor_ready_v1`，以及 `ffpa_tur_restoration_predecessor_tracking_migrated_v1`、`ffpa_byz_restoration_predecessor_tracking_migrated_v1` 都是叙事用存档 API；其含义固定为当前活动前线中最后转入本国的目标 state 实例之直接前所有者，不得改作主要敌国或开战对象。
+- `ffpa_tur_front_<front>_complete_v1`、`ffpa_tur_front_<front>_retry_cooldown_v1`、`ffpa_tur_front_<front>_resolution_pending_v1`、`ffpa_tur_temporary_claim_<state>_v1`、十条前线 JE 与 `ffpa_tur_flavor.60–84/.161–166/.170–179` 都是存档 API；州范围或状态语义变化时必须版本化迁移。
+- TUR 十条前线与 BYZ 七场光复战役的 `*_owner_tracking_v1`、`*_owner_snapshot_v1`、`*_completion_predecessor_v1`、`*_completion_predecessor_ready_v1`，以及 `ffpa_tur_restoration_predecessor_tracking_migrated_v1`、`ffpa_byz_restoration_predecessor_tracking_migrated_v1` 都是叙事用存档 API；其含义固定为当前活动前线中最后转入本国的目标 state 实例之直接前所有者，不得改作主要敌国或开战对象。
 - BYZ 七场光复战役的 `ffpa_byz_<region>_postwar_target_v1`、`ffpa_byz_restoration_postwar_tracking_migrated_v1`、临时档位变量、七项行政负担、七项持续财政负担、三项州修正与 `ffpa_flavor.100–106` 均为战后安置存档 API；新目标只登记日志期间实际转入 BYZ 的州，旧活动日志迁移时只补记仍未整合的自有目标州，完成、失败或失效必须按地区清理。
 - 四项治理日志的 `ffpa_tur_register_*_v1`、`ffpa_tur_capital_*_v1`、`ffpa_byz_public_*_v1`、`ffpa_byz_public_incorporated_sol_v2`、`ffpa_byz_dynatoi_*_v1`、`ffpa_byz_military_reform_*_v1`、`ffpa_byz_military_reform_complete_v2`、`ffpa_byz_polity_route_v2`、`ffpa_gre_path_v1`、`ffpa_gre_new_rome_ambition_v2`、`ffpa_byz_<region>_campaign_months_v2`、`ffpa_byz_renovatio_imperii_complete_v1`、改革完成与福利变量、四项 JE 与原生进度条镜像，以及 `ffpa_tur_flavor.90–92`、`ffpa_flavor.50–52`、`ffpa_flavor.60–66` 均为存档 API；失败只清理运行时冷却与未完成工程，不得删除已完成改革或已落实法律。详情见 [2026-12-05 BYZ 东罗马系统全面重铸设计规约](docs/superpowers/specs/2026-12-05-byz-overhaul-design.md)。
 - ensure/migration effect 必须幂等；月度入口不得反复发奖励、重置有限期限或遍历全世界建筑。
@@ -254,7 +268,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 15 项地区建设 JE、完成变量和仅作用于实际工程州的 `ffpa_region_*` 永久 modifier。
 - 向风味模块导出完成状态查询：`ffpa_has_two_western_development_projects`、`ffpa_has_italian_development_project`、`ffpa_has_outer_western_development_project`、`ffpa_byz_any_western_project_v2`、`ffpa_byz_western_investment_ready_v2`、`ffpa_byz_western_representation_ready_v2`、`ffpa_western_*_ready`；导出地区奖励地理查询：`ffpa_is_byzantine_western_integration_state`、`ffpa_is_byzantine_outer_western_integration_state`。
 - 向 TUR 风味导出既有完成变量，并由 `ffpa_tur_rumelian_settlement_ready_v1`、`ffpa_tur_eastern_settlement_ready_v1`、`ffpa_tur_african_settlement_ready_v1` 聚合为稳定查询；风味侧只调用 `ffpa_check_tur_post_reconstruction_events_v1`，不读取地区 JE 内部状态。
-- 完成日志后调用 `ffpa_check_western_integration_events`，但事件具体奖励归风味模块。
+- 完成日志后按各原有入口调用 `ffpa_check_western_integration_events`；十个 TUR 可参与的共享工程另在原完成 effect 末尾用严格 TUR 门控调用 `ffpa_check_tur_post_reconstruction_events_v1`。会议/事件具体奖励归风味模块。
 
 **边界与风险**
 
@@ -452,7 +466,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 共和国、重建总署和高门只显示各自前线及正确解锁顺序；活动或待结算前线占用唯一槽位，成功、部分超时、主动撤回、战争中延迟结算和五年重试均能幂等收尾。
 - 临时宣称只在边疆委员会授权时添加；清理必须同时要求逐州来源标记，保留已取得州和启动前已有的宣称，前线成功不得自动完成地区建设。
 - FFPA 管理的 TUR 不显示或完成 Tech & Res 奥斯曼崩溃日志；旧活动实例失效时不拆分领土，并在一年清理窗口吸收已排程事件对 TUR 崩溃变量的回写；未标记 TUR 保持上游行为。
-- TUR 常驻簿册日志的两个极端计时分别推进且离开极端会倒退；首都供应异常严格对应谷物、首都运输、首都电力和首都市场接入四项，失败后的首都地区与国家修正均随时间衰减，并固定留在失败时的首都州。
+- TUR 常驻央地日志的两个极端计时分别推进且离开极端会倒退；首都供应异常严格对应谷物、首都运输、首都电力和首都市场接入四项，失败后的首都地区与国家修正均随时间衰减，并固定留在失败时的首都州。
 - BYZ 公共体的法统、全国福祉和公共认同条件不交叉复用，全国州判定每月只扫描一次已整合州（已整合州人口加权生活水平基线封顶 `18.0`）；单柱独立修复、24 月冷却双模按钮（健康态主动施政 / 异常态稳控修复）、五年失败冷却和重试初态分别可达。
 - BYZ 权门压力按现代/扩张压力源（含活动战区、恶名、路线与强势集团）、旧式法律和三个改革阶段正确累加；提前解锁（再加冕完成或开战区即启）；三阶段 12 个月硬门槛改革完工后落实军制法、永久福利金与 `ffpa_flavor.66` 永久军制遗产并胜利关闭日志；违约暂停工程，改革疲劳与高压强制入口互斥，失败保留已完成阶段、军制法和永久福利修正。
 - 所有失败、取消、政体变化、标签形成和旧存档路径都能清理或迁移状态。

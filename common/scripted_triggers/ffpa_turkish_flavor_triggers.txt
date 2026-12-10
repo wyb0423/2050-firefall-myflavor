@@ -40,7 +40,7 @@ ffpa_is_tur_reconstruction_core_state_v1 = {
 
 ffpa_tur_porte_charter_completion_conditions_v1 = {
 	ffpa_tur_has_ottoman_state_project_v1 = yes
-	custom_tooltip = { text = ffpa_ui_waqf_tt has_variable = ffpa_tur_porte_waqf_event_fired_v1 }
+	custom_tooltip = { text = ffpa_ui_waqf_tt has_variable = ffpa_tur_porte_waqf_choice_v1 }
 	country_has_monarchy_law = yes
 	government_legitimacy >= 50
 	bureaucracy >= 0
@@ -56,9 +56,8 @@ ffpa_tur_porte_charter_completion_conditions_v1 = {
 
 ffpa_tur_second_foundation_completion_conditions_v1 = {
 	ffpa_tur_has_republican_state_project_v1 = yes
-	custom_tooltip = { text = ffpa_ui_civil_military_tt has_variable = ffpa_tur_republic_civil_military_event_fired_v1 }
+	custom_tooltip = { text = ffpa_ui_civil_military_tt has_variable = ffpa_tur_republic_civil_military_choice_v1 }
 	NOT = { country_has_monarchy_law = yes }
-	country_has_voting_franchise = yes
 	government_legitimacy >= 50
 	bureaucracy >= 0
 	literacy_rate >= 0.25
@@ -74,7 +73,7 @@ ffpa_tur_second_foundation_completion_conditions_v1 = {
 
 ffpa_tur_directorate_completion_conditions_v1 = {
 	ffpa_tur_has_directorate_state_project_v1 = yes
-	custom_tooltip = { text = ffpa_ui_technical_corps_tt has_variable = ffpa_tur_directorate_technical_corps_event_fired_v1 }
+	custom_tooltip = { text = ffpa_ui_technical_corps_tt has_variable = ffpa_tur_directorate_technical_corps_choice_v1 }
 	government_legitimacy >= 50
 	bureaucracy >= 0
 	literacy_rate >= 0.25
@@ -236,6 +235,8 @@ ffpa_tur_any_front_active_v1 = {
 		has_journal_entry = je_ffpa_tur_front_mesopotamia
 		has_journal_entry = je_ffpa_tur_front_egypt
 		has_journal_entry = je_ffpa_tur_front_ifriqiya
+		has_journal_entry = je_ffpa_tur_front_hejaz_red_sea
+		has_journal_entry = je_ffpa_tur_front_caucasus_corridor
 	}
 }
 
@@ -249,14 +250,26 @@ ffpa_tur_any_front_pending_v1 = {
 		has_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1
 		has_variable = ffpa_tur_front_egypt_resolution_pending_v1
 		has_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1
+		has_variable = ffpa_tur_front_hejaz_red_sea_resolution_pending_v1
+		has_variable = ffpa_tur_front_caucasus_corridor_resolution_pending_v1
 	}
 }
 
-# One live JE or deferred timeout consumes the single frontier slot. Direct JE
-# checks avoid a persistent counter that could drift after migration or invalid.
+# Two live JEs consume both frontier slots; legacy deferred tickets are restored to real JEs.
+
 ffpa_tur_frontier_slot_available_v1 = {
-	NOT = { ffpa_tur_any_front_active_v1 = yes }
-	NOT = { ffpa_tur_any_front_pending_v1 = yes }
+ NOT = { calc_true_if = { amount >= 2
+    has_journal_entry = je_ffpa_tur_front_western_pact
+    has_journal_entry = je_ffpa_tur_front_mosul
+    has_journal_entry = je_ffpa_tur_front_rumelia
+    has_journal_entry = je_ffpa_tur_front_aegean_cyprus
+    has_journal_entry = je_ffpa_tur_front_levant
+    has_journal_entry = je_ffpa_tur_front_mesopotamia
+    has_journal_entry = je_ffpa_tur_front_egypt
+    has_journal_entry = je_ffpa_tur_front_ifriqiya
+    has_journal_entry = je_ffpa_tur_front_caucasus_corridor
+    has_journal_entry = je_ffpa_tur_front_hejaz_red_sea
+ } }
 }
 
 ffpa_tur_front_western_pact_available_v1 = {
@@ -297,7 +310,7 @@ ffpa_tur_front_rumelia_available_v1 = {
 ffpa_tur_front_aegean_cyprus_available_v1 = {
 	ffpa_tur_has_ottoman_state_project_v1 = yes
 	has_variable = ffpa_tur_porte_charter_choice_v1
-	has_variable = ffpa_tur_front_rumelia_complete_v1
+	ffpa_tur_front_prereq_rumelia_satisfied_v2 = yes
 	NOT = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 }
 	NOT = { has_variable = ffpa_tur_front_aegean_cyprus_retry_cooldown_v1 }
 	NOT = { has_journal_entry = je_ffpa_tur_front_aegean_cyprus }
@@ -332,7 +345,7 @@ ffpa_tur_front_mesopotamia_available_v1 = {
 			has_variable = ffpa_tur_directorate_settlement_choice_v1
 		}
 	}
-	has_variable = ffpa_tur_front_levant_complete_v1
+	ffpa_tur_front_prereq_levant_satisfied_v2 = yes
 	NOT = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 }
 	NOT = { has_variable = ffpa_tur_front_mesopotamia_retry_cooldown_v1 }
 	NOT = { has_journal_entry = je_ffpa_tur_front_mesopotamia }
@@ -343,10 +356,10 @@ ffpa_tur_front_mesopotamia_available_v1 = {
 ffpa_tur_front_egypt_available_v1 = {
 	ffpa_tur_has_ottoman_state_project_v1 = yes
 	has_variable = ffpa_tur_porte_charter_choice_v1
-	has_variable = ffpa_tur_front_levant_complete_v1
+	ffpa_tur_front_prereq_levant_satisfied_v2 = yes
 	OR = {
-		has_variable = ffpa_tur_front_rumelia_complete_v1
-		has_variable = ffpa_tur_front_mesopotamia_complete_v1
+		ffpa_tur_front_prereq_rumelia_satisfied_v2 = yes
+		ffpa_tur_front_prereq_mesopotamia_satisfied_v2 = yes
 	}
 	NOT = { has_variable = ffpa_tur_front_egypt_complete_v1 }
 	NOT = { has_variable = ffpa_tur_front_egypt_retry_cooldown_v1 }
@@ -357,7 +370,7 @@ ffpa_tur_front_egypt_available_v1 = {
 ffpa_tur_front_ifriqiya_available_v1 = {
 	ffpa_tur_has_ottoman_state_project_v1 = yes
 	has_variable = ffpa_tur_porte_charter_choice_v1
-	has_variable = ffpa_tur_front_egypt_complete_v1
+	ffpa_tur_front_prereq_egypt_satisfied_v2 = yes
 	NOT = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 }
 	NOT = { has_variable = ffpa_tur_front_ifriqiya_retry_cooldown_v1 }
 	NOT = { has_journal_entry = je_ffpa_tur_front_ifriqiya }
@@ -374,6 +387,8 @@ ffpa_tur_has_available_front_v1 = {
 		ffpa_tur_front_mesopotamia_available_v1 = yes
 		ffpa_tur_front_egypt_available_v1 = yes
 		ffpa_tur_front_ifriqiya_available_v1 = yes
+		ffpa_tur_front_hejaz_red_sea_available_v1 = yes
+		ffpa_tur_front_caucasus_corridor_available_v1 = yes
 	}
 }
 
@@ -396,6 +411,7 @@ ffpa_tur_has_incomplete_supported_front_v1 = {
 				NOT = { has_variable = ffpa_tur_front_rumelia_complete_v1 }
 				NOT = { has_variable = ffpa_tur_front_levant_complete_v1 }
 				NOT = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 }
+				NOT = { has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 }
 			}
 		}
 		AND = {
@@ -408,6 +424,7 @@ ffpa_tur_has_incomplete_supported_front_v1 = {
 				NOT = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 }
 				NOT = { has_variable = ffpa_tur_front_egypt_complete_v1 }
 				NOT = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 }
+				NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1 }
 			}
 		}
 	}
@@ -427,3 +444,64 @@ ffpa_tur_ai_frontier_council_ready_v1 = {
 	infamy < infamy_threshold:infamous
 	gold_reserves > 0
 }
+
+ffpa_pre_anatolian_eligible_v2 = {
+    OR = {
+        country_definition = cd:ZZZDIYARBAKIRCITY
+        AND = { country_definition = cd:ZZZEASTERNTHRACEWOOD hidden_trigger = { var:ffpa_pre_midye_choice_v2 = 1 } }
+    }
+}
+ffpa_pre_aegean_eligible_v2 = {
+    OR = {
+        country_definition = cd:ZZZATTICAPORT
+        country_definition = cd:ZZZTHESSALIAWOOD
+        country_definition = cd:ZZZWESTERNTHRACECITY
+        AND = { country_definition = cd:ZZZEASTERNTHRACEWOOD hidden_trigger = { var:ffpa_pre_midye_choice_v2 = 2 } }
+    }
+}
+
+ffpa_tur_front_caucasus_corridor_owned_v1 = { owns_entire_state_region = STATE_ARMENIA owns_entire_state_region = STATE_AZERBAIJAN owns_entire_state_region = STATE_GREATER_CAUCASUS }
+
+ffpa_tur_front_caucasus_corridor_available_v1 = {
+      ffpa_tur_has_directorate_state_project_v1 = yes
+      has_variable = ffpa_tur_directorate_settlement_choice_v1
+      OR = { ffpa_tur_front_prereq_rumelia_satisfied_v2 = yes ffpa_tur_front_prereq_levant_satisfied_v2 = yes }
+      NOT = { has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 }
+      NOT = { has_variable = ffpa_tur_front_caucasus_corridor_retry_cooldown_v1 }
+      NOT = { has_journal_entry = je_ffpa_tur_front_caucasus_corridor }
+      NOT = { ffpa_tur_front_caucasus_corridor_owned_v1 = yes }
+    }
+
+ffpa_tur_front_hejaz_red_sea_owned_v1 = { owns_entire_state_region = STATE_HEDJAZ owns_entire_state_region = STATE_YEMEN }
+
+ffpa_tur_front_hejaz_red_sea_available_v1 = {
+      ffpa_tur_has_ottoman_state_project_v1 = yes
+      has_variable = ffpa_tur_porte_charter_choice_v1
+      ffpa_tur_front_prereq_egypt_satisfied_v2 = yes
+      NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1 }
+      NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_retry_cooldown_v1 }
+      NOT = { has_journal_entry = je_ffpa_tur_front_hejaz_red_sea }
+      NOT = { ffpa_tur_front_hejaz_red_sea_owned_v1 = yes }
+    }
+
+ffpa_tur_front_prereq_western_pact_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_western_pact_complete_v1 } ffpa_tur_front_western_pact_owned_v1 = yes } }
+
+ffpa_tur_front_prereq_mosul_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_mosul_complete_v1 } ffpa_tur_front_mosul_owned_v1 = yes } }
+
+ffpa_tur_front_prereq_rumelia_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_rumelia_complete_v1 } ffpa_tur_front_rumelia_owned_v1 = yes } }
+
+ffpa_tur_front_prereq_aegean_cyprus_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 } ffpa_tur_front_aegean_cyprus_owned_v1 = yes } }
+
+ffpa_tur_front_prereq_levant_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_levant_complete_v1 } ffpa_tur_front_levant_owned_v1 = yes } }
+
+ffpa_tur_front_prereq_mesopotamia_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_mesopotamia_complete_v1 } ffpa_tur_front_mesopotamia_owned_v1 = yes } }
+
+ffpa_tur_front_prereq_egypt_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_egypt_complete_v1 } ffpa_tur_front_egypt_owned_v1 = yes } }
+
+ffpa_tur_front_prereq_ifriqiya_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_ifriqiya_complete_v1 } ffpa_tur_front_ifriqiya_owned_v1 = yes } }
+
+ffpa_tur_front_prereq_caucasus_corridor_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 } ffpa_tur_front_caucasus_corridor_owned_v1 = yes } }
+
+ffpa_tur_front_prereq_hejaz_red_sea_satisfied_v2 = { OR = { hidden_trigger = { has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1 } ffpa_tur_front_hejaz_red_sea_owned_v1 = yes } }
+
+ffpa_tur_frontier_peace_v2 = { is_at_war = no is_diplomatic_play_committed_participant = no }

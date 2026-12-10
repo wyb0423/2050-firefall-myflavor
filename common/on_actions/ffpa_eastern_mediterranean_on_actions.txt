@@ -10,6 +10,7 @@ ffpa_on_eastern_mediterranean_country_formed = {
 			limit = { country_definition = cd:BYZ has_variable = ffpa_byz_polity_council_pending_v2 NOT = { has_variable = ffpa_byz_polity_route_v2 } }
 			trigger_event = { id = ffpa_flavor.6 popup = yes }
 		}
+		ffpa_handle_tur_formation_v2 = yes
 		ffpa_handle_tur_flavor_country_formed_v1 = yes
 		ffpa_handle_permanent_governance_country_formed_v1 = yes
 		if = {
@@ -107,6 +108,8 @@ ffpa_on_eastern_mediterranean_predecessor_owner_change_v1 = {
 			has_variable = ffpa_tur_front_mesopotamia_owner_tracking_v1
 			has_variable = ffpa_tur_front_egypt_owner_tracking_v1
 			has_variable = ffpa_tur_front_ifriqiya_owner_tracking_v1
+			has_variable = ffpa_tur_front_hejaz_red_sea_owner_tracking_v1
+			has_variable = ffpa_tur_front_caucasus_corridor_owner_tracking_v1
 			has_variable = ffpa_byz_balkans_owner_tracking_v1
 			has_variable = ffpa_byz_anatolia_owner_tracking_v1
 			has_variable = ffpa_byz_oriens_owner_tracking_v1
@@ -168,6 +171,7 @@ ffpa_on_byz_western_citizenship_state_changed_v1 = {
 on_monthly_pulse_country = {
 	on_actions = {
 		ffpa_monthly_ensure_byzantine_formation_effects
+		ffpa_pre_eastern_monthly_v2
 	}
 }
 
@@ -218,4 +222,19 @@ ffpa_on_eastern_mediterranean_first_election = {
 
 		ffpa_check_western_integration_events = yes
 	}
+}
+
+on_game_started_after_lobby = { on_actions = { ffpa_eastern_precursors_start_v2 } }
+ffpa_eastern_precursors_start_v2 = {
+    effect = {
+        c:ZZZEASTERNTHRACEWOOD ?= { ffpa_ensure_eastern_precursors_v2 = yes }
+        c:ZZZDIYARBAKIRCITY ?= { ffpa_ensure_eastern_precursors_v2 = yes }
+        c:ZZZATTICAPORT ?= { ffpa_ensure_eastern_precursors_v2 = yes }
+        c:ZZZTHESSALIAWOOD ?= { ffpa_ensure_eastern_precursors_v2 = yes }
+        c:ZZZWESTERNTHRACECITY ?= { ffpa_ensure_eastern_precursors_v2 = yes }
+    }
+}
+ffpa_pre_eastern_monthly_v2 = {
+    trigger = { OR = { country_definition = cd:ZZZEASTERNTHRACEWOOD country_definition = cd:ZZZDIYARBAKIRCITY country_definition = cd:ZZZATTICAPORT country_definition = cd:ZZZTHESSALIAWOOD country_definition = cd:ZZZWESTERNTHRACECITY } }
+    effect = { ffpa_ensure_eastern_precursors_v2 = yes }
 }

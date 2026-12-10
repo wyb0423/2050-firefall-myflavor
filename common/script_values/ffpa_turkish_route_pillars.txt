@@ -1,0 +1,52 @@
+ffpa_tur_tax_waste_fraction_v2 = {
+value = 0
+ if = { limit = { has_journal_entry = je_ffpa_tur_imperial_registers_v1 has_variable = ffpa_tur_center_tax_waste_fraction_v2 } value = var:ffpa_tur_center_tax_waste_fraction_v2 }
+ else = { 
+value = 0 every_scope_state = { limit = { is_incorporated = yes tax_capacity < tax_capacity_usage } add = 1 } divide = { value = 0 every_scope_state = { add = 1 } min = 1 }
+ }
+}
+
+ffpa_tur_modernization_count_v2 = {
+value = 0
+if = { limit = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_reform_literacy_complete_v2 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_reform_equality_complete_v2 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_reform_defense_complete_v2 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_reform_tax_complete_v2 } add = 1 }
+}
+
+ffpa_tur_pact_count_v2 = {
+value = 0
+if = { limit = { ffpa_tur_pact_balkans_ready_v2 = yes } add = 1 }
+if = { limit = { ffpa_tur_pact_black_sea_ready_v2 = yes } add = 1 }
+if = { limit = { ffpa_tur_pact_levant_ready_v2 = yes } add = 1 }
+}
+
+ffpa_tur_engineering_count_v2 = {
+value = 0
+if = { limit = { has_variable = ffpa_tur_black_sea_lifeline_complete_v1 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_eastern_highlands_survey_complete_v1 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_cukurova_euphrates_works_complete_v1 } add = 1 }
+if = { limit = { has_variable = ffpa_anatolian_trunk_lines_complete } add = 1 }
+}
+
+ffpa_tur_landbridge_front_count_v2 = {
+value = 0
+if = { limit = { OR = { ffpa_tur_front_prereq_rumelia_satisfied_v2 = yes has_variable = ffpa_via_egnatia_complete } } add = 1 }
+if = { limit = { OR = { ffpa_tur_front_prereq_levant_satisfied_v2 = yes has_variable = ffpa_levant_trade_corridor_complete } } add = 1 }
+if = { limit = { OR = { ffpa_tur_front_prereq_mesopotamia_satisfied_v2 = yes has_variable = ffpa_mesopotamian_waterworks_complete } } add = 1 }
+}
+
+ffpa_tur_landbridge_count_v2 = {
+value = 0
+if = { limit = { has_variable = ffpa_tur_landbridge_stage1_v2 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_landbridge_stage2_v2 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_landbridge_stage3_v2 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_landbridge_stage4_v2 } add = 1 }
+}
+
+ffpa_tur_arms_industry_levels_v2 = { value = "country_has_building_type_levels(bt:building_arms_industry)" }
+ffpa_tur_motor_industry_levels_v2 = { value = "country_has_building_type_levels(bt:building_motor_industry)" }
+ffpa_tur_railway_levels_v2 = { value = "country_has_building_type_levels(bt:building_railway)" }
+ffpa_tur_steel_mill_levels_v2 = { value = "country_has_building_type_levels(bt:building_steel_mill)" }
+ffpa_tur_university_levels_v2 = { value = "country_has_building_type_levels(bt:building_university)" }

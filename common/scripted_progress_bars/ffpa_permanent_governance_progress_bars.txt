@@ -1,6 +1,6 @@
 # Native periodic changes execute before the journal pulse mirrors the authoritative country state.
 ffpa_tur_register_balance_bar_v1 = {
-	name = ffpa_tur_register_balance_bar_v1_range
+name = ffpa_tur_register_balance_bar_v1_range
 	desc = ffpa_tur_register_balance_bar_v1_caption
 	progress_texture = "gfx/interface/progressbar/progressbar_gold.dds"
 	background_texture = "gfx/interface/progressbar/progressbar_bad.dds"
@@ -8,86 +8,17 @@ ffpa_tur_register_balance_bar_v1 = {
 	start_value = 50
 	min_value = 0
 	max_value = 100
-	monthly_progress = {
-		progress_condition = {
-			limit = { bureaucracy >= 0 }
-			add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_1 value = 0.25 }
-			else = { add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_1 value = 0 } }
-		}
-		progress_condition = {
-			limit = { NOT = { bureaucracy >= 0 } }
-			subtract = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_2 value = 0.50 }
-			else = { add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_2 value = 0 } }
-		}
-		progress_condition = {
-			limit = { government_legitimacy >= 60 }
-			add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_3 value = 0.25 }
-			else = { add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_3 value = 0 } }
-		}
-		progress_condition = {
-			limit = { government_legitimacy < 40 }
-			subtract = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_4 value = 0.25 }
-			else = { add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_4 value = 0 } }
-		}
-		progress_condition = {
-			limit = { in_default = yes }
-			subtract = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_5 value = 0.50 }
-			else = { add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_5 value = 0 } }
-		}
-		progress_condition = {
-			limit = { capital = { market_access >= 0.85 } }
-			add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_6 value = 0.25 }
-			else = { add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_6 value = 0 } }
-		}
-		progress_condition = {
-			limit = { NOT = { capital = { market_access >= 0.85 } } }
-			subtract = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_7 value = 0.25 }
-			else = { add = { desc = ffpa_tur_register_monthly_balance_change_v1_factor_7 value = 0 } }
-		}
-		min = -1
-		max = 0.75
-	}
+	monthly_progress = { add = { value = ffpa_tur_register_monthly_balance_change_v1 desc = ffpa_tur_register_balance_bar_v1_forecast_v2 } }
 }
 
 ffpa_tur_capital_reserve_bar_v1 = {
-	name = ffpa_tur_capital_reserve_bar_v1
+name = ffpa_tur_capital_reserve_bar_v1
 	desc = ffpa_tur_capital_reserve_bar_v1_caption
 	default_green = yes
 	start_value = 50
 	min_value = 0
 	max_value = 100
-	monthly_progress = {
-		progress_condition = {
-			limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 0 }
-			add = { desc = ffpa_tur_capital_anomaly_bracket_0 value = 3 }
-			else = { add = { desc = ffpa_tur_capital_anomaly_bracket_0 value = 0 } }
-		}
-		progress_condition = {
-			limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 1 }
-			add = { desc = ffpa_tur_capital_anomaly_bracket_1 value = 1 }
-			else = { add = { desc = ffpa_tur_capital_anomaly_bracket_1 value = 0 } }
-		}
-		progress_condition = {
-			limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 2 }
-			add = { desc = ffpa_tur_capital_anomaly_bracket_2 value = -2 }
-			else = { add = { desc = ffpa_tur_capital_anomaly_bracket_2 value = 0 } }
-		}
-		progress_condition = {
-			limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 3 }
-			add = { desc = ffpa_tur_capital_anomaly_bracket_3 value = -5 }
-			else = { add = { desc = ffpa_tur_capital_anomaly_bracket_3 value = 0 } }
-		}
-		progress_condition = {
-			limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 4 }
-			add = { desc = ffpa_tur_capital_anomaly_bracket_4 value = -8 }
-			else = { add = { desc = ffpa_tur_capital_anomaly_bracket_4 value = 0 } }
-		}
-		progress_condition = {
-			limit = { ffpa_tur_capital_has_famine_v1 = yes }
-			subtract = { desc = ffpa_tur_capital_famine_factor value = 10 }
-			else = { add = { desc = ffpa_tur_capital_famine_factor value = 0 } }
-		}
-	}
+	monthly_progress = { add = { value = ffpa_tur_capital_monthly_reserve_change_v1 desc = ffpa_tur_capital_reserve_bar_v1_forecast_v2 } }
 }
 
 ffpa_byz_public_law_pillar_bar_v1 = {

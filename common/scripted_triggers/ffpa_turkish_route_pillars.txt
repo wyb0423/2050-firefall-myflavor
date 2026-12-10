@@ -1,0 +1,93 @@
+ffpa_tur_modernization_ready_v2 = {
+ffpa_tur_has_republican_state_project_v1 = yes hidden_trigger = { has_variable = ffpa_tur_republic_settlement_choice_v1 }
+}
+
+ffpa_tur_pact_ready_v2 = {
+ffpa_tur_has_republican_state_project_v1 = yes hidden_trigger = { has_variable = ffpa_tur_republic_settlement_choice_v1 } country_rank >= rank_value:minor_power
+}
+
+ffpa_tur_landbridge_ready_v2 = {
+ffpa_tur_has_directorate_state_project_v1 = yes hidden_trigger = { has_variable = ffpa_tur_directorate_settlement_choice_v1 }
+}
+
+ffpa_tur_reform_civil_code_ready_v2 = {
+OR = { has_law_or_variant = law_type:law_total_separation has_law_or_variant = law_type:law_freedom_of_conscience } ffpa_tur_university_levels_v2 >= 10
+}
+
+ffpa_tur_reform_literacy_ready_v2 = {
+literacy_rate >= 0.45 OR = { has_law_or_variant = law_type:law_public_schools has_law_or_variant = law_type:law_private_schools } any_scope_state = { count >= 6 ffpa_is_tur_reconstruction_core_state_v1 = yes any_scope_building = { OR = { is_building_type = building_university is_building_type = building_government_administration } level >= 1 } }
+}
+
+ffpa_tur_reform_equality_ready_v2 = {
+OR = { has_law_or_variant = law_type:law_womens_suffrage has_law_or_variant = law_type:law_women_in_the_workplace } OR = { has_law_or_variant = law_type:law_worker_protections has_law_or_variant = law_type:law_regulatory_bodies }
+}
+
+ffpa_tur_reform_defense_ready_v2 = {
+OR = { army_size >= 80 ffpa_tur_arms_industry_levels_v2 >= 15 } OR = { has_law_or_variant = law_type:law_professional_army has_law_or_variant = law_type:law_mass_conscription }
+}
+
+ffpa_tur_reform_tax_ready_v2 = {
+OR = { has_law_or_variant = law_type:law_proportional_taxation has_law_or_variant = law_type:law_graduated_taxation } gold_reserves > 0 ffpa_tur_tax_waste_fraction_v2 < 0.15
+}
+
+ffpa_tur_pact_partner_v2 = {
+NOT = { this = root } OR = { AND = { root = { is_power_bloc_leader = yes } is_in_same_power_bloc = root } is_subject_of = root AND = { relations:root >= 50 OR = { has_treaty_alliance_with = { TARGET = root } has_treaty_defensive_pact_with = { TARGET = root } has_treaty_foreign_investment_rights_with = { TARGET = root } has_treaty_trade_privilege_with = { TARGET = root } } } }
+}
+
+ffpa_tur_pact_balkans_local_v2 = {
+any_scope_state = { OR = { state_region = s:STATE_ALBANIA state_region = s:STATE_MACEDONIA state_region = s:STATE_WESTERN_THRACE state_region = s:STATE_BULGARIA state_region = s:STATE_DOBRUDJA state_region = s:STATE_NORTHERN_THRACE state_region = s:STATE_ATTICA state_region = s:STATE_THESSALIA state_region = s:STATE_PELOPONNESE state_region = s:STATE_CRETE state_region = s:STATE_WALLACHIA state_region = s:STATE_MOLDAVIA state_region = s:STATE_EASTERN_SERBIA state_region = s:STATE_WESTERN_SERBIA } }
+}
+
+ffpa_tur_pact_balkans_ready_v2 = {
+OR = { any_country = { count >= 2 ffpa_tur_pact_balkans_local_v2 = yes ffpa_tur_pact_partner_v2 = yes } AND = { owns_entire_state_region = STATE_MACEDONIA owns_entire_state_region = STATE_BULGARIA } }
+}
+
+ffpa_tur_pact_black_sea_local_v2 = {
+any_scope_state = { OR = { state_region = s:STATE_ARMENIA state_region = s:STATE_AZERBAIJAN state_region = s:STATE_GREATER_CAUCASUS state_region = s:STATE_ELIZAVETPOL state_region = s:STATE_CRIMEA } }
+}
+
+ffpa_tur_pact_black_sea_ready_v2 = {
+OR = { any_country = { count >= 2 ffpa_tur_pact_black_sea_local_v2 = yes ffpa_tur_pact_partner_v2 = yes } AND = { owns_entire_state_region = STATE_ARMENIA owns_entire_state_region = STATE_AZERBAIJAN } }
+}
+
+ffpa_tur_pact_levant_local_v2 = {
+any_scope_state = { OR = { state_region = s:STATE_ALEPPO state_region = s:STATE_SYRIA state_region = s:STATE_LEBANON state_region = s:STATE_PALESTINE state_region = s:STATE_TRANSJORDAN state_region = s:STATE_MOSUL state_region = s:STATE_BAGHDAD state_region = s:STATE_BASRA state_region = s:STATE_DEIR_EZ_ZOR state_region = s:STATE_PERSIAN_KURDISTAN state_region = s:STATE_TABRIZ } }
+}
+
+ffpa_tur_pact_levant_ready_v2 = {
+OR = { any_country = { count >= 2 ffpa_tur_pact_levant_local_v2 = yes ffpa_tur_pact_partner_v2 = yes } AND = { owns_entire_state_region = STATE_ALEPPO owns_entire_state_region = STATE_BAGHDAD } }
+}
+
+ffpa_tur_pact_regional_country_v2 = {
+NOT = { this = root } OR = { ffpa_tur_pact_balkans_local_v2 = yes ffpa_tur_pact_black_sea_local_v2 = yes ffpa_tur_pact_levant_local_v2 = yes }
+}
+
+ffpa_tur_pact_bloc_available_v2 = {
+OR = { is_power_bloc_leader = yes is_in_power_bloc = no AND = { is_in_power_bloc = yes can_leave_power_bloc = yes } }
+}
+
+ffpa_tur_landbridge_stage1_ready_v2 = {
+ffpa_tur_landbridge_ready_v2 = yes hidden_trigger = { NOT = { has_variable = ffpa_tur_landbridge_stage1_v2 } } ffpa_tur_engineering_count_v2 >= 3 ffpa_tur_steel_mill_levels_v2 >= 10 ffpa_tur_motor_industry_levels_v2 >= 5 ffpa_tur_railway_levels_v2 >= 12
+}
+
+ffpa_tur_landbridge_stage2_ready_v2 = {
+ffpa_tur_landbridge_ready_v2 = yes hidden_trigger = { NOT = { has_variable = ffpa_tur_landbridge_stage2_v2 } has_variable = ffpa_tur_landbridge_stage1_v2 } custom_tooltip = { text = ffpa_ui_tur_gate_of_two_continents_complete_tt has_variable = ffpa_tur_gate_of_two_continents_complete } custom_tooltip = { text = ffpa_ui_tur_new_straits_convention_complete_tt has_variable = ffpa_tur_new_straits_convention_complete_v1 } ffpa_tur_landbridge_front_count_v2 >= 2
+}
+
+ffpa_tur_landbridge_stage3_ready_v2 = {
+ffpa_tur_landbridge_ready_v2 = yes hidden_trigger = { NOT = { has_variable = ffpa_tur_landbridge_stage3_v2 } has_variable = ffpa_tur_landbridge_stage2_v2 } OR = { ffpa_tur_front_prereq_caucasus_corridor_satisfied_v2 = yes AND = { owns_entire_state_region = STATE_AZERBAIJAN any_scope_state = { state_region = s:STATE_AZERBAIJAN any_scope_building = { is_building_type = building_oil_rig level >= 3 } } } } OR = { ffpa_tur_front_prereq_mesopotamia_satisfied_v2 = yes hidden_trigger = { has_variable = ffpa_mesopotamian_waterworks_complete } } any_company = { prosperity >= 100 OR = { is_company_type = company_type:company_ffpa_sumer_eti_combines is_company_type = company_type:company_ffpa_eurasian_corridor_power } }
+}
+
+ffpa_tur_landbridge_stage4_ready_v2 = {
+ffpa_tur_landbridge_ready_v2 = yes hidden_trigger = { NOT = { has_variable = ffpa_tur_landbridge_stage4_v2 } has_variable = ffpa_tur_landbridge_stage3_v2 has_variable = ffpa_tur_landbridge_stage3_choice_v2 } OR = { any_company = { count >= 2 prosperity >= 100 } AND = { gdp >= 100000000 ffpa_tur_steel_mill_levels_v2 >= 30 ffpa_tur_railway_levels_v2 >= 40 } }
+}
+
+ffpa_tur_reform_civil_code_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_total_separation has_law_or_variant = law_type:law_freedom_of_conscience } ffpa_tur_university_levels_v2 >= 5 bureaucracy >= 0 }
+
+ffpa_tur_reform_literacy_manual_ready_v2 = { literacy_rate >= 0.35 OR = { has_law_or_variant = law_type:law_public_schools has_law_or_variant = law_type:law_private_schools } any_scope_state = { count >= 3 ffpa_is_tur_reconstruction_core_state_v1 = yes any_scope_building = { OR = { is_building_type = building_university is_building_type = building_government_administration } level >= 1 } } bureaucracy >= 0 }
+
+ffpa_tur_reform_equality_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_womens_suffrage has_law_or_variant = law_type:law_women_in_the_workplace } government_legitimacy >= 50 bureaucracy >= 0 }
+
+ffpa_tur_reform_defense_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_professional_army has_law_or_variant = law_type:law_mass_conscription } OR = { army_size >= 40 ffpa_tur_arms_industry_levels_v2 >= 8 } bureaucracy >= 0 }
+
+ffpa_tur_reform_tax_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_proportional_taxation has_law_or_variant = law_type:law_graduated_taxation } gold_reserves > 0 ffpa_tur_tax_waste_fraction_v2 < 0.30 bureaucracy >= 0 }

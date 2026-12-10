@@ -420,6 +420,118 @@ types ffpa_regional_cmf_widgets {
    }
   }
  }
+ type ffpa_tur_black_sea_lifeline_cmf_project = flowcontainer {
+  direction = vertical
+  spacing = 8
+  textbox = { text = ffpa_region_cmf_heading autoresize = yes }
+  textbox = { text = ffpa_region_cmf_entry_heading autoresize = yes }
+  textbox = { text = "[GetScriptedGui('ffpa_tur_black_sea_lifeline_cmf_project_entry').ExecuteTooltip(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   datamodel = "[JournalEntry.GetCountry.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_tur_black_sea_lifeline_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[GetScriptedGui('ffpa_tur_black_sea_lifeline_cmf_project_details').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_tur_eastern_highlands_survey_cmf_project = flowcontainer {
+  direction = vertical
+  spacing = 8
+  textbox = { text = ffpa_region_cmf_heading autoresize = yes }
+  textbox = { text = ffpa_region_cmf_entry_heading autoresize = yes }
+  textbox = { text = "[GetScriptedGui('ffpa_tur_eastern_highlands_survey_cmf_project_entry').ExecuteTooltip(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   datamodel = "[JournalEntry.GetCountry.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_tur_eastern_highlands_survey_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[GetScriptedGui('ffpa_tur_eastern_highlands_survey_cmf_project_details').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_tur_cukurova_euphrates_works_cmf_project = flowcontainer {
+  direction = vertical
+  spacing = 8
+  textbox = { text = ffpa_region_cmf_heading autoresize = yes }
+  textbox = { text = ffpa_region_cmf_entry_heading autoresize = yes }
+  textbox = { text = "[GetScriptedGui('ffpa_tur_cukurova_euphrates_works_cmf_project_entry').ExecuteTooltip(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   datamodel = "[JournalEntry.GetCountry.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_tur_cukurova_euphrates_works_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[GetScriptedGui('ffpa_tur_cukurova_euphrates_works_cmf_project_details').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_tur_new_straits_convention_cmf_project = flowcontainer {
+  direction = vertical
+  spacing = 8
+  textbox = { text = ffpa_region_cmf_heading autoresize = yes }
+  textbox = { text = ffpa_region_cmf_entry_heading autoresize = yes }
+  textbox = { text = "[GetScriptedGui('ffpa_tur_new_straits_convention_cmf_project_entry').ExecuteTooltip(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" autoresize = yes multiline = yes max_width = 504 }
+  textbox = { text = ffpa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   datamodel = "[JournalEntry.GetCountry.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_tur_new_straits_convention_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[GetScriptedGui('ffpa_tur_new_straits_convention_cmf_project_details').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
 }
 ffpa_via_egnatia_cmf_project = { name = "ffpa_via_egnatia_cmf_project" }
 ffpa_danube_thrace_corridor_cmf_project = { name = "ffpa_danube_thrace_corridor_cmf_project" }
@@ -436,3 +548,7 @@ ffpa_western_mediterranean_sea_lanes_cmf_project = { name = "ffpa_western_medite
 ffpa_spanian_littoral_cmf_project = { name = "ffpa_spanian_littoral_cmf_project" }
 ffpa_mauretanian_coastal_road_cmf_project = { name = "ffpa_mauretanian_coastal_road_cmf_project" }
 ffpa_alexandria_sinai_axis_cmf_project = { name = "ffpa_alexandria_sinai_axis_cmf_project" }
+ffpa_tur_black_sea_lifeline_cmf_project = { name = "ffpa_tur_black_sea_lifeline_cmf_project" }
+ffpa_tur_eastern_highlands_survey_cmf_project = { name = "ffpa_tur_eastern_highlands_survey_cmf_project" }
+ffpa_tur_cukurova_euphrates_works_cmf_project = { name = "ffpa_tur_cukurova_euphrates_works_cmf_project" }
+ffpa_tur_new_straits_convention_cmf_project = { name = "ffpa_tur_new_straits_convention_cmf_project" }

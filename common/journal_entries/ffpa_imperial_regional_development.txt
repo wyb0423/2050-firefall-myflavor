@@ -64,6 +64,7 @@ je_ffpa_via_egnatia = {
 				}
 				add_modifier = ffpa_region_via_egnatia
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 
@@ -135,6 +136,7 @@ je_ffpa_danube_thrace_corridor = {
 				}
 				add_modifier = ffpa_region_danube_thrace_corridor
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 
@@ -222,6 +224,7 @@ je_ffpa_aegean_maritime_network = {
 				}
 				add_modifier = ffpa_region_aegean_maritime_network
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 
@@ -377,6 +380,7 @@ je_ffpa_nile_works = {
 				}
 				add_modifier = ffpa_region_nile_works
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 
@@ -448,6 +452,7 @@ je_ffpa_ifriqiya_coastal_network = {
 				}
 				add_modifier = ffpa_region_ifriqiya_coastal_network
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 
@@ -527,6 +532,7 @@ je_ffpa_anatolian_trunk_lines = {
 				}
 				add_modifier = ffpa_region_anatolian_trunk_lines
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 
@@ -606,6 +612,7 @@ je_ffpa_levant_trade_corridor = {
 				}
 				add_modifier = ffpa_region_levant_trade_corridor
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 
@@ -688,6 +695,7 @@ je_ffpa_mesopotamian_waterworks = {
 				}
 				add_modifier = ffpa_region_mesopotamian_waterworks
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 
@@ -1100,6 +1108,7 @@ je_ffpa_mauretanian_coastal_road = {
 				}
 				add_modifier = ffpa_region_mauretanian_coastal_road
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 
@@ -1174,6 +1183,7 @@ je_ffpa_alexandria_sinai_axis = {
 				}
 				add_modifier = ffpa_region_alexandria_sinai_axis
 			}
+			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
 		}
 	}
 

@@ -1,0 +1,171 @@
+ffpa_tur_monthly_modernization_v2 = {
+if = { limit = { ffpa_tur_modernization_ready_v2 = yes }
+ if = {
+  limit = { NOT = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } NOT = { has_variable = ffpa_tur_reform_civil_code_pending_v2 } in_default = no }
+  if = { limit = { ffpa_tur_reform_civil_code_ready_v2 = yes } set_variable = { name = ffpa_tur_reform_civil_code_months_v2 value = 12 } }
+  else_if = { limit = { has_variable = ffpa_tur_reform_civil_code_active_v2 ffpa_tur_reform_civil_code_manual_ready_v2 = yes } change_variable = { name = ffpa_tur_reform_civil_code_months_v2 add = 1 } }
+  if = { limit = { has_variable = ffpa_tur_reform_civil_code_months_v2 var:ffpa_tur_reform_civil_code_months_v2 >= 12 OR = { ffpa_tur_reform_civil_code_ready_v2 = yes ffpa_tur_reform_civil_code_manual_ready_v2 = yes } } set_variable = { name = ffpa_tur_reform_civil_code_pending_v2 months = 6 } trigger_event = { id = ffpa_tur_flavor.110 } }
+ }
+ if = {
+  limit = { NOT = { has_variable = ffpa_tur_reform_literacy_complete_v2 } NOT = { has_variable = ffpa_tur_reform_literacy_pending_v2 } in_default = no }
+  if = { limit = { ffpa_tur_reform_literacy_ready_v2 = yes } set_variable = { name = ffpa_tur_reform_literacy_months_v2 value = 12 } }
+  else_if = { limit = { has_variable = ffpa_tur_reform_literacy_active_v2 ffpa_tur_reform_literacy_manual_ready_v2 = yes } change_variable = { name = ffpa_tur_reform_literacy_months_v2 add = 1 } }
+  if = { limit = { has_variable = ffpa_tur_reform_literacy_months_v2 var:ffpa_tur_reform_literacy_months_v2 >= 12 OR = { ffpa_tur_reform_literacy_ready_v2 = yes ffpa_tur_reform_literacy_manual_ready_v2 = yes } } set_variable = { name = ffpa_tur_reform_literacy_pending_v2 months = 6 } trigger_event = { id = ffpa_tur_flavor.111 } }
+ }
+ if = {
+  limit = { NOT = { has_variable = ffpa_tur_reform_equality_complete_v2 } NOT = { has_variable = ffpa_tur_reform_equality_pending_v2 } in_default = no }
+  if = { limit = { ffpa_tur_reform_equality_ready_v2 = yes } set_variable = { name = ffpa_tur_reform_equality_months_v2 value = 12 } }
+  else_if = { limit = { has_variable = ffpa_tur_reform_equality_active_v2 ffpa_tur_reform_equality_manual_ready_v2 = yes } change_variable = { name = ffpa_tur_reform_equality_months_v2 add = 1 } }
+  if = { limit = { has_variable = ffpa_tur_reform_equality_months_v2 var:ffpa_tur_reform_equality_months_v2 >= 12 OR = { ffpa_tur_reform_equality_ready_v2 = yes ffpa_tur_reform_equality_manual_ready_v2 = yes } } set_variable = { name = ffpa_tur_reform_equality_pending_v2 months = 6 } trigger_event = { id = ffpa_tur_flavor.112 } }
+ }
+ if = {
+  limit = { NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } NOT = { has_variable = ffpa_tur_reform_defense_pending_v2 } in_default = no }
+  if = { limit = { ffpa_tur_reform_defense_ready_v2 = yes } set_variable = { name = ffpa_tur_reform_defense_months_v2 value = 12 } }
+  else_if = { limit = { has_variable = ffpa_tur_reform_defense_active_v2 ffpa_tur_reform_defense_manual_ready_v2 = yes } change_variable = { name = ffpa_tur_reform_defense_months_v2 add = 1 } }
+  if = { limit = { has_variable = ffpa_tur_reform_defense_months_v2 var:ffpa_tur_reform_defense_months_v2 >= 12 OR = { ffpa_tur_reform_defense_ready_v2 = yes ffpa_tur_reform_defense_manual_ready_v2 = yes } } set_variable = { name = ffpa_tur_reform_defense_pending_v2 months = 6 } trigger_event = { id = ffpa_tur_flavor.113 } }
+ }
+ if = {
+  limit = { NOT = { has_variable = ffpa_tur_reform_tax_complete_v2 } NOT = { has_variable = ffpa_tur_reform_tax_pending_v2 } in_default = no }
+  if = { limit = { ffpa_tur_reform_tax_ready_v2 = yes } set_variable = { name = ffpa_tur_reform_tax_months_v2 value = 12 } }
+  else_if = { limit = { has_variable = ffpa_tur_reform_tax_active_v2 ffpa_tur_reform_tax_manual_ready_v2 = yes } change_variable = { name = ffpa_tur_reform_tax_months_v2 add = 1 } }
+  if = { limit = { has_variable = ffpa_tur_reform_tax_months_v2 var:ffpa_tur_reform_tax_months_v2 >= 12 OR = { ffpa_tur_reform_tax_ready_v2 = yes ffpa_tur_reform_tax_manual_ready_v2 = yes } } set_variable = { name = ffpa_tur_reform_tax_pending_v2 months = 6 } trigger_event = { id = ffpa_tur_flavor.114 } }
+ }
+
+ }
+}
+
+ffpa_tur_monthly_pact_v2 = {
+if = { limit = { ffpa_tur_pact_ready_v2 = yes } 
+ if = { limit = { NOT = { has_variable = ffpa_tur_pact_bloc_choice_v2 } NOT = { has_variable = ffpa_tur_pact_bloc_pending_v2 } ffpa_tur_pact_bloc_available_v2 = yes } set_variable = { name = ffpa_tur_pact_bloc_pending_v2 months = 6 } trigger_event = { id = ffpa_tur_flavor.115 } }
+ }
+}
+
+ffpa_tur_landbridge_accept_stage1_v2 = {
+if = { limit = { ffpa_tur_landbridge_stage1_ready_v2 = yes } set_variable = ffpa_tur_landbridge_stage1_v2 add_modifier = ffpa_tur_dir_stage1_v2 trigger_event = { id = ffpa_tur_flavor.120 } }
+}
+
+ffpa_tur_landbridge_accept_stage2_v2 = {
+if = { limit = { ffpa_tur_landbridge_stage2_ready_v2 = yes } set_variable = ffpa_tur_landbridge_stage2_v2 add_modifier = ffpa_tur_dir_stage2_v2 }
+}
+
+ffpa_tur_landbridge_accept_stage3_v2 = {
+if = { limit = { ffpa_tur_landbridge_stage3_ready_v2 = yes } set_variable = ffpa_tur_landbridge_stage3_v2 }
+}
+
+ffpa_tur_landbridge_accept_stage4_v2 = {
+if = { limit = { ffpa_tur_landbridge_stage4_ready_v2 = yes } set_variable = ffpa_tur_landbridge_stage4_v2 }
+}
+
+ffpa_tur_check_route_terminal_v2 = {
+if = { limit = { ffpa_tur_has_republican_state_project_v1 = yes hidden_trigger = { has_variable = ffpa_tur_republic_settlement_choice_v1 } ffpa_tur_modernization_count_v2 >= 4 has_variable = ffpa_tur_pact_complete_v2 ffpa_tur_front_prereq_western_pact_satisfied_v2 = yes ffpa_tur_front_prereq_mosul_satisfied_v2 = yes NOT = { has_variable = ffpa_tur_route_terminal_v2 } } set_variable = { name = ffpa_tur_route_terminal_v2 value = 2 } add_modifier = ffpa_tur_republic_golden_order_v2 trigger_event = { id = ffpa_tur_flavor.119 } }
+if = { limit = { ffpa_tur_has_directorate_state_project_v1 = yes hidden_trigger = { has_variable = ffpa_tur_directorate_settlement_choice_v1 } has_variable = ffpa_tur_landbridge_stage4_v2 has_variable = ffpa_tur_landbridge_stage3_choice_v2 NOT = { has_variable = ffpa_tur_route_terminal_v2 } } set_variable = { name = ffpa_tur_route_terminal_v2 value = 3 } add_modifier = ffpa_tur_directorate_landbridge_legacy_v2 trigger_event = { id = ffpa_tur_flavor.129 } }
+if = { limit = { ffpa_tur_has_ottoman_state_project_v1 = yes hidden_trigger = { has_variable = ffpa_tur_porte_charter_choice_v1 } has_variable = ffpa_tur_front_rumelia_complete_v1 has_variable = ffpa_tur_front_aegean_cyprus_complete_v1 has_variable = ffpa_tur_front_levant_complete_v1 has_variable = ffpa_tur_front_mesopotamia_complete_v1 has_variable = ffpa_tur_front_egypt_complete_v1 has_variable = ffpa_tur_front_ifriqiya_complete_v1 has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1 has_variable = ffpa_tur_ottoman_commonwealth_complete NOT = { has_variable = ffpa_tur_route_terminal_v2 } } set_variable = { name = ffpa_tur_route_terminal_v2 value = 1 } add_modifier = ffpa_tur_porte_two_seas_sovereign_v2 trigger_event = { id = ffpa_tur_flavor.139 } }
+
+}
+
+ffpa_tur_ensure_route_pillars_v2 = {
+if = { limit = { country_definition = cd:TUR } if = { limit = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_modernization_complete_v2 } NOT = { has_journal_entry = je_ffpa_tur_republic_modernization_v2 } } add_journal_entry = { type = je_ffpa_tur_republic_modernization_v2 } }
+if = { limit = { ffpa_tur_pact_ready_v2 = yes NOT = { has_variable = ffpa_tur_pact_complete_v2 } NOT = { has_journal_entry = je_ffpa_tur_republic_regional_pact_v2 } } add_journal_entry = { type = je_ffpa_tur_republic_regional_pact_v2 } }
+if = { limit = { ffpa_tur_landbridge_ready_v2 = yes NOT = { has_variable = ffpa_tur_landbridge_complete_v2 } NOT = { has_journal_entry = je_ffpa_tur_directorate_landbridge_v2 } } add_journal_entry = { type = je_ffpa_tur_directorate_landbridge_v2 } }
+if = { limit = { ffpa_tur_landbridge_ready_v2 = yes has_variable = ffpa_tur_landbridge_stage3_v2 NOT = { has_variable = ffpa_tur_landbridge_stage3_choice_v2 } NOT = { has_variable = ffpa_tur_landbridge_stage3_pending_v2 } } set_variable = { name = ffpa_tur_landbridge_stage3_pending_v2 months = 6 } trigger_event = { id = ffpa_tur_flavor.121 } }
+ ffpa_tur_pact_maintain_cyprus_claim_v2 = yes
+ ffpa_tur_pact_maintain_aleppo_claim_v2 = yes
+ ffpa_tur_restore_route_pillar_rewards_v2 = yes
+ ffpa_tur_check_route_terminal_v2 = yes }
+}
+
+ffpa_tur_pact_claim_cyprus_v2 = {
+ if = { limit = { country_definition = cd:TUR NOT = { owns_entire_state_region = STATE_CYPRUS } NOT = { has_claim = s:STATE_CYPRUS } }
+  s:STATE_CYPRUS = { add_claim = ROOT }
+  set_variable = ffpa_tur_pact_cyprus_claim_v2
+  set_variable = { name = ffpa_tur_pact_cyprus_claim_expiry_v2 years = 3 }
+ }
+}
+ffpa_tur_pact_maintain_cyprus_claim_v2 = {
+ if = { limit = { has_variable = ffpa_tur_pact_cyprus_claim_requested_v2 }
+  remove_variable = ffpa_tur_pact_cyprus_claim_requested_v2
+  ffpa_tur_pact_claim_cyprus_v2 = yes
+ }
+ if = { limit = { has_variable = ffpa_tur_pact_cyprus_claim_v2 OR = { NOT = { has_variable = ffpa_tur_pact_cyprus_claim_expiry_v2 } owns_entire_state_region = STATE_CYPRUS } }
+  if = { limit = { NOT = { owns_entire_state_region = STATE_CYPRUS } has_claim = s:STATE_CYPRUS } s:STATE_CYPRUS = { remove_claim = ROOT } }
+  remove_variable = ffpa_tur_pact_cyprus_claim_v2
+  remove_variable = ffpa_tur_pact_cyprus_claim_expiry_v2
+ }
+}
+ffpa_tur_pact_claim_aleppo_v2 = {
+ if = { limit = { country_definition = cd:TUR NOT = { owns_entire_state_region = STATE_ALEPPO } NOT = { has_claim = s:STATE_ALEPPO } }
+  s:STATE_ALEPPO = { add_claim = ROOT }
+  set_variable = ffpa_tur_pact_aleppo_claim_v2
+  set_variable = { name = ffpa_tur_pact_aleppo_claim_expiry_v2 years = 3 }
+ }
+}
+ffpa_tur_pact_maintain_aleppo_claim_v2 = {
+ if = { limit = { has_variable = ffpa_tur_pact_aleppo_claim_requested_v2 }
+  remove_variable = ffpa_tur_pact_aleppo_claim_requested_v2
+  ffpa_tur_pact_claim_aleppo_v2 = yes
+ }
+ if = { limit = { has_variable = ffpa_tur_pact_aleppo_claim_v2 OR = { NOT = { has_variable = ffpa_tur_pact_aleppo_claim_expiry_v2 } owns_entire_state_region = STATE_ALEPPO } }
+  if = { limit = { NOT = { owns_entire_state_region = STATE_ALEPPO } has_claim = s:STATE_ALEPPO } s:STATE_ALEPPO = { remove_claim = ROOT } }
+  remove_variable = ffpa_tur_pact_aleppo_claim_v2
+  remove_variable = ffpa_tur_pact_aleppo_claim_expiry_v2
+ }
+}
+
+ffpa_tur_pact_adviser_cost_v2 = { add_modifier = { name = ffpa_tur_pact_adviser_expenses_v2 months = 12 multiplier = ffpa_fiscal_weekly_small_v1 } }
+
+ffpa_tur_restore_route_pillar_rewards_v2 = {
+if = { limit = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } if = { limit = { NOT = { has_modifier = ffpa_tur_reform_civil_code_v2 } } add_modifier = ffpa_tur_reform_civil_code_v2 } }
+if = { limit = { has_variable = ffpa_tur_reform_literacy_complete_v2 } if = { limit = { NOT = { has_modifier = ffpa_tur_reform_literacy_v2 } } add_modifier = ffpa_tur_reform_literacy_v2 } }
+if = { limit = { has_variable = ffpa_tur_reform_equality_complete_v2 } if = { limit = { NOT = { has_modifier = ffpa_tur_reform_equality_v2 } } add_modifier = ffpa_tur_reform_equality_v2 } }
+if = { limit = { has_variable = ffpa_tur_reform_defense_complete_v2 } if = { limit = { var:ffpa_tur_republic_civil_military_choice_v1 = 2 } if = { limit = { NOT = { has_modifier = ffpa_tur_reform_defense_industry_v2 } } add_modifier = ffpa_tur_reform_defense_industry_v2 } } else = { if = { limit = { NOT = { has_modifier = ffpa_tur_reform_defense_v2 } } add_modifier = ffpa_tur_reform_defense_v2 } } }
+if = { limit = { has_variable = ffpa_tur_reform_tax_complete_v2 } if = { limit = { NOT = { has_modifier = ffpa_tur_reform_tax_v2 } } add_modifier = ffpa_tur_reform_tax_v2 } }
+if = { limit = { has_variable = ffpa_tur_landbridge_stage1_v2 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage1_v2 } } add_modifier = ffpa_tur_dir_stage1_v2 } }
+if = { limit = { has_variable = ffpa_tur_landbridge_stage2_v2 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage2_v2 } } add_modifier = ffpa_tur_dir_stage2_v2 } }
+if = { limit = { has_variable = ffpa_tur_landbridge_stage3_v2 var:ffpa_tur_landbridge_stage3_choice_v2 = 1 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage3_v2 } } add_modifier = ffpa_tur_dir_stage3_v2 } }
+if = { limit = { has_variable = ffpa_tur_landbridge_stage3_v2 var:ffpa_tur_landbridge_stage3_choice_v2 = 2 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage3_international_v2 } } add_modifier = ffpa_tur_dir_stage3_international_v2 } }
+if = { limit = { var:ffpa_tur_route_terminal_v2 = 1 } if = { limit = { NOT = { has_modifier = ffpa_tur_porte_two_seas_sovereign_v2 } } add_modifier = ffpa_tur_porte_two_seas_sovereign_v2 } }
+if = { limit = { var:ffpa_tur_route_terminal_v2 = 2 } if = { limit = { NOT = { has_modifier = ffpa_tur_republic_golden_order_v2 } } add_modifier = ffpa_tur_republic_golden_order_v2 } }
+if = { limit = { var:ffpa_tur_route_terminal_v2 = 3 } if = { limit = { NOT = { has_modifier = ffpa_tur_directorate_landbridge_legacy_v2 } } add_modifier = ffpa_tur_directorate_landbridge_legacy_v2 } }
+}
+
+ffpa_tur_cleanup_route_pillars_v2 = {
+ remove_variable = ffpa_tur_pact_cyprus_claim_requested_v2
+ if = { limit = { has_variable = ffpa_tur_pact_cyprus_claim_v2 NOT = { owns_entire_state_region = STATE_CYPRUS } has_claim = s:STATE_CYPRUS } s:STATE_CYPRUS = { remove_claim = ROOT } }
+ remove_variable = ffpa_tur_pact_cyprus_claim_v2
+ remove_variable = ffpa_tur_pact_cyprus_claim_expiry_v2
+ remove_variable = ffpa_tur_pact_aleppo_claim_requested_v2
+ if = { limit = { has_variable = ffpa_tur_pact_aleppo_claim_v2 NOT = { owns_entire_state_region = STATE_ALEPPO } has_claim = s:STATE_ALEPPO } s:STATE_ALEPPO = { remove_claim = ROOT } }
+ remove_variable = ffpa_tur_pact_aleppo_claim_v2
+ remove_variable = ffpa_tur_pact_aleppo_claim_expiry_v2
+
+remove_modifier = ffpa_tur_reform_civil_code_v2
+remove_modifier = ffpa_tur_reform_literacy_v2
+remove_modifier = ffpa_tur_reform_equality_v2
+remove_modifier = ffpa_tur_reform_defense_industry_v2
+remove_modifier = ffpa_tur_reform_defense_v2
+remove_modifier = ffpa_tur_reform_tax_v2
+remove_modifier = ffpa_tur_dir_stage1_v2
+remove_modifier = ffpa_tur_dir_stage2_v2
+remove_modifier = ffpa_tur_dir_stage3_v2
+remove_modifier = ffpa_tur_dir_stage3_international_v2
+remove_modifier = ffpa_tur_porte_two_seas_sovereign_v2
+remove_modifier = ffpa_tur_republic_golden_order_v2
+remove_modifier = ffpa_tur_directorate_landbridge_legacy_v2
+remove_variable = ffpa_tur_reform_civil_code_active_v2
+remove_variable = ffpa_tur_reform_civil_code_months_v2
+remove_variable = ffpa_tur_reform_civil_code_pending_v2
+remove_variable = ffpa_tur_reform_literacy_active_v2
+remove_variable = ffpa_tur_reform_literacy_months_v2
+remove_variable = ffpa_tur_reform_literacy_pending_v2
+remove_variable = ffpa_tur_reform_equality_active_v2
+remove_variable = ffpa_tur_reform_equality_months_v2
+remove_variable = ffpa_tur_reform_equality_pending_v2
+remove_variable = ffpa_tur_reform_defense_active_v2
+remove_variable = ffpa_tur_reform_defense_months_v2
+remove_variable = ffpa_tur_reform_defense_pending_v2
+remove_variable = ffpa_tur_reform_tax_active_v2
+remove_variable = ffpa_tur_reform_tax_months_v2
+remove_variable = ffpa_tur_reform_tax_pending_v2
+remove_variable = ffpa_tur_pact_bloc_pending_v2
+remove_variable = ffpa_tur_landbridge_stage3_pending_v2
+}
