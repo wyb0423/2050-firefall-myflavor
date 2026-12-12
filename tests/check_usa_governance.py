@@ -54,6 +54,8 @@ class Script:
             elif k=='NOT':ok=not self.cond(v,c,p)
             elif k=='always':ok=v=='yes'
             elif k=='custom_tooltip':ok=self.cond(without(v,'text'),c,p)
+            elif k.startswith('var:') and o=='?=':
+                ok=k[4:] in c['variables'] and self.value(k,c,p)==self.value(v,c,p)
             elif k=='has_variable':ok=v in c['variables']
             elif k=='has_modifier':ok=v in c['modifiers']
             elif k=='has_journal_entry':ok=v in c['journals']

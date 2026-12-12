@@ -104,6 +104,8 @@ def arithmetic_checks():
             if key in ('OR', 'AND', 'NOT'):
                 children = [condition([k, o, v], state) for k, o, v in entries(val)]
                 tests.append(any(children) if key == 'OR' else not all(children) if key == 'NOT' else all(children))
+            elif key.startswith('var:') and op == '?=':
+                tests.append(key in state and state[key] == number(val, state))
             elif key == 'any_country':
                 tests.append(any(condition(val, item) for item in state.get('countries', [])))
             elif key == 'ffpa_tur_capital_external_pressure_v2':

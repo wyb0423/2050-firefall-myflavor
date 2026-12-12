@@ -1632,7 +1632,7 @@ ffpa_tur_flavor.13 = {
 		ai_chance = {
 			factor = 1
 			modifier = {
-				trigger = { var:ffpa_tur_porte_provincial_councils_choice_v1 = 1 }
+				trigger = { var:ffpa_tur_porte_provincial_councils_choice_v1 ?= 1 }
 				add = 0.7
 			}
 		}
@@ -1648,11 +1648,11 @@ ffpa_tur_flavor.13 = {
 		ai_chance = {
 			factor = 1.1
 			modifier = {
-				trigger = { var:ffpa_tur_porte_provincial_councils_choice_v1 = 2 }
+				trigger = { var:ffpa_tur_porte_provincial_councils_choice_v1 ?= 2 }
 				add = 0.6
 			}
 			modifier = {
-				trigger = { var:ffpa_tur_porte_waqf_choice_v1 = 3 }
+				trigger = { var:ffpa_tur_porte_waqf_choice_v1 ?= 3 }
 				add = 0.4
 			}
 		}
@@ -1667,7 +1667,7 @@ ffpa_tur_flavor.13 = {
 		ai_chance = {
 			factor = 0.9
 			modifier = {
-				trigger = { var:ffpa_tur_porte_fundamental_law_choice_v1 = 2 }
+				trigger = { var:ffpa_tur_porte_fundamental_law_choice_v1 ?= 2 }
 				add = 0.6
 			}
 			modifier = {
@@ -1898,7 +1898,7 @@ ffpa_tur_flavor.23 = {
 		ai_chance = {
 			factor = 1
 			modifier = {
-				trigger = { var:ffpa_tur_republic_assembly_choice_v1 = 1 }
+				trigger = { var:ffpa_tur_republic_assembly_choice_v1 ?= 1 }
 				add = 0.7
 			}
 		}
@@ -1912,7 +1912,7 @@ ffpa_tur_flavor.23 = {
 		ai_chance = {
 			factor = 1
 			modifier = {
-				trigger = { var:ffpa_tur_republic_education_choice_v1 = 2 }
+				trigger = { var:ffpa_tur_republic_education_choice_v1 ?= 2 }
 				add = 0.7
 			}
 		}
@@ -1927,7 +1927,7 @@ ffpa_tur_flavor.23 = {
 		ai_chance = {
 			factor = 0.8
 			modifier = {
-				trigger = { var:ffpa_tur_republic_civil_military_choice_v1 = 2 }
+				trigger = { var:ffpa_tur_republic_civil_military_choice_v1 ?= 2 }
 				add = 1
 			}
 		}
@@ -2135,7 +2135,7 @@ ffpa_tur_flavor.32 = {
 		ai_chance = {
 			factor = 1
 			modifier = {
-				trigger = { var:ffpa_tur_directorate_cadastre_choice_v1 = 2 }
+				trigger = { var:ffpa_tur_directorate_cadastre_choice_v1 ?= 2 }
 				add = 0.5
 			}
 		}
@@ -2191,7 +2191,7 @@ ffpa_tur_flavor.33 = {
 		ai_chance = {
 			factor = 1
 			modifier = {
-				trigger = { var:ffpa_tur_directorate_combines_choice_v1 = 1 }
+				trigger = { var:ffpa_tur_directorate_combines_choice_v1 ?= 1 }
 				add = 0.8
 			}
 		}
@@ -2207,7 +2207,7 @@ ffpa_tur_flavor.33 = {
 		ai_chance = {
 			factor = 1.1
 			modifier = {
-				trigger = { var:ffpa_tur_directorate_combines_choice_v1 = 2 }
+				trigger = { var:ffpa_tur_directorate_combines_choice_v1 ?= 2 }
 				add = 0.7
 			}
 		}
@@ -2222,11 +2222,11 @@ ffpa_tur_flavor.33 = {
 		ai_chance = {
 			factor = 0.9
 			modifier = {
-				trigger = { var:ffpa_tur_directorate_cadastre_choice_v1 = 2 }
+				trigger = { var:ffpa_tur_directorate_cadastre_choice_v1 ?= 2 }
 				add = 0.5
 			}
 			modifier = {
-				trigger = { var:ffpa_tur_directorate_technical_corps_choice_v1 = 2 }
+				trigger = { var:ffpa_tur_directorate_technical_corps_choice_v1 ?= 2 }
 				add = 0.5
 			}
 		}
@@ -3286,7 +3286,7 @@ ffpa_tur_flavor.113 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_defense_pending_v2 NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } }
-	option = { name = ffpa_tur_flavor.113.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_defense_pending_v2 NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } } set_variable = ffpa_tur_reform_defense_complete_v2 remove_variable = ffpa_tur_reform_defense_pending_v2 remove_variable = ffpa_tur_reform_defense_active_v2 remove_variable = ffpa_tur_reform_defense_months_v2 if = { limit = { var:ffpa_tur_republic_civil_military_choice_v1 = 2 } add_modifier = ffpa_tur_reform_defense_industry_v2 } else = { add_modifier = ffpa_tur_reform_defense_v2 } } ai_chance = { factor = 1 } }
+	option = { name = ffpa_tur_flavor.113.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_defense_pending_v2 NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } } set_variable = ffpa_tur_reform_defense_complete_v2 remove_variable = ffpa_tur_reform_defense_pending_v2 remove_variable = ffpa_tur_reform_defense_active_v2 remove_variable = ffpa_tur_reform_defense_months_v2 if = { limit = { var:ffpa_tur_republic_civil_military_choice_v1 ?= 2 } add_modifier = ffpa_tur_reform_defense_industry_v2 } else = { add_modifier = ffpa_tur_reform_defense_v2 } } ai_chance = { factor = 1 } }
 
 }
 

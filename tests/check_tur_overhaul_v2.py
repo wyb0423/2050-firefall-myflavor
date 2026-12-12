@@ -441,6 +441,20 @@ def check_governance_phase2(game_root):
     stage = 'ffpa_tur_center_reform_stage_v2'
     complete = 'ffpa_tur_center_reform_complete_v2'
     assert len(fields(values['ffpa_tur_center_target_v2'],'add'))==7
+    charter = values['ffpa_tur_center_factor_charter_v2']
+    choices = ('porte_charter', 'republic_settlement', 'directorate_settlement',
+               'porte_provincial_councils', 'directorate_cadastre')
+    comparisons = [(k, op) for branch in fields(charter, 'if')
+                   for k, op, _ in entries(one(one(branch, 'limit'), 'OR'))]
+    assert len(comparisons) == 9 and all(op == '?=' for _, op in comparisons)
+    sim = phase2_country()
+    for choices_set in product((None, 1, 2, 3), repeat=5):
+        a, b, c, d, e = choices_set
+        held = {f'ffpa_tur_{key}_choice_v1': value for key, value in zip(choices, choices_set) if value is not None}
+        sim.country['variables'] = held.copy()
+        expected = 8 * (a in (1, 3) or b == 3 or c == 1) + 6 * (d == 1 or e == 1)
+        expected -= 8 * (a == 2 or d == 2 or c == 3)
+        assert sim.calc(charter, sim.country) == expected and sim.country['variables'] == held
     for fraction, penalty in ((.1499, 0), (.15, -6), (.2499, -6), (.25, -14), (.3499, -14), (.35, -22)):
         s = phase2_country()
         s.country['radical_fraction'] = fraction

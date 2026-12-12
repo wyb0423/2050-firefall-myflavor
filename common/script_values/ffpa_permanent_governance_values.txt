@@ -213,9 +213,9 @@ value = 0 if = { limit = { OR = { has_law_or_variant = law_type:law_autocracy ha
 
 ffpa_tur_center_factor_charter_v2 = {
 value = 0
- if = { limit = { OR = { var:ffpa_tur_porte_charter_choice_v1 = 1 var:ffpa_tur_porte_charter_choice_v1 = 3 var:ffpa_tur_republic_settlement_choice_v1 = 3 var:ffpa_tur_directorate_settlement_choice_v1 = 1 } } add = 8 }
- if = { limit = { OR = { var:ffpa_tur_porte_provincial_councils_choice_v1 = 1 var:ffpa_tur_directorate_cadastre_choice_v1 = 1 } } add = 6 }
- if = { limit = { OR = { var:ffpa_tur_porte_charter_choice_v1 = 2 var:ffpa_tur_porte_provincial_councils_choice_v1 = 2 var:ffpa_tur_directorate_settlement_choice_v1 = 3 } } subtract = 8 }
+ if = { limit = { OR = { var:ffpa_tur_porte_charter_choice_v1 ?= 1 var:ffpa_tur_porte_charter_choice_v1 ?= 3 var:ffpa_tur_republic_settlement_choice_v1 ?= 3 var:ffpa_tur_directorate_settlement_choice_v1 ?= 1 } } add = 8 }
+ if = { limit = { OR = { var:ffpa_tur_porte_provincial_councils_choice_v1 ?= 1 var:ffpa_tur_directorate_cadastre_choice_v1 ?= 1 } } add = 6 }
+ if = { limit = { OR = { var:ffpa_tur_porte_charter_choice_v1 ?= 2 var:ffpa_tur_porte_provincial_councils_choice_v1 ?= 2 var:ffpa_tur_directorate_settlement_choice_v1 ?= 3 } } subtract = 8 }
 }
 
 ffpa_tur_center_factor_legitimacy_v2 = {
