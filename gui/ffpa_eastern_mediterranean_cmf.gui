@@ -703,29 +703,12 @@ types ffpa_governance_effect_widgets {
  }
  type ffpa_tur_gate_cmf_icons = ffpa_journal_modifier_banner {
   blockoverride "buffs" {
-   visible = "[GetScriptedGui('ffpa_tur_gate_cmf_icons_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-   flowcontainer = {
-    spacing = 5
-    wrap_count = 4
-    ignoreinvisible = yes
-    datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
-    item = {
-     flowcontainer = {
-      visible = "[GetScriptedGui('ffpa_tur_straits_construction_drive_state_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
-      spacing = 5
-      ignoreinvisible = yes
-      datamodel = "[State.GetTimedModifiers]"
-      item = {
-       icon = {
-        visible = "[EqualTo_string(TimedModifier.GetName, Localize('ffpa_tur_straits_construction_drive'))]"
-        using = tooltip_se
-        size = { 35 35 }
-        texture = "[TimedModifier.GetIcon]"
-        tooltip = "[TimedModifier.GetTooltip]"
-       }
-      }
-     }
-    }
+   visible = "[And(JournalEntry.IsActive, GetScriptedGui('ffpa_tur_gate_cmf_icons_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End))]"
+   icon = {
+    using = tooltip_se
+    size = { 35 35 }
+    texture = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
+    tooltip = "ffpa_tur_gate_cmf_current_text"
    }
   }
  }

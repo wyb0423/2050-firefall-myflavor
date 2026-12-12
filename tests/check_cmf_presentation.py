@@ -207,6 +207,34 @@ def arithmetic_checks():
     return count
 
 
+def tur_gate_banner_checks(loc):
+    gui = parse((ROOT / 'gui/ffpa_eastern_mediterranean_cmf.gui').read_text(encoding='utf-8-sig'))
+    group = gui[gui.index('ffpa_governance_effect_widgets') + 1]
+    name = 'ffpa_tur_gate_cmf_icons'
+    widget = group[group.index(name) + 3]
+    assert widget[:2] == ['blockoverride', '"buffs"']
+    buffs = widget[2]
+    # A single state bonus must not bind the journal to lists of states or timed modifiers.
+    assert 'datamodel' not in str(widget), name
+    visible = one(buffs, 'visible')
+    guard = name + '_visible'
+    assert 'JournalEntry.IsActive' in visible and f"GetScriptedGui('{guard}')" in visible
+    assert 'SetRoot(JournalEntry.GetCountry.MakeScope)' in visible
+    guards = definitions(ROOT / 'common/scripted_guis/ffpa_permanent_governance_cmf.txt')
+    assert one(guards[guard], 'scope') == 'country'
+    region = one(one(guards[guard], 'is_valid'), 's:STATE_EASTERN_THRACE')
+    state = one(region, 'any_scope_state')
+    mod = 'ffpa_tur_straits_construction_drive'
+    assert one(state, 'owner') == 'ROOT' and one(state, 'has_modifier') == mod
+    modifiers = definitions(ROOT / 'common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt')
+    icon = one(buffs, 'icon')
+    assert one(icon, 'size') == ['35', '35']
+    assert one(icon, 'texture').strip('"') == one(modifiers[mod], 'icon')
+    for strings in loc.values():
+        tooltip = strings[one(icon, 'tooltip').strip('"')]
+        assert f"GetStaticModifier('{mod}').GetDesc" in tooltip and '$STATE_EASTERN_THRACE$' in tooltip
+
+
 def governance_effect_checks(loc):
     gui = (ROOT / 'gui/ffpa_eastern_mediterranean_cmf.gui').read_text()
     modifiers = definitions(ROOT / 'common/static_modifiers/ffpa_permanent_governance_modifiers.txt')
@@ -312,6 +340,7 @@ def main():
     assert native_modifiers == {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
                                 'je_ffpa_tur_reconstruction_directorate'}
     assert len(banners) == 32 and not native_modifiers & banners
+    tur_gate_banner_checks(loc)
     layout = (ROOT / 'gui/ffpa_journal_layout.gui').read_text()
     for required in ('size = { 560 120 }', 'JournalEntry.GetType.GetGroup.GetIllustration', 'JournalEntry.GetIcon',
                      'JournalEntry.IsProgressing', 'parentanchor = vcenter|right', 'wrap_count = 4', 'using = fade_left_simple',

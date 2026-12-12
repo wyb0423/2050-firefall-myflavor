@@ -205,9 +205,11 @@ ffpa_byz_pressure_cmf_icons_visible = {
 
 ffpa_tur_gate_cmf_icons_visible = {
  scope = country
- is_valid = { OR = {
-  any_scope_state = { has_modifier = ffpa_tur_straits_construction_drive }
- } }
+ is_valid = {
+  s:STATE_EASTERN_THRACE = {
+   any_scope_state = { owner = ROOT has_modifier = ffpa_tur_straits_construction_drive }
+  }
+ }
 }
 
 ffpa_byz_restore_new_rome_cmf_icons_visible = {
@@ -288,8 +290,6 @@ ffpa_byz_dynatoi_high_crisis_bar_visible = {
   AND = { has_variable = ffpa_byz_dynatoi_pressure_v1 var:ffpa_byz_dynatoi_pressure_v1 >= 90 }
  } }
 }
-
-ffpa_tur_straits_construction_drive_state_visible = { scope = state is_valid = { has_modifier = ffpa_tur_straits_construction_drive } }
 
 ffpa_byz_new_rome_construction_drive_state_visible = { scope = state is_valid = { has_modifier = ffpa_byz_new_rome_construction_drive } }
 
