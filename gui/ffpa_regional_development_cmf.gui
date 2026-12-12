@@ -11,7 +11,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -39,7 +40,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -67,7 +69,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -95,7 +98,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -123,7 +127,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -151,7 +156,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -179,7 +185,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -207,7 +214,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -235,7 +243,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -263,7 +272,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -291,7 +301,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -319,7 +330,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -347,7 +359,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -375,7 +388,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -403,7 +417,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -431,7 +446,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -459,7 +475,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -487,7 +504,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical
@@ -515,7 +533,8 @@ types ffpa_regional_cmf_widgets {
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
+   datacontext = "[JournalEntry.GetCountry]"
+   datamodel = "[Country.AccessStates]"
    item = {
     flowcontainer = {
      direction = vertical

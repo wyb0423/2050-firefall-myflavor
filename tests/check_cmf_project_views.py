@@ -63,10 +63,12 @@ def crisis_views():
 
 def main():
     crisis_views()
-    for name in ('regional_development_cmf', 'eastern_mediterranean_cmf', 'usa_journal_presentation'):
+    # AccessStates needs a Country context. A chained GetCountry promote is const.
+    for name, count in (('regional_development_cmf', 19), ('eastern_mediterranean_cmf', 2),
+                        ('usa_journal_presentation', 1)):
         gui = (ROOT / f'gui/ffpa_{name}.gui').read_text(encoding='utf-8-sig')
-        assert 'JournalEntry.GetCountry.AccessStates' not in gui
-        assert 'JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates' in gui
+        bindings = re.findall(r'datacontext = "\[JournalEntry\.GetCountry\]"\s+datamodel = "\[Country\.AccessStates\]"', gui)
+        assert len(bindings) == gui.count('.AccessStates') == count, name
         if name == 'regional_development_cmf':
             assert not re.search(r'\btype\s+\w+\s*=\s*[hv]box\b', gui)
     generated = outputs()
