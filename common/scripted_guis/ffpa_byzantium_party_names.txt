@@ -10,7 +10,7 @@ ffpa_byz_agrarian_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_agrarian
 		}
 		else_if = {
@@ -25,7 +25,7 @@ ffpa_byz_anarchist_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_anarchist
 		}
 		else_if = {
@@ -40,7 +40,7 @@ ffpa_byz_communist_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_communist
 		}
 		else_if = {
@@ -55,7 +55,7 @@ ffpa_byz_conservative_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_conservative
 		}
 		else_if = {
@@ -71,7 +71,7 @@ ffpa_byz_fascist_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_fascist
 		}
 		else_if = {
@@ -86,7 +86,7 @@ ffpa_byz_free_trade_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_free_trade
 		}
 		else_if = {
@@ -102,7 +102,7 @@ ffpa_byz_liberal_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_liberal
 		}
 		else_if = {
@@ -118,7 +118,7 @@ ffpa_byz_military_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_military
 		}
 		else_if = {
@@ -133,7 +133,7 @@ ffpa_byz_radical_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_radical
 		}
 		else_if = {
@@ -148,7 +148,7 @@ ffpa_byz_religious_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_religious
 		}
 		else_if = {
@@ -165,7 +165,7 @@ ffpa_byz_christian_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_religious
 		}
 		else_if = {
@@ -180,7 +180,7 @@ ffpa_byz_revolutionary_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_revolutionary
 		}
 		else_if = {
@@ -195,7 +195,7 @@ ffpa_byz_social_democrats_party_name_sgui = {
 	scope = country
 	effect = {
 		if = {
-			limit = { this = c:BYZ }
+			limit = { country_definition = cd:BYZ }
 			custom_tooltip_no_bullet = ffpa_party_byz_social_democrats
 		}
 		else_if = {

@@ -640,7 +640,7 @@ def check_projects_and_identity(events, eastern_events, game_root):
     assert len(parties) == 13
     for key, b in parties.items():
         effect = one(b, 'effect')
-        assert one(one(effect, 'if'), 'limit') == ['this', '=', 'c:BYZ']
+        assert one(one(effect, 'if'), 'limit') == ['country_definition', '=', 'cd:BYZ']
         assert one(one(effect, 'else_if'), 'limit') == ['country_definition', '=', 'cd:TUR']
         assert one(one(effect, 'else'), 'custom_tooltip_no_bullet').endswith('_fallback')
         for name, value in walk_assignments(effect):
