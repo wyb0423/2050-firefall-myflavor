@@ -1,4 +1,5 @@
 ﻿l_simp_chinese:
+ ffpa_region_cmf_empty: ""
  ffpa_region_cmf_heading: "#ffpa_section_header 逐州工程清单#!"
  ffpa_region_cmf_entry_heading: "#bold 开工时领土要求（当前对照）#!"
  ffpa_region_cmf_note: "#ffpa_sub_note 领土清单只解释开工条件，不新增维持要求。下方只列实际考核的自有施工州；同一区域的分裂州分别检查，不跨州合并建筑。点击定位图标前往该州。#!"

@@ -1,4 +1,5 @@
 ﻿l_english:
+ ffpa_region_cmf_empty: ""
  ffpa_region_cmf_heading: "#ffpa_section_header State-by-State Construction#!"
  ffpa_region_cmf_entry_heading: "#bold Territory Required at Activation (Current Comparison)#!"
  ffpa_region_cmf_note: "#ffpa_sub_note The territory list explains activation; it adds no ongoing requirement. Only owned state instances assessed for completion appear below. Split states are checked separately; buildings are never pooled across states. Use the location icon to go to a state.#!"

@@ -5,7 +5,7 @@ import sys
 from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one, parse
 from check_cmf_presentation import entries
 sys.path.insert(0, str(ROOT / 'tools'))
-from generate_cmf_project_widgets import outputs, TUR_PILLAR_BARS, TUR_CENTER_BAR, TUR_CAPITAL_BAR
+from generate_cmf_project_widgets import outputs, TUR_PROJECTS, TUR_PILLAR_BARS, TUR_CENTER_BAR, TUR_CAPITAL_BAR
 from validate_localization import parse as parse_localization
 
 
@@ -67,10 +67,17 @@ def main():
     for name, count in (('regional_development_cmf', 19), ('eastern_mediterranean_cmf', 2),
                         ('usa_journal_presentation', 1)):
         gui = (ROOT / f'gui/ffpa_{name}.gui').read_text(encoding='utf-8-sig')
-        bindings = re.findall(r'datacontext = "\[JournalEntry\.GetCountry\]"\s+datamodel = "\[Country\.AccessStates\]"', gui)
-        assert len(bindings) == gui.count('.AccessStates') == count, name
+        assert 'JournalEntry.GetCountry.AccessStates' not in gui
+        assert 'MakeScope.AccessCountry.AccessStates' not in gui
+        assert gui.count('datamodel = "[Country.AccessStates]"') == count
         if name == 'regional_development_cmf':
             assert not re.search(r'\btype\s+\w+\s*=\s*[hv]box\b', gui)
+            assert '.ExecuteTooltip(' not in gui
+            for binding in ('datacontext = "[JournalEntry.GetCountry]"', 'visible = "[JournalEntry.IsActive]"',
+                            'Not(IsDataModelEmpty(Country.AccessStates))', 'State.ZoomToCapital'):
+                assert gui.count(binding) == count, binding
+        else:
+            assert gui.count('datacontext = "[JournalEntry.GetCountry]"') == count
     generated = outputs()
     sguis = {}
     for path in (ROOT / 'common/scripted_guis').glob('ffpa*.txt'):
@@ -133,23 +140,41 @@ def main():
     for lang in ('english', 'simp_chinese'):
         filename = f'localization/{lang}/ffpa_regional_development_cmf_l_{lang}.yml'
         reward_text[lang] = parse_localization(generated[filename].lstrip('\ufeff'), lang)
+    projects = generated['gui/ffpa_regional_development_cmf.gui']
+    custom = definitions(ROOT / 'common/customizable_localization/ffpa_regional_development_cmf.txt')
+    references = re.findall(r"(Country|State)\.GetCustom\('([^']+)'\)", projects)
+    assert {name for _, name in references} == set(custom)
+    for scope, name in references:
+        assert one(custom[name], 'type') == scope.lower()
+        rows = fields(custom[name], 'text')
+        assert one(one(rows[-1], 'trigger'), 'always') == 'yes'
+        for row in rows:
+            assert all(one(row, 'localization_key') in loc for loc in reward_text.values())
+    tur = definitions(ROOT / 'common/journal_entries/ffpa_turkish_reconstruction_programs.txt')
+    all_projects = {**journals, **{key: tur[key] for key in TUR_PROJECTS}}
     count = 0
-    for key, journal in journals.items():
+    for key, journal in all_projects.items():
         name = key.removeprefix('je_') + '_cmf_project'
         outcome = journal_outcome(journal, 'complete')
-        reward = one(one(one(outcome, 'effect'), 'every_scope_state'), 'add_modifier')
-        assert reward in modifiers
+        if key in journals:
+            reward = one(one(one(outcome, 'effect'), 'every_scope_state'), 'add_modifier')
+            assert reward in modifiers
         assert all(name+'_reward_body' not in catalog for catalog in reward_text.values())
-        assert 'reward_body' not in generated['gui/ffpa_regional_development_cmf.gui']
-        states = fields(one(journal_outcome(journal, 'complete'), 'trigger'), 'any_scope_state')
-        shown = fields(one(sguis[name + '_details'], 'effect'), 'if')
-        assert len(states) == len(shown)
-        for original, row in zip(states, shown):
-            # Preserve every comparison/operator and the per-state AND grouping.
-            whole = one(fields(row, 'if')[0], 'limit')
-            assert list(entries(original)) == list(entries(whole))
+        assert 'reward_body' not in projects
+        states = fields(one(outcome, 'trigger'), 'any_scope_state')
+        shown = fields(custom[name + '_row_0'], 'text')
+        assert len(shown) == 2 * len(states) + 1
+        for original, row in zip(states, shown[::2]):
+            # Preserve every comparison, the full per-state AND and each detail line.
+            assert original == one(row, 'trigger')
+            region = one(original, 'state_region')
+            checks = [(k,op,v) for k,op,v in entries(original) if k != 'state_region']
+            for slot, (k,op,v) in enumerate(checks, 1):
+                rows = fields(custom[f'{name}_row_{slot}'], 'text')
+                yes, = [r for r in rows if list(entries(one(r, 'trigger'))) == [('state_region', '=', region), (k, op, v)]]
+                assert one(yes, 'localization_key').endswith('_yes')
             count += 1
-    assert len(journals) == 15 and count == 56
+    assert len(all_projects) == 19 and count == 63
     levels = definitions(ROOT / 'common/script_values/ffpa_regional_development_cmf.txt')
     for block in levels.values():
         loop = one(block, 'every_scope_building')
@@ -174,7 +199,7 @@ def main():
         branch = one(block, 'if')
         assert one(one(branch, 'limit'), 'has_variable') == variable
         assert one(branch, 'value') == 'var:' + variable
-    print('PASS: 15 journals / 56 state requirements; 16 route building rows; 8 safe counters; 10 conditional crisis rows; generated consistency, GUI expressions and read-only scope contracts.')
+    print('PASS: 19 journals / 63 state requirements; 16 route building rows; 8 safe counters; 10 conditional crisis rows; generated consistency, GUI expressions and read-only scope contracts.')
 
 
 if __name__ == '__main__':
