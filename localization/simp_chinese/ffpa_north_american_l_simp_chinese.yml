@@ -23,7 +23,7 @@
  ffpa_na_local_food_v1: "本地农产加工体系"
  ffpa_na_local_industry_v1: "本地工业协作"
  ffpa_na_local_transport_v1: "本地集散网络"
- ffpa_na_local_target_name_present_v1: "[ROOT.GetCountry.MakeScope.Var('ffpa_na_local_target_v1').GetState.GetName]"
+ ffpa_na_selected_state_name_v1: "[ROOT.GetCountry.MakeScope.Var('ffpa_na_local_target_v1').GetState.GetName]"
  ffpa_na_local_target_name_missing_v1: "待重新选择"
  ffpa_na_local_route_food_name_v1: "农产与加工"
  ffpa_na_local_route_industry_name_v1: "基础工业"
