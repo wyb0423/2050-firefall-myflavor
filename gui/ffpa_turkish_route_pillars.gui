@@ -2,8 +2,15 @@ types ffpa_tur_route_pillar_widgets {
  type ffpa_tur_cmf_modernization_phases = flowcontainer {
  direction = vertical
  spacing = 6
- widget = { size = { 462 30 } hbox = { spacing = 6
+ margin_bottom = 6
+ widget = { size = { 504 40 } hbox = { spacing = 6
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_civil_code_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_civil_code_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -11,6 +18,12 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_1 }
  }
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_literacy_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_literacy_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_literacy_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_literacy_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -18,6 +31,12 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_2 }
  }
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_equality_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_equality_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_equality_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_equality_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -25,8 +44,14 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_3 }
  }
  } }
- widget = { size = { 462 30 } hbox = { spacing = 6
+ widget = { size = { 504 40 } hbox = { spacing = 6
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_defense_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_defense_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_defense_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_defense_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -34,6 +59,12 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_4 }
  }
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_tax_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_tax_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_tax_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_tax_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -41,6 +72,12 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_5 }
  }
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_republicanism_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_republicanism_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_republicanism_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_republicanism_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -52,8 +89,15 @@ types ffpa_tur_route_pillar_widgets {
  type ffpa_tur_cmf_landbridge_phases = flowcontainer {
  direction = vertical
  spacing = 6
- widget = { size = { 462 30 } hbox = { spacing = 6
+ margin_bottom = 6
+ widget = { size = { 504 40 } hbox = { spacing = 6
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 249 }
+    blockoverride "active_size" { size = { 249 40 } }
+    blockoverride "past_size" { size = { 249 40 } }
+    blockoverride "not_reached_size" { size = { 249 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage1_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage1_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_landbridge_stage1_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_landbridge_stage1_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -61,6 +105,12 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "phase_name" { text = ffpa_tur_cmf_landbridge_phases_1 }
  }
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 249 }
+    blockoverride "active_size" { size = { 249 40 } }
+    blockoverride "past_size" { size = { 249 40 } }
+    blockoverride "not_reached_size" { size = { 249 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage2_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage2_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_landbridge_stage2_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_landbridge_stage2_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -68,8 +118,14 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "phase_name" { text = ffpa_tur_cmf_landbridge_phases_2 }
  }
  } }
- widget = { size = { 462 30 } hbox = { spacing = 6
+ widget = { size = { 504 40 } hbox = { spacing = 6
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 249 }
+    blockoverride "active_size" { size = { 249 40 } }
+    blockoverride "past_size" { size = { 249 40 } }
+    blockoverride "not_reached_size" { size = { 249 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage3_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage3_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_landbridge_stage3_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_landbridge_stage3_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -77,6 +133,12 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "phase_name" { text = ffpa_tur_cmf_landbridge_phases_3 }
  }
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 249 }
+    blockoverride "active_size" { size = { 249 40 } }
+    blockoverride "past_size" { size = { 249 40 } }
+    blockoverride "not_reached_size" { size = { 249 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
     blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage4_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage4_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_landbridge_stage4_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_landbridge_stage4_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }

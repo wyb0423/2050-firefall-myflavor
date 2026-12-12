@@ -114,12 +114,10 @@ def main():
             total = bar + '_monthly_total'
             body = one(forecasts[bar + '_breakdown'], 'effect')
             structural = bar in (TUR_CENTER_BAR, TUR_CAPITAL_BAR)
+            # Every amount row ends in a literal grey zero; the total keeps the same contract.
+            assert one(fields(body, 'else')[-1], 'custom_tooltip_no_bullet') == total + '_off'
             if structural:
-                assert fields(body, 'custom_tooltip_no_bullet')[-1] == total + '_on'
-                assert len(fields(body, 'if')) == (8 if bar == TUR_CENTER_BAR else 9)
-                assert not fields(body, 'else')
-            else:
-                assert one(fields(body, 'else')[-1], 'custom_tooltip_no_bullet') == total + '_on'
+                assert len(fields(body, 'if')) == (9 if bar == TUR_CENTER_BAR else 10)
             for lang in ('english', 'simp_chinese'):
                 filename = f'localization/{lang}/ffpa_journal_forecasts_l_{lang}.yml'
                 catalog = parse_localization(generated[filename].lstrip('\ufeff'), lang)
@@ -133,7 +131,8 @@ def main():
                     if not structural:
                         assert catalog[factor + '_off'].removesuffix('#!').endswith('  +0')
                     sign = '-' if fields(block, 'is_inverted') else '+'
-                    assert f'|{sign}=2]' in catalog[factor + '_on']
+                    assert f'|{sign}=2]' in catalog[factor + '_pos']
+                    assert f'|{sign}=2]' in catalog[factor + '_neg']
     journals = definitions(ROOT / 'common/journal_entries/ffpa_imperial_regional_development.txt')
     modifiers = definitions(ROOT/'common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt')
     reward_text = {}

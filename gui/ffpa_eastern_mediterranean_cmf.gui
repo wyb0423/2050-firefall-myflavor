@@ -3,12 +3,19 @@ types ffpa_byz_cmf_widgets {
  type ffpa_byz_cmf_reform_phases = flowcontainer {
   direction = vertical
   spacing = 8
+  margin_bottom = 4
   # CMF phase cells derive from hbox; a widget may host layout boxes.
   widget = {
-   size = { 462 30 }
+   size = { 504 40 }
    hbox = {
     spacing = 6
     com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
      blockoverride "current_phase_visibility" { visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)0')]" }
      blockoverride "past_phase_visibility" { visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)1')]" }
      blockoverride "not_reached_phase_visibility" { visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)0')]" }
@@ -16,6 +23,12 @@ types ffpa_byz_cmf_widgets {
      blockoverride "phase_name" { text = ffpa_byz_cmf_phase_1 }
     }
     com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
      blockoverride "current_phase_visibility" { visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)1')]" }
      blockoverride "past_phase_visibility" { visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)2')]" }
      blockoverride "not_reached_phase_visibility" { visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)1')]" }
@@ -23,6 +36,12 @@ types ffpa_byz_cmf_widgets {
      blockoverride "phase_name" { text = ffpa_byz_cmf_phase_2 }
     }
     com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
      blockoverride "current_phase_visibility" { visible = "[EqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)2')]" }
      blockoverride "past_phase_visibility" { visible = "[GreaterThanOrEqualTo_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)3')]" }
      blockoverride "not_reached_phase_visibility" { visible = "[LessThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.Var('ffpa_byz_military_reform_stage_v1').GetValue, '(CFixedPoint)2')]" }
@@ -850,8 +869,15 @@ types ffpa_tur_center_widgets {
  type ffpa_tur_cmf_center_reform_phases = flowcontainer {
  direction = vertical
  spacing = 8
- widget = { size = { 462 30 } hbox = { spacing = 6
+ margin_bottom = 4
+ widget = { size = { 504 40 } hbox = { spacing = 6
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
   blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_center_reform_stage1_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
   blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_center_reform_stage1_complete').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
   blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_center_reform_stage1_complete').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_center_reform_stage1_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -859,6 +885,12 @@ types ffpa_tur_center_widgets {
   blockoverride "phase_name" { text = ffpa_tur_cmf_center_reform_phases_1 }
  }
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
   blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_center_reform_stage2_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
   blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_center_reform_stage2_complete').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
   blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_center_reform_stage2_complete').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_center_reform_stage2_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
@@ -866,6 +898,12 @@ types ffpa_tur_center_widgets {
   blockoverride "phase_name" { text = ffpa_tur_cmf_center_reform_phases_2 }
  }
  com_journal_entry_enactment_phase = {
+    blockoverride "max_width" { max_width = 164 }
+    blockoverride "active_size" { size = { 164 40 } }
+    blockoverride "past_size" { size = { 164 40 } }
+    blockoverride "not_reached_size" { size = { 164 40 } }
+    blockoverride "text_max_width" { max_width = 152 multiline = yes }
+    blockoverride "past_phase_text_max_width" { max_width = 152 multiline = yes }
   blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_center_reform_stage3_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
   blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_center_reform_stage3_complete').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
   blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_center_reform_stage3_complete').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_center_reform_stage3_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }

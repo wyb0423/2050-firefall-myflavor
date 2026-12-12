@@ -264,19 +264,17 @@ def progress_tooltips(result, header):
     """Generate native captions and country-scoped forecasts from the monthly formulas."""
     values, guis, strings, captions = [header], [header], {}, {}
 
-    def amount_row(effect, key, label, inverted, balanced):
+    def amount_row(effect, key, label, inverted):
         color = '-' if inverted else '+'
         number = f"[ROOT.GetCountry.MakeScope.ScriptValue('{key}')|{color}=2]"
-        strings[key + '_on'] = '$' + label + '$  ' + number
-        # Inactive rows stay legible but muted beside the colored active amounts.
+        # Colour the amount only; on an inverted bar a rise is the bad outcome.
+        good, bad = ('#N', '#P') if inverted else ('#P', '#N')
+        strings[key + '_pos'] = '$' + label + '$  ' + good + ' ' + number + '#!'
+        strings[key + '_neg'] = '$' + label + '$  ' + bad + ' ' + number + '#!'
         strings[key + '_off'] = '#grey $' + label + '$  +0#!'
-        effect.append(f' if = {{ limit = {{ {key} = 0 }} custom_tooltip_no_bullet = {key}_off }}')
-        if balanced:
-            # When local influence is weak, further centralization moves away from equilibrium.
-            strings[key + '_upper'] = strings[key + '_on'].replace('|+=2]', '|-=2]')
-            effect.append(f' else_if = {{ limit = {{ var:ffpa_tur_register_balance_v1 > 50 }}'
-                          f' custom_tooltip_no_bullet = {key}_upper }}')
-        effect.append(f' else = {{ custom_tooltip_no_bullet = {key}_on }}\n')
+        effect.append(f' if = {{ limit = {{ {key} > 0 }} custom_tooltip_no_bullet = {key}_pos }}')
+        effect.append(f' else_if = {{ limit = {{ {key} < 0 }} custom_tooltip_no_bullet = {key}_neg }}')
+        effect.append(f' else = {{ custom_tooltip_no_bullet = {key}_off }}\n')
 
     for path in sorted((ROOT / 'common/scripted_progress_bars').glob('ffpa*.txt')):
         for bar, block in definitions(path).items():
@@ -303,8 +301,8 @@ def progress_tooltips(result, header):
                 # Structural factors explain the equilibrium target, not independent monthly increments.
                 if bar == TUR_CENTER_BAR:
                     target = "[JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_tur_center_target_v2')|1]"
-                    captions[bar + '_caption'] = {'simp_chinese': f'{name}  {value} · 目标 #v {target}#!',
-                                                  'english': f'{name}  {value} · Target #v {target}#!'}
+                    captions[bar + '_caption'] = {'simp_chinese': f'{name}：当前 {value} · 目标 #v {target}#!',
+                                                  'english': f'{name}: current {value} · target #v {target}#!'}
                     source = 'ffpa_tur_register_monthly_balance_change_v1'
                     center = definitions(ROOT / 'common/script_values/ffpa_permanent_governance_values.txt')
                     factors = list(fields(center['ffpa_tur_center_target_v2'], 'add'))
@@ -329,24 +327,35 @@ def progress_tooltips(result, header):
                     key = f'{bar}_delta_{i}'
                     values.append(f'{key} = {{ value = {value} }}\n')
                     # Zero factors do not occupy a line in the structural forecast.
-                    strings[key + '_on'] = '$' + label + '$  ' + f"[ROOT.GetCountry.MakeScope.ScriptValue('{key}')|+=2]"
-                    effect.append(f' if = {{ limit = {{ NOT = {{ {key} = 0 }} }} custom_tooltip_no_bullet = {key}_on }}\n')
+                    amount = f"[ROOT.GetCountry.MakeScope.ScriptValue('{key}')|+=2]"
+                    strings[key + '_pos'] = '$' + label + '$  #P ' + amount + '#!'
+                    strings[key + '_neg'] = '$' + label + '$  #N ' + amount + '#!'
+                    effect.append(f' if = {{ limit = {{ {key} > 0 }} custom_tooltip_no_bullet = {key}_pos }}'
+                                  f' else_if = {{ limit = {{ {key} < 0 }} custom_tooltip_no_bullet = {key}_neg }}\n')
                 if bar == TUR_CENTER_BAR:
                     effect.append(' custom_tooltip_no_bullet = ffpa_tur_center_target_forecast_v2\n')
                     key = bar + '_policy_bias_v2'
                     values.append(f'{key} = {{ value = ffpa_tur_center_policy_bias_v2 }}\n')
-                    strings[key + '_on'] = '$ffpa_tur_center_policy_bias_v2$  ' + f"[ROOT.GetCountry.MakeScope.ScriptValue('{key}')|+=2]"
-                    effect.append(f' if = {{ limit = {{ NOT = {{ {key} = 0 }} }} custom_tooltip_no_bullet = {key}_on }}\n')
+                    amount = f"[ROOT.GetCountry.MakeScope.ScriptValue('{key}')|+=2]"
+                    strings[key + '_pos'] = '$ffpa_tur_center_policy_bias_v2$  #P ' + amount + '#!'
+                    strings[key + '_neg'] = '$ffpa_tur_center_policy_bias_v2$  #N ' + amount + '#!'
+                    effect.append(f' if = {{ limit = {{ {key} > 0 }} custom_tooltip_no_bullet = {key}_pos }}'
+                                  f' else_if = {{ limit = {{ {key} < 0 }} custom_tooltip_no_bullet = {key}_neg }}\n')
                 key = bar + '_monthly_total'
                 values.append(f'{key} = {{ value = {source} }}\n')
-                strings[key + '_on'] = '$ffpa_ui_monthly_total$  ' + f"[ROOT.GetCountry.MakeScope.ScriptValue('{key}')|+=2]"
-                effect.append(f' custom_tooltip_no_bullet = {key}_on\n')
+                amount = f"[ROOT.GetCountry.MakeScope.ScriptValue('{key}')|+=2]"
+                strings[key + '_pos'] = '$ffpa_ui_monthly_total$  #P ' + amount + '#!'
+                strings[key + '_neg'] = '$ffpa_ui_monthly_total$  #N ' + amount + '#!'
+                strings[key + '_off'] = '#grey $ffpa_ui_monthly_total$  +0#!'
+                effect.append(f' if = {{ limit = {{ {key} > 0 }} custom_tooltip_no_bullet = {key}_pos }}'
+                              f' else_if = {{ limit = {{ {key} < 0 }} custom_tooltip_no_bullet = {key}_neg }}'
+                              f' else = {{ custom_tooltip_no_bullet = {key}_off }}\n')
                 guis.extend(effect + ['} }\n'])
                 continue
             total = [' value = 0']
             inverted = 'yes' in fields(block, 'is_inverted')
             monthly = list(entries(one(block, 'monthly_progress')))
-            balanced = bar == 'ffpa_tur_register_balance_bar_v1'
+
             for i, (branch, _, body) in enumerate(monthly, 1):
                 if branch in ('min', 'max'):
                     total.append(f' {branch} = {body}')
@@ -382,11 +391,11 @@ def progress_tooltips(result, header):
                     value = '{ ' + fmt(value) + ' }'
                 key = f'{bar}_delta_{i}'
                 values.append(f'{key} = {{ value = 0 if = {{ limit = {{ {condition} }} {op} = {value} }} }}\n')
-                amount_row(effect, key, label, inverted, balanced)
+                amount_row(effect, key, label, inverted)
                 total.append(' add = ' + key)
             key = bar + '_monthly_total'
             values.append(key + ' = {\n' + '\n'.join(total) + '\n}\n')
-            amount_row(effect, key, 'ffpa_ui_monthly_total', inverted, balanced)
+            amount_row(effect, key, 'ffpa_ui_monthly_total', inverted)
             guis.extend(effect + ['} }\n'])
     result['common/scripted_guis/ffpa_journal_forecasts.txt'] = ''.join(guis)
     result['common/script_values/ffpa_journal_forecasts.txt'] = ''.join(values)
