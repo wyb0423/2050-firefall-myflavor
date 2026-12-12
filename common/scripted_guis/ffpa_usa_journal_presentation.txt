@@ -68,11 +68,12 @@ ffpa_usa_ui_industry_permanent_visible = { scope = country is_valid = { OR = { h
 ffpa_usa_ui_industry_temporary_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_industry_orders_v1 has_modifier = ffpa_usa_industry_suppliers_v1 has_modifier = ffpa_usa_industry_training_v1 has_modifier = ffpa_usa_industry_rush_v1 has_modifier = ffpa_usa_industry_strain_v1 has_modifier = ffpa_usa_industry_grant_v1 has_modifier = ffpa_usa_industry_construction_v1 has_modifier = ffpa_usa_industry_infrastructure_v1 has_modifier = ffpa_usa_company_entry_construction_v1 has_modifier = ffpa_usa_company_champions_construction_v1 } } }
 ffpa_usa_ui_governance_governance_current_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_gov_credit_good_v1 has_modifier = ffpa_usa_gov_credit_warning_v1 has_modifier = ffpa_usa_gov_risk_good_v1 has_modifier = ffpa_usa_gov_risk_warning_v1 } } }
 ffpa_usa_ui_governance_governance_temporary_visible = { scope = country is_valid = { OR = { has_modifier = ffpa_usa_gov_credit_penalty_v1 has_modifier = ffpa_usa_gov_risk_penalty_v1 has_modifier = ffpa_usa_gov_review_v1 has_modifier = ffpa_usa_gov_emergency_v1 has_modifier = ffpa_usa_gov_credit_line_v1 has_modifier = ffpa_usa_gov_procurement_v1 has_modifier = ffpa_usa_gov_hearing_accountability_v1 has_modifier = ffpa_usa_gov_hearing_reschedule_v1 has_modifier = ffpa_usa_gov_emergency_oversight_v1 has_modifier = ffpa_usa_gov_conference_grant_v1 has_modifier = ffpa_usa_gov_credit_line_grant_v1 has_modifier = ffpa_usa_gov_relief_grant_v1 } } }
-ffpa_usa_ui_local_current = { scope = country is_valid = { ffpa_na_local_target_valid_v1 = yes exists = var:ffpa_na_local_target_v1 var:ffpa_na_local_target_v1 = { OR = { has_modifier = ffpa_na_local_public_orders_v1 has_modifier = ffpa_na_local_producer_orders_v1 } } } }
+ffpa_usa_ui_local_current = { scope = country is_valid = { ffpa_na_local_target_valid_v1 = yes var:ffpa_na_local_target_v1 ?= { OR = { has_modifier = ffpa_na_local_public_orders_v1 has_modifier = ffpa_na_local_producer_orders_v1 } } } }
+ffpa_na_local_public_orders_v1_icon_visible = { scope = country is_valid = { ffpa_na_local_target_valid_v1 = yes var:ffpa_na_local_target_v1 ?= { has_modifier = ffpa_na_local_public_orders_v1 } } }
+ffpa_na_local_producer_orders_v1_icon_visible = { scope = country is_valid = { ffpa_na_local_target_valid_v1 = yes var:ffpa_na_local_target_v1 ?= { has_modifier = ffpa_na_local_producer_orders_v1 } } }
 ffpa_usa_ui_union_market_current = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_na_union_market_v1 } } }
 ffpa_usa_ui_union_government_current = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_na_union_government_v1 } } }
 
-ffpa_na_union_state_effect_visible = { scope = state is_valid = { OR = { has_modifier = ffpa_na_union_market_v1 has_modifier = ffpa_na_union_government_v1 } } }
 
 ffpa_usa_gov_credit_crisis_bar_visible = {
  scope = country

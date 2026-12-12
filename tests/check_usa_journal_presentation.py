@@ -4,7 +4,7 @@ import operator
 from pathlib import Path
 import re
 from check_north_america_preflight import ROOT, definitions, fields, one, parse
-from check_cmf_presentation import entries, progress_presentation
+from check_cmf_presentation import entries, progress_presentation, check_state_icon
 from validate_localization import parse as parse_loc
 
 P = 'ffpa_usa_ui_'
@@ -123,11 +123,21 @@ def main():
         state = {f'ffpa_usa_gov_{unlock}_v1': True}
         assert condition(guard, state)
         assert not condition(guard, dict(state, **{f'ffpa_usa_gov_{domain}_failed_v1': 1}))
-    assert "datamodel = \"[State.GetTimedModifiers]\"" in gui
-    assert 'State.GetTimedModifier(' not in gui
-    assert "Localize('ffpa_na_local_public_orders_v1')" in gui
-    assert "Localize('ffpa_na_local_producer_orders_v1')" in gui
+    assert 'datamodel =' not in gui and 'State.GetTimedModifier' not in gui
+    state_icons = {}
+    for kind in ('public', 'producer'):
+        mod = f'ffpa_na_local_{kind}_orders_v1'
+        guard = mod + '_icon_visible'
+        scope = one(guis[guard], 'is_valid')
+        assert one(scope, 'ffpa_na_local_target_valid_v1') == 'yes'
+        target, = [v for k, op, v in entries(scope) if k == 'var:ffpa_na_local_target_v1' and op == '?=']
+        assert one(target, 'has_modifier') == mod
+        state_icons[mod] = (guard, mod + '_icon_tt')
     for kind in ('market', 'government'):
+        guard = P + 'union_' + kind + '_current'
+        mod = f'ffpa_na_union_{kind}_v1'
+        assert one(one(one(guis[guard], 'is_valid'), 'any_scope_state'), 'has_modifier') == mod
+        state_icons[mod] = (guard, guard)
         counted = one(values[P + 'union_' + kind + '_states'], 'every_scope_state')
         assert one(one(counted, 'limit'), 'has_modifier') == f'ffpa_na_union_{kind}_v1'
         assert one(counted, 'add') == '1'
@@ -174,6 +184,8 @@ def main():
         all_loc = {}
         for file in (ROOT / 'localization' / lang).glob('*.yml'):
             all_loc.update(parse_loc(file.read_text(encoding='utf-8-sig'), lang))
+        for mod, (guard, tip) in state_icons.items():
+            check_state_icon(gui, {lang: all_loc}, modifiers, guard, mod, tip)
         for key in re.findall(r'(?:text|tooltip) = (ffpa_[\w]+)', gui): assert key in all_loc, key
         for block in locs.values():
             for branch in fields(block, 'text'): assert one(branch, 'localization_key') in all_loc

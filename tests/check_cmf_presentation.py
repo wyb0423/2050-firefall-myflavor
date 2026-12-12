@@ -236,6 +236,18 @@ def tur_gate_banner_checks(loc):
         assert f"GetStaticModifier('{mod}').GetDesc" in tooltip and '$STATE_EASTERN_THRACE$' in tooltip
 
 
+def check_state_icon(gui, loc, modifiers, guard, mod, tip):
+    assert 'State.GetTimedModifiers' not in gui and 'TimedModifier.GetName' not in gui
+    assert gui.count(f'tooltip = "{tip}"') == 1
+    before = gui.split(f'tooltip = "{tip}"')[0]
+    icon = before.rsplit('icon = {', 1)[1]
+    assert 'size = { 35 35 }' in icon and 'using = tooltip_se' in icon
+    assert f'texture = "{one(modifiers[mod], "icon")}"' in icon
+    assert f"GetScriptedGui('{guard}')" in before.rsplit('blockoverride "buffs"', 1)[1]
+    for catalog in loc.values():
+        assert f"GetStaticModifier('{mod}').GetDesc" in catalog[tip]
+
+
 def governance_effect_checks(loc):
     gui = (ROOT / 'gui/ffpa_eastern_mediterranean_cmf.gui').read_text()
     modifiers = definitions(ROOT / 'common/static_modifiers/ffpa_permanent_governance_modifiers.txt')
@@ -247,9 +259,16 @@ def governance_effect_checks(loc):
         covered.add(mod)
     state_mod = 'ffpa_tur_capital_supply_failure_state_v1'
     state_mods = {state_mod} | {m for m in modifiers if m.startswith(('ffpa_tur_capital_city_', 'ffpa_tur_capital_granary_city_'))}
-    assert 'State.GetTimedModifiers' in gui and f"Localize('{state_mod}')" in gui
-    assert 'tooltip = "[TimedModifier.GetTooltip]"' in gui
-    assert all(f"Localize('{m}')" in gui for m in state_mods)
+    for mod in state_mods:
+        guard = mod + '_icon_visible'
+        state = one(one(guards[guard], 'is_valid'), 'any_scope_state')
+        assert one(state, 'has_modifier') == mod
+        check_state_icon(gui, loc, modifiers, guard, mod, mod + '_icon_tt')
+    mod = 'ffpa_byz_new_rome_construction_drive'
+    guard = 'ffpa_byz_restore_new_rome_cmf_icons_visible'
+    assert one(one(one(one(guards[guard], 'is_valid'), 'OR'), 'any_scope_state'), 'has_modifier') == mod
+    eastern = definitions(ROOT / 'common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt')
+    check_state_icon(gui, loc, eastern, guard, mod, mod + '_icon_tt')
     assert set(modifiers) <= covered | state_mods, set(modifiers) - covered - state_mods
     for lang in loc:
         assert len({m for m in modifiers if loc[lang][m] == loc[lang][state_mod]}) == 1

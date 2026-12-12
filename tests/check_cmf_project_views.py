@@ -64,8 +64,8 @@ def crisis_views():
 def main():
     crisis_views()
     # AccessStates needs a Country context. A chained GetCountry promote is const.
-    for name, count in (('regional_development_cmf', 19), ('eastern_mediterranean_cmf', 2),
-                        ('usa_journal_presentation', 1)):
+    for name, count in (('regional_development_cmf', 19), ('eastern_mediterranean_cmf', 0),
+                        ('usa_journal_presentation', 0)):
         gui = (ROOT / f'gui/ffpa_{name}.gui').read_text(encoding='utf-8-sig')
         assert 'JournalEntry.GetCountry.AccessStates' not in gui
         assert 'MakeScope.AccessCountry.AccessStates' not in gui
@@ -77,7 +77,7 @@ def main():
                             'Not(IsDataModelEmpty(Country.AccessStates))', 'State.ZoomToCapital'):
                 assert gui.count(binding) == count, binding
         else:
-            assert gui.count('datacontext = "[JournalEntry.GetCountry]"') == count
+            assert 'datamodel =' not in gui and 'State.GetTimedModifiers' not in gui
     generated = outputs()
     sguis = {}
     for path in (ROOT / 'common/scripted_guis').glob('ffpa*.txt'):

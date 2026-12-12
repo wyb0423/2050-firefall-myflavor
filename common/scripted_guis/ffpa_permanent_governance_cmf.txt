@@ -1,8 +1,10 @@
-# Read-only filter for the actual state affected by a supply crisis.
-ffpa_tur_capital_cmf_failed_state_visible = {
- scope = state
- is_valid = { OR = { has_modifier = ffpa_tur_capital_supply_failure_state_v1 has_modifier = ffpa_tur_capital_city_secure_v2 has_modifier = ffpa_tur_capital_city_stable_v2 has_modifier = ffpa_tur_capital_city_rationed_v2 has_modifier = ffpa_tur_capital_city_crisis_v2 has_modifier = ffpa_tur_capital_granary_city_v2 } }
-}
+# Aggregate each held state modifier once, including temporary effects on former capitals.
+ffpa_tur_capital_supply_failure_state_v1_icon_visible = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_tur_capital_supply_failure_state_v1 } } }
+ffpa_tur_capital_city_secure_v2_icon_visible = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_tur_capital_city_secure_v2 } } }
+ffpa_tur_capital_city_stable_v2_icon_visible = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_tur_capital_city_stable_v2 } } }
+ffpa_tur_capital_city_rationed_v2_icon_visible = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_tur_capital_city_rationed_v2 } } }
+ffpa_tur_capital_city_crisis_v2_icon_visible = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_tur_capital_city_crisis_v2 } } }
+ffpa_tur_capital_granary_city_v2_icon_visible = { scope = country is_valid = { any_scope_state = { has_modifier = ffpa_tur_capital_granary_city_v2 } } }
 
 ffpa_tur_register_local_compacts_v1_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_register_local_compacts_v1 } }
 
@@ -290,8 +292,6 @@ ffpa_byz_dynatoi_high_crisis_bar_visible = {
   AND = { has_variable = ffpa_byz_dynatoi_pressure_v1 var:ffpa_byz_dynatoi_pressure_v1 >= 90 }
  } }
 }
-
-ffpa_byz_new_rome_construction_drive_state_visible = { scope = state is_valid = { has_modifier = ffpa_byz_new_rome_construction_drive } }
 
 ffpa_tur_frontier_mobilization_visible_v2 = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_mobilization_v2 } }
 
