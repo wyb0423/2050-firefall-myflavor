@@ -10,7 +10,7 @@ import itertools
 import json
 from pathlib import Path
 import re
-from check_north_america_preflight import ROOT, definitions, parse, fields, one
+from check_north_america_preflight import ROOT, definitions, parse, fields, one, journal_outcome
 from validate_localization import parse as parse_loc
 
 def progress_presentation(key, block):
@@ -227,6 +227,29 @@ def governance_effect_checks(loc):
     return len(covered | state_mods)
 
 
+def tur_gate_preview_checks(loc):
+    journals = definitions(ROOT / 'common/journal_entries/ffpa_eastern_mediterranean_journal_entries.txt')
+    outcome = journal_outcome(journals['je_ffpa_tur_gate_of_two_continents'], 'complete')
+    assert one(one(one(outcome, 'effect'), 'trigger_event'), 'id') == 'ffpa_flavor.4'
+    desc = one(outcome, 'event_outcome_desc')
+    key = one(one(one(desc, 'first_valid'), 'triggered_desc'), 'desc')
+    event = definitions(ROOT / 'events/ffpa_eastern_mediterranean_events.txt')['ffpa_flavor.4']
+    modifiers = definitions(ROOT / 'common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt')
+    options = fields(event, 'option')
+    assert len(options) == 3
+    for lang, strings in loc.items():
+        # The engine already wraps the preview in a tooltip, including on inactive entries.
+        preview = strings[key]
+        assert not re.search(r'[#\[\]$]', preview), (lang, key, 'expected plain text')
+        heading, *lines = preview.split(r'\n')
+        assert heading.strip() and len(lines) == len(options), (lang, key)
+        for line, option in zip(lines, options):
+            reward = one(one(option, 'every_scope_state'), 'add_modifier')
+            values = [f'+{value}' if field == 'state_infrastructure_add' else f'+{float(value)*100:g}%'
+                      for field, _, value in entries(modifiers[reward]) if field != 'icon']
+            assert re.findall(r'\+\d+(?:\.\d+)?%?', line) == values, (lang, reward, line)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--game-root',type=Path,required=True)
@@ -249,6 +272,7 @@ def main():
         for file in (ROOT/'localization'/lang).glob('*.yml'):
             entries_lang.update(parse_loc(file.read_text(encoding='utf-8-sig'),lang))
         loc[lang]=entries_lang
+    tur_gate_preview_checks(loc)
     # CMF deliberately retains vanilla rendering when no custom bar is mounted.
     journal_gui=(a.cmf_root/'gui/com_gui_journal_entry.gui').read_text()
     layout_count = gui_container_checks(journal_gui, (a.cmf_root/'gui/com_journal_injects/enactment.gui').read_text())
