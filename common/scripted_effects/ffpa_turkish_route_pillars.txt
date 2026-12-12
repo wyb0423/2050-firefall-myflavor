@@ -121,8 +121,8 @@ if = { limit = { has_variable = ffpa_tur_reform_defense_complete_v2 } if = { lim
 if = { limit = { has_variable = ffpa_tur_reform_tax_complete_v2 } if = { limit = { NOT = { has_modifier = ffpa_tur_reform_tax_v2 } } add_modifier = ffpa_tur_reform_tax_v2 } }
 if = { limit = { has_variable = ffpa_tur_landbridge_stage1_v2 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage1_v2 } } add_modifier = ffpa_tur_dir_stage1_v2 } }
 if = { limit = { has_variable = ffpa_tur_landbridge_stage2_v2 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage2_v2 } } add_modifier = ffpa_tur_dir_stage2_v2 } }
-if = { limit = { has_variable = ffpa_tur_landbridge_stage3_v2 var:ffpa_tur_landbridge_stage3_choice_v2 = 1 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage3_v2 } } add_modifier = ffpa_tur_dir_stage3_v2 } }
-if = { limit = { has_variable = ffpa_tur_landbridge_stage3_v2 var:ffpa_tur_landbridge_stage3_choice_v2 = 2 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage3_international_v2 } } add_modifier = ffpa_tur_dir_stage3_international_v2 } }
+if = { limit = { has_variable = ffpa_tur_landbridge_stage3_v2 var:ffpa_tur_landbridge_stage3_choice_v2 ?= 1 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage3_v2 } } add_modifier = ffpa_tur_dir_stage3_v2 } }
+if = { limit = { has_variable = ffpa_tur_landbridge_stage3_v2 var:ffpa_tur_landbridge_stage3_choice_v2 ?= 2 } if = { limit = { NOT = { has_modifier = ffpa_tur_dir_stage3_international_v2 } } add_modifier = ffpa_tur_dir_stage3_international_v2 } }
 if = {
 	limit = { has_variable = ffpa_tur_route_terminal_v2 }
 	if = { limit = { var:ffpa_tur_route_terminal_v2 = 1 } if = { limit = { NOT = { has_modifier = ffpa_tur_porte_two_seas_sovereign_v2 } } add_modifier = ffpa_tur_porte_two_seas_sovereign_v2 } }

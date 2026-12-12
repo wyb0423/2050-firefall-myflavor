@@ -232,6 +232,36 @@ def assert_icon(body, path):
     assert one(body, 'icon') == f'"{path}"' and (ROOT / path).is_file(), path
 
 
+def check_optional_industry_choices(companies, restore):
+    from check_cmf_presentation import entries
+    # Old saves and pending conference choices must not grant awards or require a synthetic choice.
+    attainable = one(companies['company_ffpa_sumer_eti_combines'], 'attainable')
+    congress = 'ffpa_tur_anatolian_plan_congress_choice_v1'
+    assert ('var:' + congress, '?=', '1') in list(entries(one(one(attainable, 'hidden_trigger'), 'OR')))
+    for stage, option in product((False, True), (None, 1, 2, 3)):
+        c = phase2_country()
+        if stage:
+            c.country['variables']['ffpa_tur_landbridge_stage1_v2'] = 1
+        if option is not None:
+            c.country['variables'][congress] = option
+        assert c.cond(attainable) == (stage or option == 1)
+        assert c.country['variables'].get(congress) == option
+    third = 'ffpa_tur_landbridge_stage3_choice_v2'
+    third_rewards = {1: 'ffpa_tur_dir_stage3_v2', 2: 'ffpa_tur_dir_stage3_international_v2'}
+    for stage, option in product((False, True), (None, 1, 2)):
+        c = phase2_country()
+        limits = [one(b, 'limit') for b in fields(c.effects[restore], 'if') if 'var:' + third in str(b)]
+        assert sorted((op, v) for b in limits for k, op, v in entries(b) if k == 'var:' + third) == [('?=', '1'), ('?=', '2')]
+        if stage:
+            c.country['variables']['ffpa_tur_landbridge_stage3_v2'] = 1
+        if option is not None:
+            c.country['variables'][third] = option
+        c.run(restore)
+        c.run(restore)
+        assert set(c.country['modifiers']) == ({third_rewards[option]} if stage and option else set())
+        assert c.country['variables'].get(third) == option
+
+
 def check_route_pillars(events, game_root):
     """Installed assets and keys, direct bloc consent, terminal single award."""
     from check_cmf_presentation import entries
@@ -358,6 +388,7 @@ def check_route_pillars(events, game_root):
         c.run(restore)
         assert set(c.country['modifiers']) == ({rewards[route]} if route else set())
         assert not c.events and c.country['variables'].get(terminal) == route
+    check_optional_industry_choices(companies, restore)
     # Verify real 12-month project transition independent of native law/building accessors.
     s = phase2_country()
     v = s.country['variables']

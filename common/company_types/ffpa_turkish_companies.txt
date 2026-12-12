@@ -7,7 +7,7 @@ company_ffpa_sumer_eti_combines = {
 	extension_building_types = { building_tooling_workshop }
 	possible_prestige_goods = { prestige_good_ffpa_anatolian_alloy_steel prestige_good_ffpa_anatolian_precision_tools }
 	potential = { country_definition = cd:TUR }
-	attainable = { hidden_trigger = { OR = { has_variable = ffpa_tur_landbridge_stage1_v2 var:ffpa_tur_anatolian_plan_congress_choice_v1 = 1 } } }
+	attainable = { hidden_trigger = { OR = { has_variable = ffpa_tur_landbridge_stage1_v2 var:ffpa_tur_anatolian_plan_congress_choice_v1 ?= 1 } } }
 	possible = { any_scope_state = { is_incorporated = yes any_scope_building = { is_building_type = building_steel_mill level >= 5 } } }
 	prosperity_modifier = { building_group_bg_manufacturing_throughput_add = 0.08 state_construction_mult = 0.10 country_company_construction_efficiency_bonus_add = 0.05 }
 	ai_will_do = { country_definition = cd:TUR }
