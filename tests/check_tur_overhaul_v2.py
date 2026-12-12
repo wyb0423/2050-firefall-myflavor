@@ -327,6 +327,20 @@ def check_route_pillars(events, game_root):
             var['ffpa_tur_state_project_v1']=next_route
             c.run('ffpa_tur_check_route_terminal_v2')
         assert c.events == [f'ffpa_tur_flavor.{event}']
+    restore = 'ffpa_tur_restore_route_pillar_rewards_v2'
+    terminal = 'ffpa_tur_route_terminal_v2'
+    rewards = {1: 'ffpa_tur_porte_two_seas_sovereign_v2', 2: 'ffpa_tur_republic_golden_order_v2',
+               3: 'ffpa_tur_directorate_landbridge_legacy_v2'}
+    for route in (None, 1, 2, 3):
+        c = phase2_country()
+        guarded = [b for b in fields(c.effects[restore], 'if') if 'var:' + terminal in str(b)]
+        assert len(guarded) == 1 and one(one(guarded[0], 'limit'), 'has_variable') == terminal
+        if route is not None:
+            c.country['variables'][terminal] = route
+        c.run(restore)
+        c.run(restore)
+        assert set(c.country['modifiers']) == ({rewards[route]} if route else set())
+        assert not c.events and c.country['variables'].get(terminal) == route
     # Verify real 12-month project transition independent of native law/building accessors.
     s = phase2_country()
     v = s.country['variables']
