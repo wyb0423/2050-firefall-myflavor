@@ -55,7 +55,8 @@ CATEGORIES = {'events', *('common/' + name for name in (
 
 # These object databases reject duplicate bare keys when loading a second file.
 REPLACEMENT_DATABASES = {'common/' + name for name in (
-    'amendments', 'decisions', 'journal_entries', 'parties', 'political_lobbies', 'scripted_progress_bars')}
+    'amendments', 'decisions', 'journal_entries', 'parties', 'political_lobbies',
+    'scripted_progress_bars', 'scripted_effects', 'scripted_triggers')}
 
 
 def target(source):

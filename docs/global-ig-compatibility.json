@@ -717,29 +717,29 @@
   ],
   "excluded": [
     {
-      "source": "game",
+      "source": "com.wyb.2050-firefall-v115-compat",
+      "file": "common/customizable_localization/99_ru_custom_loc_V3.txt",
+      "reason": "Russian-only grammatical localization"
+    },
+    {
+      "source": "com.wyb.2050-firefall-v115-compat",
       "file": "common/interest_groups/00_devout.txt",
       "reason": "native IG bootstrap; no IG overrides"
     },
     {
-      "source": "game",
+      "source": "com.wyb.2050-firefall-v115-compat",
       "file": "common/interest_groups/00_industrialists.txt",
       "reason": "native IG bootstrap; no IG overrides"
     },
     {
-      "source": "game",
+      "source": "com.wyb.2050-firefall-v115-compat",
       "file": "common/interest_groups/00_landowners.txt",
       "reason": "native IG bootstrap; no IG overrides"
     },
     {
-      "source": "game",
+      "source": "com.wyb.2050-firefall-v115-compat",
       "file": "common/interest_groups/00_petty_bourgeoisie.txt",
       "reason": "native IG bootstrap; no IG overrides"
-    },
-    {
-      "source": "com.wyb.2050-firefall-v115-compat",
-      "file": "common/customizable_localization/99_ru_custom_loc_V3.txt",
-      "reason": "Russian-only grammatical localization"
     }
   ]
 }

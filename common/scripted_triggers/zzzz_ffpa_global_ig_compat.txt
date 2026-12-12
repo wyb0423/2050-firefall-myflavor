@@ -1,6 +1,6 @@
 # Generated identity compatibility; only ideology commands differ from upstream.
 # Source: game/common/scripted_triggers/00_scripted_triggers.txt :: has_hierarchic_ideology
-has_hierarchic_ideology = {
+REPLACE:has_hierarchic_ideology = {
 	OR = {
 		ffpa_global_ig_has_hierarchic = yes
 		has_ideology = ideology:ideology_japan_hierarchic
@@ -20,7 +20,7 @@ REPLACE:has_paternalist_ideology = {
 }
 
 # Source: game/common/scripted_triggers/00_scripted_triggers.txt :: ig_is_reactionary
-ig_is_reactionary = {
+REPLACE:ig_is_reactionary = {
 	OR = {
 		ffpa_global_ig_has_reactionary = yes
 		has_ideology = ideology:ideology_pro_slavery
@@ -51,7 +51,7 @@ ig_is_reactionary = {
 }
 
 # Source: game/common/scripted_triggers/00_ip3_victoria_scripted_triggers.txt :: red_summer_radical_victory_trigger
-red_summer_radical_victory_trigger = {
+REPLACE:red_summer_radical_victory_trigger = {
 	AND = {
 		OR = {
 			has_law_or_variant = law_type:law_presidential_republic
@@ -86,7 +86,7 @@ red_summer_radical_victory_trigger = {
 }
 
 # Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_isolationist_ig
-ztrpol_is_isolationist_ig = {
+REPLACE:ztrpol_is_isolationist_ig = {
 	OR = {
 		ffpa_global_ig_has_isolationist = yes
 		has_ideology = ideology:ideology_ztrpol_right_wing_populist_rural
@@ -94,7 +94,7 @@ ztrpol_is_isolationist_ig = {
 }
 
 # Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_laissez_faire_ig
-ztrpol_is_laissez_faire_ig = {
+REPLACE:ztrpol_is_laissez_faire_ig = {
 	OR = {
 		ffpa_global_ig_has_laissez_faire = yes
 		has_ideology = ideology:ideology_neoliberism
@@ -102,7 +102,7 @@ ztrpol_is_laissez_faire_ig = {
 }
 
 # Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_moralist_ig
-ztrpol_is_moralist_ig = {
+REPLACE:ztrpol_is_moralist_ig = {
 	OR = {
 		ffpa_global_ig_has_moralist = yes
 		has_ideology = ideology:ideology_ztrpol_religious_democratic
@@ -111,7 +111,7 @@ ztrpol_is_moralist_ig = {
 }
 
 # Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_proletarian_ig
-ztrpol_is_proletarian_ig = {
+REPLACE:ztrpol_is_proletarian_ig = {
 	OR = {
 		ffpa_global_ig_has_proletarian = yes
 		has_ideology = ideology:ideology_ztrpol_social_democratic_labor
@@ -120,7 +120,7 @@ ztrpol_is_proletarian_ig = {
 }
 
 # Source: tech.res/common/scripted_triggers/ztrpol_vanilla_triggers.txt :: ztrpol_is_reactionary_ig
-ztrpol_is_reactionary_ig = {
+REPLACE:ztrpol_is_reactionary_ig = {
 	OR = {
 		ffpa_global_ig_has_reactionary = yes
 		has_ideology = ideology:ideology_ztrpol_right_wing_populist

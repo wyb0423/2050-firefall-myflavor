@@ -122,7 +122,9 @@ def script_checks():
     effects = definitions(ROOT / 'common/scripted_effects/ffpa_global_ig_effects.txt')
     effects.update(definitions(ROOT / 'common/scripted_effects/ffpa_eastern_mediterranean_effects.txt'))
     effects.update(definitions(ROOT / 'common/scripted_effects/ffpa_north_american_identity.txt'))
-    effects.update(definitions(ROOT / 'common/scripted_effects/zzzz_ffpa_global_ig_compat.txt'))
+    overrides = definitions(ROOT / 'common/scripted_effects/zzzz_ffpa_global_ig_compat.txt')
+    assert all(key.startswith('REPLACE:') for key in overrides)
+    effects.update((key.removeprefix('REPLACE:'), body) for key, body in overrides.items())
     triggers = definitions(ROOT / 'common/scripted_triggers/ffpa_global_ig_triggers.txt')
 
     # Deliberately only this feature's executed subset; unknown operations fail.

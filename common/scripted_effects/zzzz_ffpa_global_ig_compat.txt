@@ -1,6 +1,6 @@
 # Generated identity compatibility; only ideology commands differ from upstream.
 # Source: game/common/scripted_effects/00_victoria_scripted_effects.txt :: calculate_national_identity_progress
-calculate_national_identity_progress = {
+REPLACE:calculate_national_identity_progress = {
 	set_variable = { name = national_identity_progress_var_next value = 0 }
 	set_variable = { name = national_identity_progress_from_igs value = 0 }
 
@@ -110,7 +110,7 @@ calculate_national_identity_progress = {
 }
 
 # Source: game/common/scripted_effects/00_victoria_scripted_effects.txt :: dei_become_indonesia_effect
-dei_become_indonesia_effect = {
+REPLACE:dei_become_indonesia_effect = {
 	if = {
 		limit = {
 			is_subject = yes
@@ -162,7 +162,7 @@ dei_become_indonesia_effect = {
 }
 
 # Source: game/common/scripted_effects/00_victoria_scripted_effects.txt :: dei_become_java_effect
-dei_become_java_effect = {
+REPLACE:dei_become_java_effect = {
 	if = {
 		limit = {
 			is_subject = yes
@@ -207,7 +207,7 @@ dei_become_java_effect = {
 }
 
 # Source: game/common/scripted_effects/00_victoria_scripted_effects.txt :: india_independence_ig_effects
-india_independence_ig_effects = {
+REPLACE:india_independence_ig_effects = {
 	show_as_tooltip = {
 		ig:ig_industrialists ?= {
 			set_interest_group_name = ig_industrialists
@@ -316,7 +316,7 @@ india_independence_ig_effects = {
 }
 
 # Source: game/common/scripted_effects/00_victoria_on_actions_effects.txt :: on_become_independent_ceylon_effect
-on_become_independent_ceylon_effect = {
+REPLACE:on_become_independent_ceylon_effect = {
 	change_tag = CEY
 	every_primary_culture = {
 		save_temporary_scope_as = primary_culture_to_remove
@@ -348,7 +348,7 @@ on_become_independent_ceylon_effect = {
 }
 
 # Source: alter_time_2050_fire_falls/common/scripted_effects/ztr_main_scripts.txt :: ztr_apply_late_progressist_ideologies
-ztr_apply_late_progressist_ideologies = {
+REPLACE:ztr_apply_late_progressist_ideologies = {
 	# BPM Ideologies
 	if = {
 		limit = { BPM_is_active_trigger = yes }
@@ -437,7 +437,7 @@ ztr_apply_late_progressist_ideologies = {
 }
 
 # Source: tech.res/common/scripted_effects/ztrpol_ig_pole_effects.txt :: ztrpol_apply_ig_transformation
-ztrpol_apply_ig_transformation = {
+REPLACE:ztrpol_apply_ig_transformation = {
 	if = {
 		limit = {
 			var:ztrpol_tr_id = 1
@@ -1109,7 +1109,7 @@ ztrpol_apply_ig_transformation = {
 }
 
 # Source: tech.res/common/scripted_effects/ztrpol_ig_pole_effects.txt :: ztrpol_ig_find_transformation
-ztrpol_ig_find_transformation = {
+REPLACE:ztrpol_ig_find_transformation = {
 	remove_variable = ztrpol_tr_id
 	if = {
 		limit = {
