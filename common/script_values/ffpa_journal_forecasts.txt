@@ -183,7 +183,8 @@ ffpa_tur_capital_reserve_bar_v1_delta_4 = { value = { value = 0 if = { limit = {
 ffpa_tur_capital_reserve_bar_v1_delta_5 = { value = { value = 0 if = { limit = { ffpa_tur_capital_supply_anomaly_count_v1 = 4 } add = -8 } } }
 ffpa_tur_capital_reserve_bar_v1_delta_6 = { value = { value = 0 if = { limit = { ffpa_tur_capital_has_famine_v1 = yes } subtract = 10 } } }
 ffpa_tur_capital_reserve_bar_v1_delta_7 = { value = { value = 0 if = { limit = { ffpa_tur_capital_engineering_count_v2 >= 2 } add = 1 } } }
-ffpa_tur_capital_reserve_bar_v1_delta_8 = { value = { value = ffpa_tur_capital_monthly_reserve_change_v1 subtract = { value = 0 add = ffpa_tur_capital_reserve_bar_v1_delta_1 add = ffpa_tur_capital_reserve_bar_v1_delta_2 add = ffpa_tur_capital_reserve_bar_v1_delta_3 add = ffpa_tur_capital_reserve_bar_v1_delta_4 add = ffpa_tur_capital_reserve_bar_v1_delta_5 add = ffpa_tur_capital_reserve_bar_v1_delta_6 add = ffpa_tur_capital_reserve_bar_v1_delta_7 } } }
+ffpa_tur_capital_reserve_bar_v1_delta_8 = { value = { value = 0 if = { limit = { ffpa_tur_capital_external_pressure_v2 = yes } subtract = 2 } } }
+ffpa_tur_capital_reserve_bar_v1_delta_9 = { value = { value = 0 if = { limit = { is_at_war = yes } subtract = 1 } } }
 ffpa_tur_capital_reserve_bar_v1_monthly_total = { value = ffpa_tur_capital_monthly_reserve_change_v1 }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_1 = { value = 0 if = { limit = { ig:ig_armed_forces = { is_powerful = yes } } add = 0.3 } }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_2 = { value = 0 if = { limit = { ig:ig_landowners = { is_powerful = yes } } add = 0.3 } }

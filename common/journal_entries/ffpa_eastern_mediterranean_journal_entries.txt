@@ -12,15 +12,19 @@ je_ffpa_tur_rebuild_anatolia = {
 		hidden_trigger = { NOT = { has_variable = ffpa_tur_rebuild_anatolia_complete } }
 	}
 
+	scripted_progress_bar = ffpa_tur_rebuild_anatolia_growth_bar
+	status_desc = { first_valid = { desc = ffpa_tur_rebuild_anatolia_growth_status } }
 	immediate = {
 		set_variable = {
 			name = ffpa_tur_rebuild_anatolia_start_gdp
 			value = root.gdp
 		}
+		je:je_ffpa_tur_rebuild_anatolia ?= { set_bar_progress = { name = ffpa_tur_rebuild_anatolia_growth_bar value = root.ffpa_tur_rebuild_anatolia_progress } }
 	}
 
 	on_monthly_pulse = {
 		effect = {
+			je:je_ffpa_tur_rebuild_anatolia ?= { set_bar_progress = { name = ffpa_tur_rebuild_anatolia_growth_bar value = root.ffpa_tur_rebuild_anatolia_progress } }
 			if = {
 				limit = {
 					NOT = { has_variable = ffpa_tur_industrial_congress_fired_v2 }
@@ -325,6 +329,8 @@ je_ffpa_tur_gate_of_two_continents = {
 		}
 		effect = {
 			set_variable = ffpa_tur_gate_of_two_continents_complete
+			custom_tooltip = ffpa_tur_corridor_charter_tt
+			hidden_effect = { ffpa_tur_check_charters_v2 = yes }
 			every_scope_state = {
 				limit = {
 					state_region = s:STATE_EASTERN_THRACE
@@ -356,12 +362,17 @@ je_ffpa_gre_islands_and_mainland = {
 		hidden_trigger = { NOT = { has_variable = ffpa_gre_islands_and_mainland_complete } }
 	}
 
+	scripted_progress_bar = ffpa_gre_islands_and_mainland_growth_bar
+	status_desc = { first_valid = { desc = ffpa_gre_islands_and_mainland_growth_status } }
 	immediate = {
 		set_variable = {
 			name = ffpa_gre_islands_and_mainland_start_gdp
 			value = root.gdp
 		}
+		je:je_ffpa_gre_islands_and_mainland ?= { set_bar_progress = { name = ffpa_gre_islands_and_mainland_growth_bar value = root.ffpa_gre_islands_and_mainland_progress } }
 	}
+
+	on_monthly_pulse = { effect = { je:je_ffpa_gre_islands_and_mainland ?= { set_bar_progress = { name = ffpa_gre_islands_and_mainland_growth_bar value = root.ffpa_gre_islands_and_mainland_progress } } } }
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc

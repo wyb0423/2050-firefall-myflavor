@@ -147,6 +147,7 @@ ffpa_tur_capital_reserve_bar_v1_breakdown = { scope = country effect = {
  if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_6 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_6_on }
  if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_7 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_7_on }
  if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_8 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_8_on }
+ if = { limit = { NOT = { ffpa_tur_capital_reserve_bar_v1_delta_9 = 0 } } custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_delta_9_on }
  custom_tooltip_no_bullet = ffpa_tur_capital_reserve_bar_v1_monthly_total_on
 } }
 ffpa_byz_dynatoi_pressure_bar_v1_breakdown = { scope = country effect = {

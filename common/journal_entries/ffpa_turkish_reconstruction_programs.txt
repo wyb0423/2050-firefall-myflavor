@@ -176,6 +176,7 @@ je_ffpa_tur_black_sea_lifeline = {
 		}
 		effect = {
 			set_variable = ffpa_tur_black_sea_lifeline_complete_v1
+			trigger_event = { id = ffpa_tur_flavor.133 days = 1 }
 			every_scope_state = {
 				limit = {
 					OR = {
@@ -245,6 +246,7 @@ je_ffpa_tur_eastern_highlands_survey = {
 		}
 		effect = {
 			set_variable = ffpa_tur_eastern_highlands_survey_complete_v1
+			trigger_event = { id = ffpa_tur_flavor.134 days = 1 }
 			every_scope_state = {
 				limit = {
 					OR = {
@@ -313,6 +315,7 @@ je_ffpa_tur_cukurova_euphrates_works = {
 		}
 		effect = {
 			set_variable = ffpa_tur_cukurova_euphrates_works_complete_v1
+			trigger_event = { id = ffpa_tur_flavor.135 days = 1 }
 			every_scope_state = {
 				limit = {
 					OR = {
@@ -378,8 +381,15 @@ je_ffpa_tur_new_straits_convention = {
 		}
 		effect = {
 			set_variable = ffpa_tur_new_straits_convention_complete_v1
-			set_variable = ffpa_tur_straits_convention_event_scheduled_v1
-			trigger_event = { id = ffpa_tur_flavor.41 days = 1 }
+			if = {
+				limit = {
+					NOT = { has_variable = ffpa_tur_straits_convention_event_scheduled_v1 }
+					NOT = { has_variable = ffpa_tur_straits_convention_event_fired_v2 }
+					NOT = { has_variable = ffpa_tur_straits_convention_choice_v1 }
+				}
+				set_variable = ffpa_tur_straits_convention_event_scheduled_v1
+				trigger_event = { id = ffpa_tur_flavor.41 days = 1 }
+			}
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_new_straits_convention_completion_preview } } }
 	}

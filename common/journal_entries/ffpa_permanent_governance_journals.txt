@@ -44,6 +44,7 @@ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_regis
 		effect_header = je_standard_on_completion_header
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
+		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_imperial_registers_v1_completion_preview } } }
 		trigger = { custom_tooltip = { text = ffpa_tur_center_reform_complete_v2_tt has_variable = ffpa_tur_center_reform_complete_v2 } }
  effect = { ffpa_clear_tur_register_tier_modifiers_v1 = yes remove_variable = ffpa_tur_register_low_months_v1 remove_variable = ffpa_tur_register_high_months_v1 }
 	}

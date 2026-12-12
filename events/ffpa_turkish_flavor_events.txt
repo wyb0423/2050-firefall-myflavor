@@ -16,10 +16,14 @@ ffpa_tur_flavor.1 = {
 	trigger = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_state_project_repair_event_scheduled_v1
+		NOT = { has_variable = ffpa_tur_state_project_repair_event_fired_v2 }
 		NOT = { has_variable = ffpa_tur_state_project_v1 }
 	}
 
-	immediate = { remove_variable = ffpa_tur_state_project_repair_event_scheduled_v1 }
+	immediate = {
+		set_variable = ffpa_tur_state_project_repair_event_fired_v2
+		remove_variable = ffpa_tur_state_project_repair_event_scheduled_v1
+	}
 
 	# Migration records the historical route only. It must not replay the finite
 	# or permanent reward that the original reconstruction event already handled.
@@ -2256,14 +2260,20 @@ ffpa_tur_flavor.40 = {
 	trigger = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_anatolian_plan_congress_scheduled_v1
+		NOT = { has_variable = ffpa_tur_anatolian_plan_congress_fired_v2 }
 		NOT = { has_variable = ffpa_tur_anatolian_plan_congress_choice_v1 }
 	}
-	immediate = { remove_variable = ffpa_tur_anatolian_plan_congress_scheduled_v1 }
+	immediate = {
+		set_variable = ffpa_tur_anatolian_plan_congress_fired_v2
+		remove_variable = ffpa_tur_anatolian_plan_congress_scheduled_v1
+	}
 
 	option = {
 		name = ffpa_tur_flavor.40.a
 		ffpa_clear_tur_anatolian_plan_rewards_v1 = yes
 		set_variable = { name = ffpa_tur_anatolian_plan_congress_choice_v1 value = 1 }
+		custom_tooltip = ffpa_tur_sumer_unlocked_tt
+		hidden_effect = { ffpa_tur_check_charters_v2 = yes }
 		add_modifier = { name = ffpa_tur_anatolian_state_combines_v1 }
 		add_loyalists = { value = 0.03 interest_group = ig:ig_armed_forces }
 		add_radicals = { value = 0.02 interest_group = ig:ig_industrialists }
@@ -2324,14 +2334,27 @@ ffpa_tur_flavor.41 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_new_straits_convention_complete_v1
 		has_variable = ffpa_tur_straits_convention_event_scheduled_v1
+		NOT = { has_variable = ffpa_tur_straits_convention_event_fired_v2 }
 		NOT = { has_variable = ffpa_tur_straits_convention_choice_v1 }
 	}
-	immediate = { remove_variable = ffpa_tur_straits_convention_event_scheduled_v1 }
+	immediate = {
+		set_variable = ffpa_tur_straits_convention_event_fired_v2
+		remove_variable = ffpa_tur_straits_convention_event_scheduled_v1
+	}
 
 	option = {
 		name = ffpa_tur_flavor.41.a
 		set_variable = { name = ffpa_tur_straits_convention_choice_v1 value = 1 }
-		ffpa_ensure_tur_permanent_flavor_rewards_v1 = yes
+		add_modifier = ffpa_tur_straits_open_passage_country_v2
+		every_scope_state = {
+			limit = { state_region = s:STATE_EASTERN_THRACE }
+			hidden_effect = { ffpa_clear_tur_straits_doctrines_state_v1 = yes }
+			add_modifier = ffpa_tur_straits_open_passage_state_v1
+		}
+		every_country = {
+			limit = { is_adjacent_to_country = root NOT = { this = root } }
+			change_relations = { country = root value = 10 }
+		}
 		add_loyalists = { value = 0.03 interest_group = ig:ig_industrialists }
 		add_radicals = { value = 0.02 interest_group = ig:ig_armed_forces }
 		ai_chance = {
@@ -2346,7 +2369,12 @@ ffpa_tur_flavor.41 = {
 		name = ffpa_tur_flavor.41.b
 		default_option = yes
 		set_variable = { name = ffpa_tur_straits_convention_choice_v1 value = 2 }
-		ffpa_ensure_tur_permanent_flavor_rewards_v1 = yes
+		add_modifier = ffpa_tur_straits_balanced_stewardship_country_v2
+		every_scope_state = {
+			limit = { state_region = s:STATE_EASTERN_THRACE }
+			hidden_effect = { ffpa_clear_tur_straits_doctrines_state_v1 = yes }
+			add_modifier = ffpa_tur_straits_balanced_stewardship_state_v1
+		}
 		add_loyalists = { value = 0.02 interest_group = ig:ig_industrialists }
 		add_loyalists = { value = 0.02 interest_group = ig:ig_armed_forces }
 		ai_chance = { factor = 1.2 }
@@ -2354,7 +2382,12 @@ ffpa_tur_flavor.41 = {
 	option = {
 		name = ffpa_tur_flavor.41.c
 		set_variable = { name = ffpa_tur_straits_convention_choice_v1 value = 3 }
-		ffpa_ensure_tur_permanent_flavor_rewards_v1 = yes
+		add_modifier = ffpa_tur_straits_fortified_narrows_country_v2
+		every_scope_state = {
+			limit = { state_region = s:STATE_EASTERN_THRACE }
+			hidden_effect = { ffpa_clear_tur_straits_doctrines_state_v1 = yes }
+			add_modifier = ffpa_tur_straits_fortified_narrows_state_v2
+		}
 		add_loyalists = { value = 0.04 interest_group = ig:ig_armed_forces }
 		add_radicals = { value = 0.03 interest_group = ig:ig_industrialists }
 		ai_chance = {
@@ -2859,7 +2892,7 @@ ffpa_tur_flavor.102 = {
     immediate = { play_music_cue = ffpa_tur_cue_formation }
     trigger = { country_definition = cd:TUR has_variable = ffpa_tur_formation_superevent_fired_v2 }
 
-    option = { name = ffpa_tur_flavor.102.a default_option = yes ffpa_ensure_tur_formation_core_claims_v1 = yes ai_chance = { factor = 1 } }
+    option = { name = ffpa_tur_flavor.102.a default_option = yes add_modifier = ffpa_tur_federal_reunion_v2 ffpa_ensure_tur_formation_core_claims_v1 = yes ai_chance = { factor = 1 } }
 }
 
 ffpa_tur_flavor.170 = {
@@ -3241,7 +3274,7 @@ ffpa_tur_flavor.110 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_civil_code_pending_v2 NOT = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } }
-	option = { name = ffpa_tur_flavor.110.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_civil_code_pending_v2 NOT = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } } set_variable = ffpa_tur_reform_civil_code_complete_v2 remove_variable = ffpa_tur_reform_civil_code_pending_v2 remove_variable = ffpa_tur_reform_civil_code_active_v2 remove_variable = ffpa_tur_reform_civil_code_months_v2 add_modifier = ffpa_tur_reform_civil_code_v2 add_modifier = { name = ffpa_tur_reform_civil_code_transition_v2 months = 60 } } ai_chance = { factor = 1 } }
+	option = { name = ffpa_tur_flavor.110.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_civil_code_pending_v2 NOT = { has_variable = ffpa_tur_reform_civil_code_complete_v2 } } set_variable = ffpa_tur_reform_civil_code_complete_v2 hidden_effect = { ffpa_tur_refresh_reform_momentum_v2 = yes } remove_variable = ffpa_tur_reform_civil_code_pending_v2 remove_variable = ffpa_tur_reform_civil_code_active_v2 remove_variable = ffpa_tur_reform_civil_code_months_v2 add_modifier = ffpa_tur_reform_civil_code_v2 add_modifier = { name = ffpa_tur_reform_civil_code_transition_v2 months = 60 } } ai_chance = { factor = 1 } }
 
 }
 
@@ -3256,7 +3289,7 @@ ffpa_tur_flavor.111 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_literacy_pending_v2 NOT = { has_variable = ffpa_tur_reform_literacy_complete_v2 } }
-	option = { name = ffpa_tur_flavor.111.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_literacy_pending_v2 NOT = { has_variable = ffpa_tur_reform_literacy_complete_v2 } } set_variable = ffpa_tur_reform_literacy_complete_v2 remove_variable = ffpa_tur_reform_literacy_pending_v2 remove_variable = ffpa_tur_reform_literacy_active_v2 remove_variable = ffpa_tur_reform_literacy_months_v2 add_modifier = ffpa_tur_reform_literacy_v2 } ai_chance = { factor = 1 } }
+	option = { name = ffpa_tur_flavor.111.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_literacy_pending_v2 NOT = { has_variable = ffpa_tur_reform_literacy_complete_v2 } } set_variable = ffpa_tur_reform_literacy_complete_v2 hidden_effect = { ffpa_tur_refresh_reform_momentum_v2 = yes } remove_variable = ffpa_tur_reform_literacy_pending_v2 remove_variable = ffpa_tur_reform_literacy_active_v2 remove_variable = ffpa_tur_reform_literacy_months_v2 add_modifier = ffpa_tur_reform_literacy_v2 } ai_chance = { factor = 1 } }
 
 }
 
@@ -3271,7 +3304,7 @@ ffpa_tur_flavor.112 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_equality_pending_v2 NOT = { has_variable = ffpa_tur_reform_equality_complete_v2 } }
-	option = { name = ffpa_tur_flavor.112.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_equality_pending_v2 NOT = { has_variable = ffpa_tur_reform_equality_complete_v2 } } set_variable = ffpa_tur_reform_equality_complete_v2 remove_variable = ffpa_tur_reform_equality_pending_v2 remove_variable = ffpa_tur_reform_equality_active_v2 remove_variable = ffpa_tur_reform_equality_months_v2 add_modifier = ffpa_tur_reform_equality_v2 add_modifier = { name = ffpa_tur_reform_equality_transition_v2 months = 60 } } ai_chance = { factor = 1 } }
+	option = { name = ffpa_tur_flavor.112.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_equality_pending_v2 NOT = { has_variable = ffpa_tur_reform_equality_complete_v2 } } set_variable = ffpa_tur_reform_equality_complete_v2 hidden_effect = { ffpa_tur_refresh_reform_momentum_v2 = yes } remove_variable = ffpa_tur_reform_equality_pending_v2 remove_variable = ffpa_tur_reform_equality_active_v2 remove_variable = ffpa_tur_reform_equality_months_v2 add_modifier = ffpa_tur_reform_equality_v2 add_modifier = { name = ffpa_tur_reform_equality_transition_v2 months = 60 } } ai_chance = { factor = 1 } }
 
 }
 
@@ -3286,7 +3319,7 @@ ffpa_tur_flavor.113 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_defense_pending_v2 NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } }
-	option = { name = ffpa_tur_flavor.113.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_defense_pending_v2 NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } } set_variable = ffpa_tur_reform_defense_complete_v2 remove_variable = ffpa_tur_reform_defense_pending_v2 remove_variable = ffpa_tur_reform_defense_active_v2 remove_variable = ffpa_tur_reform_defense_months_v2 if = { limit = { var:ffpa_tur_republic_civil_military_choice_v1 ?= 2 } add_modifier = ffpa_tur_reform_defense_industry_v2 } else = { add_modifier = ffpa_tur_reform_defense_v2 } } ai_chance = { factor = 1 } }
+	option = { name = ffpa_tur_flavor.113.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_defense_pending_v2 NOT = { has_variable = ffpa_tur_reform_defense_complete_v2 } } set_variable = ffpa_tur_reform_defense_complete_v2 hidden_effect = { ffpa_tur_refresh_reform_momentum_v2 = yes } remove_variable = ffpa_tur_reform_defense_pending_v2 remove_variable = ffpa_tur_reform_defense_active_v2 remove_variable = ffpa_tur_reform_defense_months_v2 if = { limit = { var:ffpa_tur_republic_civil_military_choice_v1 ?= 2 } add_modifier = ffpa_tur_reform_defense_industry_v2 } else = { add_modifier = ffpa_tur_reform_defense_v2 } } ai_chance = { factor = 1 } }
 
 }
 
@@ -3301,7 +3334,22 @@ ffpa_tur_flavor.114 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_tax_pending_v2 NOT = { has_variable = ffpa_tur_reform_tax_complete_v2 } }
-	option = { name = ffpa_tur_flavor.114.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_tax_pending_v2 NOT = { has_variable = ffpa_tur_reform_tax_complete_v2 } } set_variable = ffpa_tur_reform_tax_complete_v2 remove_variable = ffpa_tur_reform_tax_pending_v2 remove_variable = ffpa_tur_reform_tax_active_v2 remove_variable = ffpa_tur_reform_tax_months_v2 add_modifier = ffpa_tur_reform_tax_v2 } ai_chance = { factor = 1 } }
+	option = { name = ffpa_tur_flavor.114.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_tax_pending_v2 NOT = { has_variable = ffpa_tur_reform_tax_complete_v2 } } set_variable = ffpa_tur_reform_tax_complete_v2 hidden_effect = { ffpa_tur_refresh_reform_momentum_v2 = yes } remove_variable = ffpa_tur_reform_tax_pending_v2 remove_variable = ffpa_tur_reform_tax_active_v2 remove_variable = ffpa_tur_reform_tax_months_v2 add_modifier = ffpa_tur_reform_tax_v2 } ai_chance = { factor = 1 } }
+
+}
+
+ffpa_tur_flavor.127 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.127.t
+	desc = ffpa_tur_flavor.127.d
+	flavor = ffpa_tur_flavor.127.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_republicanism_pending_v2 NOT = { has_variable = ffpa_tur_reform_republicanism_complete_v2 } }
+	option = { name = ffpa_tur_flavor.127.a default_option = yes if = { limit = { ffpa_tur_modernization_ready_v2 = yes has_variable = ffpa_tur_reform_republicanism_pending_v2 NOT = { has_variable = ffpa_tur_reform_republicanism_complete_v2 } } set_variable = ffpa_tur_reform_republicanism_complete_v2 hidden_effect = { ffpa_tur_refresh_reform_momentum_v2 = yes } remove_variable = ffpa_tur_reform_republicanism_pending_v2 remove_variable = ffpa_tur_reform_republicanism_active_v2 remove_variable = ffpa_tur_reform_republicanism_months_v2 add_modifier = ffpa_tur_reform_republicanism_v2 } ai_chance = { factor = 1 } }
 
 }
 
@@ -3324,9 +3372,13 @@ ffpa_tur_flavor.115 = {
  if = { limit = { NOT = { has_modifier = ffpa_tur_ankara_pact_bloc_modifier_v2 } } add_modifier = ffpa_tur_ankara_pact_bloc_modifier_v2 }
  } set_variable = { name = ffpa_tur_pact_bloc_choice_v2 value = 1 } } remove_variable = ffpa_tur_pact_bloc_pending_v2 } ai_chance = { factor = 1 } }
 	option = { name = ffpa_tur_flavor.115.b default_option = yes if = { limit = { ffpa_tur_pact_ready_v2 = yes has_variable = ffpa_tur_pact_bloc_pending_v2 NOT = { has_variable = ffpa_tur_pact_bloc_choice_v2 } ffpa_tur_pact_bloc_available_v2 = yes } if = { limit = { is_power_bloc_leader = no is_in_power_bloc = yes can_leave_power_bloc = yes } leave_power_bloc = yes }
- if = { limit = { is_power_bloc_leader = no is_in_power_bloc = no } create_power_bloc = { name = ffpa_tur_two_seas_economic_league_v2 map_color = { 140 62 62 } identity = identity_trade_league principle = principle_market_unification_2 } }
+ if = { limit = { is_power_bloc_leader = no is_in_power_bloc = no } create_power_bloc = { name = ffpa_tur_two_seas_economic_league_v2 map_color = { 140 62 62 } identity = identity_trade_league principle = principle_internal_trade_2 } }
  if = { limit = { is_power_bloc_leader = yes } power_bloc ?= {
- if = { limit = { NOT = { has_principle_group = principle_group:principle_group_market_unification } } add_principle = principle_market_unification_2 }
+ if = {
+  limit = { has_identity = identity:identity_trade_league }
+  if = { limit = { NOT = { has_principle_group = principle_group:principle_group_internal_trade } } add_principle = principle_internal_trade_2 }
+ }
+ else_if = { limit = { NOT = { has_principle_group = principle_group:principle_group_external_trade } } add_principle = principle_external_trade_2 }
  if = { limit = { root = { has_dlc_feature = power_bloc_features } NOT = { has_principle_group = principle_group:principle_group_defensive_cooperation } } add_principle = principle_defensive_cooperation_1 }
  if = { limit = { NOT = { has_modifier = ffpa_tur_ankara_pact_bloc_modifier_v2 } } add_modifier = ffpa_tur_ankara_pact_bloc_modifier_v2 }
  } set_variable = { name = ffpa_tur_pact_bloc_choice_v2 value = 2 } } remove_variable = ffpa_tur_pact_bloc_pending_v2 } ai_chance = { factor = 1 } }
@@ -3344,37 +3396,104 @@ ffpa_tur_flavor.117 = {
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
 	trigger = { ffpa_tur_pact_ready_v2 = yes }
-	option = { name = ffpa_tur_flavor.117.a default_option = yes if = { limit = { ffpa_tur_pact_ready_v2 = yes } every_country = { limit = { ffpa_tur_pact_regional_country_v2 = yes relations:root >= 0 } change_relations = { country = root value = 25 } } add_modifier = { name = ffpa_tur_pact_summit_v2 months = 18 } if = { limit = { is_power_bloc_leader = yes } power_bloc ?= { add_modifier = { name = ffpa_tur_pact_summit_bloc_v2 months = 18 } } } } ai_chance = { factor = 1 } }
-	option = { name = ffpa_tur_flavor.117.b if = { limit = { ffpa_tur_pact_ready_v2 = yes } every_country = { limit = { ffpa_tur_pact_regional_country_v2 = yes relations:root >= 0 } change_relations = { country = root value = 10 } } } ai_chance = { factor = 1 } }
-
+	immediate = {
+		random_country = { limit = { ffpa_tur_pact_can_trade_v2 = yes } save_scope_as = ffpa_tur_trade_guest }
+		random_country = { limit = { ffpa_tur_pact_can_defense_v2 = yes } save_scope_as = ffpa_tur_defense_guest }
+	}
+	option = {
+		name = ffpa_tur_flavor.117.a
+		trigger = { scope:ffpa_tur_trade_guest ?= { ffpa_tur_pact_can_trade_v2 = yes } }
+		if = {
+			limit = { ffpa_tur_pact_ready_v2 = yes scope:ffpa_tur_trade_guest ?= { ffpa_tur_pact_can_trade_v2 = yes } }
+			create_treaty = {
+				first_country = root
+				second_country = scope:ffpa_tur_trade_guest
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = trade_privilege source_country = root target_country = scope:ffpa_tur_trade_guest }
+					{ article = trade_privilege source_country = scope:ffpa_tur_trade_guest target_country = root }
+				}
+			}
+			change_relations = { country = scope:ffpa_tur_trade_guest value = 25 }
+			ffpa_tur_pact_host_summit_v2 = yes
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = ffpa_tur_flavor.117.b
+		trigger = { scope:ffpa_tur_defense_guest ?= { ffpa_tur_pact_can_defense_v2 = yes } }
+		if = {
+			limit = { ffpa_tur_pact_ready_v2 = yes scope:ffpa_tur_defense_guest ?= { ffpa_tur_pact_can_defense_v2 = yes } }
+			create_treaty = {
+				first_country = root
+				second_country = scope:ffpa_tur_defense_guest
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = defensive_pact }
+				}
+			}
+			change_relations = { country = scope:ffpa_tur_defense_guest value = 25 }
+			ffpa_tur_pact_host_summit_v2 = yes
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = ffpa_tur_flavor.117.c
+		default_option = yes
+		custom_tooltip = ffpa_tur_pact_contacts_tt
+		every_country = {
+			limit = { ffpa_tur_pact_regional_country_v2 = yes NOT = { has_war_with = root } }
+			change_relations = { country = root value = 15 }
+		}
+		ffpa_tur_pact_host_summit_v2 = yes
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.116 = {
-type = country_event
- placement = ROOT
- title = ffpa_tur_flavor.116.t
- desc = ffpa_tur_flavor.116.d
- flavor = ffpa_tur_flavor.116.f
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
- duration = 3
- trigger = { ffpa_tur_pact_ready_v2 = yes }
- option = {
-  name = ffpa_tur_flavor.116.a
-  default_option = yes
-  if = { limit = { ffpa_tur_pact_ready_v2 = yes }
-   save_scope_as = ffpa_tur_border_initiator_v2
-   random_country = {
-    limit = { NOT = { this = root } is_at_war = no any_scope_state = { OR = { state_region = s:STATE_CYPRUS state_region = s:STATE_ALEPPO } } }
-    random_scope_state = {
-     limit = { OR = { state_region = s:STATE_CYPRUS state_region = s:STATE_ALEPPO } }
-     save_scope_as = ffpa_tur_border_target_v2
-    }
-    trigger_event = { id = ffpa_tur_flavor.118 }
-   }
-  }
- }
- option = { name = ffpa_tur_flavor.116.b if = { limit = { ffpa_tur_pact_ready_v2 = yes } add_modifier = { name = ffpa_tur_pact_pressure_v2 months = 36 } } }
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.116.t
+	desc = ffpa_tur_flavor.116.d
+	flavor = ffpa_tur_flavor.116.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { ffpa_tur_pact_ready_v2 = yes }
+	option = {
+		name = ffpa_tur_flavor.116.a
+		trigger = { s:STATE_CYPRUS = { any_scope_state = { NOT = { owner = root } } } }
+		custom_tooltip = ffpa_tur_pact_proposal_tt
+		save_scope_as = ffpa_tur_border_initiator_v2
+		s:STATE_CYPRUS = {
+			save_scope_as = ffpa_tur_border_region_v2
+			random_scope_state = {
+				limit = { NOT = { owner = root } }
+				save_scope_as = ffpa_tur_border_target_v2
+				owner = { trigger_event = { id = ffpa_tur_flavor.118 } }
+			}
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = {
+		name = ffpa_tur_flavor.116.c
+		trigger = { s:STATE_ALEPPO = { any_scope_state = { NOT = { owner = root } } } }
+		custom_tooltip = ffpa_tur_pact_proposal_tt
+		save_scope_as = ffpa_tur_border_initiator_v2
+		s:STATE_ALEPPO = {
+			save_scope_as = ffpa_tur_border_region_v2
+			random_scope_state = {
+				limit = { NOT = { owner = root } }
+				save_scope_as = ffpa_tur_border_target_v2
+				owner = { trigger_event = { id = ffpa_tur_flavor.118 } }
+			}
+		}
+		ai_chance = { factor = 10 }
+	}
+	option = { name = ffpa_tur_flavor.116.b default_option = yes ai_chance = { factor = 1 } }
 }
 
 ffpa_tur_flavor.120 = {
@@ -3387,9 +3506,32 @@ ffpa_tur_flavor.120 = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
-	trigger = { ffpa_tur_landbridge_ready_v2 = yes has_variable = ffpa_tur_landbridge_stage1_v2 }
-	option = { name = ffpa_tur_flavor.120.a default_option = yes  ai_chance = { factor = 1 } }
+	trigger = { country_definition = cd:TUR ffpa_tur_sumer_charter_v2 = yes }
+	option = {
+		name = ffpa_tur_flavor.120.a
+		default_option = yes
+		custom_tooltip = ffpa_tur_sumer_unlocked_tt
+		ai_chance = { factor = 1 }
+	}
+}
 
+ffpa_tur_flavor.122 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.122.t
+	desc = ffpa_tur_flavor.122.d
+	flavor = ffpa_tur_flavor.122.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR ffpa_tur_corridor_charter_v2 = yes }
+	option = {
+		name = ffpa_tur_flavor.122.a
+		default_option = yes
+		custom_tooltip = ffpa_tur_corridor_unlocked_tt
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.121 = {
@@ -3421,7 +3563,7 @@ ffpa_tur_flavor.119 = {
 	gui_window = event_window_superevent_modern
 	immediate = { play_music_cue = ffpa_tur_cue_republic_finale }
 	trigger = { country_definition = cd:TUR var:ffpa_tur_route_terminal_v2 = 2 }
-	option = { name = ffpa_tur_flavor.119.a default_option = yes  ai_chance = { factor = 1 } }
+	option = { name = ffpa_tur_flavor.119.a default_option = yes show_as_tooltip = { add_modifier = ffpa_tur_republic_golden_order_v2 } ai_chance = { factor = 1 } }
 
 }
 
@@ -3438,7 +3580,7 @@ ffpa_tur_flavor.129 = {
 	gui_window = event_window_superevent_modern
 	immediate = { play_music_cue = ffpa_tur_cue_directorate_finale }
 	trigger = { country_definition = cd:TUR var:ffpa_tur_route_terminal_v2 = 3 }
-	option = { name = ffpa_tur_flavor.129.a default_option = yes  ai_chance = { factor = 1 } }
+	option = { name = ffpa_tur_flavor.129.a default_option = yes show_as_tooltip = { add_modifier = ffpa_tur_directorate_landbridge_legacy_v2 } ai_chance = { factor = 1 } }
 
 }
 
@@ -3455,49 +3597,236 @@ ffpa_tur_flavor.139 = {
 	gui_window = event_window_superevent_modern
 	immediate = { play_music_cue = ffpa_tur_cue_porte_finale }
 	trigger = { country_definition = cd:TUR var:ffpa_tur_route_terminal_v2 = 1 }
-	option = { name = ffpa_tur_flavor.139.a default_option = yes  ai_chance = { factor = 1 } }
+	option = { name = ffpa_tur_flavor.139.a default_option = yes show_as_tooltip = { add_modifier = ffpa_tur_porte_two_seas_sovereign_v2 } ai_chance = { factor = 1 } }
 
 }
 
 # Recipient response; no diplomatic transfer occurs without consent.
 ffpa_tur_flavor.118 = {
-type = country_event
- placement = ROOT
- title = ffpa_tur_flavor.118.t
- desc = ffpa_tur_flavor.118.d
- flavor = ffpa_tur_flavor.118.f
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
- duration = 3
- trigger = { scope:ffpa_tur_border_initiator_v2 ?= { ffpa_tur_pact_ready_v2 = yes } scope:ffpa_tur_border_target_v2 ?= { owner = root } }
- option = {
-  name = ffpa_tur_flavor.118.a
-  trigger = { scope:ffpa_tur_border_initiator_v2 ?= { ffpa_tur_pact_ready_v2 = yes relations:root >= 50 gold_reserves >= 10000 in_default = no is_at_war = no } is_at_war = no OR = {
- AND = { scope:ffpa_tur_border_target_v2 ?= { state_region = s:STATE_CYPRUS owner = root } can_create_treaty = { first_country = root second_country = scope:ffpa_tur_border_initiator_v2 is_draft = no binding_period = { years = 5 } articles_to_create = { { article = state_transfer source_country = root target_country = scope:ffpa_tur_border_initiator_v2 inputs = { { state = scope:ffpa_tur_border_target_v2 } } } } } }
- AND = { scope:ffpa_tur_border_target_v2 ?= { state_region = s:STATE_ALEPPO owner = root } can_create_treaty = { first_country = root second_country = scope:ffpa_tur_border_initiator_v2 is_draft = no binding_period = { years = 5 } articles_to_create = { { article = establish_protectorate source_country = root target_country = scope:ffpa_tur_border_initiator_v2 } } } }
- } }
-  if = { limit = { scope:ffpa_tur_border_initiator_v2 ?= { ffpa_tur_pact_ready_v2 = yes relations:root >= 50 gold_reserves >= 10000 in_default = no is_at_war = no } is_at_war = no OR = {
- AND = { scope:ffpa_tur_border_target_v2 ?= { state_region = s:STATE_CYPRUS owner = root } can_create_treaty = { first_country = root second_country = scope:ffpa_tur_border_initiator_v2 is_draft = no binding_period = { years = 5 } articles_to_create = { { article = state_transfer source_country = root target_country = scope:ffpa_tur_border_initiator_v2 inputs = { { state = scope:ffpa_tur_border_target_v2 } } } } } }
- AND = { scope:ffpa_tur_border_target_v2 ?= { state_region = s:STATE_ALEPPO owner = root } can_create_treaty = { first_country = root second_country = scope:ffpa_tur_border_initiator_v2 is_draft = no binding_period = { years = 5 } articles_to_create = { { article = establish_protectorate source_country = root target_country = scope:ffpa_tur_border_initiator_v2 } } } }
- } }
-   if = { limit = { scope:ffpa_tur_border_target_v2 = { state_region = s:STATE_CYPRUS } } create_treaty = { first_country = root second_country = scope:ffpa_tur_border_initiator_v2 is_draft = no binding_period = { years = 5 } articles_to_create = { { article = state_transfer source_country = root target_country = scope:ffpa_tur_border_initiator_v2 inputs = { { state = scope:ffpa_tur_border_target_v2 } } } } } }
-   else = { create_treaty = { first_country = root second_country = scope:ffpa_tur_border_initiator_v2 is_draft = no binding_period = { years = 5 } articles_to_create = { { article = establish_protectorate source_country = root target_country = scope:ffpa_tur_border_initiator_v2 } } } }
-   add_treasury = 10000
-   scope:ffpa_tur_border_initiator_v2 = { add_treasury = -10000 }
-   change_relations = { country = scope:ffpa_tur_border_initiator_v2 value = 15 }
-  }
-  ai_chance = { factor = 1 }
- }
- option = {
-  name = ffpa_tur_flavor.118.b
-  default_option = yes
-  scope:ffpa_tur_border_initiator_v2 ?= {
-   if = { limit = { ffpa_tur_pact_ready_v2 = yes }
-    add_modifier = { name = ffpa_tur_pact_pressure_v2 months = 36 }
-    if = { limit = { scope:ffpa_tur_border_target_v2 ?= { state_region = s:STATE_CYPRUS } } set_variable = ffpa_tur_pact_cyprus_claim_requested_v2 }
-    else_if = { limit = { scope:ffpa_tur_border_target_v2 ?= { state_region = s:STATE_ALEPPO } } set_variable = ffpa_tur_pact_aleppo_claim_requested_v2 }
-   }
-  }
-  ai_chance = { factor = 1 }
- }
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.118.t
+	desc = ffpa_tur_flavor.118.d
+	flavor = ffpa_tur_flavor.118.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { scope:ffpa_tur_border_initiator_v2 ?= { country_definition = cd:TUR } }
+	option = {
+		name = ffpa_tur_flavor.118.a
+		trigger = { ffpa_tur_pact_transfer_legal_v2 = yes }
+		if = {
+			limit = { ffpa_tur_pact_transfer_legal_v2 = yes }
+			create_treaty = {
+				first_country = root
+				second_country = scope:ffpa_tur_border_initiator_v2
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = state_transfer source_country = root target_country = scope:ffpa_tur_border_initiator_v2 inputs = { { state = scope:ffpa_tur_border_target_v2 } } }
+				}
+			}
+			add_treasury = 10000
+			scope:ffpa_tur_border_initiator_v2 = { add_treasury = -10000 }
+			change_relations = { country = scope:ffpa_tur_border_initiator_v2 value = 15 }
+			scope:ffpa_tur_border_initiator_v2 = { trigger_event = { id = ffpa_tur_flavor.123 } }
+		}
+		else = { scope:ffpa_tur_border_initiator_v2 ?= { trigger_event = { id = ffpa_tur_flavor.126 } } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ffpa_tur_flavor.118.c
+		trigger = { ffpa_tur_pact_joint_legal_v2 = yes }
+		if = {
+			limit = { ffpa_tur_pact_joint_legal_v2 = yes }
+			create_treaty = {
+				first_country = root
+				second_country = scope:ffpa_tur_border_initiator_v2
+				is_draft = no
+				binding_period = { years = 10 }
+				articles_to_create = {
+					{ article = trade_privilege source_country = root target_country = scope:ffpa_tur_border_initiator_v2 }
+					{ article = trade_privilege source_country = scope:ffpa_tur_border_initiator_v2 target_country = root }
+					{ article = foreign_investment_rights source_country = root target_country = scope:ffpa_tur_border_initiator_v2 }
+					{ article = foreign_investment_rights source_country = scope:ffpa_tur_border_initiator_v2 target_country = root }
+				}
+			}
+			change_relations = { country = scope:ffpa_tur_border_initiator_v2 value = 15 }
+			scope:ffpa_tur_border_initiator_v2 = { trigger_event = { id = ffpa_tur_flavor.124 } }
+		}
+		else = { scope:ffpa_tur_border_initiator_v2 ?= { trigger_event = { id = ffpa_tur_flavor.126 } } }
+		ai_chance = { factor = 1 }
+	}
+	option = {
+		name = ffpa_tur_flavor.118.b
+		default_option = yes
+		if = {
+			limit = { scope:ffpa_tur_border_target_v2 ?= { owner = root } }
+			change_relations = { country = scope:ffpa_tur_border_initiator_v2 value = -25 }
+			scope:ffpa_tur_border_initiator_v2 ?= {
+				add_modifier = { name = ffpa_tur_pact_pressure_v2 years = 5 }
+				if = { limit = { scope:ffpa_tur_border_target_v2 ?= { state_region = s:STATE_CYPRUS } } ffpa_tur_pact_claim_cyprus_v2 = yes }
+				else_if = { limit = { scope:ffpa_tur_border_target_v2 ?= { state_region = s:STATE_ALEPPO } } ffpa_tur_pact_claim_aleppo_v2 = yes }
+				trigger_event = { id = ffpa_tur_flavor.125 }
+			}
+		}
+		else = { scope:ffpa_tur_border_initiator_v2 ?= { trigger_event = { id = ffpa_tur_flavor.126 } } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+ffpa_tur_flavor.123 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.123.t
+	desc = ffpa_tur_flavor.123.d
+	flavor = ffpa_tur_flavor.123.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR }
+	option = { name = ffpa_tur_flavor.123.a default_option = yes ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.124 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.124.t
+	desc = ffpa_tur_flavor.124.d
+	flavor = ffpa_tur_flavor.124.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR }
+	option = { name = ffpa_tur_flavor.124.a default_option = yes ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.125 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.125.t
+	desc = ffpa_tur_flavor.125.d
+	flavor = ffpa_tur_flavor.125.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR }
+	option = { name = ffpa_tur_flavor.125.a default_option = yes ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.126 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.126.t
+	desc = ffpa_tur_flavor.126.d
+	flavor = ffpa_tur_flavor.126.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR }
+	option = { name = ffpa_tur_flavor.126.a default_option = yes ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.130 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.130.t
+	desc = ffpa_tur_flavor.130.d
+	flavor = ffpa_tur_flavor.130.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR has_variable = ffpa_tur_modernization_complete_v2 }
+	option = {
+		name = ffpa_tur_flavor.130.a
+		default_option = yes
+		show_as_tooltip = { add_modifier = { name = ffpa_tur_modernization_legacy_v2 years = 20 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+ffpa_tur_flavor.131 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.131.t
+	desc = ffpa_tur_flavor.131.d
+	flavor = ffpa_tur_flavor.131.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR has_variable = ffpa_tur_pact_complete_v2 }
+	option = {
+		name = ffpa_tur_flavor.131.a
+		default_option = yes
+		show_as_tooltip = { add_modifier = { name = ffpa_tur_pact_legacy_v2 years = 20 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+ffpa_tur_flavor.132 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.132.t
+	desc = ffpa_tur_flavor.132.d
+	flavor = ffpa_tur_flavor.132.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR has_variable = ffpa_tur_landbridge_complete_v2 }
+	option = {
+		name = ffpa_tur_flavor.132.a
+		default_option = yes
+		show_as_tooltip = { add_modifier = { name = ffpa_tur_landbridge_legacy_v2 years = 20 } }
+		ai_chance = { factor = 1 }
+	}
+}
+
+ffpa_tur_flavor.133 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.133.t
+	desc = ffpa_tur_flavor.133.d
+	flavor = ffpa_tur_flavor.133.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR has_variable = ffpa_tur_black_sea_lifeline_complete_v1 }
+	option = { name = ffpa_tur_flavor.133.a default_option = yes ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.134 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.134.t
+	desc = ffpa_tur_flavor.134.d
+	flavor = ffpa_tur_flavor.134.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR has_variable = ffpa_tur_eastern_highlands_survey_complete_v1 }
+	option = { name = ffpa_tur_flavor.134.a default_option = yes ai_chance = { factor = 1 } }
+}
+
+ffpa_tur_flavor.135 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.135.t
+	desc = ffpa_tur_flavor.135.d
+	flavor = ffpa_tur_flavor.135.f
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = { country_definition = cd:TUR has_variable = ffpa_tur_cukurova_euphrates_works_complete_v1 }
+	option = { name = ffpa_tur_flavor.135.a default_option = yes ai_chance = { factor = 1 } }
 }

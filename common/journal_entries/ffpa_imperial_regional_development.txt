@@ -695,7 +695,11 @@ je_ffpa_mesopotamian_waterworks = {
 				}
 				add_modifier = ffpa_region_mesopotamian_waterworks
 			}
-			if = { limit = { country_definition = cd:TUR } ffpa_check_tur_post_reconstruction_events_v1 = yes }
+			if = {
+				limit = { country_definition = cd:TUR }
+				custom_tooltip = ffpa_tur_corridor_charter_tt
+				ffpa_check_tur_post_reconstruction_events_v1 = yes
+			}
 		}
 	}
 

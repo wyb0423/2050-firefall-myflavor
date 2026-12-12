@@ -10,7 +10,7 @@ ffpa_tur_confirm_reconstruction_legacy = {
 	}
 
 	possible = {
-		hidden_trigger = { NOT = { has_variable = ffpa_tur_state_project_repair_event_scheduled_v1 } }
+		hidden_trigger = { NOT = { has_variable = ffpa_tur_state_project_repair_event_scheduled_v1 } NOT = { has_variable = ffpa_tur_state_project_repair_event_fired_v2 } }
 	}
 
 	when_taken = {

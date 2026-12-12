@@ -1329,6 +1329,14 @@ ffpa_ensure_tur_permanent_flavor_rewards_v1 = {
 		}
 	}
 
+	if = {
+		limit = { var:ffpa_tur_straits_convention_choice_v1 ?= 1 NOT = { has_modifier = ffpa_tur_straits_open_passage_country_v2 } }
+		add_modifier = ffpa_tur_straits_open_passage_country_v2
+	}
+	if = {
+		limit = { var:ffpa_tur_straits_convention_choice_v1 ?= 2 NOT = { has_modifier = ffpa_tur_straits_balanced_stewardship_country_v2 } }
+		add_modifier = ffpa_tur_straits_balanced_stewardship_country_v2
+	}
 	# The old choice is authoritative; migrate once without replaying the event.
 	if = {
 		limit = { has_variable = ffpa_tur_straits_convention_choice_v1 var:ffpa_tur_straits_convention_choice_v1 = 3 NOT = { has_modifier = ffpa_tur_straits_fortified_narrows_country_v2 } }
@@ -1357,12 +1365,14 @@ ffpa_apply_tur_settlement_development_authority_v1 = {
 }
 
 ffpa_check_tur_post_reconstruction_events_v1 = {
+	hidden_effect = { ffpa_tur_check_charters_v2 = yes }
 	if = {
 		limit = {
 			ROOT = { country_definition = cd:TUR }
 			ffpa_tur_has_three_anatolian_projects_v1 = yes
 			NOT = { has_variable = ffpa_tur_anatolian_plan_congress_choice_v1 }
 			NOT = { has_variable = ffpa_tur_anatolian_plan_congress_scheduled_v1 }
+			NOT = { has_variable = ffpa_tur_anatolian_plan_congress_fired_v2 }
 		}
 		set_variable = ffpa_tur_anatolian_plan_congress_scheduled_v1
 		trigger_event = { id = ffpa_tur_flavor.40 days = 21 }
@@ -1954,9 +1964,9 @@ ffpa_add_tur_temporary_claim_cyprus_v1 = {
 	if = {
 		limit = {
 			NOT = { owns_entire_state_region = STATE_CYPRUS }
-			NOT = { has_claim = s:STATE_CYPRUS }
+			OR = { NOT = { has_claim = s:STATE_CYPRUS } has_variable = ffpa_tur_pact_cyprus_claim_v2 }
 		}
-		s:STATE_CYPRUS = { add_claim = ROOT }
+		if = { limit = { NOT = { has_claim = s:STATE_CYPRUS } } s:STATE_CYPRUS = { add_claim = ROOT } }
 		set_variable = ffpa_tur_temporary_claim_cyprus_v1
 	}
 }
@@ -1979,6 +1989,7 @@ ffpa_cleanup_tur_temporary_claim_cyprus_v1 = {
 			limit = {
 				NOT = { owns_entire_state_region = STATE_CYPRUS }
 				has_claim = s:STATE_CYPRUS
+				NOT = { has_variable = ffpa_tur_pact_cyprus_claim_v2 }
 			}
 			s:STATE_CYPRUS = { remove_claim = ROOT }
 		}
@@ -1992,9 +2003,9 @@ ffpa_add_tur_temporary_claim_aleppo_v1 = {
 	if = {
 		limit = {
 			NOT = { owns_entire_state_region = STATE_ALEPPO }
-			NOT = { has_claim = s:STATE_ALEPPO }
+			OR = { NOT = { has_claim = s:STATE_ALEPPO } has_variable = ffpa_tur_pact_aleppo_claim_v2 }
 		}
-		s:STATE_ALEPPO = { add_claim = ROOT }
+		if = { limit = { NOT = { has_claim = s:STATE_ALEPPO } } s:STATE_ALEPPO = { add_claim = ROOT } }
 		set_variable = ffpa_tur_temporary_claim_aleppo_v1
 	}
 }
@@ -2017,6 +2028,7 @@ ffpa_cleanup_tur_temporary_claim_aleppo_v1 = {
 			limit = {
 				NOT = { owns_entire_state_region = STATE_ALEPPO }
 				has_claim = s:STATE_ALEPPO
+				NOT = { has_variable = ffpa_tur_pact_aleppo_claim_v2 }
 			}
 			s:STATE_ALEPPO = { remove_claim = ROOT }
 		}
@@ -3285,6 +3297,13 @@ ffpa_migrate_tur_frontier_recovery_v1 = {
 				}
 				set_variable = ffpa_tur_front_ifriqiya_complete_v1
 			}
+			if = {
+				limit = {
+					ffpa_tur_front_prereq_egypt_satisfied_v2 = yes
+					ffpa_tur_front_hejaz_red_sea_owned_v1 = yes
+				}
+				set_variable = ffpa_tur_front_hejaz_red_sea_complete_v1
+			}
 		}
 		set_variable = ffpa_tur_frontier_recovery_migrated_v1
 	}
@@ -3518,6 +3537,7 @@ ffpa_ensure_tur_flavor_v1 = {
 				has_variable = ffpa_tur_new_straits_convention_complete_v1
 				NOT = { has_variable = ffpa_tur_straits_convention_choice_v1 }
 				NOT = { has_variable = ffpa_tur_straits_convention_event_scheduled_v1 }
+				NOT = { has_variable = ffpa_tur_straits_convention_event_fired_v2 }
 			}
 			set_variable = ffpa_tur_straits_convention_event_scheduled_v1
 			trigger_event = { id = ffpa_tur_flavor.41 days = 1 }
@@ -3935,6 +3955,8 @@ ffpa_start_tur_front_caucasus_corridor_v1 = {
 ffpa_complete_tur_front_caucasus_corridor_v1 = {
     if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 } }
         set_variable = ffpa_tur_front_caucasus_corridor_complete_v1
+        custom_tooltip = ffpa_tur_corridor_charter_tt
+        hidden_effect = { ffpa_tur_check_charters_v2 = yes }
         ffpa_cleanup_tur_front_caucasus_corridor_claims_v1 = yes
         remove_variable = ffpa_tur_front_caucasus_corridor_resolution_pending_v1
         remove_variable = ffpa_tur_front_caucasus_corridor_months_v2

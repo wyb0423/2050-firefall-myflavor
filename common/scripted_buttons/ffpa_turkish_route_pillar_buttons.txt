@@ -43,24 +43,83 @@ name = "ffpa_tur_reform_tax_button_v2"
  effect = { if = { limit = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_tax_complete_v2 } NOT = { has_variable = ffpa_tur_reform_tax_active_v2 } NOT = { has_variable = ffpa_tur_reform_tax_pending_v2 } in_default = no ffpa_tur_reform_tax_manual_ready_v2 = yes NOT = { ffpa_tur_reform_tax_ready_v2 = yes } } set_variable = ffpa_tur_reform_tax_active_v2 set_variable = { name = ffpa_tur_reform_tax_months_v2 value = 0 } } }
 }
 
+ffpa_tur_reform_republicanism_button_v2 = {
+name = "ffpa_tur_reform_republicanism_button_v2"
+ desc = "ffpa_tur_reform_republicanism_button_v2_desc"
+ visible = { NOT = { has_variable = ffpa_tur_reform_republicanism_complete_v2 } NOT = { has_variable = ffpa_tur_reform_republicanism_active_v2 } NOT = { has_variable = ffpa_tur_reform_republicanism_pending_v2 } }
+ possible = { hidden_trigger = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_republicanism_complete_v2 } NOT = { has_variable = ffpa_tur_reform_republicanism_active_v2 } NOT = { has_variable = ffpa_tur_reform_republicanism_pending_v2 } } in_default = no ffpa_tur_reform_republicanism_manual_ready_v2 = yes NOT = { ffpa_tur_reform_republicanism_ready_v2 = yes } }
+ ai_chance = { value = 35 }
+ effect = { if = { limit = { ffpa_tur_modernization_ready_v2 = yes NOT = { has_variable = ffpa_tur_reform_republicanism_complete_v2 } NOT = { has_variable = ffpa_tur_reform_republicanism_active_v2 } NOT = { has_variable = ffpa_tur_reform_republicanism_pending_v2 } in_default = no ffpa_tur_reform_republicanism_manual_ready_v2 = yes NOT = { ffpa_tur_reform_republicanism_ready_v2 = yes } } set_variable = ffpa_tur_reform_republicanism_active_v2 set_variable = { name = ffpa_tur_reform_republicanism_months_v2 value = 0 } } }
+}
+
 ffpa_tur_pact_summit_button_v2 = {
 name = "ffpa_tur_pact_summit_button_v2" desc = "ffpa_tur_pact_summit_button_v2_desc" visible = { always = yes } possible = { hidden_trigger = { ffpa_tur_pact_ready_v2 = yes } custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_tur_pact_summit_cooldown_v2 } } in_default = no } ai_chance = { value = 15 } effect = { set_variable = { name = ffpa_tur_pact_summit_cooldown_v2 months = 30 } trigger_event = { id = ffpa_tur_flavor.117 } }
 }
 
 ffpa_tur_pact_advisers_button_v2 = {
-name = "ffpa_tur_pact_advisers_button_v2" desc = "ffpa_tur_pact_advisers_button_v2_desc" visible = { always = yes } possible = { hidden_trigger = { ffpa_tur_pact_ready_v2 = yes } custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_tur_pact_advisers_cooldown_v2 } } in_default = no } ai_chance = { value = 15 } effect = { set_variable = { name = ffpa_tur_pact_advisers_cooldown_v2 months = 24 } every_country = { limit = { ffpa_tur_pact_regional_country_v2 = yes relations:root >= 0 } change_relations = { country = root value = 15 } } add_modifier = { name = ffpa_tur_pact_advisers_v2 months = 12 } ffpa_tur_pact_adviser_cost_v2 = yes if = { limit = { is_power_bloc_leader = yes } power_bloc ?= { add_modifier = { name = ffpa_tur_pact_advisers_bloc_v2 months = 12 } } } }
+	name = "ffpa_tur_pact_advisers_button_v2"
+	desc = "ffpa_tur_pact_advisers_button_v2_desc"
+	visible = { always = yes }
+	possible = {
+		hidden_trigger = { ffpa_tur_pact_ready_v2 = yes }
+		custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_tur_pact_advisers_cooldown_v2 } }
+		custom_tooltip = { text = ffpa_tur_pact_advisers_ready_tt any_country = { ffpa_tur_pact_can_invest_v2 = yes } }
+		in_default = no
+	}
+	ai_chance = { value = 15 }
+	effect = {
+		random_country = {
+			limit = { ffpa_tur_pact_can_invest_v2 = yes }
+			save_scope_as = ffpa_tur_adviser_guest
+		}
+		if = {
+			limit = { scope:ffpa_tur_adviser_guest ?= { ffpa_tur_pact_can_invest_v2 = yes } }
+			if = {
+				limit = { scope:ffpa_tur_adviser_guest = { ffpa_tur_pact_can_transit_v2 = yes } }
+				create_treaty = {
+					first_country = root
+					second_country = scope:ffpa_tur_adviser_guest
+					is_draft = no
+					binding_period = { years = 10 }
+					articles_to_create = {
+						{ article = foreign_investment_rights source_country = root target_country = scope:ffpa_tur_adviser_guest }
+						{ article = foreign_investment_rights source_country = scope:ffpa_tur_adviser_guest target_country = root }
+						{ article = transit_rights source_country = root target_country = scope:ffpa_tur_adviser_guest }
+						{ article = transit_rights source_country = scope:ffpa_tur_adviser_guest target_country = root }
+					}
+				}
+			}
+			else = {
+				create_treaty = {
+					first_country = root
+					second_country = scope:ffpa_tur_adviser_guest
+					is_draft = no
+					binding_period = { years = 10 }
+					articles_to_create = {
+						{ article = foreign_investment_rights source_country = root target_country = scope:ffpa_tur_adviser_guest }
+						{ article = foreign_investment_rights source_country = scope:ffpa_tur_adviser_guest target_country = root }
+					}
+				}
+			}
+			set_variable = { name = ffpa_tur_pact_advisers_cooldown_v2 months = 24 }
+			change_relations = { country = scope:ffpa_tur_adviser_guest value = 15 }
+			add_modifier = { name = ffpa_tur_pact_advisers_v2 months = 12 }
+			ffpa_tur_pact_adviser_cost_v2 = yes
+			if = { limit = { is_power_bloc_leader = yes } power_bloc ?= { add_modifier = { name = ffpa_tur_pact_advisers_bloc_v2 months = 12 } } }
+		}
+	}
 }
 
 ffpa_tur_pact_border_button_v2 = {
-name = "ffpa_tur_pact_border_button_v2" desc = "ffpa_tur_pact_border_button_v2_desc" visible = { always = yes } possible = { hidden_trigger = { ffpa_tur_pact_ready_v2 = yes } custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_tur_pact_border_cooldown_v2 } } in_default = no } ai_chance = { value = 15 } effect = { set_variable = { name = ffpa_tur_pact_border_cooldown_v2 months = 36 } trigger_event = { id = ffpa_tur_flavor.116 } }
+name = "ffpa_tur_pact_border_button_v2" desc = "ffpa_tur_pact_border_button_v2_desc" visible = { any_country = { ffpa_tur_pact_border_owner_v2 = yes } } possible = { hidden_trigger = { ffpa_tur_pact_ready_v2 = yes } custom_tooltip = { text = ffpa_ui_cooldown_tt NOT = { has_variable = ffpa_tur_pact_border_cooldown_v2 } } in_default = no } ai_chance = { value = 15 } effect = { set_variable = { name = ffpa_tur_pact_border_cooldown_v2 months = 36 } trigger_event = { id = ffpa_tur_flavor.116 } }
 }
 
 ffpa_tur_landbridge_stage1_button_v2 = {
-name = "ffpa_tur_landbridge_stage1_button_v2" desc = "ffpa_tur_landbridge_stage1_button_v2_desc" visible = { NOT = { has_variable = ffpa_tur_landbridge_stage1_v2 }  } possible = { ffpa_tur_landbridge_stage1_ready_v2 = yes } ai_chance = { value = 50 } effect = { ffpa_tur_landbridge_accept_stage1_v2 = yes }
+name = "ffpa_tur_landbridge_stage1_button_v2" desc = "ffpa_tur_landbridge_stage1_button_v2_desc" visible = { NOT = { has_variable = ffpa_tur_landbridge_stage1_v2 }  } possible = { ffpa_tur_landbridge_stage1_ready_v2 = yes } ai_chance = { value = 50 } effect = { custom_tooltip = ffpa_tur_sumer_unlocked_tt ffpa_tur_landbridge_accept_stage1_v2 = yes }
 }
 
 ffpa_tur_landbridge_stage2_button_v2 = {
-name = "ffpa_tur_landbridge_stage2_button_v2" desc = "ffpa_tur_landbridge_stage2_button_v2_desc" visible = { NOT = { has_variable = ffpa_tur_landbridge_stage2_v2 } has_variable = ffpa_tur_landbridge_stage1_v2 } possible = { ffpa_tur_landbridge_stage2_ready_v2 = yes } ai_chance = { value = 50 } effect = { ffpa_tur_landbridge_accept_stage2_v2 = yes }
+name = "ffpa_tur_landbridge_stage2_button_v2" desc = "ffpa_tur_landbridge_stage2_button_v2_desc" visible = { NOT = { has_variable = ffpa_tur_landbridge_stage2_v2 } has_variable = ffpa_tur_landbridge_stage1_v2 } possible = { ffpa_tur_landbridge_stage2_ready_v2 = yes } ai_chance = { value = 50 } effect = { custom_tooltip = ffpa_tur_corridor_unlocked_tt ffpa_tur_landbridge_accept_stage2_v2 = yes }
 }
 
 ffpa_tur_landbridge_stage3_button_v2 = {

@@ -77,7 +77,7 @@ value = 0
  if = { limit = { ffpa_tur_capital_has_famine_v1 = yes } subtract = { value = 10 desc = ffpa_tur_capital_famine_factor } }
 
  if = { limit = { ffpa_tur_capital_engineering_count_v2 >= 2 } add = 1 }
- if = { limit = { ffpa_tur_capital_external_pressure_v2 = yes } max = 0 subtract = 2 }
+ if = { limit = { ffpa_tur_capital_external_pressure_v2 = yes } subtract = 2 }
  if = { limit = { is_at_war = yes } subtract = 1 }
 }
 
@@ -225,7 +225,7 @@ value = ffpa_tur_center_unincorporated_fraction_v2_safe multiply = -40 min = -24
 }
 
 ffpa_tur_center_factor_tax_waste_v2 = {
-value = ffpa_tur_center_tax_waste_fraction_v2_safe multiply = -30 min = -18 if = { limit = { var:ffpa_tur_center_reform_stage_v2 >= 1 } multiply = 0.6 }
+value = ffpa_tur_center_tax_waste_fraction_v2_safe multiply = -30 min = -18 if = { limit = { has_variable = ffpa_tur_center_reform_stage_v2 var:ffpa_tur_center_reform_stage_v2 >= 1 } multiply = 0.6 }
 }
 
 ffpa_tur_center_factor_radicals_v2 = {

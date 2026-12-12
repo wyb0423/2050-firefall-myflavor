@@ -164,9 +164,26 @@ ffpa_tur_anatolian_development_banks_v1 = {
 
 # Permanent state doctrines for the Straits. They remain attached to Eastern
 # Thrace as infrastructure and fortification institutions if ownership changes.
+ffpa_tur_federal_reunion_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+ffpa_tur_straits_open_passage_country_v2 = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	state_import_advantage_mult = 0.15
+	state_export_advantage_mult = 0.15
+	state_migration_pull_mult = 0.10
+	ship_power_projection_mult = -0.05
+}
+ffpa_tur_straits_balanced_stewardship_country_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_trade_capacity_mult = 0.10
+	building_port_throughput_add = 0.15
+	ship_power_projection_mult = 0.08
+}
 ffpa_tur_straits_open_passage_state_v1 = {
 	icon = gfx/interface/icons/event_icons/event_trade.dds
-	state_trade_capacity_mult = 0.20
+	state_trade_capacity_mult = 0.40
 	state_migration_pull_mult = 0.15
 	state_infrastructure_add = 5
 }
@@ -1010,6 +1027,8 @@ ffpa_tur_pact_summit_v2 = {
 }
 
 ffpa_tur_pact_advisers_v2 = {
+	country_treaty_leverage_generation_mult = 0.15
+	country_higher_leverage_from_economic_dependence_bool = yes
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_influence_mult = 0.10
 	state_capitalists_investment_pool_efficiency_mult = 0.05
@@ -1091,13 +1110,15 @@ ffpa_tur_straits_fortified_narrows_state_v2 = {
 	icon = gfx/interface/icons/event_icons/event_military.dds
 	state_trade_capacity_mult = -0.05
 	state_infrastructure_add = 5
-	state_building_naval_fortification_max_level_add = 3
+	state_building_naval_fortification_max_level_add = 5
 	building_naval_administration_training_rate_mult = 0.20
 }
 ffpa_tur_straits_fortified_narrows_country_v2 = {
 	icon = gfx/interface/icons/event_icons/event_military.dds
 	ship_suffered_hull_damage_mult = -0.08
-	country_prestige_mult = 0.05
+	country_prestige_mult = 0.12
+	ship_power_projection_mult = 0.25
+	state_trade_capacity_mult = -0.08
 }
 
 # Fifteen-year conference institutions; only completed regional project states receive these.
@@ -1235,4 +1256,48 @@ ffpa_tur_african_directorate_corridor_v2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	building_shipyard_throughput_add = 0.15
 	building_port_throughput_add = 0.12
+}
+
+ffpa_tur_reform_republicanism_v2 = {
+	icon = gfx/interface/icons/event_icons/event_election.dds
+	country_legitimacy_base_add = 5
+	country_law_enactment_speed_mult = 0.08
+}
+ffpa_tur_modernization_active_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.12
+	country_law_enactment_speed_mult = 0.05
+}
+ffpa_tur_reform_momentum_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_mult = 0.02
+	country_law_enactment_speed_mult = 0.02
+}
+ffpa_tur_modernization_legacy_v2 = {
+	icon = gfx/interface/icons/event_icons/event_election.dds
+	country_legitimacy_base_add = 5
+	country_bureaucracy_mult = 0.10
+	state_education_access_add = 0.05
+}
+ffpa_tur_pact_active_v2 = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	country_influence_mult = -0.12
+	country_prestige_mult = 0.08
+}
+ffpa_tur_pact_legacy_v2 = {
+	icon = gfx/interface/icons/event_icons/event_trade.dds
+	country_influence_mult = 0.20
+	state_trade_capacity_mult = 0.15
+	country_treaty_leverage_generation_mult = 0.15
+}
+ffpa_tur_landbridge_active_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_bureaucracy_mult = -0.08
+	building_group_bg_infrastructure_construction_efficiency_add = 0.15
+}
+ffpa_tur_landbridge_legacy_v2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_port_throughput_add = 0.20
+	state_infrastructure_add = 10
+	state_trade_capacity_mult = 0.15
 }

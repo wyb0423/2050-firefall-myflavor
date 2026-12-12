@@ -237,7 +237,7 @@ def check_optional_industry_choices(companies, restore):
     # Old saves and pending conference choices must not grant awards or require a synthetic choice.
     attainable = one(companies['company_ffpa_sumer_eti_combines'], 'attainable')
     congress = 'ffpa_tur_anatolian_plan_congress_choice_v1'
-    assert ('var:' + congress, '?=', '1') in list(entries(one(one(attainable, 'hidden_trigger'), 'OR')))
+    assert ('var:' + congress, '?=', '1') in list(entries(one(phase2_country().triggers['ffpa_tur_sumer_charter_v2'], 'OR')))
     for stage, option in product((False, True), (None, 1, 2, 3)):
         c = phase2_country()
         if stage:
@@ -262,52 +262,55 @@ def check_optional_industry_choices(companies, restore):
         assert c.country['variables'].get(third) == option
 
 
-def check_route_pillars(events, game_root):
+def check_route_pillars(events, game_root, firefall_root):
     """Installed assets and keys, direct bloc consent, terminal single award."""
     from check_cmf_presentation import entries
     companies = read('company_types', 'ffpa_turkish_companies')
-    goods = read('prestige_goods', 'ffpa_turkish_prestige_goods')
+    goods = {}
+    assert not (ROOT / 'common/prestige_goods/ffpa_turkish_prestige_goods.txt').exists()
     from validate_localization import parse as parse_loc
     expected = {
         'company_ffpa_sumer_eti_combines': ('sumer_eti', (
-            ('anatolian_alloy_steel', 'steel', 'building_steel_mill'),
-            ('anatolian_precision_tools', 'tools', 'building_tooling_workshop'))),
+            ('generic_steel', 'steel', 'building_steel_mill'),
+            ('generic_tools', 'tools', 'building_tooling_workshop'))),
         'company_ffpa_eurasian_corridor_power': ('eurasian_corridor', (
-            ('bosphorus_turbines', 'engines', 'building_motor_industry'),
-            ('caucasus_refined_crude', 'oil', 'building_oil_rig'))),
+            ('oerlikon_engines', 'engines', 'building_motor_industry'),
+            ('baku_oil', 'oil', 'building_oil_rig'))),
     }
     assert set(companies) == set(expected)
-    assert set(goods) == {'prestige_good_ffpa_' + slug for _, products in expected.values()
-                          for slug, _, _ in products}
+    industry = one(companies['company_ffpa_sumer_eti_combines'], 'building_types')
+    assert 'building_alloys_plant' in industry and 'building_motor_industry' not in industry
     for lang in ('english', 'simp_chinese'):
         loc = ROOT / 'localization' / lang / f'ffpa_turkish_route_pillars_l_{lang}.yml'
         assert loc.read_bytes().startswith(bytes.fromhex('efbbbf'))
         keys = parse_loc(loc.read_text(encoding='utf-8-sig'), lang)
-        assert set(goods) | set(companies) | {c + '_desc' for c in companies} <= set(keys)
+        assert not any(key.startswith('prestige_good_ffpa_') for key in keys)
+        assert set(companies) | {c + '_desc' for c in companies} <= set(keys)
     if game_root:
         building_ids, modifier_ids = set(), set()
+        for path in (game_root / 'common/prestige_goods').glob('*.txt'):
+            goods.update(definitions(path, allow_duplicates=True))
+        if firefall_root:
+            for path in (firefall_root / 'common/buildings').glob('*.txt'):
+                building_ids.update(definitions(path, allow_duplicates=True))
         for path in (game_root / 'common/buildings').glob('*.txt'):
             building_ids.update(definitions(path, allow_duplicates=True))
         for path in (game_root / 'common/modifier_type_definitions').glob('*.txt'):
             modifier_ids.update(definitions(path, allow_duplicates=True))
     for company, (logo, products) in expected.items():
         body = companies[company]
-        assert one(body, 'possible_prestige_goods') == ['prestige_good_ffpa_' + slug for slug, _, _ in products]
+        assert one(body, 'possible_prestige_goods') == ['prestige_good_' + slug for slug, _, _ in products]
         assert one(one(body, 'potential'), 'country_definition') == 'cd:TUR'
-        assert 'ffpa_tur_landbridge_stage' in str(one(body, 'attainable'))
+        assert fields(one(body, 'attainable'), 'custom_tooltip') and 'hidden_trigger' not in str(body)
         assert fields(body, 'ai_construction_targets') and fields(body, 'prosperity_modifier')
         assert_icon(body, f'gfx/interface/icons/company_icons/ffpa_company_{logo}.dds')
         buildings = set(one(body, 'building_types') + one(body, 'extension_building_types'))
         for slug, base, building in products:
-            product = goods['prestige_good_ffpa_' + slug]
             assert building in buildings
-            assert one(product, 'base_good') == base
-            assert one(product, 'prestige_bonus') == '0.1'
-            assert one(product, 'possible') == ['has_dlc_feature', '=', 'mp1_content']
-            path = f'gfx/interface/icons/goods_icons/prestige_goods/ffpa_{slug}_prestige.dds'
-            assert one(product, 'texture') == f'"{path}"' and (ROOT / path).is_file()
+            if game_root:
+                assert one(goods['prestige_good_' + slug], 'base_good') == base
         if game_root:
-            assert buildings <= building_ids
+            assert buildings - building_ids <= (set() if firefall_root else {'building_alloys_plant'})
             assert (game_root / one(body, 'background').strip('"')).is_file()
             assert all(k in modifier_ids for k, _, _ in entries(one(body, 'prosperity_modifier')))
     assert 'building_tooling_workshop' in one(companies['company_ffpa_sumer_eti_combines'], 'extension_building_types')
@@ -321,7 +324,8 @@ def check_route_pillars(events, game_root):
         for name, body in mods.items():
             if name.startswith(('ffpa_tur_reform_', 'ffpa_tur_dir_stage', 'ffpa_tur_pact_', 'ffpa_tur_ankara_pact_',
                                 'ffpa_tur_directorate_landbridge_legacy', 'ffpa_tur_republic_golden_order',
-                                'ffpa_tur_porte_two_seas_sovereign')):
+                                'ffpa_tur_porte_two_seas_sovereign', 'ffpa_tur_straits_', 'ffpa_tur_federal_reunion_',
+                                'ffpa_tur_modernization_', 'ffpa_tur_landbridge_')):
                 for k, _, val in entries(body):
                     assert k == 'icon' or k in modifier_ids, (name, k)
                     if k == 'icon':
@@ -343,10 +347,24 @@ def check_route_pillars(events, game_root):
         assert 'ffpa_tur_ankara_pact_bloc_modifier_v2' in str(option)
     assert identities == ['identity_military_treaty_organization','identity_trade_league']
     response = list(walk_assignments(events['ffpa_tur_flavor.118']))
-    assert {v for k,v in response if k=='article'} == {'state_transfer','establish_protectorate'}
-    assert sum(k=='can_create_treaty' for k,v in response) >= 2
-    assert any(k=='set_variable' and v=='ffpa_tur_pact_cyprus_claim_requested_v2' for k,v in response)
+    assert {value for key, value in response if key == 'article'} == {'state_transfer', 'trade_privilege', 'foreign_investment_rights'}
+    assert {one(value, 'id') for key, value in response if key == 'trigger_event'} == {
+        'ffpa_tur_flavor.' + str(number) for number in (123, 124, 125, 126)}
     s = phase2_country()
+    advisers = read('scripted_buttons', 'ffpa_turkish_route_pillar_buttons')['ffpa_tur_pact_advisers_button_v2']
+    contracts = [value for body in (events['ffpa_tur_flavor.117'], advisers, events['ffpa_tur_flavor.118'])
+                 for key, value in walk_assignments(body) if key == 'create_treaty']
+    assert len(contracts) == 6
+    for contract in contracts:
+        assert one(one(contract, 'binding_period'), 'years') == '10' and one(contract, 'is_draft') == 'no'
+        articles = one(contract, 'articles_to_create')
+        for kind in {one(article, 'article') for article in articles} - {'defensive_pact', 'state_transfer'}:
+            directions = [(one(article, 'source_country'), one(article, 'target_country'))
+                          for article in articles if one(article, 'article') == kind]
+            assert len(directions) == 2 and directions[0] == directions[1][::-1] and directions[0][0] != directions[0][1]
+    for slug in ('invest', 'transit', 'trade', 'defense', 'transfer_legal', 'joint_legal'):
+        prefix = '' if slug.endswith('_legal') else 'can_'
+        assert fields(s.triggers[f'ffpa_tur_pact_{prefix}{slug}_v2'], 'can_create_treaty')
     for key in ('balkans', 'black_sea', 'levant'):
         b = s.triggers[f'ffpa_tur_pact_{key}_ready_v2']
         assert any(k=='any_country' and ('count','>=','2') in list(entries(v)) for k,v in walk_assignments(b))
@@ -364,7 +382,7 @@ def check_route_pillars(events, game_root):
                    ffpa_tur_landbridge_stage4_v2=1, ffpa_tur_landbridge_stage3_choice_v2=1)
         for slug in FRONTS:
             var[f'ffpa_tur_front_{slug}_complete_v1']=1
-        for slug in ('civil_code','literacy','equality','defense','tax'):
+        for slug in ('civil_code','literacy','equality','defense','tax','republicanism'):
             var[f'ffpa_tur_reform_{slug}_complete_v2']=1
         event = {1:139,2:119,3:129}[route]
         c.run('ffpa_tur_check_route_terminal_v2')
@@ -394,7 +412,7 @@ def check_route_pillars(events, game_root):
     v = s.country['variables']
     v.update(ffpa_tur_state_project_v1=2,ffpa_tur_republic_settlement_choice_v1=1,
              ffpa_tur_reform_civil_code_active_v2=1,ffpa_tur_reform_civil_code_months_v2=0)
-    for slug in ('civil_code','literacy','equality','defense','tax'):
+    for slug in ('civil_code','literacy','equality','defense','tax','republicanism'):
         s.triggers[f'ffpa_tur_reform_{slug}_ready_v2']=['always','=','no']
         s.triggers[f'ffpa_tur_reform_{slug}_manual_ready_v2']=['always','=','yes' if slug=='civil_code' else 'no']
     for _ in range(11):
@@ -411,6 +429,107 @@ def check_route_pillars(events, game_root):
     s.run('ffpa_tur_monthly_modernization_v2')
     assert s.events==['ffpa_tur_flavor.110']
     print('PASS: two companies with four prestige goods, bilingual keys, industry/installed art and modifier fields, bloc leadership/DLC guards, three partner directions, timer pause, sovereign treaty response and three mutually exclusive route finales.')
+
+
+def check_pillar_transitions(events):
+    for slug, percent in [('tur_rebuild_anatolia', 15), ('gre_islands_and_mainland', 20)]:
+        script = country()
+        base = 'ffpa_' + slug
+        script.country['gdp'] = 1000000
+        assert script.value(base + '_progress', script.country) == 0
+        script.country['variables'][base + '_start_gdp'] = 1000000
+        assert abs(script.value(base + '_target', script.country) - (1000000 + 10000 * percent)) < .01
+        for ratio, expected in [(-1, 0), (.5, 50), (1, 100), (2, 100)]:
+            script.country['gdp'] = 1000000 + ratio * 10000 * percent
+            assert abs(script.value(base + '_progress', script.country) - expected) < .01
+
+    script = phase2_country()
+    variables = script.country['variables']
+    variables.update(ffpa_tur_state_project_v1=2, ffpa_tur_republic_settlement_choice_v1=1)
+    for reform in ('civil_code', 'literacy', 'equality', 'defense', 'tax'):
+        variables[f'ffpa_tur_reform_{reform}_complete_v2'] = 1
+    script.country.update(government_legitimacy=50, bureaucracy=0)
+    buttons = read('scripted_buttons', 'ffpa_turkish_route_pillar_buttons')
+    button = buttons['ffpa_tur_reform_republicanism_button_v2']
+    assert not script.cond(one(button, 'possible'))
+    script.country['has_law_or_variant'] = {'law_type:law_presidential_republic', 'law_type:law_census_voting'}
+    assert script.cond(one(button, 'possible'))
+    script.run(one(button, 'effect'))
+    for month in range(12):
+        assert not script.events
+        script.run('ffpa_tur_monthly_modernization_v2')
+    assert script.events == ['ffpa_tur_flavor.127']
+    script.run(one(events['ffpa_tur_flavor.127'], 'option'))
+    assert script.value('ffpa_tur_modernization_count_v2', script.country) == 6
+    assert 'ffpa_tur_reform_republicanism_v2' in script.country['modifiers']
+    assert 'ffpa_tur_reform_momentum_v2' not in script.country['modifiers']
+    del variables['ffpa_tur_reform_republicanism_complete_v2']
+    variables['ffpa_tur_modernization_complete_v2'] = 1
+    migration, = [branch for branch in fields(one(script.effects['ffpa_tur_ensure_route_pillars_v2'], 'if'), 'if')
+                  if 'ffpa_tur_reform_republicanism_complete_v2' in fields(branch, 'set_variable')]
+    for _ in range(2):
+        script.run(['if', '=', migration])
+        assert script.value('ffpa_tur_modernization_count_v2', script.country) == 6
+        assert script.events == ['ffpa_tur_flavor.127']
+
+    script = phase2_country()
+    script.country['variables'].update(ffpa_tur_state_project_v1=1, ffpa_tur_porte_charter_choice_v1=1,
+                                       ffpa_tur_ottoman_commonwealth_complete=1)
+    for region in ('rumelia', 'aegean_cyprus', 'levant', 'mesopotamia', 'egypt', 'ifriqiya', 'hejaz_red_sea'):
+        script.owned.update(fields(script.triggers[f'ffpa_tur_front_{region}_owned_v1'], 'owns_entire_state_region'))
+    script.owned.remove('STATE_YEMEN')
+    script.run('ffpa_tur_check_route_terminal_v2')
+    assert not script.events
+    script.owned.add('STATE_YEMEN')
+    script.run('ffpa_tur_check_route_terminal_v2')
+    script.run('ffpa_tur_check_route_terminal_v2')
+    assert script.events == ['ffpa_tur_flavor.139']
+
+    for flag in ('ffpa_mesopotamian_waterworks_complete', 'ffpa_tur_front_caucasus_corridor_complete_v1'):
+        script = phase2_country()
+        script.country['variables'].update(ffpa_tur_anatolian_plan_congress_choice_v1=1, ffpa_tur_gate_of_two_continents_complete=1)
+        script.run('ffpa_tur_check_charters_v2')
+        assert script.events == ['ffpa_tur_flavor.120']
+        script.country['variables'][flag] = 1
+        script.run('ffpa_tur_check_charters_v2')
+        script.country['variables'].update(ffpa_tur_landbridge_stage1_v2=1, ffpa_tur_landbridge_stage2_v2=1)
+        script.run('ffpa_tur_check_charters_v2')
+        assert script.events == ['ffpa_tur_flavor.120', 'ffpa_tur_flavor.122']
+    for region, first in product(('cyprus', 'aleppo'), ('pact', 'front', 'external')):
+        script = phase2_country()
+        claim = 's:STATE_' + region.upper()
+        expiry = f'ffpa_tur_pact_{region}_claim_expiry_v2'
+        if first == 'external':
+            script.claims.add(claim)
+        if first == 'front':
+            script.run(f'ffpa_add_tur_temporary_claim_{region}_v1')
+        script.run(f'ffpa_tur_pact_claim_{region}_v2')
+        if first != 'external':
+            assert script.country['expiry'][expiry] == 60
+        if first == 'pact':
+            script.run(f'ffpa_add_tur_temporary_claim_{region}_v1')
+        else:
+            script.run(f'ffpa_cleanup_tur_temporary_claim_{region}_v1')
+        assert claim in script.claims
+        script.country['variables'].pop(expiry, None)
+        script.run(f'ffpa_tur_pact_maintain_{region}_claim_v2')
+        assert (claim in script.claims) == (first != 'front')
+        script.run(f'ffpa_cleanup_tur_temporary_claim_{region}_v1')
+        assert (claim in script.claims) == (first == 'external')
+    for number in (1, 40, 41):
+        body = events[f'ffpa_tur_flavor.{number}']
+        lock = one(one(body, 'immediate'), 'set_variable')
+        assert ['has_variable', '=', lock] in fields(one(body, 'trigger'), 'NOT')
+    for slug, number in (('modernization', 130), ('pact', 131), ('landbridge', 132)):
+        journals = read('journal_entries', 'ffpa_turkish_route_pillars')
+        journal, = [body for body in journals.values() if f'ffpa_tur_{slug}_active_v2' in one(body, 'modifiers_while_active')]
+        outcome = journal_outcome(journal, 'complete')
+        assert fields(outcome, 'event_outcome_desc')
+        script = phase2_country()
+        script.run(one(outcome, 'effect'))
+        assert script.events == [f'ffpa_tur_flavor.{number}']
+        assert script.country['modifiers'][f'ffpa_tur_{slug}_legacy_v2'][0] == 240
+    print('PASS: GDP clamps, sixth reform and save migration, full-ownership Porte, charter deduplication, locks and three 20-year outcomes.')
 
 
 def check_tier_refresh(effects):
@@ -901,7 +1020,8 @@ def main():
     check_constitutions(events)
     check_frontiers(events, [p for p in (args.game_root, args.firefall_root) if p])
     print('PASS: five mutually exclusive precursors, formation protection, free route choice, 9 capstone migrations, 16 administration acceleration cases, substantive debate options, ten frontiers, 160 deadline cases, 1,024 slot combinations, regional prerequisites and 30 GDP-scaled settlement costs.')
-    check_route_pillars(events, args.game_root)
+    check_route_pillars(events, args.game_root, args.firefall_root)
+    check_pillar_transitions(events)
     check_governance_phase2(args.game_root)
     check_projects_and_identity(events, eastern_events, args.game_root)
     check_tur_art(events)

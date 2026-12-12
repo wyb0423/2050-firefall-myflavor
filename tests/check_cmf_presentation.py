@@ -112,7 +112,7 @@ def arithmetic_checks():
             elif key == 'any_country':
                 tests.append(any(condition(val, item) for item in state.get('countries', [])))
             elif key == 'ffpa_tur_capital_external_pressure_v2':
-                tests.append((state.get('is_at_war') == 'yes' or state.get('infamy', 0) >= 50 or state.get('embargo', False)) == (val == 'yes'))
+                tests.append((state.get('infamy', 0) >= 50 or state.get('embargo', False)) == (val == 'yes'))
             elif key == 'ffpa_tur_capital_grain_above_v2':
                 tests.append(condition(supply[key], dict(state, threshold=one(val, 'THRESHOLD'))))
             elif isinstance(val, list):
@@ -154,7 +154,12 @@ def arithmetic_checks():
     forecast = definitions(ROOT / 'common/script_values/ffpa_journal_forecasts.txt')
     effects = definitions(ROOT / 'common/scripted_effects/ffpa_permanent_governance_effects.txt')
     monthly_bar = one(bars['ffpa_tur_register_balance_bar_v1'], 'monthly_progress')
-    assert one(one(monthly_bar, 'add'), 'value') == monthly_change
+    assert len(fields(one(monthly_bar, 'if'), 'add')) == 9
+    values.update(forecast)
+    reserve_bar = one(bars['ffpa_tur_capital_reserve_bar_v1'], 'monthly_progress')
+    embargo = one(one(supply['ffpa_tur_capital_external_pressure_v2'], 'OR'), 'any_country')
+    assert ('country_rank', '>=', 'rank_value:major_power') in list(entries(embargo))
+    assert one(one(embargo, 'has_diplomatic_pact'), 'type') == 'embargo'
     assert one(forecast['ffpa_tur_register_balance_bar_v1_monthly_total'], 'value') == monthly_change
     register_tick = one(effects['ffpa_monthly_tur_register_v1'], 'if')
     assert any(one(item, 'value') == monthly_change for item in fields(register_tick, 'set_variable')
@@ -167,7 +172,7 @@ def arithmetic_checks():
         state = {'bureaucracy': bureaucracy, 'government_legitimacy': legitimacy, 'in_default': default,
                  'radical_fraction': {'value': radical}, 'var:ffpa_tur_register_balance_v1': balance,
                  'var:ffpa_tur_center_reform_stage_v2': stage, 'has_law_or_variant': {law},
-                 'has_variable': {'ffpa_tur_register_balance_v1', 'ffpa_tur_center_unincorporated_fraction_v2', 'ffpa_tur_center_tax_waste_fraction_v2'},
+                 'has_variable': {'ffpa_tur_register_balance_v1', 'ffpa_tur_center_reform_stage_v2', 'ffpa_tur_center_unincorporated_fraction_v2', 'ffpa_tur_center_tax_waste_fraction_v2'},
                  'var:ffpa_tur_center_unincorporated_fraction_v2': share,
                  'var:ffpa_tur_center_tax_waste_fraction_v2': share}
         target = 50 + (12 if law.endswith('autocracy') else 0) + (4 if legitimacy >= 75 else -8 if legitimacy < 45 else 0)
@@ -176,7 +181,11 @@ def arithmetic_checks():
         target -= 15 if default == 'yes' else 12 if bureaucracy < 0 else 0
         target = max(0, min(100, target))
         assert abs(number('ffpa_tur_center_target_v2', state) - target) < 1e-8
-        assert abs(number(monthly_change, state) - max(-2.5, min(2.5, .15 * (target - balance)))) < 1e-8
+        for policy, bias in ((None, 0), ('audit', .25), ('provincial_roll', -.25)):
+            state['has_modifier'] = {f'ffpa_tur_register_{policy}_cost_v1'} if policy else set()
+            change = number(monthly_change, state)
+            assert abs(change - max(-2.5, min(2.5, .15 * (target - balance) + bias))) < 1e-8
+            assert abs(calc(monthly_bar, state) - change) < 1e-8
         count += 1
     for stage, powerful, law, levies, compact, survey in itertools.product(range(4), ('yes','no'), ('other','law_type:law_serfdom','law_type:law_tenant_farmers'), (False,True), (False,True), range(3)):
         state = {'var:ffpa_byz_military_reform_stage_v1': stage, 'ig:ig_landowners': {'is_powerful': powerful},
@@ -215,9 +224,9 @@ def arithmetic_checks():
         assert calc(values['ffpa_tur_capital_supply_anomaly_count_v1'], no_city) == int(grain)
         actual = calc(values['ffpa_tur_capital_monthly_reserve_change_v1'],state)
         expected = (3,1,-2,-5,-8)[sum(anomalies)] - (10 if famine == 'yes' else 0) + int(completed)
-        if war == 'yes' or pressure: expected = min(expected,0)-2
+        if pressure: expected -= 2
         if war == 'yes': expected -= 1
-        assert actual == expected
+        assert actual == expected == calc(reserve_bar, state)
         for reserve in (0,1,50,99,100): assert 0 <= max(0,min(100,reserve+actual)) <= 100
         count += 1
     pulse = definitions(ROOT/'common/scripted_effects/ffpa_permanent_governance_effects.txt')['ffpa_monthly_tur_capital_supply_v1']
@@ -393,10 +402,13 @@ def main():
                     native_journals.add(key)
                 else:
                     journal_count+=1;bar_count+=len(bars)
-    assert len(native_journals) == 33 and len(bar_modes) == 40
-    assert native_modifiers == {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
-                                'je_ffpa_tur_reconstruction_directorate'}
-    assert len(banners) == 32 and not native_modifiers & banners
+    assert len(native_journals) == 35 and len(bar_modes) == 42
+    pillars = {'je_ffpa_tur_republic_modernization_v2', 'je_ffpa_tur_republic_regional_pact_v2',
+               'je_ffpa_tur_directorate_landbridge_v2'}
+    assert native_modifiers == pillars | {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
+                                          'je_ffpa_tur_reconstruction_directorate'}
+    assert len(banners) == 32 and native_modifiers & banners == pillars
+    assert (ROOT / 'gui/ffpa_turkish_route_pillars.gui').read_text().count('datamodel = "[JournalEntry.GetTimedModifiers]"') == 2
     tur_gate_banner_checks(loc)
     layout = (ROOT / 'gui/ffpa_journal_layout.gui').read_text()
     for required in ('size = { 560 120 }', 'JournalEntry.GetType.GetGroup.GetIllustration', 'JournalEntry.GetIcon',
@@ -445,7 +457,12 @@ def main():
                     assert f"GetCustom('{bar.removesuffix('_pillar_bar_v1')}_solidity_detail')" in caption, bar
                 else:
                     assert 'JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)' in caption, bar
-                    assert '#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!' in caption, bar
+                    if bar == 'ffpa_tur_register_balance_bar_v1':
+                        assert 'ffpa_tur_center_target_v2' in caption
+                    elif bar.endswith('_growth_bar'):
+                        assert '|0]%#!' in caption
+                    else:
+                        assert '#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!' in caption, bar
     assert checked_bars==set(bar_modes), 'Missing progress bar definition'
     for key,value in loc['english'].items():
         for ref in re.findall(r"(?:GetCustom|ScriptValue|GetScriptValueDesc)\('([^']+)'\)",value):

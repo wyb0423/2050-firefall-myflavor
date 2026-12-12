@@ -8,7 +8,24 @@ name = ffpa_tur_register_balance_bar_v1_range
 	start_value = 50
 	min_value = 0
 	max_value = 100
-	monthly_progress = { add = { value = ffpa_tur_register_monthly_balance_change_v1 desc = ffpa_tur_register_balance_bar_v1_forecast_v2 } }
+	monthly_progress = {
+		if = {
+			limit = { has_variable = ffpa_tur_register_balance_v1 }
+			add = { value = { value = 50 subtract = var:ffpa_tur_register_balance_v1 multiply = 0.15 } desc = ffpa_tur_center_drift_v2 }
+			add = { value = { value = ffpa_tur_center_factor_centralization_v2 multiply = 0.15 } desc = ffpa_tur_center_factor_centralization_v2 }
+			add = { value = { value = ffpa_tur_center_factor_charter_v2 multiply = 0.15 } desc = ffpa_tur_center_factor_charter_v2 }
+			add = { value = { value = ffpa_tur_center_factor_legitimacy_v2 multiply = 0.15 } desc = ffpa_tur_center_factor_legitimacy_v2 }
+			add = { value = { value = ffpa_tur_center_factor_unincorporated_v2 multiply = 0.15 } desc = ffpa_tur_center_factor_unincorporated_v2 }
+			add = { value = { value = ffpa_tur_center_factor_tax_waste_v2 multiply = 0.15 } desc = ffpa_tur_center_factor_tax_waste_v2 }
+			add = { value = { value = ffpa_tur_center_factor_radicals_v2 multiply = 0.15 } desc = ffpa_tur_center_factor_radicals_v2 }
+			add = { value = { value = ffpa_tur_center_factor_fiscal_v2 multiply = 0.15 } desc = ffpa_tur_center_factor_fiscal_v2 }
+			min = { value = 0 subtract = var:ffpa_tur_register_balance_v1 multiply = 0.15 }
+			max = { value = 100 subtract = var:ffpa_tur_register_balance_v1 multiply = 0.15 }
+			add = { value = ffpa_tur_center_policy_bias_v2 desc = ffpa_tur_center_policy_bias_v2 }
+			min = -2.5
+			max = 2.5
+		}
+	}
 }
 
 ffpa_tur_capital_reserve_bar_v1 = {
@@ -18,7 +35,21 @@ name = ffpa_tur_capital_reserve_bar_v1
 	start_value = 50
 	min_value = 0
 	max_value = 100
-	monthly_progress = { add = { value = ffpa_tur_capital_monthly_reserve_change_v1 desc = ffpa_tur_capital_reserve_bar_v1_forecast_v2 } }
+	monthly_progress = {
+		if = { limit = { ffpa_tur_capital_grain_above_v2 = { THRESHOLD = root.ffpa_tur_capital_price_threshold_v2 } } add = { value = 0 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_1 } }
+		if = { limit = { capital ?= { sg:transportation ?= { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } } add = { value = 0 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_2 } }
+		if = { limit = { capital ?= { sg:electricity ?= { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } } add = { value = 0 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_3 } }
+		if = { limit = { capital ?= { market_access < 0.85 } } add = { value = 0 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_4 } }
+		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_1 desc = ffpa_tur_capital_anomaly_bracket_0 }
+		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_2 desc = ffpa_tur_capital_anomaly_bracket_1 }
+		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_3 desc = ffpa_tur_capital_anomaly_bracket_2 }
+		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_4 desc = ffpa_tur_capital_anomaly_bracket_3 }
+		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_5 desc = ffpa_tur_capital_anomaly_bracket_4 }
+		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_6 desc = ffpa_tur_capital_famine_factor }
+		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_7 desc = ffpa_tur_capital_engineering_factor_v2 }
+		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_8 desc = ffpa_tur_capital_external_pressure_factor_v2 }
+		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_9 desc = ffpa_tur_capital_war_factor_v2 }
+	}
 }
 
 ffpa_byz_public_law_pillar_bar_v1 = {

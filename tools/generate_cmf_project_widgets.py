@@ -19,6 +19,7 @@ def fmt(block):
 
 
 TUR_PILLAR_BARS = {
+    'ffpa_tur_rebuild_anatolia_growth_bar', 'ffpa_gre_islands_and_mainland_growth_bar',
     'ffpa_tur_modernization_bar_v2', 'ffpa_tur_pact_bar_v2', 'ffpa_tur_landbridge_bar_v2',
 }
 TUR_CENTER_BAR = 'ffpa_tur_register_balance_bar_v1'
@@ -300,8 +301,10 @@ def progress_tooltips(result, header):
             effect = [f'{tip} = {{ scope = country effect = {{\n']
             if bar in (TUR_CENTER_BAR, TUR_CAPITAL_BAR):
                 # Structural factors explain the equilibrium target, not independent monthly increments.
-                # Supply's final pressure row is the difference after the nonpositive wartime cap.
                 if bar == TUR_CENTER_BAR:
+                    target = "[JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_tur_center_target_v2')|1]"
+                    captions[bar + '_caption'] = {'simp_chinese': f'{name}  {value} · 目标 #v {target}#!',
+                                                  'english': f'{name}  {value} · Target #v {target}#!'}
                     source = 'ffpa_tur_register_monthly_balance_change_v1'
                     center = definitions(ROOT / 'common/script_values/ffpa_permanent_governance_values.txt')
                     factors = list(fields(center['ffpa_tur_center_target_v2'], 'add'))
@@ -316,9 +319,12 @@ def progress_tooltips(result, header):
                         ('{ value = 0 if = { limit = { ffpa_tur_capital_engineering_count_v2 >= 2 } add = 1 } }',
                          'ffpa_tur_capital_engineering_factor_v2'),
                     ]
-                    subtotal = ' '.join(f'add = {bar}_delta_{i}' for i in range(1, 8))
-                    rows.append((f'{{ value = {source} subtract = {{ value = 0 {subtotal} }} }}',
-                                 'ffpa_tur_capital_external_pressure_factor_v2'))
+                    rows += [
+                        ('{ value = 0 if = { limit = { ffpa_tur_capital_external_pressure_v2 = yes } subtract = 2 } }',
+                         'ffpa_tur_capital_external_pressure_factor_v2'),
+                        ('{ value = 0 if = { limit = { is_at_war = yes } subtract = 1 } }',
+                         'ffpa_tur_capital_war_factor_v2'),
+                    ]
                 for i, (value, label) in enumerate(rows, 1):
                     key = f'{bar}_delta_{i}'
                     values.append(f'{key} = {{ value = {value} }}\n')

@@ -520,13 +520,42 @@ ffpa_tur_front_hejaz_red_sea_elapsed_bar_v2 = {
 }
 
 ffpa_tur_modernization_bar_v2 = {
-name = ffpa_tur_modernization_bar_v2_range desc = ffpa_tur_modernization_bar_v2_caption progress_texture = "gfx/interface/progressbar/progressbar_gold.dds" background_texture = "gfx/interface/progressbar/progressbar_bad.dds" marker = yes default_green = yes start_value = 0 min_value = 0 max_value = 5 monthly_progress = { add = { value = 0 desc = ffpa_tur_modernization_bar_v2_mirror } }
+name = ffpa_tur_modernization_bar_v2_range desc = ffpa_tur_modernization_bar_v2_caption default_green = yes start_value = 0 min_value = 0 max_value = 6 monthly_progress = { add = { value = 0 desc = ffpa_tur_modernization_bar_v2_mirror } }
 }
 
 ffpa_tur_pact_bar_v2 = {
-name = ffpa_tur_pact_bar_v2_range desc = ffpa_tur_pact_bar_v2_caption progress_texture = "gfx/interface/progressbar/progressbar_gold.dds" background_texture = "gfx/interface/progressbar/progressbar_bad.dds" marker = yes default_green = yes start_value = 0 min_value = 0 max_value = 3 monthly_progress = { add = { value = 0 desc = ffpa_tur_pact_bar_v2_mirror } }
+name = ffpa_tur_pact_bar_v2_range desc = ffpa_tur_pact_bar_v2_caption default_green = yes start_value = 0 min_value = 0 max_value = 3 monthly_progress = {
+	if = { limit = { ffpa_tur_pact_balkans_ready_v2 = yes } add = { value = 0 desc = ffpa_tur_pact_balkans_ready_v2_tt } }
+	else = { add = { value = 0 desc = ffpa_tur_pact_balkans_pending_v2_tt } }
+	if = { limit = { ffpa_tur_pact_black_sea_ready_v2 = yes } add = { value = 0 desc = ffpa_tur_pact_black_sea_ready_v2_tt } }
+	else = { add = { value = 0 desc = ffpa_tur_pact_black_sea_pending_v2_tt } }
+	if = { limit = { ffpa_tur_pact_levant_ready_v2 = yes } add = { value = 0 desc = ffpa_tur_pact_levant_ready_v2_tt } }
+	else = { add = { value = 0 desc = ffpa_tur_pact_levant_pending_v2_tt } }
+	if = { limit = { has_variable = ffpa_tur_pact_bloc_choice_v2 } add = { value = 0 desc = ffpa_tur_pact_signed_tt } }
+	else = { add = { value = 0 desc = ffpa_tur_pact_unsigned_tt } }
+}
 }
 
 ffpa_tur_landbridge_bar_v2 = {
-name = ffpa_tur_landbridge_bar_v2_range desc = ffpa_tur_landbridge_bar_v2_caption progress_texture = "gfx/interface/progressbar/progressbar_gold.dds" background_texture = "gfx/interface/progressbar/progressbar_bad.dds" marker = yes default_green = yes start_value = 0 min_value = 0 max_value = 4 monthly_progress = { add = { value = 0 desc = ffpa_tur_landbridge_bar_v2_mirror } }
+name = ffpa_tur_landbridge_bar_v2_range desc = ffpa_tur_landbridge_bar_v2_caption default_green = yes start_value = 0 min_value = 0 max_value = 4 monthly_progress = { add = { value = 0 desc = ffpa_tur_landbridge_bar_v2_mirror } }
+}
+
+ffpa_tur_rebuild_anatolia_growth_bar = {
+	name = ffpa_tur_rebuild_anatolia_growth_bar
+	desc = ffpa_tur_rebuild_anatolia_growth_bar_caption
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+	monthly_progress = { add = { value = 0 desc = ffpa_tur_rebuild_anatolia_growth_status } }
+}
+
+ffpa_gre_islands_and_mainland_growth_bar = {
+	name = ffpa_gre_islands_and_mainland_growth_bar
+	desc = ffpa_gre_islands_and_mainland_growth_bar_caption
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+	monthly_progress = { add = { value = 0 desc = ffpa_gre_islands_and_mainland_growth_status } }
 }

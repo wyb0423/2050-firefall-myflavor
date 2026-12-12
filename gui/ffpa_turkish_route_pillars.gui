@@ -40,6 +40,13 @@ types ffpa_tur_route_pillar_widgets {
     tooltip = ffpa_tur_cmf_modernization_phases_5_tt
     blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_5 }
  }
+ com_journal_entry_enactment_phase = {
+    blockoverride "current_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_republicanism_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
+    blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_republicanism_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
+    blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_republicanism_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_republicanism_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
+    tooltip = ffpa_tur_cmf_modernization_phases_6_tt
+    blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_6 }
+ }
  } }
  }
  type ffpa_tur_cmf_landbridge_phases = flowcontainer {
@@ -85,7 +92,18 @@ ffpa_tur_cmf_landbridge_phases = { name = "ffpa_tur_cmf_landbridge_phases" }
 types ffpa_tur_route_banner_widgets {
  type ffpa_tur_republic_modernization_cmf_icons = ffpa_journal_modifier_banner {
   blockoverride "buffs" {
-   visible = "[GetScriptedGui('ffpa_tur_republic_modernization_cmf_icons_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+   visible = "[Or(Not(IsDataModelEmpty(JournalEntry.GetTimedModifiers)), GetScriptedGui('ffpa_tur_republic_modernization_cmf_icons_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End))]"
+   flowcontainer = {
+    datamodel = "[JournalEntry.GetTimedModifiers]"
+    item = {
+     icon = {
+      size = { 35 35 }
+      using = tooltip_se
+      texture = "[TimedModifier.GetIcon]"
+      tooltip = "[TimedModifier.GetTooltip]"
+     }
+    }
+   }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
@@ -127,6 +145,20 @@ types ffpa_tur_route_banner_widgets {
     size = { 35 35 }
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_tax_v2').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_tax_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_reform_republicanism_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_republicanism_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_republicanism_v2').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_tur_reform_momentum_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_momentum_v2').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_momentum_v2').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_transition_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
@@ -179,7 +211,18 @@ types ffpa_tur_route_banner_widgets {
  }
  type ffpa_tur_directorate_landbridge_cmf_icons = ffpa_journal_modifier_banner {
   blockoverride "buffs" {
-   visible = "[GetScriptedGui('ffpa_tur_directorate_landbridge_cmf_icons_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+   visible = "[Or(Not(IsDataModelEmpty(JournalEntry.GetTimedModifiers)), GetScriptedGui('ffpa_tur_directorate_landbridge_cmf_icons_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End))]"
+   flowcontainer = {
+    datamodel = "[JournalEntry.GetTimedModifiers]"
+    item = {
+     icon = {
+      size = { 35 35 }
+      using = tooltip_se
+      texture = "[TimedModifier.GetIcon]"
+      tooltip = "[TimedModifier.GetTooltip]"
+     }
+    }
+   }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_dir_stage1_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se

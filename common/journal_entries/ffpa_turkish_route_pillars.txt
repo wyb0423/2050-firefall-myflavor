@@ -1,22 +1,33 @@
 je_ffpa_tur_republic_modernization_v2 = {
+modifiers_while_active = { ffpa_tur_modernization_active_v2 }
+status_desc = { first_valid = { desc = je_ffpa_tur_republic_modernization_v2_status } }
  widget = { gui = "gui/ffpa_turkish_route_pillars.gui" name = "ffpa_tur_republic_modernization_cmf_icons" container = "custom_widget_container_je_icon" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_six_arrows_reform.dds"
 group = je_group_ffpa_turkish_reconstruction
 widget = { gui = "gui/ffpa_turkish_route_pillars.gui" name = "ffpa_tur_cmf_modernization_phases" container = "custom_widget_container_2" }
 scripted_progress_bar = ffpa_tur_modernization_bar_v2
-scripted_button = ffpa_tur_reform_civil_code_button_v2 scripted_button = ffpa_tur_reform_literacy_button_v2 scripted_button = ffpa_tur_reform_equality_button_v2 scripted_button = ffpa_tur_reform_defense_button_v2 scripted_button = ffpa_tur_reform_tax_button_v2
+scripted_button = ffpa_tur_reform_civil_code_button_v2 scripted_button = ffpa_tur_reform_literacy_button_v2 scripted_button = ffpa_tur_reform_equality_button_v2 scripted_button = ffpa_tur_reform_defense_button_v2 scripted_button = ffpa_tur_reform_tax_button_v2 scripted_button = ffpa_tur_reform_republicanism_button_v2
 is_shown_when_inactive = { ffpa_tur_modernization_ready_v2 = yes hidden_trigger = { NOT = { has_variable = ffpa_tur_modernization_complete_v2 } } }
 possible = { ffpa_tur_modernization_ready_v2 = yes hidden_trigger = { NOT = { has_variable = ffpa_tur_modernization_complete_v2 } } }
-immediate = {  je:je_ffpa_tur_republic_modernization_v2 ?= { set_bar_progress = { name = ffpa_tur_modernization_bar_v2 value = root.ffpa_tur_modernization_count_v2 } } }
-on_monthly_pulse = { effect = { ffpa_tur_monthly_modernization_v2 = yes je:je_ffpa_tur_republic_modernization_v2 ?= { set_bar_progress = { name = ffpa_tur_modernization_bar_v2 value = root.ffpa_tur_modernization_count_v2 } } } }
-outcome = { conclusion_desc = je_standard_failure_conclusion_desc flags = { hidden invalid_outcome } trigger = { NOT = { ffpa_tur_modernization_ready_v2 = yes } } }
-outcome = { header = je_standard_completion_header effect_header = je_standard_on_completion_header color = "gold_positive" conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = je_ffpa_tur_republic_modernization_v2_complete_tt ffpa_tur_modernization_count_v2 >= 5 } } effect = { set_variable = ffpa_tur_modernization_complete_v2 } }
+immediate = { ffpa_tur_refresh_reform_momentum_v2 = yes je:je_ffpa_tur_republic_modernization_v2 ?= { set_bar_progress = { name = ffpa_tur_modernization_bar_v2 value = root.ffpa_tur_modernization_count_v2 } } }
+on_monthly_pulse = { effect = { if = { limit = { NOT = { has_modifier = ffpa_tur_reform_momentum_v2 } ffpa_tur_modernization_count_v2 > 0 } ffpa_tur_refresh_reform_momentum_v2 = yes } ffpa_tur_monthly_modernization_v2 = yes je:je_ffpa_tur_republic_modernization_v2 ?= { set_bar_progress = { name = ffpa_tur_modernization_bar_v2 value = root.ffpa_tur_modernization_count_v2 } } } }
+outcome = { conclusion_desc = je_standard_failure_conclusion_desc flags = { hidden invalid_outcome } trigger = { NOT = { ffpa_tur_modernization_ready_v2 = yes } } effect = { ffpa_tur_clear_reform_momentum_v2 = yes } }
+outcome = { header = je_standard_completion_header effect_header = je_standard_on_completion_header color = "gold_positive" conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = je_ffpa_tur_republic_modernization_v2_complete_tt ffpa_tur_modernization_count_v2 >= 6 } } effect = {
+	set_variable = ffpa_tur_modernization_complete_v2
+	ffpa_tur_clear_reform_momentum_v2 = yes
+	add_modifier = { name = ffpa_tur_modernization_legacy_v2 years = 20 }
+	trigger_event = { id = ffpa_tur_flavor.130 }
+}
+event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_republic_modernization_v2_completion_preview } } }
+}
 progressbar = no
 weight = 150
 should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_republic_regional_pact_v2 = {
+modifiers_while_active = { ffpa_tur_pact_active_v2 }
+status_desc = { first_valid = { desc = je_ffpa_tur_republic_regional_pact_v2_status } }
  widget = { gui = "gui/ffpa_turkish_route_pillars.gui" name = "ffpa_tur_republic_regional_pact_cmf_icons" container = "custom_widget_container_je_icon" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_ankara_pact.dds"
 group = je_group_ffpa_turkish_reconstruction
@@ -28,13 +39,21 @@ possible = { ffpa_tur_pact_ready_v2 = yes hidden_trigger = { NOT = { has_variabl
 immediate = {  je:je_ffpa_tur_republic_regional_pact_v2 ?= { set_bar_progress = { name = ffpa_tur_pact_bar_v2 value = root.ffpa_tur_pact_count_v2 } } }
 on_monthly_pulse = { effect = { ffpa_tur_monthly_pact_v2 = yes je:je_ffpa_tur_republic_regional_pact_v2 ?= { set_bar_progress = { name = ffpa_tur_pact_bar_v2 value = root.ffpa_tur_pact_count_v2 } } } }
 outcome = { conclusion_desc = je_standard_failure_conclusion_desc flags = { hidden invalid_outcome } trigger = { NOT = { ffpa_tur_pact_ready_v2 = yes } } }
-outcome = { header = je_standard_completion_header effect_header = je_standard_on_completion_header color = "gold_positive" conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = je_ffpa_tur_republic_regional_pact_v2_complete_tt ffpa_tur_pact_count_v2 >= 3 has_variable = ffpa_tur_pact_bloc_choice_v2 } } effect = { set_variable = ffpa_tur_pact_complete_v2 } }
+outcome = { header = je_standard_completion_header effect_header = je_standard_on_completion_header color = "gold_positive" conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = je_ffpa_tur_republic_regional_pact_v2_complete_tt ffpa_tur_pact_count_v2 >= 3 has_variable = ffpa_tur_pact_bloc_choice_v2 } } effect = {
+	set_variable = ffpa_tur_pact_complete_v2
+	add_modifier = { name = ffpa_tur_pact_legacy_v2 years = 20 }
+	trigger_event = { id = ffpa_tur_flavor.131 }
+}
+event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_republic_regional_pact_v2_completion_preview } } }
+}
 progressbar = no
 weight = 150
 should_be_pinned_by_default_uninvolved_or_context = yes
 }
 
 je_ffpa_tur_directorate_landbridge_v2 = {
+modifiers_while_active = { ffpa_tur_landbridge_active_v2 }
+status_desc = { first_valid = { desc = je_ffpa_tur_directorate_landbridge_v2_status } }
  widget = { gui = "gui/ffpa_turkish_route_pillars.gui" name = "ffpa_tur_directorate_landbridge_cmf_icons" container = "custom_widget_container_je_icon" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_eurasian_bridge.dds"
 group = je_group_ffpa_turkish_reconstruction
@@ -46,7 +65,13 @@ possible = { ffpa_tur_landbridge_ready_v2 = yes hidden_trigger = { NOT = { has_v
 immediate = {  je:je_ffpa_tur_directorate_landbridge_v2 ?= { set_bar_progress = { name = ffpa_tur_landbridge_bar_v2 value = root.ffpa_tur_landbridge_count_v2 } } }
 on_monthly_pulse = { effect = {  je:je_ffpa_tur_directorate_landbridge_v2 ?= { set_bar_progress = { name = ffpa_tur_landbridge_bar_v2 value = root.ffpa_tur_landbridge_count_v2 } } } }
 outcome = { conclusion_desc = je_standard_failure_conclusion_desc flags = { hidden invalid_outcome } trigger = { NOT = { ffpa_tur_landbridge_ready_v2 = yes } } }
-outcome = { header = je_standard_completion_header effect_header = je_standard_on_completion_header color = "gold_positive" conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = je_ffpa_tur_directorate_landbridge_v2_complete_tt has_variable = ffpa_tur_landbridge_stage4_v2 has_variable = ffpa_tur_landbridge_stage3_choice_v2 } } effect = { set_variable = ffpa_tur_landbridge_complete_v2 } }
+outcome = { header = je_standard_completion_header effect_header = je_standard_on_completion_header color = "gold_positive" conclusion_desc = je_standard_completion_conclusion_desc trigger = { custom_tooltip = { text = je_ffpa_tur_directorate_landbridge_v2_complete_tt has_variable = ffpa_tur_landbridge_stage4_v2 has_variable = ffpa_tur_landbridge_stage3_choice_v2 } } effect = {
+	set_variable = ffpa_tur_landbridge_complete_v2
+	add_modifier = { name = ffpa_tur_landbridge_legacy_v2 years = 20 }
+	trigger_event = { id = ffpa_tur_flavor.132 }
+}
+event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_directorate_landbridge_v2_completion_preview } } }
+}
 progressbar = no
 weight = 150
 should_be_pinned_by_default_uninvolved_or_context = yes

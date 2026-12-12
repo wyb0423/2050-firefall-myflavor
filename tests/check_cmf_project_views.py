@@ -116,7 +116,7 @@ def main():
             structural = bar in (TUR_CENTER_BAR, TUR_CAPITAL_BAR)
             if structural:
                 assert fields(body, 'custom_tooltip_no_bullet')[-1] == total + '_on'
-                assert len(fields(body, 'if')) == 8
+                assert len(fields(body, 'if')) == (8 if bar == TUR_CENTER_BAR else 9)
                 assert not fields(body, 'else')
             else:
                 assert one(fields(body, 'else')[-1], 'custom_tooltip_no_bullet') == total + '_on'
@@ -127,7 +127,7 @@ def main():
                 assert bar + '_breakdown' in caption and '#tooltippable' not in caption
                 assert 'JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)' in caption
                 assert 'Country.MakeScope' in catalog[bar + '_breakdown']
-                factors = ([f'{bar}_delta_{i}' for i in range(1, (8 if bar == TUR_CENTER_BAR else 9))]
+                factors = ([f'{bar}_delta_{i}' for i in range(1, (8 if bar == TUR_CENTER_BAR else 10))]
                            if structural else fields(values[total], 'add'))
                 for factor in [*factors, total]:
                     if not structural:

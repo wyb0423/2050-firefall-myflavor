@@ -25,6 +25,7 @@ je_ffpa_pre_anatolian_unification_v2 = {
         conclusion_desc = je_standard_completion_conclusion_desc
         trigger = { country_definition = cd:TUR }
         effect = { set_variable = ffpa_pre_anatolian_unification_complete_v2 ffpa_pre_anatolian_cleanup_v2 = yes }
+        event_outcome_desc = { first_valid = { triggered_desc = { desc = ffpa_tur_formation_preview_v2 } } }
     }
     weight = 120
     should_be_pinned_by_default_uninvolved_or_context = yes

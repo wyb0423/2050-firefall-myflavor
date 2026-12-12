@@ -13,6 +13,7 @@ if = { limit = { has_variable = ffpa_tur_reform_literacy_complete_v2 } add = 1 }
 if = { limit = { has_variable = ffpa_tur_reform_equality_complete_v2 } add = 1 }
 if = { limit = { has_variable = ffpa_tur_reform_defense_complete_v2 } add = 1 }
 if = { limit = { has_variable = ffpa_tur_reform_tax_complete_v2 } add = 1 }
+if = { limit = { has_variable = ffpa_tur_reform_republicanism_complete_v2 } add = 1 }
 }
 
 ffpa_tur_pact_count_v2 = {

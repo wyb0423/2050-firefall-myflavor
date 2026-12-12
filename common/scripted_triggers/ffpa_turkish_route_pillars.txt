@@ -91,3 +91,143 @@ ffpa_tur_reform_equality_manual_ready_v2 = { OR = { has_law_or_variant = law_typ
 ffpa_tur_reform_defense_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_professional_army has_law_or_variant = law_type:law_mass_conscription } OR = { army_size >= 40 ffpa_tur_arms_industry_levels_v2 >= 8 } bureaucracy >= 0 }
 
 ffpa_tur_reform_tax_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_proportional_taxation has_law_or_variant = law_type:law_graduated_taxation } gold_reserves > 0 ffpa_tur_tax_waste_fraction_v2 < 0.30 bureaucracy >= 0 }
+
+ffpa_tur_pact_can_trade_v2 = {
+	ffpa_tur_pact_regional_country_v2 = yes
+	NOT = { has_war_with = root }
+	relations:root >= 25
+	NOT = { any_scope_treaty = { binds = root any_scope_article = { has_type = trade_privilege } } }
+	can_create_treaty = {
+		first_country = root
+		second_country = this
+		is_draft = no
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = trade_privilege source_country = root target_country = this }
+			{ article = trade_privilege source_country = this target_country = root }
+		}
+	}
+}
+
+ffpa_tur_pact_can_defense_v2 = {
+	ffpa_tur_pact_regional_country_v2 = yes
+	NOT = { has_war_with = root }
+	relations:root >= 25
+	NOT = { any_scope_treaty = { binds = root any_scope_article = { has_type = defensive_pact } } }
+	can_create_treaty = {
+		first_country = root
+		second_country = this
+		is_draft = no
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+}
+
+ffpa_tur_pact_can_invest_v2 = {
+	ffpa_tur_pact_regional_country_v2 = yes
+	NOT = { has_war_with = root }
+	relations:root >= 15
+	NOT = { any_scope_treaty = { binds = root any_scope_article = { has_type = foreign_investment_rights } } }
+	can_create_treaty = {
+		first_country = root
+		second_country = this
+		is_draft = no
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = foreign_investment_rights source_country = root target_country = this }
+			{ article = foreign_investment_rights source_country = this target_country = root }
+		}
+	}
+}
+
+ffpa_tur_pact_can_transit_v2 = {
+	ffpa_tur_pact_can_invest_v2 = yes
+	is_adjacent_to_country = root
+	can_create_treaty = {
+		first_country = root
+		second_country = this
+		is_draft = no
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = foreign_investment_rights source_country = root target_country = this }
+			{ article = foreign_investment_rights source_country = this target_country = root }
+			{ article = transit_rights source_country = root target_country = this }
+			{ article = transit_rights source_country = this target_country = root }
+		}
+	}
+}
+
+ffpa_tur_pact_border_owner_v2 = {
+	NOT = { this = root }
+	any_scope_state = { OR = { state_region = s:STATE_CYPRUS state_region = s:STATE_ALEPPO } }
+}
+
+ffpa_tur_pact_border_valid_v2 = {
+	scope:ffpa_tur_border_initiator_v2 ?= { country_definition = cd:TUR NOT = { has_war_with = root } }
+	scope:ffpa_tur_border_target_v2 ?= { owner = root OR = { state_region = s:STATE_CYPRUS state_region = s:STATE_ALEPPO } }
+}
+
+ffpa_tur_pact_transfer_legal_v2 = {
+	ffpa_tur_pact_border_valid_v2 = yes
+	scope:ffpa_tur_border_initiator_v2 ?= { relations:root >= 50 gold_reserves >= 10000 in_default = no }
+	can_create_treaty = {
+		first_country = root
+		second_country = scope:ffpa_tur_border_initiator_v2
+		is_draft = no
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = state_transfer source_country = root target_country = scope:ffpa_tur_border_initiator_v2 inputs = { { state = scope:ffpa_tur_border_target_v2 } } }
+		}
+	}
+}
+
+ffpa_tur_pact_joint_legal_v2 = {
+	ffpa_tur_pact_border_valid_v2 = yes
+	can_create_treaty = {
+		first_country = root
+		second_country = scope:ffpa_tur_border_initiator_v2
+		is_draft = no
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = trade_privilege source_country = root target_country = scope:ffpa_tur_border_initiator_v2 }
+			{ article = trade_privilege source_country = scope:ffpa_tur_border_initiator_v2 target_country = root }
+			{ article = foreign_investment_rights source_country = root target_country = scope:ffpa_tur_border_initiator_v2 }
+			{ article = foreign_investment_rights source_country = scope:ffpa_tur_border_initiator_v2 target_country = root }
+		}
+	}
+}
+
+ffpa_tur_reform_republicanism_laws_v2 = {
+	OR = {
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_parliamentary_republic
+	}
+	OR = {
+		has_law_or_variant = law_type:law_landed_voting
+		has_law_or_variant = law_type:law_wealth_voting
+		has_law_or_variant = law_type:law_census_voting
+		has_law_or_variant = law_type:law_universal_suffrage
+		has_law_or_variant = law_type:law_labour_suffrage
+	}
+}
+
+ffpa_tur_reform_republicanism_ready_v2 = {
+	ffpa_tur_reform_republicanism_laws_v2 = yes
+	government_legitimacy >= 75
+}
+
+ffpa_tur_reform_republicanism_manual_ready_v2 = {
+	ffpa_tur_reform_republicanism_laws_v2 = yes
+	government_legitimacy >= 50
+	bureaucracy >= 0
+}
+
+ffpa_tur_sumer_charter_v2 = {
+	OR = { has_variable = ffpa_tur_landbridge_stage1_v2 var:ffpa_tur_anatolian_plan_congress_choice_v1 ?= 1 }
+}
+
+ffpa_tur_corridor_charter_v2 = {
+	OR = { has_variable = ffpa_tur_landbridge_stage2_v2 AND = { has_variable = ffpa_tur_gate_of_two_continents_complete OR = { has_variable = ffpa_mesopotamian_waterworks_complete has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 } } }
+}
