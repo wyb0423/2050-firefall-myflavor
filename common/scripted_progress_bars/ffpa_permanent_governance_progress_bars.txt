@@ -68,36 +68,46 @@ ffpa_byz_public_welfare_pillar_bar_v1 = {
 	min_value = 0
 	max_value = 100
 	monthly_progress = {
-		if = { limit = { ffpa_byz_public_welfare_healthy_v1_factor_1 = yes } add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_1_status_yes value = 0 } }
-		else = { add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_1_status_no value = 0 } }
-		if = { limit = { ffpa_byz_public_welfare_healthy_v1_factor_2 = yes } add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_2_status_yes value = 0 } }
-		else = { add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_2_status_no value = 0 } }
-		if = { limit = { ffpa_byz_public_welfare_healthy_v1_factor_3 = yes } add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_3_status_yes value = 0 } }
-		else = { add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_3_status_no value = 0 } }
-		if = { limit = { ffpa_byz_public_welfare_healthy_v1_factor_4 = yes } add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_4_status_yes value = 0 } }
-		else = { add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_4_status_no value = 0 } }
-		if = { limit = { has_variable = ffpa_byz_public_welfare_protection_v1 }
-			add = { desc = ffpa_ui_pillar_protected value = { value = 100 subtract = ffpa_byz_public_welfare_solidity } }
+		# No forecast until the first state scan. Missing data is not deterioration.
+		if = {
+			limit = {
+				has_variable = ffpa_byz_public_incorporated_population_v2
+				has_variable = ffpa_byz_public_incorporated_sol_v2
+				has_variable = ffpa_byz_public_incorporated_states_v1
+				has_variable = ffpa_byz_public_access_states_v1
+				has_variable = ffpa_byz_public_famine_states_v1
+			}
+			if = { limit = { ffpa_byz_public_welfare_healthy_v1_factor_1 = yes } add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_1_status_yes value = 0 } }
+			else = { add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_1_status_no value = 0 } }
+			if = { limit = { ffpa_byz_public_welfare_healthy_v1_factor_2 = yes } add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_2_status_yes value = 0 } }
+			else = { add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_2_status_no value = 0 } }
+			if = { limit = { ffpa_byz_public_welfare_healthy_v1_factor_3 = yes } add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_3_status_yes value = 0 } }
+			else = { add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_3_status_no value = 0 } }
+			if = { limit = { ffpa_byz_public_welfare_healthy_v1_factor_4 = yes } add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_4_status_yes value = 0 } }
+			else = { add = { desc = ffpa_byz_public_welfare_healthy_v1_factor_4_status_no value = 0 } }
+			if = { limit = { has_variable = ffpa_byz_public_welfare_protection_v1 }
+				add = { desc = ffpa_ui_pillar_protected value = { value = 100 subtract = ffpa_byz_public_welfare_solidity } }
+			}
+			else_if = { limit = { ffpa_byz_public_welfare_state_v1_display = 3 ffpa_byz_public_welfare_healthy_v1 = yes }
+				add = { desc = ffpa_byz_cmf_repair_advances value = { value = 100 divide = 6 max = { value = 100 subtract = ffpa_byz_public_welfare_solidity } } }
+			}
+			else_if = { limit = { ffpa_byz_public_welfare_state_v1_display = 3 }
+				subtract = { desc = ffpa_byz_cmf_repair_resets value = ffpa_byz_public_welfare_solidity }
+			}
+			else_if = { limit = { ffpa_byz_public_welfare_state_v1_display < 2 ffpa_byz_public_welfare_healthy_v1 = yes }
+				add = { desc = ffpa_ui_pillar_stabilized value = { value = 100 subtract = ffpa_byz_public_welfare_solidity } }
+			}
+			else_if = { limit = { ffpa_byz_public_welfare_state_v1_display < 2 ffpa_byz_public_welfare_all_bad_v1 = yes }
+				subtract = { desc = ffpa_byz_cmf_deterioration_2 value = { value = 200 divide = 12 max = ffpa_byz_public_welfare_solidity } }
+			}
+			else_if = { limit = { ffpa_byz_public_welfare_state_v1_display < 2 ffpa_byz_public_welfare_two_or_more_bad_v1 = yes }
+				subtract = { desc = ffpa_byz_cmf_deterioration_1 value = { value = 100 divide = 12 max = ffpa_byz_public_welfare_solidity } }
+			}
+			else_if = { limit = { ffpa_byz_public_welfare_state_v1_display < 2 }
+				add = { desc = ffpa_byz_cmf_deterioration_0 value = { value = 100 subtract = ffpa_byz_public_welfare_solidity } }
+			}
+			else = { add = { desc = ffpa_byz_cmf_broken value = 0 } }
 		}
-		else_if = { limit = { ffpa_byz_public_welfare_state_v1_display = 3 ffpa_byz_public_welfare_healthy_v1 = yes }
-			add = { desc = ffpa_byz_cmf_repair_advances value = { value = 100 divide = 6 max = { value = 100 subtract = ffpa_byz_public_welfare_solidity } } }
-		}
-		else_if = { limit = { ffpa_byz_public_welfare_state_v1_display = 3 }
-			subtract = { desc = ffpa_byz_cmf_repair_resets value = ffpa_byz_public_welfare_solidity }
-		}
-		else_if = { limit = { ffpa_byz_public_welfare_state_v1_display < 2 ffpa_byz_public_welfare_healthy_v1 = yes }
-			add = { desc = ffpa_ui_pillar_stabilized value = { value = 100 subtract = ffpa_byz_public_welfare_solidity } }
-		}
-		else_if = { limit = { ffpa_byz_public_welfare_state_v1_display < 2 ffpa_byz_public_welfare_all_bad_v1 = yes }
-			subtract = { desc = ffpa_byz_cmf_deterioration_2 value = { value = 200 divide = 12 max = ffpa_byz_public_welfare_solidity } }
-		}
-		else_if = { limit = { ffpa_byz_public_welfare_state_v1_display < 2 ffpa_byz_public_welfare_two_or_more_bad_v1 = yes }
-			subtract = { desc = ffpa_byz_cmf_deterioration_1 value = { value = 100 divide = 12 max = ffpa_byz_public_welfare_solidity } }
-		}
-		else_if = { limit = { ffpa_byz_public_welfare_state_v1_display < 2 }
-			add = { desc = ffpa_byz_cmf_deterioration_0 value = { value = 100 subtract = ffpa_byz_public_welfare_solidity } }
-		}
-		else = { add = { desc = ffpa_byz_cmf_broken value = 0 } }
 	}
 }
 
@@ -109,36 +119,43 @@ ffpa_byz_public_recognition_pillar_bar_v1 = {
 	min_value = 0
 	max_value = 100
 	monthly_progress = {
-		if = { limit = { ffpa_byz_public_recognition_healthy_v1_factor_1 = yes } add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_1_status_yes value = 0 } }
-		else = { add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_1_status_no value = 0 } }
-		if = { limit = { ffpa_byz_public_recognition_healthy_v1_factor_2 = yes } add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_2_status_yes value = 0 } }
-		else = { add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_2_status_no value = 0 } }
-		if = { limit = { ffpa_byz_public_recognition_healthy_v1_factor_3 = yes } add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_3_status_yes value = 0 } }
-		else = { add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_3_status_no value = 0 } }
-		if = { limit = { ffpa_byz_public_recognition_healthy_v1_factor_4 = yes } add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_4_status_yes value = 0 } }
-		else = { add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_4_status_no value = 0 } }
-		if = { limit = { has_variable = ffpa_byz_public_recognition_protection_v1 }
-			add = { desc = ffpa_ui_pillar_protected value = { value = 100 subtract = ffpa_byz_public_recognition_solidity } }
+		# No forecast until the first state scan. Missing data is not deterioration.
+		if = {
+			limit = {
+				has_variable = ffpa_byz_public_incorporated_states_v1
+				has_variable = ffpa_byz_public_turmoil_states_v1
+			}
+			if = { limit = { ffpa_byz_public_recognition_healthy_v1_factor_1 = yes } add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_1_status_yes value = 0 } }
+			else = { add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_1_status_no value = 0 } }
+			if = { limit = { ffpa_byz_public_recognition_healthy_v1_factor_2 = yes } add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_2_status_yes value = 0 } }
+			else = { add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_2_status_no value = 0 } }
+			if = { limit = { ffpa_byz_public_recognition_healthy_v1_factor_3 = yes } add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_3_status_yes value = 0 } }
+			else = { add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_3_status_no value = 0 } }
+			if = { limit = { ffpa_byz_public_recognition_healthy_v1_factor_4 = yes } add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_4_status_yes value = 0 } }
+			else = { add = { desc = ffpa_byz_public_recognition_healthy_v1_factor_4_status_no value = 0 } }
+			if = { limit = { has_variable = ffpa_byz_public_recognition_protection_v1 }
+				add = { desc = ffpa_ui_pillar_protected value = { value = 100 subtract = ffpa_byz_public_recognition_solidity } }
+			}
+			else_if = { limit = { ffpa_byz_public_recognition_state_v1_display = 3 ffpa_byz_public_recognition_healthy_v1 = yes }
+				add = { desc = ffpa_byz_cmf_repair_advances value = { value = 100 divide = 6 max = { value = 100 subtract = ffpa_byz_public_recognition_solidity } } }
+			}
+			else_if = { limit = { ffpa_byz_public_recognition_state_v1_display = 3 }
+				subtract = { desc = ffpa_byz_cmf_repair_resets value = ffpa_byz_public_recognition_solidity }
+			}
+			else_if = { limit = { ffpa_byz_public_recognition_state_v1_display < 2 ffpa_byz_public_recognition_healthy_v1 = yes }
+				add = { desc = ffpa_ui_pillar_stabilized value = { value = 100 subtract = ffpa_byz_public_recognition_solidity } }
+			}
+			else_if = { limit = { ffpa_byz_public_recognition_state_v1_display < 2 ffpa_byz_public_recognition_all_bad_v1 = yes }
+				subtract = { desc = ffpa_byz_cmf_deterioration_2 value = { value = 200 divide = 12 max = ffpa_byz_public_recognition_solidity } }
+			}
+			else_if = { limit = { ffpa_byz_public_recognition_state_v1_display < 2 ffpa_byz_public_recognition_two_or_more_bad_v1 = yes }
+				subtract = { desc = ffpa_byz_cmf_deterioration_1 value = { value = 100 divide = 12 max = ffpa_byz_public_recognition_solidity } }
+			}
+			else_if = { limit = { ffpa_byz_public_recognition_state_v1_display < 2 }
+				add = { desc = ffpa_byz_cmf_deterioration_0 value = { value = 100 subtract = ffpa_byz_public_recognition_solidity } }
+			}
+			else = { add = { desc = ffpa_byz_cmf_broken value = 0 } }
 		}
-		else_if = { limit = { ffpa_byz_public_recognition_state_v1_display = 3 ffpa_byz_public_recognition_healthy_v1 = yes }
-			add = { desc = ffpa_byz_cmf_repair_advances value = { value = 100 divide = 6 max = { value = 100 subtract = ffpa_byz_public_recognition_solidity } } }
-		}
-		else_if = { limit = { ffpa_byz_public_recognition_state_v1_display = 3 }
-			subtract = { desc = ffpa_byz_cmf_repair_resets value = ffpa_byz_public_recognition_solidity }
-		}
-		else_if = { limit = { ffpa_byz_public_recognition_state_v1_display < 2 ffpa_byz_public_recognition_healthy_v1 = yes }
-			add = { desc = ffpa_ui_pillar_stabilized value = { value = 100 subtract = ffpa_byz_public_recognition_solidity } }
-		}
-		else_if = { limit = { ffpa_byz_public_recognition_state_v1_display < 2 ffpa_byz_public_recognition_all_bad_v1 = yes }
-			subtract = { desc = ffpa_byz_cmf_deterioration_2 value = { value = 200 divide = 12 max = ffpa_byz_public_recognition_solidity } }
-		}
-		else_if = { limit = { ffpa_byz_public_recognition_state_v1_display < 2 ffpa_byz_public_recognition_two_or_more_bad_v1 = yes }
-			subtract = { desc = ffpa_byz_cmf_deterioration_1 value = { value = 100 divide = 12 max = ffpa_byz_public_recognition_solidity } }
-		}
-		else_if = { limit = { ffpa_byz_public_recognition_state_v1_display < 2 }
-			add = { desc = ffpa_byz_cmf_deterioration_0 value = { value = 100 subtract = ffpa_byz_public_recognition_solidity } }
-		}
-		else = { add = { desc = ffpa_byz_cmf_broken value = 0 } }
 	}
 }
 
@@ -172,7 +189,7 @@ ffpa_byz_dynatoi_pressure_bar_v1 = {
 			else = { add = { desc = ffpa_byz_dynatoi_tenants_source_v2 value = 0 } }
 		}
 		progress_condition = {
-			limit = { var:ffpa_byz_military_reform_stage_v1 < 1 has_law_or_variant = law_type:law_peasant_levies }
+			limit = { ffpa_byz_military_reform_stage_v1_display < 1 has_law_or_variant = law_type:law_peasant_levies }
 			add = { desc = ffpa_byz_dynatoi_levies_source_v2 value = 0.4 }
 			else = { add = { desc = ffpa_byz_dynatoi_levies_source_v2 value = 0 } }
 		}
@@ -182,16 +199,16 @@ ffpa_byz_dynatoi_pressure_bar_v1 = {
 			else = { add = { desc = ffpa_byz_dynatoi_infamy_source_v2 value = 0 } }
 		}
 		progress_condition = {
-			limit = { var:ffpa_byz_polity_route_v2 = 1 }
+			limit = { ffpa_byz_polity_route_v2_display = 1 }
 			add = { desc = ffpa_byz_dynatoi_purple_source_v2 value = 0.15 }
 			else = { add = { desc = ffpa_byz_dynatoi_purple_source_v2 value = 0 } }
 		}
 		progress_condition = {
-			limit = { var:ffpa_byz_polity_route_v2 = 3 }
+			limit = { ffpa_byz_polity_route_v2_display = 3 }
 			add = { desc = ffpa_byz_dynatoi_themes_source_v2 value = 0.25 }
 			else = { add = { desc = ffpa_byz_dynatoi_themes_source_v2 value = 0 } }
 		}
-		if = { limit = { var:ffpa_byz_military_reform_stage_v1 >= 2 } multiply = 0.5 }
+		if = { limit = { ffpa_byz_military_reform_stage_v1_display >= 2 } multiply = 0.5 }
 		progress_condition = {
 			limit = { has_journal_entry = je_ffpa_byz_restore_balkans }
 			add = { desc = je_ffpa_byz_restore_balkans_pressure_tt value = 0.35 }
@@ -228,7 +245,7 @@ ffpa_byz_dynatoi_pressure_bar_v1 = {
 			else = { add = { desc = je_ffpa_byz_restore_spania_pressure_tt value = 0 } }
 		}
 		progress_condition = {
-			limit = { var:ffpa_byz_western_cadastre_choice_v2 = 1 }
+			limit = { ffpa_byz_western_cadastre_choice_v2_display = 1 }
 			subtract = { desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_10 value = 0.25 }
 			else = { add = { desc = ffpa_byz_dynatoi_monthly_pressure_gain_v1_factor_10 value = 0 } }
 		}

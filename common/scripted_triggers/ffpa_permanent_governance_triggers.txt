@@ -93,16 +93,10 @@ ffpa_byz_public_welfare_condition_count_v1 = {
 		amount >= 2
 		ffpa_byz_public_welfare_healthy_v1_factor_1 = yes
 		AND = {
-			var:ffpa_byz_public_incorporated_states_v1 > 0
-			var:ffpa_byz_public_access_states_v1 >= {
-				value = var:ffpa_byz_public_incorporated_states_v1
-				multiply = 0.80
-			}
+			ffpa_byz_public_welfare_healthy_v1_factor_2 = yes
+			ffpa_byz_public_welfare_healthy_v1_factor_3 = yes
 		}
-		var:ffpa_byz_public_famine_states_v1 <= {
-			value = var:ffpa_byz_public_incorporated_states_v1
-			multiply = 0.05
-		}
+		ffpa_byz_public_welfare_healthy_v1_factor_4 = yes
 	}
 }
 
@@ -122,16 +116,10 @@ ffpa_byz_public_welfare_all_bad_v1 = {
 		OR = {
 			ffpa_byz_public_welfare_healthy_v1_factor_1 = yes
 			AND = {
-				var:ffpa_byz_public_incorporated_states_v1 > 0
-				var:ffpa_byz_public_access_states_v1 >= {
-					value = var:ffpa_byz_public_incorporated_states_v1
-					multiply = 0.80
-				}
+				ffpa_byz_public_welfare_healthy_v1_factor_2 = yes
+				ffpa_byz_public_welfare_healthy_v1_factor_3 = yes
 			}
-			var:ffpa_byz_public_famine_states_v1 <= {
-				value = var:ffpa_byz_public_incorporated_states_v1
-				multiply = 0.05
-			}
+			ffpa_byz_public_welfare_healthy_v1_factor_4 = yes
 		}
 	}
 }
@@ -253,7 +241,7 @@ ffpa_byz_public_law_healthy_v1_factor_2 = { bureaucracy >= 0 }
 ffpa_byz_public_law_healthy_v1_factor_3 = { in_default = no }
 
 # Shared condition factors for the CMF hover display.
-ffpa_byz_public_welfare_healthy_v1_factor_1 = { var:ffpa_byz_public_incorporated_population_v2 > 0 var:ffpa_byz_public_incorporated_sol_v2 >= { value = var:ffpa_byz_public_sol_baseline_v1 subtract = 1.5 if = { limit = { var:ffpa_byz_polity_route_v2 = 3 is_at_war = yes } add = 0.5 } } }
+ffpa_byz_public_welfare_healthy_v1_factor_1 = { var:ffpa_byz_public_incorporated_population_v2 > 0 has_variable = ffpa_byz_public_sol_baseline_v1 var:ffpa_byz_public_incorporated_sol_v2 >= { value = var:ffpa_byz_public_sol_baseline_v1 subtract = 1.5 if = { limit = { ffpa_byz_polity_route_v2_display = 3 is_at_war = yes } add = 0.5 } } }
 ffpa_byz_public_welfare_healthy_v1_factor_2 = { var:ffpa_byz_public_incorporated_states_v1 > 0 }
 ffpa_byz_public_welfare_healthy_v1_factor_3 = { var:ffpa_byz_public_access_states_v1 >= { value = var:ffpa_byz_public_incorporated_states_v1 multiply = 0.80 } }
 ffpa_byz_public_welfare_healthy_v1_factor_4 = { var:ffpa_byz_public_famine_states_v1 <= { value = var:ffpa_byz_public_incorporated_states_v1 multiply = 0.05 } }
@@ -262,7 +250,7 @@ ffpa_byz_public_welfare_healthy_v1_factor_4 = { var:ffpa_byz_public_famine_state
 ffpa_byz_public_recognition_healthy_v1_factor_1 = { is_not_in_civil_war = yes }
 ffpa_byz_public_recognition_healthy_v1_factor_2 = { ffpa_has_no_insurrectionary_movement = yes }
 ffpa_byz_public_recognition_healthy_v1_factor_3 = { NOT = { any_political_movement = { political_movement_radicalism >= 65 } } }
-ffpa_byz_public_recognition_healthy_v1_factor_4 = { var:ffpa_byz_public_turmoil_states_v1 <= { value = var:ffpa_byz_public_incorporated_states_v1 multiply = 0.15 if = { limit = { has_variable = ffpa_byz_renovatio_imperii_complete_v1 } multiply = 2 } if = { limit = { var:ffpa_byz_polity_route_v2 = 3 is_at_war = yes } multiply = 0.67 } } }
+ffpa_byz_public_recognition_healthy_v1_factor_4 = { var:ffpa_byz_public_turmoil_states_v1 <= { value = var:ffpa_byz_public_incorporated_states_v1 multiply = 0.15 if = { limit = { has_variable = ffpa_byz_renovatio_imperii_complete_v1 } multiply = 2 } if = { limit = { ffpa_byz_polity_route_v2_display = 3 is_at_war = yes } multiply = 0.67 } } }
 
 ffpa_byz_military_households_ready_v2 = {
 	country_definition = cd:BYZ

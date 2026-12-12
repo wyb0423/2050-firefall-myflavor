@@ -174,6 +174,7 @@ def arithmetic_checks():
                  'has_modifier': {'ffpa_byz_western_provincial_tax_compact'} if compact else set(),
                  'has_variable': {'ffpa_byz_western_cadastre_choice_v2'} if survey else set(),
                  'var:ffpa_byz_western_cadastre_choice_v2': survey}
+        state['has_variable'].update(('ffpa_byz_military_reform_stage_v1', 'ffpa_byz_polity_route_v2'))
         state.update({'ig:ig_armed_forces': {'is_powerful': 'yes'}, 'infamy': 50,
                       'var:ffpa_byz_polity_route_v2': 3,
                       'has_journal_entry': {'je_ffpa_byz_restore_balkans', 'je_ffpa_byz_restore_italia'}})

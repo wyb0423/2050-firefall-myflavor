@@ -158,7 +158,7 @@ ffpa_byz_dynatoi_pressure_bar_v1_breakdown = { scope = country effect = {
  if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_delta_6 = 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_6_off } else = { custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_6_on }
  if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_delta_7 = 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_7_off } else = { custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_7_on }
  if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_delta_8 = 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_8_off } else = { custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_8_on }
- if = { limit = { var:ffpa_byz_military_reform_stage_v1 >= 2 } custom_tooltip_no_bullet = ffpa_ui_halved } else = { custom_tooltip_no_bullet = ffpa_ui_unscaled }
+ if = { limit = { ffpa_byz_military_reform_stage_v1_display >= 2 } custom_tooltip_no_bullet = ffpa_ui_halved } else = { custom_tooltip_no_bullet = ffpa_ui_unscaled }
  if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_delta_10 = 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_10_off } else = { custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_10_on }
  if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_delta_11 = 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_11_off } else = { custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_11_on }
  if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_delta_12 = 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_12_off } else = { custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_12_on }

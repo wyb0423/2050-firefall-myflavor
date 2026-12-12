@@ -189,10 +189,10 @@ ffpa_byz_dynatoi_pressure_bar_v1_delta_1 = { value = 0 if = { limit = { ig:ig_ar
 ffpa_byz_dynatoi_pressure_bar_v1_delta_2 = { value = 0 if = { limit = { ig:ig_landowners = { is_powerful = yes } } add = 0.3 } }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_3 = { value = 0 if = { limit = { has_law_or_variant = law_type:law_serfdom } add = 0.6 } }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_4 = { value = 0 if = { limit = { has_law_or_variant = law_type:law_tenant_farmers } add = 0.3 } }
-ffpa_byz_dynatoi_pressure_bar_v1_delta_5 = { value = 0 if = { limit = { var:ffpa_byz_military_reform_stage_v1 < 1 has_law_or_variant = law_type:law_peasant_levies } add = 0.4 } }
+ffpa_byz_dynatoi_pressure_bar_v1_delta_5 = { value = 0 if = { limit = { ffpa_byz_military_reform_stage_v1_display < 1 has_law_or_variant = law_type:law_peasant_levies } add = 0.4 } }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_6 = { value = 0 if = { limit = { infamy >= 50 } add = 0.25 } }
-ffpa_byz_dynatoi_pressure_bar_v1_delta_7 = { value = 0 if = { limit = { var:ffpa_byz_polity_route_v2 = 1 } add = 0.15 } }
-ffpa_byz_dynatoi_pressure_bar_v1_delta_8 = { value = 0 if = { limit = { var:ffpa_byz_polity_route_v2 = 3 } add = 0.25 } }
+ffpa_byz_dynatoi_pressure_bar_v1_delta_7 = { value = 0 if = { limit = { ffpa_byz_polity_route_v2_display = 1 } add = 0.15 } }
+ffpa_byz_dynatoi_pressure_bar_v1_delta_8 = { value = 0 if = { limit = { ffpa_byz_polity_route_v2_display = 3 } add = 0.25 } }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_10 = { value = 0 if = { limit = { has_journal_entry = je_ffpa_byz_restore_balkans } add = 0.35 } }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_11 = { value = 0 if = { limit = { has_journal_entry = je_ffpa_byz_restore_anatolia } add = 0.35 } }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_12 = { value = 0 if = { limit = { has_journal_entry = je_ffpa_byz_restore_oriens } add = 0.35 } }
@@ -200,7 +200,7 @@ ffpa_byz_dynatoi_pressure_bar_v1_delta_13 = { value = 0 if = { limit = { has_jou
 ffpa_byz_dynatoi_pressure_bar_v1_delta_14 = { value = 0 if = { limit = { has_journal_entry = je_ffpa_byz_restore_africa } add = 0.35 } }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_15 = { value = 0 if = { limit = { has_journal_entry = je_ffpa_byz_restore_italia } add = 0.35 } }
 ffpa_byz_dynatoi_pressure_bar_v1_delta_16 = { value = 0 if = { limit = { has_journal_entry = je_ffpa_byz_restore_spania } add = 0.35 } }
-ffpa_byz_dynatoi_pressure_bar_v1_delta_17 = { value = 0 if = { limit = { var:ffpa_byz_western_cadastre_choice_v2 = 1 } subtract = 0.25 } }
+ffpa_byz_dynatoi_pressure_bar_v1_delta_17 = { value = 0 if = { limit = { ffpa_byz_western_cadastre_choice_v2_display = 1 } subtract = 0.25 } }
 ffpa_byz_dynatoi_pressure_bar_v1_monthly_total = {
  value = 0
  add = ffpa_byz_dynatoi_pressure_bar_v1_delta_1
@@ -211,7 +211,7 @@ ffpa_byz_dynatoi_pressure_bar_v1_monthly_total = {
  add = ffpa_byz_dynatoi_pressure_bar_v1_delta_6
  add = ffpa_byz_dynatoi_pressure_bar_v1_delta_7
  add = ffpa_byz_dynatoi_pressure_bar_v1_delta_8
- if = { limit = { var:ffpa_byz_military_reform_stage_v1 >= 2 } multiply = 0.5 }
+ if = { limit = { ffpa_byz_military_reform_stage_v1_display >= 2 } multiply = 0.5 }
  add = ffpa_byz_dynatoi_pressure_bar_v1_delta_10
  add = ffpa_byz_dynatoi_pressure_bar_v1_delta_11
  add = ffpa_byz_dynatoi_pressure_bar_v1_delta_12

@@ -476,10 +476,19 @@ def governance():
         for condition in tuple(model.triggers):
             if condition.startswith(base+'_healthy_v1_factor_'):
                 model.triggers[condition] = ['always', '=', 'yes']
+        # An inactive entry can be evaluated for a country without a cached scan.
+        if axis in ('welfare', 'recognition'):
+            empty = model.scope()
+            empty['variables'][base+'_state_v1'] = 3
+            assert model.calc(forecast, empty) == 0
+            assert not model.value('ffpa_byz_polity_route_v2_display', empty)
+            assert not model.value('ffpa_byz_military_reform_stage_v1_display', empty)
+            assert not model.value('ffpa_byz_western_cadastre_choice_v2_display', empty)
         for state, route, health, protected in product(range(4), (1, 2), range(4), (True, False)):
             for suffix, enabled in (('healthy', health == 0), ('two_or_more_bad', health >= 2), ('all_bad', health == 3)):
                 model.triggers[base+'_'+suffix+'_v1'] = ['always', '=', 'yes' if enabled else 'no']
             c = model.scope()
+            c['variables'].update(variables)  # Reuse the actual incorporated-state scan above.
             c['variables'].update({ROUTE: route, base+'_state_v1': state,
                                    base+'_deterioration_v1': 11 if state == 1 else 0,
                                    base+'_repair_months_v1': 5 if state == 3 else 0})
