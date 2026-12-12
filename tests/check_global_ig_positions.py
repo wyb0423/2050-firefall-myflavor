@@ -25,7 +25,7 @@ def source_checks(roots):
         assert (ROOT / rel).read_text(encoding='utf-8-sig') == expected, f'Drift: {rel}'
     manifest = json.loads(outputs[gen.REPORT])
     # A generated upstream copy must not accidentally shadow our own content.
-    covered = {(str(Path(item['output']).parent), item['key']) for item in manifest['objects']
+    covered = {(Path(item['output']).parent.as_posix(), item['key']) for item in manifest['objects']
                if item['key'] != '(whole file)'}
     for category in {category for category, _ in covered}:
         for path in (ROOT / category).glob('*.txt'):
@@ -42,7 +42,7 @@ def source_checks(roots):
             actual = next(body for key, body in gen.objects(actual)
                           if key.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:') == item['key'])
         assert hashlib.sha256(original.encode()).hexdigest() == item['source_sha256']
-        if str(Path(item['output']).parent) in gen.REPLACEMENT_DATABASES:
+        if Path(item['output']).parent.as_posix() in gen.REPLACEMENT_DATABASES:
             assert gen.tokens(actual)[0][0] == 'REPLACE:' + item['key']
             actual = actual.removeprefix('REPLACE:')
             original = original.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:')
@@ -105,7 +105,7 @@ def source_checks(roots):
         assert {law: stances[law] for law in values} == values, source
         icon = one(ideology, 'icon').strip('"')
         assert any((root / icon).exists() for root in roots), icon
-    assert hashlib.sha256(snapshot.read_bytes()).hexdigest() == (
+    assert hashlib.sha256(snapshot.read_bytes().replace(b'\r\n', b'\n')).hexdigest() == (
         '68f8fbe9b3cf5af95edd3456449ba360452ae69b8bd010cc87b4088a9c432eb6'
     ), 'Review changes to the approved 1.15.3 ideology definitions.'
     for lang in ('english', 'simp_chinese'):
