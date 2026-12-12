@@ -382,11 +382,58 @@ def check_route_pillars(events, game_root):
     print('PASS: two companies with four prestige goods, bilingual keys, industry/installed art and modifier fields, bloc leadership/DLC guards, three partner directions, timer pause, sovereign treaty response and three mutually exclusive route finales.')
 
 
+def check_tier_refresh(effects):
+    # The normal script interpreter tolerates removal of absent entries. The game logs it.
+    class Held(dict):
+        def pop(self, key, *fallback):
+            assert key in self, ('absent modifier', key)
+            return super().pop(key)
+
+        def __setitem__(self, key, value):
+            assert key not in self, ('unexpected reapplication', key)
+            super().__setitem__(key, value)
+
+    sim = phase2_country()
+    sim.triggers.update(read('scripted_triggers', 'ffpa_permanent_governance_triggers'))
+    country = sim.country
+    country['modifiers'] = Held()
+    city = sim.scope()
+    city['modifiers'] = Held()
+    tier = one(effects['ffpa_refresh_tur_supply_tier_modifier_v1'], 'capital')
+    for reserve in (0, 14, 15, 39, 40, 79, 80, 100, 40, 0):
+        country['variables']['ffpa_tur_capital_reserve_v1'] = reserve
+        for _ in range(2):
+            sim.run(effects['ffpa_tur_refresh_capital_country_tiers_v2'])
+            sim.run(tier, city, country)
+        level = 'secure' if reserve >= 80 else 'stable' if reserve >= 40 else 'rationed' if reserve >= 15 else 'crisis'
+        assert set(city['modifiers']) == {f'ffpa_tur_capital_city_{level}_v2'}
+        expected = ({'ffpa_tur_capital_supply_secure_v1', 'ffpa_tur_capital_supply_expenses_v2'}
+                    if reserve >= 80 else {'ffpa_tur_capital_supply_serviceable_v1'} if reserve >= 40 else set())
+        assert set(country['modifiers']) == expected
+    for _ in range(2):
+        sim.run(effects['ffpa_tur_clear_capital_city_tiers_v2'], city, country)
+    assert not city['modifiers']
+    for stage, balance in product((0, 2), (9, 10, 14, 15, 34, 35, 65, 66, 85, 86, 90, 91)):
+        country['variables'].update(ffpa_tur_center_reform_stage_v2=stage, ffpa_tur_register_balance_v1=balance)
+        for _ in range(2):
+            sim.run(effects['ffpa_refresh_tur_register_tier_modifier_v1'])
+        low, high = (10, 90) if stage == 2 else (15, 85)
+        expected = ('ffpa_tur_center_local_crisis_v2' if balance < low else
+                    'ffpa_tur_register_provincial_balance_v1' if balance < 35 else
+                    'ffpa_tur_register_mediated_equilibrium_v1' if balance <= 65 else
+                    'ffpa_tur_register_direct_admin_v1' if balance <= high else 'ffpa_tur_center_central_crisis_v2')
+        assert set(country['modifiers']) == {expected}, (stage, balance)
+    for _ in range(2):
+        sim.run(effects['ffpa_clear_tur_register_tier_modifiers_v1'])
+    assert not country['modifiers']
+
+
 def check_governance_phase2(game_root):
     from check_cmf_presentation import entries
     gov = 'ffpa_permanent_governance'
     journals = read('journal_entries', gov+'_journals')
     effects = read('scripted_effects', gov+'_effects')
+    check_tier_refresh(effects)
     buttons = read('scripted_buttons', gov+'_buttons')
     values = read('script_values', gov+'_values')
     events = definitions(ROOT/'events/ffpa_turkish_permanent_governance_events.txt')

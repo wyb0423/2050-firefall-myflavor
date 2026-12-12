@@ -56,18 +56,38 @@ if = { limit = { has_modifier = ffpa_tur_register_local_compacts_v1 } remove_mod
 	if = { limit = { has_modifier = ffpa_tur_register_admin_balance_v1 } remove_modifier = ffpa_tur_register_admin_balance_v1 }
 	if = { limit = { has_modifier = ffpa_tur_register_direct_admin_v1 } remove_modifier = ffpa_tur_register_direct_admin_v1 }
 
-remove_modifier = ffpa_tur_center_local_crisis_v2
-remove_modifier = ffpa_tur_center_central_crisis_v2
+	if = { limit = { has_modifier = ffpa_tur_center_local_crisis_v2 } remove_modifier = ffpa_tur_center_local_crisis_v2 }
+	if = { limit = { has_modifier = ffpa_tur_center_central_crisis_v2 } remove_modifier = ffpa_tur_center_central_crisis_v2 }
 }
 
 ffpa_refresh_tur_register_tier_modifier_v1 = {
-remove_modifier = ffpa_tur_register_local_compacts_v1
-remove_modifier = ffpa_tur_register_admin_balance_v1
-if = { limit = { ffpa_tur_center_low_crisis_v2 = yes } if = { limit = { NOT = { has_modifier = ffpa_tur_center_local_crisis_v2 } } add_modifier = ffpa_tur_center_local_crisis_v2 } } else = { if = { limit = { has_modifier = ffpa_tur_center_local_crisis_v2 } } remove_modifier = ffpa_tur_center_local_crisis_v2 }
-if = { limit = { ffpa_tur_center_low_crisis_v2 = no var:ffpa_tur_register_balance_v1 < 35 } if = { limit = { NOT = { has_modifier = ffpa_tur_register_provincial_balance_v1 } } add_modifier = ffpa_tur_register_provincial_balance_v1 } } else = { if = { limit = { has_modifier = ffpa_tur_register_provincial_balance_v1 } } remove_modifier = ffpa_tur_register_provincial_balance_v1 }
-if = { limit = { var:ffpa_tur_register_balance_v1 >= 35 var:ffpa_tur_register_balance_v1 <= 65 } if = { limit = { NOT = { has_modifier = ffpa_tur_register_mediated_equilibrium_v1 } } add_modifier = ffpa_tur_register_mediated_equilibrium_v1 } } else = { if = { limit = { has_modifier = ffpa_tur_register_mediated_equilibrium_v1 } } remove_modifier = ffpa_tur_register_mediated_equilibrium_v1 }
-if = { limit = { var:ffpa_tur_register_balance_v1 > 65 ffpa_tur_center_high_crisis_v2 = no } if = { limit = { NOT = { has_modifier = ffpa_tur_register_direct_admin_v1 } } add_modifier = ffpa_tur_register_direct_admin_v1 } } else = { if = { limit = { has_modifier = ffpa_tur_register_direct_admin_v1 } } remove_modifier = ffpa_tur_register_direct_admin_v1 }
-if = { limit = { ffpa_tur_center_high_crisis_v2 = yes } if = { limit = { NOT = { has_modifier = ffpa_tur_center_central_crisis_v2 } } add_modifier = ffpa_tur_center_central_crisis_v2 } } else = { if = { limit = { has_modifier = ffpa_tur_center_central_crisis_v2 } } remove_modifier = ffpa_tur_center_central_crisis_v2 }
+	if = { limit = { has_modifier = ffpa_tur_register_local_compacts_v1 } remove_modifier = ffpa_tur_register_local_compacts_v1 }
+	if = { limit = { has_modifier = ffpa_tur_register_admin_balance_v1 } remove_modifier = ffpa_tur_register_admin_balance_v1 }
+	if = {
+		limit = { ffpa_tur_center_low_crisis_v2 = yes }
+		if = { limit = { NOT = { has_modifier = ffpa_tur_center_local_crisis_v2 } } add_modifier = ffpa_tur_center_local_crisis_v2 }
+	}
+	else_if = { limit = { has_modifier = ffpa_tur_center_local_crisis_v2 } remove_modifier = ffpa_tur_center_local_crisis_v2 }
+	if = {
+		limit = { ffpa_tur_center_low_crisis_v2 = no var:ffpa_tur_register_balance_v1 < 35 }
+		if = { limit = { NOT = { has_modifier = ffpa_tur_register_provincial_balance_v1 } } add_modifier = ffpa_tur_register_provincial_balance_v1 }
+	}
+	else_if = { limit = { has_modifier = ffpa_tur_register_provincial_balance_v1 } remove_modifier = ffpa_tur_register_provincial_balance_v1 }
+	if = {
+		limit = { var:ffpa_tur_register_balance_v1 >= 35 var:ffpa_tur_register_balance_v1 <= 65 }
+		if = { limit = { NOT = { has_modifier = ffpa_tur_register_mediated_equilibrium_v1 } } add_modifier = ffpa_tur_register_mediated_equilibrium_v1 }
+	}
+	else_if = { limit = { has_modifier = ffpa_tur_register_mediated_equilibrium_v1 } remove_modifier = ffpa_tur_register_mediated_equilibrium_v1 }
+	if = {
+		limit = { var:ffpa_tur_register_balance_v1 > 65 ffpa_tur_center_high_crisis_v2 = no }
+		if = { limit = { NOT = { has_modifier = ffpa_tur_register_direct_admin_v1 } } add_modifier = ffpa_tur_register_direct_admin_v1 }
+	}
+	else_if = { limit = { has_modifier = ffpa_tur_register_direct_admin_v1 } remove_modifier = ffpa_tur_register_direct_admin_v1 }
+	if = {
+		limit = { ffpa_tur_center_high_crisis_v2 = yes }
+		if = { limit = { NOT = { has_modifier = ffpa_tur_center_central_crisis_v2 } } add_modifier = ffpa_tur_center_central_crisis_v2 }
+	}
+	else_if = { limit = { has_modifier = ffpa_tur_center_central_crisis_v2 } remove_modifier = ffpa_tur_center_central_crisis_v2 }
 }
 
 ffpa_initialize_tur_register_v1 = {
@@ -214,7 +234,26 @@ ffpa_tur_refresh_capital_country_tiers_v2 = yes
  if = { limit = { has_variable = ffpa_tur_capital_tier_state_v2 NOT = { var:ffpa_tur_capital_tier_state_v2 = capital } } var:ffpa_tur_capital_tier_state_v2 ?= { ffpa_tur_clear_capital_city_tiers_v2 = yes } }
  set_variable = { name = ffpa_tur_capital_tier_state_v2 value = capital }
  capital = {
- if = { limit = { root = { var:ffpa_tur_capital_reserve_v1 >= 80 } } if = { limit = { NOT = { has_modifier = ffpa_tur_capital_city_secure_v2 } } add_modifier = ffpa_tur_capital_city_secure_v2 } } else = { if = { limit = { has_modifier = ffpa_tur_capital_city_secure_v2 } } remove_modifier = ffpa_tur_capital_city_secure_v2 } if = { limit = { root = { var:ffpa_tur_capital_reserve_v1 >= 40 var:ffpa_tur_capital_reserve_v1 < 80 } } if = { limit = { NOT = { has_modifier = ffpa_tur_capital_city_stable_v2 } } add_modifier = ffpa_tur_capital_city_stable_v2 } } else = { if = { limit = { has_modifier = ffpa_tur_capital_city_stable_v2 } } remove_modifier = ffpa_tur_capital_city_stable_v2 } if = { limit = { root = { var:ffpa_tur_capital_reserve_v1 >= 15 var:ffpa_tur_capital_reserve_v1 < 40 } } if = { limit = { NOT = { has_modifier = ffpa_tur_capital_city_rationed_v2 } } add_modifier = ffpa_tur_capital_city_rationed_v2 } } else = { if = { limit = { has_modifier = ffpa_tur_capital_city_rationed_v2 } } remove_modifier = ffpa_tur_capital_city_rationed_v2 } if = { limit = { root = { var:ffpa_tur_capital_reserve_v1 < 15 } } if = { limit = { NOT = { has_modifier = ffpa_tur_capital_city_crisis_v2 } } add_modifier = ffpa_tur_capital_city_crisis_v2 } } else = { if = { limit = { has_modifier = ffpa_tur_capital_city_crisis_v2 } } remove_modifier = ffpa_tur_capital_city_crisis_v2 }
+		if = {
+			limit = { ROOT = { var:ffpa_tur_capital_reserve_v1 >= 80 } }
+			if = { limit = { NOT = { has_modifier = ffpa_tur_capital_city_secure_v2 } } add_modifier = ffpa_tur_capital_city_secure_v2 }
+		}
+		else_if = { limit = { has_modifier = ffpa_tur_capital_city_secure_v2 } remove_modifier = ffpa_tur_capital_city_secure_v2 }
+		if = {
+			limit = { ROOT = { var:ffpa_tur_capital_reserve_v1 >= 40 var:ffpa_tur_capital_reserve_v1 < 80 } }
+			if = { limit = { NOT = { has_modifier = ffpa_tur_capital_city_stable_v2 } } add_modifier = ffpa_tur_capital_city_stable_v2 }
+		}
+		else_if = { limit = { has_modifier = ffpa_tur_capital_city_stable_v2 } remove_modifier = ffpa_tur_capital_city_stable_v2 }
+		if = {
+			limit = { ROOT = { var:ffpa_tur_capital_reserve_v1 >= 15 var:ffpa_tur_capital_reserve_v1 < 40 } }
+			if = { limit = { NOT = { has_modifier = ffpa_tur_capital_city_rationed_v2 } } add_modifier = ffpa_tur_capital_city_rationed_v2 }
+		}
+		else_if = { limit = { has_modifier = ffpa_tur_capital_city_rationed_v2 } remove_modifier = ffpa_tur_capital_city_rationed_v2 }
+		if = {
+			limit = { ROOT = { var:ffpa_tur_capital_reserve_v1 < 15 } }
+			if = { limit = { NOT = { has_modifier = ffpa_tur_capital_city_crisis_v2 } } add_modifier = ffpa_tur_capital_city_crisis_v2 }
+		}
+		else_if = { limit = { has_modifier = ffpa_tur_capital_city_crisis_v2 } remove_modifier = ffpa_tur_capital_city_crisis_v2 }
  }
 }
 
@@ -1204,17 +1243,25 @@ ffpa_tur_center_events_v2 = {
 }
 
 ffpa_tur_clear_capital_city_tiers_v2 = {
-remove_modifier = ffpa_tur_capital_city_secure_v2
-remove_modifier = ffpa_tur_capital_city_stable_v2
-remove_modifier = ffpa_tur_capital_city_rationed_v2
-remove_modifier = ffpa_tur_capital_city_crisis_v2
+	if = { limit = { has_modifier = ffpa_tur_capital_city_secure_v2 } remove_modifier = ffpa_tur_capital_city_secure_v2 }
+	if = { limit = { has_modifier = ffpa_tur_capital_city_stable_v2 } remove_modifier = ffpa_tur_capital_city_stable_v2 }
+	if = { limit = { has_modifier = ffpa_tur_capital_city_rationed_v2 } remove_modifier = ffpa_tur_capital_city_rationed_v2 }
+	if = { limit = { has_modifier = ffpa_tur_capital_city_crisis_v2 } remove_modifier = ffpa_tur_capital_city_crisis_v2 }
 }
 
 ffpa_tur_refresh_capital_country_tiers_v2 = {
-if = { limit = { var:ffpa_tur_capital_reserve_v1 >= 80 } if = { limit = { NOT = { has_modifier = ffpa_tur_capital_supply_secure_v1 } } add_modifier = ffpa_tur_capital_supply_secure_v1 } } else = { if = { limit = { has_modifier = ffpa_tur_capital_supply_secure_v1 } } remove_modifier = ffpa_tur_capital_supply_secure_v1 }
-if = { limit = { var:ffpa_tur_capital_reserve_v1 >= 40 var:ffpa_tur_capital_reserve_v1 < 80 } if = { limit = { NOT = { has_modifier = ffpa_tur_capital_supply_serviceable_v1 } } add_modifier = ffpa_tur_capital_supply_serviceable_v1 } } else = { if = { limit = { has_modifier = ffpa_tur_capital_supply_serviceable_v1 } } remove_modifier = ffpa_tur_capital_supply_serviceable_v1 }
+	if = {
+		limit = { var:ffpa_tur_capital_reserve_v1 >= 80 }
+		if = { limit = { NOT = { has_modifier = ffpa_tur_capital_supply_secure_v1 } } add_modifier = ffpa_tur_capital_supply_secure_v1 }
+	}
+	else_if = { limit = { has_modifier = ffpa_tur_capital_supply_secure_v1 } remove_modifier = ffpa_tur_capital_supply_secure_v1 }
+	if = {
+		limit = { var:ffpa_tur_capital_reserve_v1 >= 40 var:ffpa_tur_capital_reserve_v1 < 80 }
+		if = { limit = { NOT = { has_modifier = ffpa_tur_capital_supply_serviceable_v1 } } add_modifier = ffpa_tur_capital_supply_serviceable_v1 }
+	}
+	else_if = { limit = { has_modifier = ffpa_tur_capital_supply_serviceable_v1 } remove_modifier = ffpa_tur_capital_supply_serviceable_v1 }
  if = { limit = { var:ffpa_tur_capital_reserve_v1 >= 80 } if = { limit = { NOT = { has_modifier = ffpa_tur_capital_supply_expenses_v2 } } add_modifier = { name = ffpa_tur_capital_supply_expenses_v2 multiplier = ffpa_fiscal_weekly_small_v1 } } }
- else = { remove_modifier = ffpa_tur_capital_supply_expenses_v2 }
+	else_if = { limit = { has_modifier = ffpa_tur_capital_supply_expenses_v2 } remove_modifier = ffpa_tur_capital_supply_expenses_v2 }
 }
 
 ffpa_tur_capital_events_v2 = {
@@ -1229,7 +1276,7 @@ if = { limit = { NOT = { has_variable = ffpa_tur_capital_event_cooldown_v2 } var
 ffpa_tur_migrate_governance_v2 = {
 if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_phase2_migrated_v2 } }
  if = { limit = { NOT = { has_variable = ffpa_tur_center_reform_stage_v2 } } set_variable = { name = ffpa_tur_center_reform_stage_v2 value = 0 } }
- if = { limit = { OR = { has_modifier = ffpa_tur_capital_granary_release_v1 has_variable = ffpa_tur_capital_granary_cooldown_v1 } } remove_modifier = ffpa_tur_capital_granary_release_v1 set_variable = { name = ffpa_tur_capital_granary_cooldown_v1 months = 24 } }
+ if = { limit = { OR = { has_modifier = ffpa_tur_capital_granary_release_v1 has_variable = ffpa_tur_capital_granary_cooldown_v1 } } if = { limit = { has_modifier = ffpa_tur_capital_granary_release_v1 } remove_modifier = ffpa_tur_capital_granary_release_v1 } set_variable = { name = ffpa_tur_capital_granary_cooldown_v1 months = 24 } }
  if = { limit = { has_journal_entry = je_ffpa_tur_imperial_registers_v1 } ffpa_initialize_tur_register_v1 = yes }
  if = { limit = { has_journal_entry = je_ffpa_tur_bread_and_capital_v1 } ffpa_initialize_tur_capital_supply_v1 = yes }
  set_variable = ffpa_tur_phase2_migrated_v2
