@@ -40,7 +40,7 @@ ffpa_flavor.2 = {
 			limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_state_project_v1 } }
 			add_modifier = { name = ffpa_tur_anatolian_citizenship }
 			ffpa_set_tur_state_project_republic_v1 = yes
-			add_journal_entry = { type = je_ffpa_tur_second_foundation_of_ankara }
+			ffpa_ensure_tur_ankara_journal_v1 = yes
 		}
 		ai_chance = { factor = 1 }
 	}

@@ -3392,6 +3392,19 @@ ffpa_ensure_tur_frontier_recovery_v1 = {
 	}
 }
 
+# Registered inactive journals activate through their own possible trigger.
+ffpa_ensure_tur_ankara_journal_v1 = {
+	if = {
+		limit = {
+			ffpa_tur_has_republican_state_project_v1 = yes
+			NOT = { has_variable = ffpa_tur_second_foundation_complete_v1 }
+			NOT = { has_journal_entry = je_ffpa_tur_second_foundation_of_ankara }
+			NOT = { has_inactive_journal_entry = je_ffpa_tur_second_foundation_of_ankara }
+		}
+		add_journal_entry = { type = je_ffpa_tur_second_foundation_of_ankara }
+	}
+}
+
 ffpa_ensure_tur_flavor_v1 = {
 	if = {
 		limit = { ROOT = { country_definition = cd:TUR } }
@@ -3457,14 +3470,7 @@ ffpa_ensure_tur_flavor_v1 = {
 			}
 		}
 
-		if = {
-			limit = {
-				ffpa_tur_has_republican_state_project_v1 = yes
-				NOT = { has_variable = ffpa_tur_second_foundation_complete_v1 }
-				NOT = { has_journal_entry = je_ffpa_tur_second_foundation_of_ankara }
-			}
-			add_journal_entry = { type = je_ffpa_tur_second_foundation_of_ankara }
-		}
+		ffpa_ensure_tur_ankara_journal_v1 = yes
 
 		if = {
 			limit = {

@@ -53,6 +53,23 @@ def check_precursors(eastern_events, events):
     assert not any(fields(o, 'trigger') for o in fields(eastern_events['ffpa_flavor.2'], 'option'))
     assert 'je_ffpa_tur_charter_of_the_porte' in str(fields(eastern_events['ffpa_flavor.2'], 'option')[0])
 
+    # Both event selection and old-save recovery must respect an inactive registration.
+    je = 'je_ffpa_tur_second_foundation_of_ankara'
+    ensure = 'ffpa_ensure_tur_ankara_journal_v1'
+    assert ensure in str(fields(eastern_events['ffpa_flavor.2'], 'option')[1])
+    c = country()
+    assert ensure in str(c.effects['ffpa_ensure_tur_flavor_v1'])
+    branch = one(c.effects[ensure], 'if')
+    assert one(one(branch, 'add_journal_entry'), 'type') == je
+    for route, done, status in product((1, 2, 3), (False, True), ('missing', 'inactive', 'active')):
+        scope = c.scope(country_definition='cd:TUR', has_inactive_journal_entry=je if status == 'inactive' else '')
+        scope['variables']['ffpa_tur_state_project_v1'] = route
+        if done:
+            scope['variables']['ffpa_tur_second_foundation_complete_v1'] = 1
+        if status == 'active':
+            scope['journals'].add(je)
+        assert c.cond(one(branch, 'limit'), scope) == (route == 2 and not done and status == 'missing')
+
 
 def check_constitutions(events):
     for event, route in [(23, 'republic'), (33, 'directorate')]:
