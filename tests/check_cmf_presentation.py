@@ -275,6 +275,25 @@ def governance_effect_checks(loc):
     return len(covered | state_mods)
 
 
+def outcome_preview_checks(loc):
+    # The native "possible event effects" control already provides the outer tooltip.
+    def check(key, strings, path=()):
+        assert key not in path, path
+        text = strings[key]
+        assert 'tooltip:' not in text and 'GetTooltipTag' not in text, (path, key)
+        for ref in re.findall(r'\$([\w.-]+)\$', text):
+            if ref in strings:
+                check(ref, strings, path + (key,))
+    for lang, strings in loc.items():
+        previews = [key for key in strings if key.startswith('je_ffpa_') and key.endswith('_preview')]
+        assert len(previews) >= 59, lang
+        for key in previews:
+            check(key, strings)
+            detail = key.removesuffix('_preview') + '_details'
+            if detail in strings:
+                assert '$' + detail + '$' in strings[key], (lang, key)
+
+
 def tur_gate_preview_checks(loc):
     journals = definitions(ROOT / 'common/journal_entries/ffpa_eastern_mediterranean_journal_entries.txt')
     outcome = journal_outcome(journals['je_ffpa_tur_gate_of_two_continents'], 'complete')
@@ -320,6 +339,7 @@ def main():
         for file in (ROOT/'localization'/lang).glob('*.yml'):
             entries_lang.update(parse_loc(file.read_text(encoding='utf-8-sig'),lang))
         loc[lang]=entries_lang
+    outcome_preview_checks(loc)
     tur_gate_preview_checks(loc)
     # CMF deliberately retains vanilla rendering when no custom bar is mounted.
     journal_gui=(a.cmf_root/'gui/com_gui_journal_entry.gui').read_text()
