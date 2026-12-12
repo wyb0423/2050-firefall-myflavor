@@ -88,9 +88,12 @@ def gui_container_checks(journal_gui, phase_gui):
 def arithmetic_checks():
     """Interpret only the arithmetic/condition subset used by these three formulas."""
     values = definitions(ROOT / 'common/script_values/ffpa_permanent_governance_values.txt')
+    supply = definitions(ROOT / 'common/scripted_triggers/ffpa_permanent_governance_triggers.txt')
     def number(v, state):
         if isinstance(v, list):
             return calc(v, state)
+        if v == '$THRESHOLD$':
+            return number(state['_root']['threshold'], state)
         if v.startswith('root.'):
             return number(v[5:], state.get('_root', state))
         if v in values:
@@ -110,8 +113,13 @@ def arithmetic_checks():
                 tests.append(any(condition(val, item) for item in state.get('countries', [])))
             elif key == 'ffpa_tur_capital_external_pressure_v2':
                 tests.append((state.get('is_at_war') == 'yes' or state.get('infamy', 0) >= 50 or state.get('embargo', False)) == (val == 'yes'))
+            elif key == 'ffpa_tur_capital_grain_above_v2':
+                tests.append(condition(supply[key], dict(state, threshold=one(val, 'THRESHOLD'))))
             elif isinstance(val, list):
-                tests.append(condition(val, dict(state[key], _root=state.get('_root', state))))
+                if op == '?=' and key not in state:
+                    tests.append(False)
+                else:
+                    tests.append(condition(val, dict(state[key], _root=state.get('_root', state))))
             elif key in values:
                 a, b = number(key, state), number(val, state)
                 tests.append({'=': a == b, '>=': a >= b, '<': a < b, '>': a > b, '<=': a <= b}[op])
@@ -191,13 +199,20 @@ def arithmetic_checks():
             itertools.product((False, True), repeat=4), ('yes', 'no'), (False, True), ('yes', 'no'), (False, True)):
         grain, transport, electricity, access = anomalies
         threshold = .35 if completed else .25
-        state = {'market_capital.market': {'mg:grain': {'market_goods_pricier': threshold+.01 if grain else threshold}},
+        state = {'market_capital': {'market': {'mg:grain': {'market_goods_pricier': threshold+.01 if grain else threshold}}},
                  'capital': {'sg:transportation': {'state_goods_pricier': threshold+.01 if transport else threshold},
                              'sg:electricity': {'state_goods_pricier': threshold+.01 if electricity else threshold},
                              'market_access': .84 if access else .85}, 'ffpa_tur_capital_has_famine_v1': famine,
                  'has_variable': {'ffpa_tur_black_sea_lifeline_complete_v1','ffpa_tur_gate_of_two_continents_complete'} if completed else set(),
                  'is_at_war': war, 'infamy': 50 if pressure else 0}
         assert calc(values['ffpa_tur_capital_supply_anomaly_count_v1'],state) == sum(anomalies)
+        # A missing seat, market or good suppresses only its own price signal.
+        for extra in ({}, {'market_capital': {}}, {'market_capital': {'market': {}}}):
+            partial = {k: v for k, v in state.items() if k != 'market_capital'}
+            partial.update(extra)
+            assert calc(values['ffpa_tur_capital_supply_anomaly_count_v1'], partial) == sum(anomalies[1:])
+        no_city = {k: v for k, v in state.items() if k != 'capital'}
+        assert calc(values['ffpa_tur_capital_supply_anomaly_count_v1'], no_city) == int(grain)
         actual = calc(values['ffpa_tur_capital_monthly_reserve_change_v1'],state)
         expected = (3,1,-2,-5,-8)[sum(anomalies)] - (10 if famine == 'yes' else 0) + int(completed)
         if war == 'yes' or pressure: expected = min(expected,0)-2

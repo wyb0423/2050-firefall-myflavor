@@ -25,33 +25,38 @@ ffpa_byz_permanent_governance_ready_v1 = {
 	custom_tooltip = { text = ffpa_ui_byz_rhomaic_commonwealth_complete_tt has_variable = ffpa_byz_rhomaic_commonwealth_complete }
 }
 
+# The market seat, its market and grain may become unavailable independently.
+ffpa_tur_capital_grain_above_v2 = {
+	market_capital ?= {
+		market ?= {
+			mg:grain ?= { market_goods_pricier > $THRESHOLD$ }
+		}
+	}
+}
+
 ffpa_tur_capital_has_famine_v1 = {
-	capital = { has_famine = yes }
+	capital ?= { has_famine = yes }
 }
 
 ffpa_tur_capital_supply_severe_crisis_v1 = {
 	OR = {
 		ffpa_tur_capital_has_famine_v1 = yes
-		capital = { market_access < 0.60 }
+		capital ?= { market_access < 0.60 }
 		AND = {
-			market_capital.market = {
-				mg:grain = { market_goods_pricier > 0.50 }
-			}
-			capital = {
+			ffpa_tur_capital_grain_above_v2 = { THRESHOLD = 0.50 }
+			capital ?= {
 				OR = {
-					sg:transportation = { state_goods_pricier > 0.50 }
-					sg:electricity = { state_goods_pricier > 0.50 }
+					sg:transportation ?= { state_goods_pricier > 0.50 }
+					sg:electricity ?= { state_goods_pricier > 0.50 }
 				}
 			}
 		}
 		AND = {
-			market_capital.market = {
-				mg:grain = { market_goods_pricier > 0.25 }
-			}
-			capital = {
+			ffpa_tur_capital_grain_above_v2 = { THRESHOLD = 0.25 }
+			capital ?= {
 				market_access < 0.85
-				sg:transportation = { state_goods_pricier > 0.25 }
-				sg:electricity = { state_goods_pricier > 0.25 }
+				sg:transportation ?= { state_goods_pricier > 0.25 }
+				sg:electricity ?= { state_goods_pricier > 0.25 }
 			}
 		}
 	}

@@ -19,22 +19,20 @@ ffpa_tur_capital_supply_anomaly_count_v1 = {
 value = 0
 	if = {
 		limit = {
-			market_capital.market = {
-				mg:grain = { market_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 }
-			}
+			ffpa_tur_capital_grain_above_v2 = { THRESHOLD = root.ffpa_tur_capital_price_threshold_v2 }
 		}
 		add = { value = 1 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_1 }
 	}
 	if = {
-		limit = { capital = { sg:transportation = { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } }
+		limit = { capital ?= { sg:transportation ?= { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } }
 		add = { value = 1 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_2 }
 	}
 	if = {
-		limit = { capital = { sg:electricity = { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } }
+		limit = { capital ?= { sg:electricity ?= { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } }
 		add = { value = 1 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_3 }
 	}
 	if = {
-		limit = { capital = { market_access < 0.85 } }
+		limit = { capital ?= { market_access < 0.85 } }
 		add = { value = 1 desc = ffpa_tur_capital_supply_anomaly_count_v1_factor_4 }
 	}
 }

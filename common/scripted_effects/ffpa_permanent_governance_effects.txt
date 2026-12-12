@@ -1267,8 +1267,8 @@ ffpa_tur_refresh_capital_country_tiers_v2 = {
 ffpa_tur_capital_events_v2 = {
 if = { limit = { NOT = { has_variable = ffpa_tur_capital_event_cooldown_v2 } var:ffpa_tur_capital_reserve_v1 < 35 OR = { ffpa_tur_capital_supply_anomaly_count_v1 > 0 ffpa_tur_capital_external_pressure_v2 = yes } }
  set_variable = { name = ffpa_tur_capital_event_cooldown_v2 months = 48 }
- if = { limit = { capital = { sg:electricity = { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } } trigger_event = { id = ffpa_tur_flavor.148 } }
- else_if = { limit = { market_capital.market = { mg:grain = { market_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } } trigger_event = { id = ffpa_tur_flavor.147 } }
+ if = { limit = { capital ?= { sg:electricity ?= { state_goods_pricier > root.ffpa_tur_capital_price_threshold_v2 } } } trigger_event = { id = ffpa_tur_flavor.148 } }
+ else_if = { limit = { ffpa_tur_capital_grain_above_v2 = { THRESHOLD = root.ffpa_tur_capital_price_threshold_v2 } } trigger_event = { id = ffpa_tur_flavor.147 } }
  else = { trigger_event = { id = ffpa_tur_flavor.146 } }
  }
 }
