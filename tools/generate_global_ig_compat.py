@@ -186,7 +186,9 @@ def build(roots):
             # localization contract. Copying them would add ~20,000 unrelated lines.
             skipped.append({'source': label, 'file': rel, 'reason': 'Russian-only grammatical localization'})
             continue
-        if rel.startswith(('common/coat_of_arms/template_lists/', 'common/on_actions/')):
+        # Event IDs are registered globally. Shadow the source file so that
+        # unchanged siblings survive and no second namespace file registers a copy.
+        if rel.startswith(('events/', 'common/coat_of_arms/template_lists/', 'common/on_actions/')):
             adapted, counts = adapt(text)
             if counts:
                 special.append((rel, label, text, adapted, counts))
@@ -232,22 +234,15 @@ def build(roots):
         if not counts:
             continue
         assert operation != 'INJECT'
-        # Existing namespaces are kept in one generated file per namespace.
-        if category == 'events':
-            namespace = plain.rsplit('.', 1)[0]
-            out = Path('events') / f'{PREFIX}_{namespace}.txt'
-            prefix = f'namespace = {namespace}\n\n'
-        else:
-            out = Path(category) / f'{PREFIX}.txt'
-            prefix = ''
+        out = Path(category) / f'{PREFIX}.txt'
         if category in REPLACEMENT_DATABASES:
             adapted = 'REPLACE:' + adapted.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:')
-        grouped[out].append((prefix, f'# Source: {label}/{rel} :: {plain}\n{adapted}\n'))
+        grouped[out].append(f'# Source: {label}/{rel} :: {plain}\n{adapted}\n')
         manifest['objects'].append({'output': out.as_posix(), 'source': label, 'file': rel,
                                     'key': plain, 'source_sha256': hashlib.sha256(body.encode()).hexdigest(),
                                     'commands': counts})
     for out, blocks in grouped.items():
-        outputs[out] = '# Generated identity compatibility; only ideology commands differ from upstream.\n' + blocks[0][0] + '\n'.join(body for _, body in blocks)
+        outputs[out] = '# Generated identity compatibility; only ideology commands differ from upstream.\n' + '\n'.join(blocks)
     for rel, label, original, adapted, counts in special:
         # Template buckets merge; on_actions prohibit duplicate effect blocks
         # (_on_actions.md). Exact virtual paths preserve both native contracts.

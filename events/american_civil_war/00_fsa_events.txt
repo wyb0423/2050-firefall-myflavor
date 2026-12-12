@@ -1,7 +1,7 @@
-# Generated identity compatibility; only ideology commands differ from upstream.
+# Generated identity compatibility; same-path file shadow.
 namespace = fsa_events
 
-# Source: game/events/american_civil_war/00_fsa_events.txt :: fsa_events.1
+# Reconstruction
 fsa_events.1 = {
 	type = country_event
 

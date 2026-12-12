@@ -206,6 +206,16 @@ REPLACE:dei_become_java_effect = {
 	set_country_type = unrecognized
 }
 
+# Source: com.wyb.2050-firefall-v115-compat/common/scripted_effects/firefall_compat_event_ideologies.txt :: firefall_event_add_laissez_faire
+REPLACE:firefall_event_add_laissez_faire = {
+    ffpa_global_ig_add_laissez_faire = yes
+}
+
+# Source: com.wyb.2050-firefall-v115-compat/common/scripted_effects/firefall_compat_event_ideologies.txt :: firefall_event_remove_paternalistic
+REPLACE:firefall_event_remove_paternalistic = {
+    ffpa_global_ig_remove_paternalistic = yes
+}
+
 # Source: game/common/scripted_effects/00_victoria_scripted_effects.txt :: india_independence_ig_effects
 REPLACE:india_independence_ig_effects = {
 	show_as_tooltip = {

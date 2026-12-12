@@ -34,6 +34,8 @@ def source_checks(roots):
                 assert (category, key.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:')) not in covered, (path, key)
     sources = gen.source_files(roots)
     for item in manifest['objects']:
+        if item['file'].startswith('events/'):
+            assert item['key'] == '(whole file)' and item['output'] == item['file']
         original = sources[item['file']][2].read_text(encoding='utf-8-sig')
         actual = (ROOT / item['output']).read_text(encoding='utf-8-sig')
         if item['key'] != '(whole file)':

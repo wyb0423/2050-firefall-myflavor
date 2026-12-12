@@ -279,6 +279,26 @@
     },
     {
       "output": "common/scripted_effects/zzzz_ffpa_global_ig_compat.txt",
+      "source": "com.wyb.2050-firefall-v115-compat",
+      "file": "common/scripted_effects/firefall_compat_event_ideologies.txt",
+      "key": "firefall_event_add_laissez_faire",
+      "source_sha256": "5b4911cd89b741c1cf95d9052797d3b39941bfc3b2b44678853522331cc97270",
+      "commands": {
+        "add_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_effects/zzzz_ffpa_global_ig_compat.txt",
+      "source": "com.wyb.2050-firefall-v115-compat",
+      "file": "common/scripted_effects/firefall_compat_event_ideologies.txt",
+      "key": "firefall_event_remove_paternalistic",
+      "source_sha256": "55b03ec31166e0d47584e3b6626d6feffd38284d02b511eba0d84fdca2729daf",
+      "commands": {
+        "remove_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_effects/zzzz_ffpa_global_ig_compat.txt",
       "source": "game",
       "file": "common/scripted_effects/00_victoria_scripted_effects.txt",
       "key": "india_independence_ig_effects",
@@ -348,6 +368,16 @@
       "file": "common/scripted_progress_bars/00_victoria_progress_bars.txt",
       "key": "red_summer_counter_revolution_progress_bar",
       "source_sha256": "90d703be023ccfadeb98a4b1d6662536a539b756d62414efaffd1a0c55b0417e",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
+      "output": "common/scripted_triggers/zzzz_ffpa_global_ig_compat.txt",
+      "source": "com.wyb.2050-firefall-v115-compat",
+      "file": "common/scripted_triggers/firefall_compat_event_ideologies.txt",
+      "key": "firefall_event_has_paternalistic",
+      "source_sha256": "c516b4efe53ad72806759526194252296ea498199da41964475a6242c2361ff0",
       "commands": {
         "has_ideology": 1
       }
@@ -443,258 +473,6 @@
       }
     },
     {
-      "output": "events/zzzz_ffpa_global_ig_compat_1848.txt",
-      "source": "game",
-      "file": "events/1848.txt",
-      "key": "1848.2",
-      "source_sha256": "211da3f3654782a50c36ecb9f438c2995663e355a865ec491d76ea770b9aed3c",
-      "commands": {
-        "remove_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_BRZ_populism.txt",
-      "source": "game",
-      "file": "events/brazil/vargas.txt",
-      "key": "BRZ_populism.1",
-      "source_sha256": "a8d865d890a046dc35a0d91bb1ff94fbff8a772f8808b98afde1611663d945e5",
-      "commands": {
-        "remove_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_alk_breakup.txt",
-      "source": "game",
-      "file": "events/dei_breakup.txt",
-      "key": "alk_breakup.1",
-      "source_sha256": "fa932281b88479003998cd655a020b3dc1941a6f16974d3dd65fb7b919154806",
-      "commands": {
-        "add_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_anarchy.txt",
-      "source": "tech.res",
-      "file": "events/law_events/anarchy_law.txt",
-      "key": "anarchy.1",
-      "source_sha256": "765d1b13c923e4a9407f37c5541b2aad2a4f67af5c380070aaed2c3f0a9f4b36",
-      "commands": {
-        "has_ideology": 2
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_bp1_misc.txt",
-      "source": "game",
-      "file": "events/brazil/misc_events.txt",
-      "key": "bp1_misc.3",
-      "source_sha256": "726b07e585337e528b1aba10a0841faf1d6f3a6935d70142bd74a1bf6aa67b2c",
-      "commands": {
-        "remove_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_colonial_administration_events.txt",
-      "source": "game",
-      "file": "events/colonial_administration_events.txt",
-      "key": "colonial_administration_events.1",
-      "source_sha256": "70ae8524f95dc9682052b2f79e448133350e2eaeccf7fc383872428ffc21d2b6",
-      "commands": {
-        "has_ideology": 3,
-        "remove_ideology": 3
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_fsa_events.txt",
-      "source": "game",
-      "file": "events/american_civil_war/00_fsa_events.txt",
-      "key": "fsa_events.1",
-      "source_sha256": "17b56214ebfbbf0afedf53ac32ec5e0fa88ef492766016cfc30a5631a4884a8d",
-      "commands": {
-        "has_ideology": 2
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_hawaii_events.txt",
-      "source": "game",
-      "file": "events/hawaii_events.txt",
-      "key": "hawaii_events.2",
-      "source_sha256": "90ee7adb30440c254953fc0752a99cb4e626718b7af83b9f8e41cfdc19e4e602",
-      "commands": {
-        "remove_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_heavenly.txt",
-      "source": "game",
-      "file": "events/heavenly_kingdom_events.txt",
-      "key": "heavenly.4",
-      "source_sha256": "11ba80f93358f9ae9f01360205e4af809e62ca8bffd89554ada8fcbf793ab44e",
-      "commands": {
-        "remove_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_india_events.txt",
-      "source": "game",
-      "file": "events/india_events/india_misc_events.txt",
-      "key": "india_events.4",
-      "source_sha256": "2216b6479597012f7d5aa500492f01d427179d8402f4019d6471c1abeefb8923",
-      "commands": {
-        "has_ideology": 2
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_india_home_rule_events.txt",
-      "source": "game",
-      "file": "events/india_events/india_home_rule_events.txt",
-      "key": "india_home_rule_events.6",
-      "source_sha256": "fc183f34fe4060048f78e1b7af21da91697f537dde17b9fc339d4f83d7088a03",
-      "commands": {
-        "has_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_italian_unification.txt",
-      "source": "game",
-      "file": "events/italian_unification.txt",
-      "key": "italian_unification.10",
-      "source_sha256": "2c1003c6fd4e0afd798ef6572b135580d9bca0f95891e7b5c78cbbacaa9cf129",
-      "commands": {
-        "has_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_lobby_events.txt",
-      "source": "tech.res",
-      "file": "events/soi_events/00_lobbies_events_04.txt",
-      "key": "lobby_events.15",
-      "source_sha256": "2cc041f86c2add503c4301fd346e60d922266d4f6afe05c7a329d75e74567e39",
-      "commands": {
-        "has_ideology": 2
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_meiji.txt",
-      "source": "game",
-      "file": "events/meiji_restoration.txt",
-      "key": "meiji.1",
-      "source_sha256": "6979718ffec4f514ec7ffe8e3053c73a82cd2e6efd6a88a25728fff4f1c216b9",
-      "commands": {
-        "add_ideology": 3
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_mon_state_formation.txt",
-      "source": "game",
-      "file": "events/balkans_events/montenegro_events.txt",
-      "key": "mon_state_formation.17",
-      "source_sha256": "80180395952b99417d7a908b89c76b6b1e8024ae67648867a3dc9f069c935afc",
-      "commands": {
-        "add_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_paris_commune.txt",
-      "source": "game",
-      "file": "events/agitators_events/paris_commune_events.txt",
-      "key": "paris_commune.1",
-      "source_sha256": "9670b53d4616a67748b355b3f4d05406baf3884a82834b05414b10b7741ca041",
-      "commands": {
-        "add_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_paris_commune.txt",
-      "source": "game",
-      "file": "events/agitators_events/paris_commune_events.txt",
-      "key": "paris_commune.3",
-      "source_sha256": "c3e240bbaa8016d37011eb3018dd824b777990efba39717b2f5de51fe50d9bb7",
-      "commands": {
-        "add_ideology": 2
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_pedro.txt",
-      "source": "game",
-      "file": "events/brazil/pedro_brazil_events.txt",
-      "key": "pedro.2",
-      "source_sha256": "2f7427eae4f3e09e29351c91a7aa2c5bca47ba383d1f16a421278bb7ba017778",
-      "commands": {
-        "remove_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_pedro.txt",
-      "source": "game",
-      "file": "events/brazil/pedro_brazil_events.txt",
-      "key": "pedro.8",
-      "source_sha256": "c649f7b19b75b0ace309db850177ede225c4106d0eb31723983a4d0764aad43c",
-      "commands": {
-        "remove_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_peoples_springtime.txt",
-      "source": "game",
-      "file": "events/peoples_springtime.txt",
-      "key": "peoples_springtime.7",
-      "source_sha256": "c2460286a9577df623eb3a598777b8755c198d25b1811a3b61748b0ff1ff2124",
-      "commands": {
-        "has_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_princely_state_creation.txt",
-      "source": "game",
-      "file": "events/india_events/princely_state_creation.txt",
-      "key": "princely_state_creation.4",
-      "source_sha256": "587a5fad8506256330607dabae7f847ccede1c23c97b69873461ca48d4c8df71",
-      "commands": {
-        "remove_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_red_scare.txt",
-      "source": "tech.res",
-      "file": "events/red_scare_events.txt",
-      "key": "red_scare.20",
-      "source_sha256": "3cc35b10bd989ffb921b7f1a548884127dbce8f7a06be51a08284e6154129811",
-      "commands": {
-        "has_ideology": 2
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_russian_central_asia.txt",
-      "source": "game",
-      "file": "events/soi_events/00_ep1_kazakh_events.txt",
-      "key": "russian_central_asia.2",
-      "source_sha256": "7f2bd770903994dc4449428a745fb7399adfc2f31696a2b1ff78cf15472af997",
-      "commands": {
-        "has_ideology": 2
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_tibet_expedition_events.txt",
-      "source": "game",
-      "file": "events/tibetan_expedition.txt",
-      "key": "tibet_expedition_events.4",
-      "source_sha256": "034aa2c923c65008e064bdc0e2de2c2c84db0545c339e461434dba7619c7cac2",
-      "commands": {
-        "has_ideology": 1
-      }
-    },
-    {
-      "output": "events/zzzz_ffpa_global_ig_compat_ztr_russian_revolution.txt",
-      "source": "tech.res",
-      "file": "events/russia/russian_revolution.txt",
-      "key": "ztr_russian_revolution.19",
-      "source_sha256": "eb2da90cb8ea248f8a060086ea42ee504977c242183aa7be1a81da00b53f0613",
-      "commands": {
-        "has_ideology": 4,
-        "add_ideology": 4
-      }
-    },
-    {
       "output": "common/coat_of_arms/template_lists/coa_templates.txt",
       "source": "game",
       "file": "common/coat_of_arms/template_lists/coa_templates.txt",
@@ -712,6 +490,238 @@
       "source_sha256": "2ee5007f1de61674a47cd2041589acf72b14fa1b5668833673aa40bce0fe2748",
       "commands": {
         "has_ideology": 3
+      }
+    },
+    {
+      "output": "events/1848.txt",
+      "source": "game",
+      "file": "events/1848.txt",
+      "key": "(whole file)",
+      "source_sha256": "683655351cc61306315aecb9cf8528446fc53fcf5b94a0f7d60e3303aed22f9a",
+      "commands": {
+        "remove_ideology": 1
+      }
+    },
+    {
+      "output": "events/agitators_events/paris_commune_events.txt",
+      "source": "game",
+      "file": "events/agitators_events/paris_commune_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "e2bffdda2899d923c6875f19f8381fac7db3e197ae681c7c70b3133602da978a",
+      "commands": {
+        "add_ideology": 3
+      }
+    },
+    {
+      "output": "events/american_civil_war/00_fsa_events.txt",
+      "source": "game",
+      "file": "events/american_civil_war/00_fsa_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "26feb8e336f2dda2f1c838777ef7984bcc0f07e15d2f64723831f73f2045dfda",
+      "commands": {
+        "has_ideology": 2
+      }
+    },
+    {
+      "output": "events/balkans_events/montenegro_events.txt",
+      "source": "game",
+      "file": "events/balkans_events/montenegro_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "59522849d2dfe07402f7201e03f57478f234005fc65b4d653c4358da0ede5456",
+      "commands": {
+        "add_ideology": 1
+      }
+    },
+    {
+      "output": "events/brazil/misc_events.txt",
+      "source": "game",
+      "file": "events/brazil/misc_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "f1c18e9b98edd82f74f0faf3c107b891e55d109af400ef1f593630e64a349135",
+      "commands": {
+        "remove_ideology": 1
+      }
+    },
+    {
+      "output": "events/brazil/pedro_brazil_events.txt",
+      "source": "game",
+      "file": "events/brazil/pedro_brazil_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "36f2f29085d25d57cb105c2984c17e3e907d0f9b3e5499231badc76aac7d4429",
+      "commands": {
+        "remove_ideology": 2
+      }
+    },
+    {
+      "output": "events/brazil/vargas.txt",
+      "source": "game",
+      "file": "events/brazil/vargas.txt",
+      "key": "(whole file)",
+      "source_sha256": "b043eb69b933023f75a4ebb5b2ceb1723f3fb1eba864cdf34efc380f798db609",
+      "commands": {
+        "remove_ideology": 1
+      }
+    },
+    {
+      "output": "events/colonial_administration_events.txt",
+      "source": "game",
+      "file": "events/colonial_administration_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "f21cae0e39ce6814c525fd1b8ea13c227c2dc2c6097a2e9816d16f08aa36556c",
+      "commands": {
+        "has_ideology": 3,
+        "remove_ideology": 3
+      }
+    },
+    {
+      "output": "events/dei_breakup.txt",
+      "source": "game",
+      "file": "events/dei_breakup.txt",
+      "key": "(whole file)",
+      "source_sha256": "28f850f31f5349e513913525451b3b19f77d8d654067e894f429830ced060417",
+      "commands": {
+        "add_ideology": 1
+      }
+    },
+    {
+      "output": "events/hawaii_events.txt",
+      "source": "game",
+      "file": "events/hawaii_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "d2e48515d0c894a8b8830e44303a01a1a23e5dc05432f590e0f7639e72ad6e43",
+      "commands": {
+        "remove_ideology": 1
+      }
+    },
+    {
+      "output": "events/heavenly_kingdom_events.txt",
+      "source": "game",
+      "file": "events/heavenly_kingdom_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "36e51ca403bddb38b49cce1335749641acb371345a667e1186f1cca13111c3f1",
+      "commands": {
+        "remove_ideology": 1
+      }
+    },
+    {
+      "output": "events/india_events/india_home_rule_events.txt",
+      "source": "game",
+      "file": "events/india_events/india_home_rule_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "997d73d305ed091254e2f067fbc11286ab4b0283138f19c5df34df53c2e7f019",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
+      "output": "events/india_events/india_misc_events.txt",
+      "source": "game",
+      "file": "events/india_events/india_misc_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "e274bbe8df59ba9cc7e48a19c706dec78dc07c2a2a4e4af8b9cedf285ea820d3",
+      "commands": {
+        "has_ideology": 2
+      }
+    },
+    {
+      "output": "events/india_events/princely_state_creation.txt",
+      "source": "game",
+      "file": "events/india_events/princely_state_creation.txt",
+      "key": "(whole file)",
+      "source_sha256": "f62c74a8223ef2d4fd14737b9ebb452fd0552aed79a11e94cb1ff87291a58b86",
+      "commands": {
+        "remove_ideology": 1
+      }
+    },
+    {
+      "output": "events/italian_unification.txt",
+      "source": "game",
+      "file": "events/italian_unification.txt",
+      "key": "(whole file)",
+      "source_sha256": "586b4c01ebdd5a2188284089ddbe3aab892bd78af71eb0da5009a6c9b519ecc4",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
+      "output": "events/meiji_restoration.txt",
+      "source": "game",
+      "file": "events/meiji_restoration.txt",
+      "key": "(whole file)",
+      "source_sha256": "7878f50103b165aaaa9c7743278af1c854b1e01455c40815d0bedffabb4bf34f",
+      "commands": {
+        "add_ideology": 3
+      }
+    },
+    {
+      "output": "events/peoples_springtime.txt",
+      "source": "game",
+      "file": "events/peoples_springtime.txt",
+      "key": "(whole file)",
+      "source_sha256": "9ebf3dd6d3ae32632cbeddefcc863df517c7df99973ad184f6edc91d26787bda",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
+      "output": "events/soi_events/00_ep1_kazakh_events.txt",
+      "source": "game",
+      "file": "events/soi_events/00_ep1_kazakh_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "f4262b27ac548f0f3830cad9a4a84e604834e37b6b4e45016fbc821ba4cbfd06",
+      "commands": {
+        "has_ideology": 2
+      }
+    },
+    {
+      "output": "events/tibetan_expedition.txt",
+      "source": "game",
+      "file": "events/tibetan_expedition.txt",
+      "key": "(whole file)",
+      "source_sha256": "9308349830526da76fd3982f190abbd41cc5f02fe6b14e7244bcc0fa3323f8e9",
+      "commands": {
+        "has_ideology": 1
+      }
+    },
+    {
+      "output": "events/law_events/anarchy_law.txt",
+      "source": "tech.res",
+      "file": "events/law_events/anarchy_law.txt",
+      "key": "(whole file)",
+      "source_sha256": "ada5b50cf195cdf49ed2046c794939946eb89ec0e75b660f9bd569b39a1d0717",
+      "commands": {
+        "has_ideology": 2
+      }
+    },
+    {
+      "output": "events/red_scare_events.txt",
+      "source": "tech.res",
+      "file": "events/red_scare_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "5e378884dee1aed3590972013ca64d84a3c0cf42271e1054e0b6d9fc386095e2",
+      "commands": {
+        "has_ideology": 2
+      }
+    },
+    {
+      "output": "events/russia/russian_revolution.txt",
+      "source": "tech.res",
+      "file": "events/russia/russian_revolution.txt",
+      "key": "(whole file)",
+      "source_sha256": "60c6e4aa65f70f257557cf500bc98db75b5510b7d2ea4f86ab76c45d50348f77",
+      "commands": {
+        "has_ideology": 4,
+        "add_ideology": 4
+      }
+    },
+    {
+      "output": "events/soi_events/00_lobbies_events_04.txt",
+      "source": "tech.res",
+      "file": "events/soi_events/00_lobbies_events_04.txt",
+      "key": "(whole file)",
+      "source_sha256": "72d9a8922503d341a7cf36869a0c51b26c9ab46fbcad3c319d95005f7d2cd9bb",
+      "commands": {
+        "has_ideology": 2
       }
     }
   ],

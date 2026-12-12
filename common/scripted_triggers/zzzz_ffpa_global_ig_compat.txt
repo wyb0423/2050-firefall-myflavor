@@ -1,4 +1,9 @@
 # Generated identity compatibility; only ideology commands differ from upstream.
+# Source: com.wyb.2050-firefall-v115-compat/common/scripted_triggers/firefall_compat_event_ideologies.txt :: firefall_event_has_paternalistic
+REPLACE:firefall_event_has_paternalistic = {
+    ffpa_global_ig_has_paternalistic = yes
+}
+
 # Source: game/common/scripted_triggers/00_scripted_triggers.txt :: has_hierarchic_ideology
 REPLACE:has_hierarchic_ideology = {
 	OR = {
