@@ -475,7 +475,7 @@ types ffpa_governance_effect_widgets {
     spacing = 5
     wrap_count = 4
     ignoreinvisible = yes
-    datamodel = "[JournalEntry.GetCountry.AccessStates]"
+    datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
     item = {
      flowcontainer = {
       spacing = 5
@@ -708,7 +708,7 @@ types ffpa_governance_effect_widgets {
     spacing = 5
     wrap_count = 4
     ignoreinvisible = yes
-    datamodel = "[JournalEntry.GetCountry.AccessStates]"
+    datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
     item = {
      flowcontainer = {
       visible = "[GetScriptedGui('ffpa_tur_straits_construction_drive_state_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
@@ -736,7 +736,7 @@ types ffpa_governance_effect_widgets {
     spacing = 5
     wrap_count = 4
     ignoreinvisible = yes
-    datamodel = "[JournalEntry.GetCountry.AccessStates]"
+    datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
     item = {
      flowcontainer = {
       visible = "[GetScriptedGui('ffpa_byz_new_rome_construction_drive_state_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"

@@ -63,6 +63,12 @@ def crisis_views():
 
 def main():
     crisis_views()
+    for name in ('regional_development_cmf', 'eastern_mediterranean_cmf', 'usa_journal_presentation'):
+        gui = (ROOT / f'gui/ffpa_{name}.gui').read_text(encoding='utf-8-sig')
+        assert 'JournalEntry.GetCountry.AccessStates' not in gui
+        assert 'JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates' in gui
+        if name == 'regional_development_cmf':
+            assert not re.search(r'\btype\s+\w+\s*=\s*[hv]box\b', gui)
     generated = outputs()
     sguis = {}
     for path in (ROOT / 'common/scripted_guis').glob('ffpa*.txt'):

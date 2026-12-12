@@ -42,7 +42,7 @@ types ffpa_usa_journal_widgets {
     spacing = 5
     wrap_count = 4
     ignoreinvisible = yes
-    datamodel = "[JournalEntry.GetCountry.AccessStates]"
+    datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
     item = {
      flowcontainer = {
       spacing = 5

@@ -119,7 +119,7 @@ def outputs():
    direction = vertical
    spacing = 10
    ignoreinvisible = yes
-   datamodel = "[JournalEntry.GetCountry.AccessStates]"
+   datamodel = "[JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates]"
    item = {{
     flowcontainer = {{
      direction = vertical
