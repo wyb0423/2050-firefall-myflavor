@@ -245,7 +245,7 @@ JE 主文说明局势与行动的意义，事件正文呈现具体瞬间；条�
 1. **日志叙事与原生表现解耦**：
    - 日志 `*_reason` 专注承载连贯的厚重历史叙事，不再在末尾或容器中硬拼文字效果墙、完成奖励剧透、失败全文或危机文字表；与进度条、原生时钟或完成条件重复的常态 `status_desc` 一律省略，仅保留不可替代的动态状态摘要（非硬性到期计时优先使用 `default_bad` 已过月数警告条）。
    - 当前生效修正放在 120px 顶栏横幅右侧：静态生命周期修正用原生 `modifiers_while_active`；动态/定时/州修正挂载于 `custom_widget_container_je_icon` 并复用 `gui/ffpa_journal_layout.gui` 的 `ffpa_journal_modifier_banner`（外层 `visible` 隐藏空态渐变底框，单图标 `35×35`，同日志禁止复用相同占位图标；旧 `custom_widget_container_1` 已淘汰）。
-   - 完成/失败结果交由原生 `outcome` 的 `event_outcome_desc` 与事件悬浮；常规进度走 V3/CMF 原生进度条并遵循 VC 风格（禁用 `#tooltippable` 整行下划线、整数用 `|0`、仅条名绑定 `#tooltip:...` 预测悬浮，前置条件行不附 `+0`）；常驻治理危机倒计时独立挂载于 `custom_widget_container_4`（复用 `ffpa_journal_crisis_section` / `ffpa_journal_crisis_bar` 与 `#ffpa_crisis_header`，健康态零高度隐藏，危机条名不含内部冒号）。
+   - 完成和失败预览通过原生 `outcome` 的 `event_outcome_desc` 同层显示标题与详情，禁止再嵌入悬停提示。常规进度走 V3/CMF 原生进度条并遵循 VC 风格（禁用 `#tooltippable` 整行下划线、整数用 `|0`、仅条名绑定 `#tooltip:...` 预测悬浮，前置条件行不附 `+0`）；常驻治理危机倒计时独立挂载于 `custom_widget_container_4`（复用 `ffpa_journal_crisis_section` / `ffpa_journal_crisis_bar` 与 `#ffpa_crisis_header`，健康态零高度隐藏，危机条名不含内部冒号）。
    - 玩家可见条件一律禁止裸露 `has_variable` 与 `var:` 比较，内部门控进 `hidden_trigger`，真实条件写 `custom_tooltip`。
 2. **统一深色语义色板与事件窗口收口（`gui/ffpa_textformatting.gui`）**：
    - 全仓事件以 **V3 原版默认事件窗**为主力（省略 `gui_window`），统一使用深色底板 4 级字号阶梯：`19pt`（`#ffpa_section_header`、`#ffpa_gold_header`）→ `17pt`（`#ffpa_crisis_header`，仅用于危机分区标题）→ `16pt`（`#ffpa_epigraph`）→ `15pt`（`#ffpa_sub_note`），配合 `#V`（核心制度/机关/地标）、`#O`（历史纲领/专名/争点）、`#yellow`、`#P`/`#N`（正负语义）、`#lore`；按钮描述与治理提示中的冷却时长和关键数值统一用 `#v ...#!` 高亮。

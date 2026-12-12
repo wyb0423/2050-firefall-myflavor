@@ -50,7 +50,7 @@
 2. **清除多余 `status_desc` 说明框**：
    - 移除 4 组与进度条或原生完成条件重复的常态 `status_desc`（共计 18 个双语键）：BYZ 七大战区常态月数文案（仅战时/外交博弈顺延时显示 `ffpa_byz_campaign_deferred_v2`）、TUR/BYZ 共同体常态说明、TUR 八条边疆前线常态文案、GRE 命运日志静态说明；保留 4 条东地中海常驻治理日志的动态摘要。非硬性到期计时优先以 `default_bad` 已过月数警告条代替文字框。
 3. **完成与失败后果 → 原生 `outcome` 悬浮**：
-   - 使用 `event_outcome_desc` 显示将触发的事件标题，悬浮事件名查看 `*_completion_details` / `*_failure_details` 奖惩与分支详情；
+   - 2026-12-12 修订。`event_outcome_desc` 在同一层提示中展开事件标题及 `*_completion_details` 或 `*_failure_details`。逐层检查间接引用，不能再给事件名套第二层悬停提示。
    - 日志正文不再剧透完成奖励、失败两案或阈值说明书；失败悬浮仅描述失败后果，不混用成功奖励文本。
 4. **危机计时文字块 → 条件隐藏红色危机区（`ffpa_journal_crisis_section` + `ffpa_journal_crisis_bar`）**：
    - 删除所有“危机计时·最近结算”文本标题与纯文字危机表，统一收归 `custom_widget_container_4` 的 10 条条件隐藏红色危机条：外层 `vbox` 固定 `minimumsize = { 504 0 }`、`ignoreinvisible = yes`（健康态零高度隐藏），展开时依次为 `504×2` 分隔线（`divider_clean.dds`）→ 区块间距 `6` → `#ffpa_crisis_header` 标头（`margin_left = 10`）→ 危机条组（条间距 `4`），单条继承 `bad_progressbar_horizontal`（`504×30`，标签 `vcenter` + `margin_left = 10`）。

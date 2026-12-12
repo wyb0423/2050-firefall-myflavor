@@ -217,7 +217,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - TUR 重铸 T1–T8：五个东地中海前身及建国超事件；三路线选择不按政体排除，高门共同体与宪章并行，九次中段选择与九项终局制度通过 `ffpa_tur_overhaul_migrated_v2` 兼容旧档。十前线新增高加索与汉志，逐月时钟、战时顺延、三年撤回/五年超时冷却、安置与前身叙事保持原标记；已有完整领土可满足前线链前置。
 - 共和国五项现代化改革与区域协约、总署四阶段陆桥与两家公司、三线唯一终局 `ffpa_tur_route_terminal_v2`、`ffpa_tur_*_v2` 进度/选择/事件票据及治理三阶段均属存档 API。央地七因子与首都储备只由已有调度推进；展示适配器只读。
 - 三项本土工程沿用完成标记与强化永久州修正；海峡防务选择复用原 `ffpa_tur_straits_convention_choice_v1 = 3` 幂等迁移州 v1 修正至 v2，补发一次永久国家修正。三场治理会议 27 项地区×路线制度仅对实际工程州结算十五年修正，原 `*_settlement_model_v1` 值 1/2/3 与 fired 标记不变，既有八年修正保留而不重放。
-- 陆桥阶段只读 `ffpa_tur_landbridge_stage{1,2,3,4}_in_progress`/既有 `*_v2_visible`：当前已解锁未验收或阶段三待议定时在进行；第四阶段需第三阶段选择落定。央地 `ffpa_tur_center_reform_stage{1,2,3}_{in_progress,complete}` 映射当前活动变量与已完成阶段，不增加存档变量。四项工程的 CMF 逐州定位 GUI、纹章与裁切复核由独立视觉交接卡完成。
+- 陆桥阶段只读 `ffpa_tur_landbridge_stage{1,2,3,4}_in_progress`/既有 `*_v2_visible`：当前已解锁未验收或阶段三待议定时在进行；第四阶段需第三阶段选择落定。央地 `ffpa_tur_center_reform_stage{1,2,3}_{in_progress,complete}` 映射当前活动变量与已完成阶段，不增加存档变量。四项工程已接入共享的 CMF 逐州视图生成器。纹章与裁切复核沿用独立视觉交接卡。
 - T6–T8 后端验证须运行 `tests/check_tur_overhaul_v2.py --game-root GAME --firefall-root FIREFALL`（含四项工程、三会议、动态国名、13 SGUI、双语禁词及音频入口）。静态解释不代替引擎验收；详见 [TUR 重铸规约](docs/superpowers/specs/2026-12-09-tur-overhaul-design.md)。
 - 共和国与重建总署路线在终局后分别获得两项利益集团名称和三个专属 trait；两个身份包不按终局细分选项继续分支。
 - TUR 的 11 州成立核心永久宣称，以及按建国路线分层、一次一条、15–20 年限期的十条边疆收复前线；临时宣称使用逐州来源标记，超时或撤回后只清理未实现的自有宣称。
@@ -411,6 +411,13 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 新游戏初始化、旧存档补发和周期刷新是三个入口，必须分别验证。
 - 高频 AI 评分和月度 pulse 保持轻量；全世界、全州、全建筑遍历使用最低必要频率。
 
+### 旧档、公司和月度刷新
+
+- 从变量写入点反查所有读者，包括公司 `attainable`、按钮、进度条、预测值、AI 和事件。搜索 `_choice_v`、`_terminal_v` 等存档键时不要限定政治路线前缀。阶段完成与玩家已经作答是两件事。
+- 缺失表示“未选”时，数值相等判断沿用已验证的 `?=` 写法。大小比较、运算及跨对象读取先检查变量或目标是否存在。不能补写默认选择来消除报错。把派系或公司条件放在 `hidden_trigger` 中只改变显示。
+- 移除修正的动作必须写在持有检查的分支内，在真正持有它的国家或州执行。补挂日志前同时核对活动和未激活实例。路线事件和旧档迁移共用恢复入口，连续调用两次要保持相同结果。
+- 改动后按[回归表](docs/journal-regression.md)补测未选、已选、缺目标与重复刷新。模拟器若把缺值默认为 0，另加缺值读取断言或检查实际条件树。
+
 ## 8. 本地化与文件格式
 
 - 新增或审校风味文本、日志表现与事件窗口前，优先阅读统一风格总纲 [docs/agent-style-guide.md](docs/agent-style-guide.md)、[2026-12-05 日志表现层与事件弹窗统一设计规约](docs/superpowers/specs/2026-12-05-je-ui-and-event-window-standard-design.md) 与 [风味设计工具箱第 7 节](docs/flavor-design-toolkit.md#7-叙事与本地化原则)。全面对标 Victoria 3 原版与 Victorian Century 的历史纵深、真实政治博弈与多体裁风味段，同时按文本槽位分层控制修辞密度：叙事槽位保留贴合现场与时代分量的庄重书面语（不为去修辞而削成干瘪简报），建筑/PM/决议/修正 `_desc` 采用庄重凝练的现代书面语平铺直叙，事件选项写成克制果断的政务/外交决断（禁用破折号喊话与成语口号）；彻底摒弃“科员账本风”、“大火/烈火/天火/核浩劫”与“复归/铁序”等中二词汇、“衙署/俱生怨怼”等错位古词与生硬半文言，以及“殿堂/高地/全面飙升”等宣传式拔高词；日志按钮 `_desc` 精简为 1–2 句 `#lore` 政策意图，不复述原生 `效果：` 已展示的修正、数值与时长。
@@ -532,19 +539,28 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 当前 Git 分支与工作树状态；不得把用户原有修改冒充为本次改动。
 
 
-## CMF 表现层接缝（2026-12-06 现行标准）
+## CMF 表现层接缝
+
+### 地区工程与结果提示
+
+- 先在外层绑定 `JournalEntry.GetCountry`，再在独立列表上使用 `Country.AccessStates`。保留活动态、空模型、逐州可见性和 `State.ZoomToCapital`。不要恢复引擎拒绝的 `JournalEntry.GetCountry.MakeScope.AccessCountry.AccessStates` 链。
+- 正文用 `Country.GetCustom` 或 `State.GetCustom`。不要通过 `ExecuteTooltip()` 拼接正文。结果预览直接展开标题和详情，连同间接引用的双语键一起检查，阻止第二层悬停。进度条名的独立预测提示继续按下文处理。
+- 州修正按真实持有条件和类型键显示。避免用翻译后的名称匹配或在横幅内嵌套州与定时修正列表。保留国家定时修正原有期限提示。
+- 条件变动后执行 `python3 tools/generate_cmf_project_widgets.py`，再加 `--check` 复核。以生成器覆盖的全部工程、图标栏和预览为检查范围，不能只修复崩溃时显示的一个条目。
+
+### 通用布局与进度条
 
 完整规约见 [2026-12-05 日志表现层与事件弹窗统一设计规约](docs/superpowers/specs/2026-12-05-je-ui-and-event-window-standard-design.md) 与 [docs/agent-style-guide.md](docs/agent-style-guide.md) §3：
 
-- CMF ID：`com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework`；Workshop `3385002128`。本地核对版本 1.68.1，必须在本包前加载；不覆盖其源码。
+- CMF ID：`com.github.Victoria-3-Modding-Co-op.Community-Mod-Framework`；Workshop `3385002128`。本地核对版本 1.68.2，必须在本包前加载；不覆盖其源码。
 - **共用布局基元（硬约束）**：`gui/ffpa_journal_layout.gui` 集中定义三个全仓共用 GUI type——`ffpa_journal_modifier_banner`（`560×120` 顶栏横幅右侧 `fade_left_simple` 渐变图标栏，单图标 `35×35`，`wrap_count = 4`，派生组件必须在 `blockoverride "buffs"` 最外层设 `visible` 防止空态残框）、`ffpa_journal_crisis_section`（`504×0` 零高度折叠、`504×2` 分隔线、区块间距 `6`、`#ffpa_crisis_header` 标头、危机条间距 `4`）与 `ffpa_journal_crisis_bar`（`504×30` 只读红条）。未来任何新模块凡需顶栏修正图标或危机倒计时区，**必须复用**上述三类共用基元，**禁止**各地区另抄独立布局、在同日志中复用相同占位图标，或再新增 `custom_widget_container_1` 挂载。
 - **全面回归 V3/CMF 原生进度条与 VC 条面风格**：旧 `gui/ffpa_cmf_progress_bars.gui` 已删除，严禁再覆写 `com_custom_widget_container_scripted_progress_bars`（会导致 `ScriptedProgressBar.GetDesc` 无法解析 `[JournalEntry...]` 与红条变蓝）。全仓 18 条日志使用 25 条 FFPA 原生进度条（含 15 条绿条含 BYZ 三支柱 0–100% 稳固条、1 条中性平衡条、9 条红条含 BYZ 七战区已过月数警告条），采用 Victorian Century 风格（禁止整行 `#tooltippable` 下划线、整数统一 `|0` 省去 `.00`、危机条名不含内部冒号、冷却与关键数值统一 `#v` 高亮），条身用原生 `GetPeriodicProgressBreakdown`。其余常规条名由只读 `common/script_values/ffpa_journal_forecasts.txt`、`common/scripted_guis/ffpa_journal_forecasts.txt` 与双语 `localization/*/ffpa_journal_forecasts_l_*.yml` 在 country scope 通过 `#tooltip:...` 提供逐行月度预测（前置布尔条件行只示已满足/未满足不附 `+0`，末行为每月合计）。5 条常驻治理日志的 10 条危机计时独立渲染在 `custom_widget_container_4`。
-- **纯净化日志分区**：当前生效修正使用原生 `modifiers_while_active`（静态生命周期修正，如 TUR 三条建国日志）或顶栏右侧 `custom_widget_container_je_icon` 紧凑 `35×35` 图标栏（动态/定时/州修正，悬浮呼出原生修正提示）；移除 4 组与进度条或完成条件重复的常态 `status_desc`；完成与失败详情收归原生 `outcome`（`event_outcome_desc` + 事件悬浮）；正文与容器严禁再堆砌文字效果墙、完成剧透、失败全文或“危机计时·最近结算”文字块；玩家可见条件零裸变量（自然短句集中于 `localization/*/ffpa_journal_ui_l_*.yml`，由 `tests/check_visible_variable_conditions.py` 永久把关）。
+- **纯净化日志分区**：当前生效修正使用原生 `modifiers_while_active`（静态生命周期修正，如 TUR 三条建国日志）或顶栏右侧 `custom_widget_container_je_icon` 紧凑 `35×35` 图标栏（国家修正沿用原生提示，同类州修正合并并显示静态说明）；移除 4 组与进度条或完成条件重复的常态 `status_desc`；完成与失败详情收归原生 `outcome`（`event_outcome_desc` 内同层显示事件名与详情）；正文与容器严禁再堆砌文字效果墙、完成剧透、失败全文或“危机计时·最近结算”文字块；玩家可见条件零裸变量（自然短句集中于 `localization/*/ffpa_journal_ui_l_*.yml`，由 `tests/check_visible_variable_conditions.py` 永久把关）。
 - **事件窗口收口**：常规事件一律回归原版默认事件窗（省略 `gui_window`）；特殊窗口严格限量（`event_window_superevent_modern` 2 个：`formation.3`、`ffpa_flavor.65`；`event_window_widescreen_classic` 7 个：`ffpa_flavor.2`、`.30–.33`、`.39`、`.45`；既有 1 个 `event_window_1char_tabloid`）；`com_event_window_letter_paper`、`letter_image`、`telegram` 与 `#ffpa_ink_*` 引用清零。
 - `gui/ffpa_eastern_mediterranean_cmf.gui`、`common/customizable_localization/ffpa_eastern_mediterranean_cmf.txt` 和两份 `ffpa_eastern_mediterranean_cmf_l_*.yml` 归东地中海；北美对应 `gui/ffpa_north_american_cmf.gui`、`common/customizable_localization/ffpa_north_american_cmf.txt` 和两份 `ffpa_north_american_cmf_l_*.yml`，不得互读地区状态。
 - `*_conditions_factor_*`、`*_healthy_v1_factor_*` 是从既有条件拆出的查询接口，模拟与显示共用；计算脚本的 `desc` 只命名实际贡献，不改变数值。粮仓分档公式由原月度入口调用，不能再添加一份原生周期增长。
 - 改革/会议阶段格（BYZ 军制改革 `ffpa_byz_cmf_reform_phases`、USA 政治会议 `ffpa_usa_cmf_political_phases`）挂载于按钮上方的 `custom_widget_container_2`，直接读取既有 stage 并提供悬浮说明与下一步指引；禁止增加不存在的立法成功率或停滞抽签。
-- 地区工程的 `ffpa_regional_development_cmf` GUI、scripted GUI、script values 与双语文本归地区建设模块；北美对应展示文件归北美模块。`tools/generate_cmf_project_widgets.py` 从原 JE 条件和北美建筑白名单生成这些只读文件，修改条件后重新生成，不手改生成物。地区逐州条件保留单个 state 的判定，建筑等级不能跨州汇总；北美贡献采用已建成 level 与原就业门槛，不能使用包含队列的扩建等级。
+- 地区工程的 `ffpa_regional_development_cmf` GUI、scripted GUI、script values、customizable localization 与双语文本归地区建设模块；北美对应展示文件归北美模块。`tools/generate_cmf_project_widgets.py` 从原 JE 条件和北美建筑白名单生成这些只读文件，修改条件后重新生成，不手改生成物。地区逐州条件保留单个 state 的判定，建筑等级不能跨州汇总；北美贡献采用已建成 level 与原就业门槛，不能使用包含队列的扩建等级。
 - 表现层改动必跑：`python3 tests/check_cmf_presentation.py`、`python3 tests/check_cmf_project_views.py`、`python3 tests/check_visible_variable_conditions.py` 与 `python3 tests/validate_localization.py`（配合对应模块回归）；改动事件场景图或其引用时追加 `python3 tests/check_event_picture_sizes.py`。静态检查不代表游戏内实机视觉效果。
 
 ### USA 日志表现层

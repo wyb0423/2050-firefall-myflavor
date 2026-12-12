@@ -88,8 +88,9 @@
   - 随档位或事件切换的国家/州修正统一挂载于 `custom_widget_container_je_icon`，复用 [gui/ffpa_journal_layout.gui](../gui/ffpa_journal_layout.gui) 的 `ffpa_journal_modifier_banner`（横幅固定 `560×120`、中央徽章 `250×120` 内嵌 `120×120` 圆框与 `100×100` 图标、右侧 `flowcontainer` 锚定 `vcenter|right`、`margin = { 10 10 }`、`margin_right = 30`、`spacing = 5`、`wrap_count = 4`、`fade_left_simple` 渐变底框，单图标 `35×35` + `tooltip_se`），禁止再使用旧 `custom_widget_container_1`。
   - **空态防残框硬规则**：派生组件在 `blockoverride "buffs"` 最外层**必须**设置覆盖全部子图标的 `visible`，确保 0 个修正生效时整个渐变底框随之隐藏。
   - **语义图标去重**：同一日志下多个修正禁止共用相同占位图标（如三支柱须分别选用对应语义图标，军事动员改用步枪而非绿旗）。日志正文和容器里不再放文字效果墙。
+  - 州修正按类型合并，用持有条件决定显示并提供静态说明。各州期限留在州面板，不把多州的期限写成一个倒计时。
 - **短状态栏 (`status_desc`)**只承载不可替代的动态状态摘要（如常驻治理摘要、战区战时顺延）；与进度条、原生时钟或完成条件重复的静态/常态说明一律省略。非硬性到期计时（如战时顺延的战区或议程）优先使用 `default_bad` 已过月数警告条表达，不再塞进文字状态框。
-- **完成与失败结果**收归原生 `outcome`：由 `event_outcome_desc` 显示将触发的事件名，悬浮事件名查看奖惩与分支（`*_completion_details` / `*_failure_details`）。正文不再列出完成奖励、失败两案或阈值说明书。失败悬浮只写失败后果，不复用成功奖励文本。
+- **完成与失败结果**由原生 `outcome` 的 `event_outcome_desc` 同层显示事件名和对应详情（`*_completion_details` / `*_failure_details`）。详情直接引用双语文本，不能要求玩家再次悬停事件名。失败预览只列失败后果，正文留给叙事。
 - **进度条排版（VC 风格）与危机分离（`custom_widget_container_4`）**：
   - 主进度条走 V3/CMF 原生渲染（`default_green` / `default_bad` / 双边条），保留原生条身悬浮；**严禁对整行或条名使用 `#tooltippable;tooltip:...`**（会产生整行下划线），仅对条名部分使用 `#tooltip:[ROOT.GetCountry.GetTooltipTag],<breakdown_key> <条名>#!`。
   - **统一条面模板与精度**：
