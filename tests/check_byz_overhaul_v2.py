@@ -319,7 +319,10 @@ def commonwealth_breakdowns():
             assert label.startswith(base + '_')
             delta = f'{bar}_delta_{i}'
             for catalog in catalogs.values():
-                assert label in catalog and '$' + label + '$' in catalog[delta + '_on']
+                assert label in catalog
+                for suffix, color in (('_pos', '#P '), ('_neg', '#N '), ('_off', '#grey ')):
+                    text = catalog[delta + suffix]
+                    assert f'${label}$' in text and color in text, (delta, suffix, text)
             contributions.append((one(body, 'limit'), label, float(one(change, 'value')) * (-1 if op == 'subtract' else 1), delta))
         assert len(contributions) == 7
         for factors in product((False, True), repeat=4):
