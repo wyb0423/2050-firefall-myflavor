@@ -1,41 +1,48 @@
-# Firefall replaces vanilla cultures with broader 2050 identities. These
-# culture-specific acceptance modifier types are absent from vanilla 1.13.
-country_arab_cultural_acceptance_add = {
-	decimals = 1
-	color = good
-	game_data = {
-		ai_value = 0
+# Victoria 3 1.15 culture templates for the two imperial cultures. Firefall identities are supplied by the base adapter.
+state_ffpa_ottoman_standard_of_living_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
 	}
 }
 
-country_egyptian_cultural_acceptance_add = {
-	decimals = 1
-	color = good
-	game_data = {
-		ai_value = 0
+country_ffpa_ottoman_cultural_acceptance_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
 	}
 }
 
-country_italian_cultural_acceptance_add = {
-	decimals = 1
-	color = good
-	game_data = {
-		ai_value = 0
+country_fervor_target_ffpa_ottoman_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
 	}
 }
 
-country_african_arab_cultural_acceptance_add = {
-	decimals = 1
-	color = good
-	game_data = {
-		ai_value = 0
+state_ffpa_rhomaic_standard_of_living_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
 	}
 }
 
-country_moroccan_cultural_acceptance_add = {
-	decimals = 1
-	color = good
-	game_data = {
-		ai_value = 0
+country_ffpa_rhomaic_cultural_acceptance_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+country_fervor_target_ffpa_rhomaic_add={
+	decimals=1
+	color=good
+	game_data={
+		ai_value=0
 	}
 }

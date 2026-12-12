@@ -1,0 +1,60 @@
+﻿# Victoria 3 1.15 culture templates for the two imperial cultures. Firefall identities are supplied by the base adapter.
+ffpa_ottoman_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_ffpa_ottoman_standard_of_living_add = 1
+}
+
+ffpa_ottoman_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_ffpa_ottoman_standard_of_living_add = 1
+}
+
+ffpa_ottoman_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_ffpa_ottoman_cultural_acceptance_add = 1
+}
+
+ffpa_ottoman_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_ffpa_ottoman_cultural_acceptance_add = 1
+}
+
+ffpa_ottoman_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_ffpa_ottoman_add = 1
+}
+
+ffpa_ottoman_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_ffpa_ottoman_add = 1
+}
+
+ffpa_rhomaic_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_ffpa_rhomaic_standard_of_living_add = 1
+}
+
+ffpa_rhomaic_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_ffpa_rhomaic_standard_of_living_add = 1
+}
+
+ffpa_rhomaic_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_ffpa_rhomaic_cultural_acceptance_add = 1
+}
+
+ffpa_rhomaic_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_ffpa_rhomaic_cultural_acceptance_add = 1
+}
+
+ffpa_rhomaic_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_ffpa_rhomaic_add = 1
+}
+
+ffpa_rhomaic_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_ffpa_rhomaic_add = 1
+}

@@ -636,6 +636,15 @@ def check_projects_and_identity(events, eastern_events, game_root):
         assert one(b, 'is_main_tag_only') == 'yes' and int(one(b, 'priority')) > 0
         for key in (one(b, 'name'), one(b, 'adjective')):
             assert key in loc['english'] and key in loc['simp_chinese']
+    culture_types = read('modifier_type_definitions', 'ffpa_cultural_acceptance_modifier_types')
+    static = read('static_modifiers', 'ffpa_imperial_cultures')
+    for culture in ('ffpa_ottoman', 'ffpa_rhomaic'):
+        for kind, name in (('standard_of_living', f'state_{culture}_standard_of_living_add'),
+                           ('cultural_acceptance', f'country_{culture}_cultural_acceptance_add'),
+                           ('fervor_target', f'country_fervor_target_{culture}_add')):
+            assert name in culture_types
+            for sign in ('positive', 'negative'):
+                assert one(static[f'{culture}_{kind}_modifier_{sign}'], name) == '1'
     parties = read('scripted_guis', 'ffpa_byzantium_party_names')
     assert len(parties) == 13
     for key, b in parties.items():
