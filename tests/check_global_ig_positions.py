@@ -10,12 +10,9 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import sys
 
-from check_north_america_preflight import ROOT, definitions, fields, one, parse
-from check_cmf_presentation import entries
+from script_support import ROOT, definitions, entries, fields, one, parse
 
-sys.path.insert(0, str(ROOT / 'tools'))
 import generate_global_ig_compat as gen
 
 

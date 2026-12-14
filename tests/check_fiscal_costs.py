@@ -1,7 +1,6 @@
 """Audit every owned direct fiscal modifier; no claim to emulate engine/UI scope setup."""
 import math
-from check_north_america_preflight import ROOT, definitions, fields, one
-from check_cmf_presentation import entries
+from script_support import ROOT, definitions, entries, fields, one
 from check_usa_governance import Script
 
 

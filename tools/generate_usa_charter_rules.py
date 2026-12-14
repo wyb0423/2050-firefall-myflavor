@@ -1,9 +1,7 @@
 """Generate charter structural checks from the installed law stack; never edit upstream."""
 import argparse
 from pathlib import Path
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tests'))
-from check_north_america_preflight import ROOT, definitions, fields, one
+from ffpa_script import ROOT, definitions, fields, one
 
 CHOICES = {
  'governance_principles': ['law_presidential_republic','law_parliamentary_republic'],

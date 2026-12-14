@@ -4,9 +4,7 @@ Source roots are arguments; --check detects stale generated data without writing
 """
 import argparse
 from pathlib import Path
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tests'))
-from check_north_america_preflight import ROOT, definitions, one
+from ffpa_script import ROOT, definitions, one
 
 
 def province_groups(roots):

@@ -4,8 +4,7 @@ import argparse
 import math
 import operator
 import re
-from check_north_america_preflight import ROOT, definitions, fields, one, parse
-from check_cmf_presentation import entries
+from script_support import ROOT, definitions, entries, fields, one, parse
 from validate_localization import parse as parse_loc
 
 N = 'ffpa_north_american_governance'

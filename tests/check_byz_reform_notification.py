@@ -1,8 +1,7 @@
 """Run the actual reform/restore subset; not engine scheduling, UI or save-format proof."""
 from copy import deepcopy
 from math import inf
-from check_north_america_preflight import ROOT, definitions, fields, one
-from check_cmf_presentation import entries
+from script_support import ROOT, definitions, entries, fields, one
 from check_usa_governance import Script
 
 

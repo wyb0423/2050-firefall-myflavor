@@ -1,6 +1,6 @@
 """Static agenda contracts. Does not emulate engine parsing or game callbacks."""
 import re
-from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one
+from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 from validate_localization import parse as localization
 
 
@@ -83,7 +83,6 @@ def main():
 def check_lifecycle(effects, triggers, events, modifiers):
     """Run actual control flow; native map queries/callbacks are supplied as fixture facts."""
     import operator
-    from check_cmf_presentation import entries
     triggers.update(definitions(ROOT/'common/scripted_triggers/ffpa_north_american_union_provinces.txt'))
     buttons = definitions(ROOT/'common/scripted_buttons/ffpa_north_american_buttons.txt')
     journal = definitions(ROOT/'common/journal_entries/ffpa_north_american_journal_entries.txt')['je_ffpa_na_union_agenda_v1']

@@ -6,8 +6,7 @@ from pathlib import Path
 import re
 
 from check_byz_reform_notification import ReformScript
-from check_cmf_presentation import entries
-from check_north_america_preflight import ROOT, definitions, fields, journal_outcome, one
+from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 from check_usa_governance import without
 
 REGIONS = dict(balkans=180, anatolia=144, oriens=144, aegyptus=120,

@@ -1,6 +1,6 @@
 """Execute the predecessor activation/selection subset; native scope/UI behavior remains unverified."""
-from check_north_america_preflight import journal_outcome, ROOT, EXPECTED_TAGS, definitions, fields, one
-from check_cmf_presentation import entries
+from check_north_america_preflight import EXPECTED_TAGS
+from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 
 
 def main():

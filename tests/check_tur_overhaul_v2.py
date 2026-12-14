@@ -4,7 +4,7 @@ from itertools import product
 from pathlib import Path
 
 from check_byz_overhaul_v2 import Country
-from check_north_america_preflight import ROOT, definitions, fields, journal_outcome, one
+from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 
 STEM = 'ffpa_turkish_flavor'
 FRONTS = dict(western_pact=180, mosul=180, rumelia=240, aegean_cyprus=240,
@@ -204,7 +204,6 @@ def check_frontiers(events, roots):
 
 def walk_assignments(block):
     """Include native treaty's anonymous article lists."""
-    from check_cmf_presentation import entries
     if block and isinstance(block[0], list):
         for child in block:
             yield from walk_assignments(child)
@@ -233,7 +232,6 @@ def assert_icon(body, path):
 
 
 def check_optional_industry_choices(companies, restore):
-    from check_cmf_presentation import entries
     # Old saves and pending conference choices must not grant awards or require a synthetic choice.
     attainable = one(companies['company_ffpa_sumer_eti_combines'], 'attainable')
     congress = 'ffpa_tur_anatolian_plan_congress_choice_v1'
@@ -264,7 +262,6 @@ def check_optional_industry_choices(companies, restore):
 
 def check_route_pillars(events, game_root, firefall_root):
     """Installed assets and keys, direct bloc consent, terminal single award."""
-    from check_cmf_presentation import entries
     companies = read('company_types', 'ffpa_turkish_companies')
     goods = {}
     assert not (ROOT / 'common/prestige_goods/ffpa_turkish_prestige_goods.txt').exists()
@@ -579,7 +576,6 @@ def check_tier_refresh(effects):
 
 
 def check_governance_phase2(game_root):
-    from check_cmf_presentation import entries
     gov = 'ffpa_permanent_governance'
     journals = read('journal_entries', gov+'_journals')
     effects = read('scripted_effects', gov+'_effects')
@@ -701,7 +697,6 @@ def check_governance_phase2(game_root):
 
 
 def check_projects_and_identity(events, eastern_events, game_root):
-    from check_cmf_presentation import entries
     from validate_localization import parse as parse_loc
 
     projects = read('journal_entries', 'ffpa_turkish_reconstruction_programs')

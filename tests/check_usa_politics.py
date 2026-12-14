@@ -1,7 +1,6 @@
 """Exercise the actual political effect/trigger subset; not an engine simulation."""
 from copy import deepcopy
-from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one
-from check_cmf_presentation import entries
+from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 from validate_localization import parse as localization
 
 P = 'ffpa_usa_political_'

@@ -10,11 +10,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'tests'))
-from check_north_america_preflight import TOKEN
+from ffpa_script import ROOT, TOKEN
 
 # Source suffix -> (target IG, target suffix, approved changes).
 MAPPINGS = {

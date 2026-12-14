@@ -1,4 +1,4 @@
-from check_north_america_preflight import ROOT, definitions, fields, one
+from script_support import ROOT, definitions, fields, one
 
 
 def main() -> None:

@@ -1,10 +1,6 @@
 """Read-only project-view contracts; does not execute the game GUI."""
-from collections import Counter
 import re
-import sys
-from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one, parse
-from check_cmf_presentation import entries
-sys.path.insert(0, str(ROOT / 'tools'))
+from script_support import ROOT, definitions, entries, fields, journal_outcome, one, parse
 from generate_cmf_project_widgets import outputs, TUR_PROJECTS, TUR_PILLAR_BARS, TUR_CENTER_BAR, TUR_CAPITAL_BAR
 from validate_localization import parse as parse_localization
 

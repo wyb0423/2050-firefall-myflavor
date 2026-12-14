@@ -1,5 +1,5 @@
 """Trace player-visible condition trees, including calls into local scripted triggers."""
-from check_north_america_preflight import ROOT, definitions, fields
+from script_support import ROOT, definitions, fields
 
 
 def assignments(block):

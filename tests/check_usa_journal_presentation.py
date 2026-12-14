@@ -3,8 +3,8 @@ import argparse
 import operator
 from pathlib import Path
 import re
-from check_north_america_preflight import ROOT, definitions, fields, one, parse
-from check_cmf_presentation import entries, progress_presentation, check_state_icon
+from script_support import ROOT, definitions, entries, fields, one, parse
+from check_cmf_presentation import progress_presentation, check_state_icon
 from validate_localization import parse as parse_loc
 
 P = 'ffpa_usa_ui_'

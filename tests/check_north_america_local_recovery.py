@@ -1,6 +1,7 @@
 """Static contracts for local recovery; does not simulate engine execution."""
 import re
-from check_north_america_preflight import journal_outcome, ROOT, EXPECTED_TAGS, definitions, fields, one
+from check_north_america_preflight import EXPECTED_TAGS
+from script_support import ROOT, definitions, fields, journal_outcome, one
 from validate_localization import parse as parse_localization
 
 

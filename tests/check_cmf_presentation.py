@@ -5,12 +5,11 @@ python3 tests/check_cmf_presentation.py --game-root GAME --cmf-root CMF \
     --upstream FIREFALL --upstream FIREFALL_COMPAT
 """
 import argparse
-from collections import Counter
 import itertools
 import json
 from pathlib import Path
 import re
-from check_north_america_preflight import ROOT, definitions, parse, fields, one, journal_outcome
+from script_support import ROOT, definitions, entries, fields, journal_outcome, one, parse
 from validate_localization import parse as parse_loc
 
 def progress_presentation(key, block):
@@ -18,19 +17,6 @@ def progress_presentation(key, block):
     assert all(one(widget, 'container').strip('"') != 'com_custom_widget_container_scripted_progress_bars'
                for widget in fields(block, 'widget')), key
     return 'native'
-
-
-def entries(block):
-    i = 0
-    while i < len(block):
-        key, op = block[i:i + 2]
-        i += 2
-        if op in ('>', '<', '!', '?') and block[i] == '=':
-            op += '='
-            i += 1
-        value = block[i]
-        i += 1
-        yield key, op, value
 
 
 def gui_container_checks(journal_gui, phase_gui):

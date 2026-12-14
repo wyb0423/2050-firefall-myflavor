@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 import re
-from check_north_america_preflight import ROOT, definitions, fields, one
+from script_support import ROOT, definitions, fields, one
 from validate_localization import parse as parse_loc
 
 

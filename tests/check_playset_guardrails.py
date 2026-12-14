@@ -4,12 +4,10 @@ from collections import defaultdict
 import json
 from pathlib import Path
 import re
-import sys
 
-from check_north_america_preflight import ROOT, definitions, fields, one, parse
+from script_support import ROOT, definitions, fields, one, parse
 from validate_localization import parse as parse_loc
 
-sys.path.insert(0, str(ROOT / 'tools'))
 from generate_global_ig_compat import source_files
 
 

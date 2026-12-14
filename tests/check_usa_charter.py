@@ -8,10 +8,7 @@ import argparse
 import copy
 import itertools
 from pathlib import Path
-import sys
-from check_north_america_preflight import ROOT, definitions, fields, one
-from check_cmf_presentation import entries
-sys.path.insert(0,str(ROOT/'tools'))
+from script_support import ROOT, definitions, entries, fields, one
 from generate_usa_charter_rules import CHOICES, load_laws, render
 
 P='ffpa_usa_charter_'

@@ -1,7 +1,6 @@
 """Threshold boundaries and shared-rule contracts; not an engine simulation."""
 from itertools import combinations
-from check_north_america_preflight import journal_outcome, ROOT, definitions, one, fields
-from check_cmf_presentation import entries
+from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 
 TR = definitions(ROOT / 'common/scripted_triggers/ffpa_eastern_mediterranean_triggers.txt')
 TR.update(definitions(ROOT / 'common/scripted_triggers/ffpa_turkish_flavor_triggers.txt'))

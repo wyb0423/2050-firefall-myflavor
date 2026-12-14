@@ -3,8 +3,7 @@ from copy import deepcopy
 from itertools import product
 import math
 import operator
-from check_north_america_preflight import journal_outcome, ROOT, definitions, fields, one
-from check_cmf_presentation import entries
+from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 from validate_localization import parse as parse_loc
 
 P = 'ffpa_usa_'
