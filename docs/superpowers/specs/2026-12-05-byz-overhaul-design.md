@@ -26,7 +26,7 @@
 
 ### M1：自有 `GRE → BYZ` 成立链（彻底解耦原版希腊民族主义）
 
-- **静默停用原版 `je_greek_nationalism`**：在 [zzzz_ffpa_greek_nationalism_override.txt](../../../common/journal_entries/zzzz_ffpa_greek_nationalism_override.txt) 中将其 `possible`、`is_shown_in_lobby`、`is_shown_when_inactive` 全部设为 `always = no`，无效化分支设为 `always = yes`，彻底移除原版 `greece.5` 人口撤离与故土销毁路径。
+- **静默停用原版 `je_greek_nationalism`**：在 [00_greek_nationalism.txt](../../../common/journal_entries/00_greek_nationalism.txt) 中将其 `possible`、`is_shown_in_lobby`、`is_shown_when_inactive` 全部设为 `always = no`，无效化分支设为 `always = yes`，彻底移除原版 `greece.5` 人口撤离与故土销毁路径。 若后载世界观适配包，由该包的同路径文件接管原版日志。两种组合均保留风味包的自有路线。
 - **新建自有日志 `je_ffpa_gre_hellenic_destiny_v1`（《爱琴海的十字路口》）**：
   - 适用条件：`ffpa_gre_destiny_eligible_v2`（`country_definition = cd:GRE`、`is_subject = no`、未完成 `ffpa_gre_hellenic_destiny_complete_v1`）。
   - 立即触发开场抉择事件 `ffpa_flavor.60`，在两条互斥路线（`ffpa_gre_path_v1 = 1 / 2`）之间二选一：

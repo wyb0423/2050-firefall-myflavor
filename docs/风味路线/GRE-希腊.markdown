@@ -24,4 +24,6 @@ Firefall 的希腊继承国按 9 个成立地区的 70% 门槛重建 `GRE`。建
 
 此工程与《爱琴海的十字路口》分别判定；现代希腊路线必须先完成本工程才能收官，而选择新罗马雄心并提前成立 `BYZ` 会结束尚未完成的希腊工程。
 
-**脚本入口**　[自有命运日志与本土工程](../../common/journal_entries/ffpa_eastern_mediterranean_journal_entries.txt) · [停用原版民族主义](../../common/journal_entries/zzzz_ffpa_greek_nationalism_override.txt) · [抉择与结算事件](../../events/ffpa_eastern_mediterranean_events.txt) · [BYZ 成立条件](../../common/country_formation/ffpa_byzantium.txt)（目标版本 Victoria 3 `1.15.*`）。
+**脚本入口**　[自有命运日志与本土工程](../../common/journal_entries/ffpa_eastern_mediterranean_journal_entries.txt) · [停用原版民族主义](../../common/journal_entries/00_greek_nationalism.txt) · [抉择与结算事件](../../events/ffpa_eastern_mediterranean_events.txt) · [BYZ 成立条件](../../common/country_formation/ffpa_byzantium.txt)（目标版本 Victoria 3 `1.15.*`）。
+
+若后载世界观适配包，由该包的同路径文件接管原版日志。两种组合均保留风味包的自有路线。

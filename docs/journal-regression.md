@@ -1,4 +1,4 @@
-# 日志界面、补发与旧档回归
+# 日志界面与补发回归
 
 ## 先判断故障发生在哪一层
 
@@ -16,7 +16,7 @@
 | 州修正有多个持有者，或目标州已丢失 | 地中海与北美模块各自的 scripted GUI 和横幅 | 按修正 ID 判定实际持有。零项隐藏横幅，同类一图标，单州期限在州面板查看。国家定时修正仍可单独查看。 |
 | 反复悬停结果，随后关闭或切换日志 | 双语 `ffpa_journal_ui` 的预览和详情键 | 预览直接展开事件名、换行和详情。检查完成和失败两条链，不能递归生成悬停提示。 |
 | 还没有选择大会方案时浏览公司 | [土耳其公司](../common/company_types/ffpa_turkish_companies.txt)与奖励恢复 | 陆桥一期和大会选项一是两条独立解锁路径。大会未选、选一、选二、选三分别与一期有无组合测试。三期已完成但未作答时不能发放任一选项奖励。 |
-| 路线切换、月度刷新或旧档迁移 | `ffpa_ensure_tur_ankara_journal_v1`、治理修正和拜占庭预测 | 先检查活动及未激活实例，再决定补挂。无选择时不读取终局值。相同流程连跑两次，日志、国家和州修正、财政支出各自不重复。预测不得写入实际状态。 |
+| 路线切换、月度刷新或同版读档 | `ffpa_ensure_tur_ankara_journal_v1`、治理修正和拜占庭预测 | 先检查活动及未激活实例，再决定补挂。无选择时不读取终局值。相同流程连跑两次，日志、国家和州修正、财政支出各自不重复。预测不得写入实际状态。 |
 
 ## 土耳其路线与共用机制回归
 
@@ -31,12 +31,50 @@
 | 《国家行政大典》正文只剩六个字 | 正文与第 4、6 个选项共用 `.d`、`.f` | 正文改用 `.145.desc`、`.145.flavor` | 按三路线核对双语正文与六个选项，确认第 4、6 项仍是各自的制度名。 |
 | 红金与绿色条面重叠，文字上下溢出 | 绿色预设混用拉锯条贴图或标记，说明含换行 | 单向条只用 `default_green = yes`，`desc`、`second_desc` 保持单行，明细移入悬浮 | 展开双语间接引用检查换行，查看区域协约的空条、半满和满条。 |
 | 首都储备后期每月锁在 −2 | 外压分支先用 `max = 0` 抹去国内盈余，且小国禁运也计入 | 保留国内净额，再扣外压 2 点。禁运只计次级列强及以上，保留恶名 ≥ 50 的独立条件 | 和平、零异常、无饥荒及工程加成、低恶名时，基准与小国禁运均为 +3，次级列强或列强禁运为 +1。 |
-| 提前吞并后高门终局无法触发 | 仅查前线完成标记，完整自持时已无法开线 | 七地分别接受已完成或完整持有，补齐汉志红海旧档迁移 | 其余条件满足时分别测试正常完成、提前全持、混合路径和旧档迁移。缺一州且未完成时不应触发，补齐后 `.139` 只触发一次。 |
+| 提前吞并后高门终局无法触发 | 仅查前线完成标记，完整自持时已无法开线 | 七地分别接受已完成或完整持有，补齐汉志红海同版读档 | 其余条件满足时分别测试正常完成、提前全持、混合路径和同版读档。缺一州且未完成时不应触发，补齐后 `.139` 只触发一次。 |
 
 ## 复测顺序
 
-- 按 [AGENTS.md §9.1](../AGENTS.md#91-每次修改的最低静态验证) 运行 `tests/check_playset_guardrails.py`，记录上游已超限项目与本包实际使用的槽位。用 `--list-prose` 定位待审短文。
+- 按 [最低静态验证](../AGENTS.md#每次修改的最低静态验证) 运行 `tests/check_playset_guardrails.py`，记录上游已超限项目与本包实际使用的槽位。用 `--list-prose` 定位待审短文。
 
-- 用 `tools/generate_cmf_project_widgets.py --check` 核对生成物。按 [AGENTS.md](../AGENTS.md) 的根目录参数运行 `tests/check_cmf_project_views.py`、`tests/check_cmf_presentation.py`、`tests/check_visible_variable_conditions.py` 和 `tests/validate_localization.py`。改动涉及土耳其、拜占庭或北美时，再跑各模块测试。当前基线有 19 个工程、63 组逐州条件和 59 个同层结果预览，新增内容要同步更新测试样本。
-- 用条目还在进行的旧档测试打开、悬停、关闭、切换、跳转和返回。月度结算后核对奖励，保存副本再读档。已完结的档适合检查重复补发，不能代替活动条目的复测。
+- 用 `tools/generate_cmf_project_widgets.py --check` 核对生成物。按 [东地中海细则](development/eastern-mediterranean.md) 的根目录参数运行 `tests/check_cmf_project_views.py`、`tests/check_cmf_presentation.py`、`tests/check_visible_variable_conditions.py` 和 `tests/validate_localization.py`。改动涉及土耳其、拜占庭或北美时，再跑各模块测试。当前基线有 19 个工程、63 组逐州条件和 59 个同层结果预览，新增内容要同步更新测试样本。
+- 用本版新局中条目还在进行的存档测试打开、悬停、关闭、切换、跳转和返回。月度结算后核对奖励，保存副本再读档。已完结的档适合检查重复补发，不能代替活动条目的复测。
 - 将静态检查、重启后的操作结果、存档中的持久结果分开记录。新内容若复用同一生成器，复测还要覆盖另一个国家或地区的同类条目。
+
+## 日志挂载和界面对照
+
+下表列出 22 条日志的组件，名称取自本版简体中文文本。七个战区共用同一横幅。
+
+| 日志 | 技术 ID | 横幅组件或原生持续修正 | 第 4 槽危机组件 |
+|---|---|---|---|
+| 收复多瑙河与巴尔干 | `je_ffpa_byz_restore_balkans` | `ffpa_byz_restoration_cmf_icons` | — |
+| 收复安纳托利亚 | `je_ffpa_byz_restore_anatolia` | `ffpa_byz_restoration_cmf_icons` | — |
+| 重建东方大区 | `je_ffpa_byz_restore_oriens` | `ffpa_byz_restoration_cmf_icons` | — |
+| 重返埃及行省 | `je_ffpa_byz_restore_aegyptus` | `ffpa_byz_restoration_cmf_icons` | — |
+| 收复罗马阿非利加 | `je_ffpa_byz_restore_africa` | `ffpa_byz_restoration_cmf_icons` | — |
+| 收复意大利 | `je_ffpa_byz_restore_italia` | `ffpa_byz_restoration_cmf_icons` | — |
+| 远征西班尼亚 | `je_ffpa_byz_restore_spania` | `ffpa_byz_restoration_cmf_icons` | — |
+| 两洲之门 | `je_ffpa_tur_gate_of_two_continents` | `ffpa_tur_gate_cmf_icons` | — |
+| 复兴新罗马 | `je_ffpa_byz_restore_new_rome` | `ffpa_byz_restore_new_rome_cmf_icons` | — |
+| 大陆市场 | `je_ffpa_usa_continental_market_v1` | `ffpa_usa_ui_market_effects` | — |
+| 规模的力量 | `je_ffpa_usa_industrial_scale_v1` | `ffpa_usa_ui_industry_effects` | — |
+| 联邦的承诺 | `je_ffpa_usa_federal_promise_v1` | `ffpa_usa_ui_governance_effects` | `ffpa_usa_federal_promise_v1_crisis_section` |
+| 州界之间 | `je_ffpa_na_local_recovery_v1` | `ffpa_usa_ui_local_effects` | — |
+| 一个更大的共同体 | `je_ffpa_na_union_agenda_v1` | `ffpa_usa_ui_union_effects` | — |
+| 重新缔结联邦 | `je_ffpa_usa_federal_settlement_v1` | `ffpa_usa_ui_politics_effects` | — |
+| 中枢与行省 | `je_ffpa_tur_imperial_registers_v1` | `ffpa_tur_register_cmf_icons` | `ffpa_tur_imperial_registers_v1_crisis_section` |
+| 面包与首都 | `je_ffpa_tur_bread_and_capital_v1` | `ffpa_tur_capital_cmf_icons` | `ffpa_tur_bread_and_capital_v1_crisis_section` |
+| 罗马人的公共体 | `je_ffpa_byz_public_polity_v1` | `ffpa_byz_public_cmf_icons` | `ffpa_byz_public_polity_v1_crisis_section` |
+| 军役户与权门 | `je_ffpa_byz_military_households_v1` | `ffpa_byz_pressure_cmf_icons` | `ffpa_byz_military_households_v1_crisis_section` |
+| 高门宪章 | `je_ffpa_tur_charter_of_the_porte` | `ffpa_tur_porte_charter_deliberations_active`（原生） | — |
+| 安卡拉的第二次建国 | `je_ffpa_tur_second_foundation_of_ankara` | `ffpa_tur_republic_foundation_convention_active`（原生） | — |
+| 安纳托利亚重建总署 | `je_ffpa_tur_reconstruction_directorate` | `ffpa_tur_directorate_reconstruction_mobilization_active`（原生） | — |
+
+模板尺寸、位置、渐变、危机分割线与红条文字对齐集中在 [共用 GUI](../gui/ffpa_journal_layout.gui)。三个共用 type 为 `ffpa_journal_modifier_banner`、`ffpa_journal_crisis_section`、`ffpa_journal_crisis_bar`。
+
+表中的 13 个横幅 type 和 5 个危机 type 按地区分别位于 [东地中海 GUI](../gui/ffpa_eastern_mediterranean_cmf.gui) 和 [北美 GUI](../gui/ffpa_usa_journal_presentation.gui)。
+
+- 横幅右侧图标全部隐藏时，渐变底框也要隐藏。检查 120 px 宽度下的换行、健康时第 4 槽留白及读档首帧。
+- 常规条仅名称打开预测悬浮。前置条件行只显示是否满足，金额行和每月合计保留。七个战区显示经过月数，三支柱显示状态和计数。
+- 危机标题保持 `#ffpa_crisis_header`，十条危机行按月展示，核对间距、文字对齐和换行。USA 治理的六项效果提示保持冷却时长高亮。
+- 修改后同时检查 [共用规则](development/cmf.md)、[生成器](../tools/generate_cmf_project_widgets.py) 和两种语言的实际显示。
