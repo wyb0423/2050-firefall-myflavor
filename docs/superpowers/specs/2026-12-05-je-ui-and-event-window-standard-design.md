@@ -76,7 +76,7 @@
   - 既有上游保留：`event_window_1char_tabloid`（1 个）。
 - **彻底停用浅色纸面与电报窗**：全仓 `com_event_window_letter_paper`、`com_event_window_letter_image`、`com_event_window_telegram` 数量清零（`0`）。
 - **`#ffpa_ink_*` 退场与深色字号阶梯**：全仓本地化文件已清除全部 `#ffpa_ink_*` 引用（计数 `0`），统一使用深色底板 4 级字号阶梯——`19pt bold`（`#ffpa_section_header`、`#ffpa_gold_header`）→ `17pt bold red`（`#ffpa_crisis_header`，专用于危机分区标头）→ `16pt italic`（`#ffpa_epigraph`）→ `15pt grey`（`#ffpa_sub_note`），配合原版语义色（`#V`、`#O`、`#yellow`、`#P`、`#N`、`#lore`）。`#ffpa_ink_*` 定义暂留于 `gui/ffpa_textformatting.gui` 处于休眠态，禁止在新文本中使用。
-- **按钮 `_desc` 精简**：统一收束为 1–2 句 `#lore` 政治意图（约 30–70 字），不重复下方原生 `效果：` 已展示的修正、数值与时长；仅在效果区不可见且影响决策时补充极短尾注（如冷却、按状态分支、注销宣称）。
+- **按钮 `_desc` 精简**：用简短的 `#lore` 交代政策意图，不重复下方原生 `效果：` 已展示的修正、数值与时长；仅在效果区不可见且影响决策时补充极短尾注（如冷却、按状态分支、注销宣称）。
 
 ---
 

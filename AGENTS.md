@@ -68,7 +68,7 @@
 
 ## 本地化与文件格式
 
-- 新增或审校风味文本、日志表现与事件窗口前，优先阅读统一风格总纲 [docs/agent-style-guide.md](docs/agent-style-guide.md)、[2026-12-05 日志表现层与事件弹窗统一设计规约](docs/superpowers/specs/2026-12-05-je-ui-and-event-window-standard-design.md) 与 [风味设计工具箱第 7 节](docs/flavor-design-toolkit.md#7-叙事与本地化原则)。全面对标 Victoria 3 原版与 Victorian Century 的历史纵深、真实政治博弈与多体裁风味段，同时按文本槽位分层控制修辞密度：叙事槽位保留贴合现场与时代分量的庄重书面语（不为去修辞而削成干瘪简报），建筑/PM/决议/修正 `_desc` 采用庄重凝练的现代书面语平铺直叙，事件选项写成克制果断的政务/外交决断（禁用破折号喊话与成语口号）；彻底摒弃“科员账本风”、“大火/烈火/天火/核浩劫”与“复归/铁序”等中二词汇、“衙署/俱生怨怼”等错位古词与生硬半文言，以及“殿堂/高地/全面飙升”等宣传式拔高词；日志按钮 `_desc` 精简为 1–2 句 `#lore` 政策意图，不复述原生 `效果：` 已展示的修正、数值与时长。
+- 新增或审校风味文本、日志表现与事件窗口前，优先阅读统一风格总纲 [docs/agent-style-guide.md](docs/agent-style-guide.md)、[2026-12-05 日志表现层与事件弹窗统一设计规约](docs/superpowers/specs/2026-12-05-je-ui-and-event-window-standard-design.md) 与 [风味设计工具箱第 7 节](docs/flavor-design-toolkit.md#7-叙事与本地化原则)。用自然的现代书面语。大型工程可以写出历史分量，操作日志直接交代规则。允许虚构人物见闻，国家经历、政体和结果须有设定或脚本依据。按可游玩顺序连读，避免连续使用相同的引言、两方陈词、署名或反转。
 - 新增或润色 JE、事件及其选项，或调整相关文本排版与内容链时，使用更新后的仓库技能 [Victorian Century 风味写作与组织](skills/victoria3-victorian-century-flavor/SKILL.md)。
 - 样式、窗口与表现层遵循 [docs/agent-style-guide.md](docs/agent-style-guide.md) §3 及 `gui/ffpa_textformatting.gui`：全仓事件以 **V3 原版默认事件窗**为主力，统一使用深色底板语义色板；超事件与宽屏事件按该指南 §3.4 限量；`com_event_window_letter_paper` / `letter_image` / `telegram` 及浅色墨水色板 `#ffpa_ink_*` 已停用（本地化引用保持为 0，定义仅休眠保留）；日志正文不堆放文字效果墙、奖励剧透、失败全文或危机文字表，先核实同版本概念、图标与作用域安全再投入运行文件。
 - 新增任何玩家可见对象时，同步添加英文和简体中文键，并检查两份文件的键集合。
