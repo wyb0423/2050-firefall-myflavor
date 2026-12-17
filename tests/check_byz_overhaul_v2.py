@@ -1,9 +1,12 @@
 """Exercise the BYZ state transitions and audit optional installed database inputs."""
 import argparse
 from copy import deepcopy
+from decimal import Decimal
 from itertools import product
+from math import inf
 from pathlib import Path
 import re
+from types import MappingProxyType
 
 from check_byz_reform_notification import ReformScript
 from script_support import ROOT, definitions, entries, fields, journal_outcome, one
@@ -14,16 +17,56 @@ REGIONS = dict(balkans=180, anatolia=144, oriens=144, aegyptus=120,
 EAST = 'ffpa_eastern_mediterranean'
 GOV = 'ffpa_permanent_governance'
 ROUTE = 'ffpa_byz_polity_route_v2'
+NEW_ROME = 'je_ffpa_byz_new_rome'
+COMMONWEALTH = 'je_ffpa_byz_rhomaic_commonwealth_v2'
+CONSOLIDATION = 'ffpa_byz_new_rome_consolidation_v3'
+BAR = 'ffpa_byz_new_rome_consolidation_bar_v3'
+HEGEMONY = 'ffpa_sync_byz_restoration_hegemony_v3'
 
 
 def read(folder, stem):
     return definitions(ROOT / 'common' / folder / (stem + '.txt'))
 
 
+# Parse these once. Expected combinations below are independent of the generator.
+GENERATED = 'ffpa_consolidated_modifiers_gen'
+SYNC_EFFECTS = read('scripted_effects', GENERATED)
+MODS = {**read('static_modifiers', EAST + '_modifiers'),
+        **read('static_modifiers', GOV + '_modifiers'),
+        **read('static_modifiers', GENERATED)}
+
+
+def totals(*names):
+    result = {}
+    for name in names:
+        for key, op, value in entries(MODS[name]):
+            if key != 'icon':
+                assert op == '='
+                result[key] = result.get(key, 0) + Decimal(value)
+    return {key: value for key, value in result.items() if value}
+
+
+def check_reward(s, group, suffix, sources):
+    """Exactly one permanent country slot with the sum of the old components."""
+    key = f'ffpa_cons_byz_{group}_{suffix}_v3'
+    expected = {key: (inf, 1)} if sources else {}
+    assert s.country['modifiers'] == expected, (key, s.country['modifiers'])
+    if sources:
+        assert totals(key) == totals(*sources), (key, sources)
+    # A healthy monthly ensure must not even temporarily remove the reward.
+    ensure = f'ffpa_ensure_byz_{group}_v3'
+    s.country['modifiers'] = MappingProxyType(expected)
+    s.run(ensure)
+    s.country['modifiers'] = {}
+    s.run(ensure)
+    assert s.country['modifiers'] == expected, ('missing reward', key)
+
+
 class Country(ReformScript):
     def __init__(self, tag='BYZ'):
         super().__init__(tag)
         self.effects.update(read('scripted_effects', EAST + '_effects'))
+        self.effects.update(SYNC_EFFECTS)
         self.triggers.update(read('scripted_triggers', EAST + '_triggers'))
         self.triggers.update(read('scripted_triggers', GOV + '_triggers'))
         self.values.update(read('script_values', EAST + '_values'))
@@ -100,6 +143,216 @@ class Country(ReformScript):
                 self.run(pending, c, p)
         else:
             super().run(block, c, p)
+
+
+class JournalCountry(Country):
+    """Only the active JE scopes and native bar operations used by the four buttons."""
+    def __init__(self):
+        super().__init__()
+        self.values.update(read('script_values', 'ffpa_fiscal_values'))
+        self.bars = {}
+        self.country.update(gdp=52000000, capital=self.scope(state_region='s:STATE_EASTERN_THRACE'),
+                            government_legitimacy=55, bureaucracy=0, is_at_war='no')
+
+    def cond(self, block, c=None, p=None):
+        for key, op, value in entries(block):
+            if key == 'capital':
+                if not self.cond(value, self.country['capital']):
+                    return False
+            elif key == 'scope:journal_entry':
+                if not self.cond(value, self.bars):
+                    return False
+            elif not super().cond([key, op, value], c, p):
+                return False
+        return True
+
+    def value(self, x, c, p=None):
+        if x in (f'"scope:journal_entry.scripted_bar_progress({BAR})"',
+                 f'"je:{NEW_ROME}.scripted_bar_progress({BAR})"'):
+            return self.bars[BAR]
+        if c is self.bars and x == f'"scripted_bar_progress({BAR})"':
+            return self.bars[BAR]
+        return super().value(x, c, p)
+
+    def run(self, block, c=None, p=None):
+        if isinstance(block, str):
+            block = self.effects[block]
+        # JE writes here coexist with standalone guards, never an if/else chain.
+        if not any(k.startswith('je:') for k, _, _ in entries(block)):
+            return super().run(block, c, p)
+        for key, op, body in entries(block):
+            if not key.startswith('je:'):
+                assert key not in ('else_if', 'else')
+                super().run([key, op, body], c, p)
+                continue
+            assert op == '?=' and key[3:] in self.country['journals']
+            for action, _, args in entries(body):
+                name = one(args, 'name')
+                amount = self.value(one(args, 'value'), self.country)
+                if action == 'add_progress':
+                    assert name == BAR and key == 'je:' + NEW_ROME
+                    amount = min(24, self.bars[name] + amount)
+                else:
+                    assert action == 'set_bar_progress'
+                self.bars[name] = amount
+
+
+def active_costs(journals):
+    works = journals['je_ffpa_byz_restore_new_rome']
+    for journal, modifier, costs in (
+        (journals[NEW_ROME], 'ffpa_byz_new_rome_consolidation_strain_v3',
+         dict(country_bureaucracy_mult=-.10, state_tax_capacity_mult=-.08, country_infamy_decay_mult=-.15)),
+        (works, 'ffpa_byz_new_rome_works_burden_v3',
+         dict(country_bureaucracy_mult=-.08, country_government_wages_mult=.10, country_authority_add=-50)),
+        (journals[COMMONWEALTH], 'ffpa_byz_commonwealth_admin_cost_v3',
+         dict(country_bureaucracy_mult=-.08, country_authority_add=-75)),
+    ):
+        assert one(journal, 'modifiers_while_active') == [modifier]
+        assert totals(modifier) == {k: Decimal(str(v)) for k, v in costs.items()}
+    drive = one(one(works, 'immediate'), 'every_scope_state')
+    assert one(drive, 'limit') == ['state_region', '=', 's:STATE_EASTERN_THRACE']
+    assert one(drive, 'add_modifier') == 'ffpa_byz_new_rome_construction_drive'
+    assert totals(one(drive, 'add_modifier'))['state_construction_mult'] == Decimal('0.20')
+
+
+def consolidation(new):
+    assert one(new, 'scripted_progress_bar') == BAR
+    bar = read('scripted_progress_bars', EAST + '_progress_bars')[BAR]
+    assert [one(bar, k) for k in ('default_green', 'start_value', 'min_value', 'max_value')] == ['yes', '0', '0', '24']
+    assert not any(fields(bar, k) for k in ('marker', 'progress_texture', 'background_texture',
+                                           'weekly_progress', 'yearly_progress'))
+    monthly = one(bar, 'monthly_progress')
+    assert [k for k, _, _ in entries(monthly)] == ['progress_condition'] * 3
+    pulse = one(one(new, 'on_monthly_pulse'), 'effect')
+    complete = one(journal_outcome(new, 'complete'), 'trigger')
+    s = JournalCountry()
+    s.country['journals'].add(NEW_ROME)
+    variables = s.country['variables']
+    regions = fields(one(s.triggers['ffpa_is_byz_commonwealth_core_state'], 'OR'), 'state_region')
+    states = [s.scope(state_region=r, market_access=.80, turmoil=.149, devastation=.099) for r in regions[:6]]
+    s.country['states'] = states
+
+    def rate():
+        delta = 0
+        for part in fields(monthly, 'progress_condition'):
+            change = without(part, 'limit', 'else') if s.cond(one(part, 'limit')) else one(part, 'else')
+            delta += s.calc(change, s.country)
+        return delta
+
+    # A pre-bar save must restart the JE once. A later reload retains fractional progress.
+    repair = 'ffpa_ensure_byz_new_rome_consolidation_v3'
+    invalid = journal_outcome(new, 'invalid')
+    s.run(one(new, 'immediate'))
+    assert variables[CONSOLIDATION] == s.bars[BAR] == 0
+    variables.clear()
+    s.bars.clear()
+    s.run(repair)
+    assert variables[CONSOLIDATION] == 0 and s.cond(one(invalid, 'trigger'))
+    s.run(one(invalid, 'effect'))
+    s.run(one(new, 'immediate'))
+    assert s.bars == {BAR: 0} and not s.cond(one(invalid, 'trigger'))
+    variables[CONSOLIDATION] = 8.5
+    s.run(repair)
+    s.run(one(new, 'immediate'))
+    assert s.bars[BAR] == 8.5 and not s.cond(one(invalid, 'trigger'))
+    for legitimacy, war, months in ((55, 'no', 24), (74, 'no', 24), (75, 'yes', 24), (75, 'no', 16)):
+        s.country.update(government_legitimacy=legitimacy, is_at_war=war)
+        s.bars[BAR] = variables[CONSOLIDATION] = 0
+        for month in range(1, months + 1):
+            assert not s.cond(complete)
+            delta = rate()
+            assert delta == 24 / months
+            s.bars[BAR] += delta  # Native monthly progress precedes the JE pulse.
+            s.run(pulse)
+            assert variables[CONSOLIDATION] == s.bars[BAR] == month * 24 / months
+        assert s.cond(complete)
+    s.bars[BAR] = 23.5
+    assert not s.cond(complete)  # Snapshot is 24 but the native bar is not full.
+    s.bars[BAR] = 24
+    for scope, key, bad in (
+        (s.country, 'country_definition', 'cd:GRE'), (s.country, 'government_legitimacy', 54),
+        (s.country, 'bureaucracy', -1), (s.country, 'in_default', 'yes'),
+        (s.country, 'movements', [s.scope(is_insurrectionary='yes')]),
+        (s.country['capital'], 'state_region', 's:STATE_ATTICA'),
+        (states[0], 'state_region', 's:STATE_BAVARIA'), (states[0], 'market_access', .799),
+        (states[0], 'turmoil', .15), (states[0], 'devastation', .10),
+    ):
+        old = scope.get(key, [])
+        scope[key] = bad
+        assert rate() == -.5 and not s.cond(complete), key
+        scope[key] = old
+
+    s.run(one(journal_outcome(new, 'complete'), 'effect'))
+    assert CONSOLIDATION not in variables and s.events == ['ffpa_flavor.6']
+
+
+def paid_buttons(journals):
+    buttons = read('scripted_buttons', 'ffpa_byzantine_commonwealth_buttons')
+    actions = {
+        'new_rome_inspection': (None, 'country_authority_add', -50),
+        'cw_admin_code': ('administration', 'country_bureaucracy_mult', -.05),
+        'cw_civic_naturalization': ('civic', 'country_authority_add', -75),
+        'cw_regional_fund': ('stability', 'state_turmoil_effects_mult', -.10),
+    }
+    assert one(journals[NEW_ROME], 'scripted_button') == 'ffpa_byz_new_rome_inspection_button_v3'
+    assert sorted(fields(journals[COMMONWEALTH], 'scripted_button')) == sorted(
+        f'ffpa_byz_{a}_button_v3' for a in actions if a.startswith('cw_'))
+    axes = {f'ffpa_byz_commonwealth_{a}_v2': f'ffpa_byz_commonwealth_{a}_bar'
+            for a in ('administration', 'civic', 'stability')}
+    s = JournalCountry()
+    variables = s.country['variables']
+    core = s.scope(state_region='s:STATE_EASTERN_THRACE')
+    outside = s.scope(state_region='s:STATE_BAVARIA')
+    s.country['states'] = [core, outside]
+    for action, (axis, cost, amount) in actions.items():
+        base = 'ffpa_byz_' + action
+        button = buttons[base + '_button_v3']
+        assert one(one(button, 'visible'), 'country_definition') == 'cd:BYZ'
+        assert one(one(button, 'cooldown'), 'months') == ('24' if axis else '18')
+        possible, effect = one(button, 'possible'), one(button, 'effect')
+        assert one(effect, base + '_apply_v3') == 'yes'
+        journal = COMMONWEALTH if axis else NEW_ROME
+        counter = f'ffpa_byz_commonwealth_{axis}_v2' if axis else CONSOLIDATION
+        cap, gain = (60, 6) if axis else (24, 4)
+        assert totals(base + '_expenses_v3') == {'country_expenses_add': 1}
+        assert totals(base + '_v3') == {cost: Decimal(str(amount))}
+        costs = fields(one(s.effects[base + '_apply_v3'], 'if'), 'add_modifier')
+        assert [one(cost, 'multiplier') for cost in costs if one(cost, 'name') == base + '_expenses_v3'] == [
+            'ffpa_fiscal_weekly_small_v1']
+        for case in ('inactive', 'foreign', 'missing', 'full', 'default' if axis else 'rebuild', 'gain', 'cap'):
+            s.country['country_definition'] = 'cd:GRE' if case == 'foreign' else 'cd:BYZ'
+            s.country['journals'] = set() if case == 'inactive' else {journal}
+            s.country['in_default'] = 'yes' if case == 'default' else 'no'
+            start = {'full': cap, 'cap': cap - 1}.get(case, 10)
+            variables.clear()
+            variables.update(dict.fromkeys(axes, 20))
+            variables[counter] = start
+            if case == 'missing':
+                del variables[counter]
+            if case == 'rebuild':
+                variables['ffpa_byz_new_rome_rebuild_v3'] = 1
+            s.bars = {} if axis else {BAR: start}
+            allowed = case in ('gain', 'cap')
+            assert s.cond(possible) == allowed, (action, case)
+            before = deepcopy((s.country, s.bars))
+            s.run(effect)
+            if not allowed:
+                assert (s.country, s.bars) == before, (action, case)
+                continue
+            expected = before[0]['variables']
+            expected[counter] = min(cap, start + gain)
+            assert variables == expected
+            assert s.bars == ({bar: expected[var] for var, bar in axes.items()} if axis else {BAR: expected[counter]})
+            assert s.country['modifiers'] == {base + '_expenses_v3': (s.now + 12, 2500),
+                                              base + '_v3': (s.now + 12, 1)}
+            if not axis:
+                relief = base + '_relief_v3'
+                assert totals(relief) == {'state_turmoil_effects_mult': Decimal('-.10')}
+                assert core['modifiers'] == {relief: (s.now + 12, 1)}
+            assert not outside['modifiers']
+            s.tick(12)
+            assert not core['modifiers'] and not s.country['modifiers']
+    print('PASS: New Rome 0–24, stable/accelerated/declining progress, three active costs and four paid buttons.')
 
 
 def formation_territory_and_names():
@@ -352,7 +605,7 @@ def commonwealth_breakdowns():
     print('PASS: 192 commonwealth gate/acceleration cases; native reasons and generated forecast totals agree.')
 
 
-def campaigns():
+def campaigns(events):
     journals = read('journal_entries', 'ffpa_byzantine_restoration_campaigns')
     buttons = read('scripted_buttons', 'ffpa_byzantine_restoration_buttons')
     s = Country()
@@ -404,19 +657,168 @@ def campaigns():
         states = one(reward, 'every_scope_state')
         assert {x[2:] for x in fields(one(one(states, 'limit'), 'OR'), 'state_region')} == recovered
         assert one(states, 'add_modifier') == base + '_restored_state_v2'
-        assert one(reward, 'add_modifier') == base + '_restored_v2'
+        assert not fields(reward, 'add_modifier')
+        finish = one(journal_outcome(journal, 'complete'), 'effect')
+        assert one(finish, 'set_variable') == base + '_restored_complete_v1'
+        assert one(finish, base + '_restore_provinces_v2') == 'yes'
+        assert one(finish, 'custom_tooltip') == base + '_hegemony_v3_tt'
+        assert one(one(finish, 'hidden_effect'), 'ffpa_byz_settle_campaign_reward_v3') == 'yes'
+        assert not fields(finish, 'add_modifier')
+        s.country['states'] = [s.scope(state_region='s:' + r) for r in sorted(recovered)]
+        s.run(finish)
+        assert all(st['modifiers'] == {base + '_restored_state_v2': (inf, 1)} for st in s.country['states'])
+        check_reward(s, 'restoration_hegemony', 1 << idx, [base + '_restored_v2'])
     core = s.effects['ffpa_grant_byzantine_core_claims_v3']
     actual = one(one(one(one(core, 'if'), 'every_state_region'), 'limit'), 'OR')
     assert set(fields(actual, 'this')) == expected_core
     formation = definitions(ROOT / 'events/ffpa_formation_overrides.txt')['formation.3']
     assert 'ffpa_grant_byzantine_core_claims_v3' in one(formation, 'option')
+    settle = s.effects['ffpa_byz_settle_campaign_reward_v3']
+    assert one(one(settle, 'if'), HEGEMONY) == 'yes'
+    finale = one(s.effects['ffpa_byz_check_renovatio_v2'], 'if')
+    assert one(one(finale, 'hidden_effect'), HEGEMONY) == 'yes'
+    option = one(events['ffpa_flavor.65'], 'option')
+    assert one(option, 'custom_tooltip') == 'ffpa_byz_renovatio_hegemony_v3_tt'
+    assert not fields(option, 'add_modifier')
+    s = Country()
     for flags in product((False, True), repeat=7):
-        s = Country()
+        s.country = s.scope(country_definition='cd:BYZ', states=[])
+        s.events.clear()
+        sources = []
         for region, flag in zip(REGIONS, flags):
             if flag:
                 s.country['variables'][f'ffpa_byz_{region}_restored_complete_v1'] = 1
-        s.run('ffpa_byz_check_renovatio_v2'); s.run('ffpa_byz_check_renovatio_v2')
+                sources.append(f'ffpa_byz_{region}_restored_v2')
+        mask = sum(1 << i for i, flag in enumerate(flags) if flag)
+        s.country['modifiers'].update(dict.fromkeys(sources, (inf, 1)))
+        s.run(HEGEMONY)
+        check_reward(s, 'restoration_hegemony', mask, sources)
+        s.run('ffpa_byz_settle_campaign_reward_v3')
+        s.run('ffpa_byz_check_renovatio_v2')
+        if all(flags):
+            sources.append('ffpa_byz_renovatio_imperii_v1')
+        check_reward(s, 'restoration_hegemony', 'full' if all(flags) else mask, sources)
+        assert s.cond(one(events['ffpa_flavor.65'], 'trigger')) == all(flags)
         assert s.events == (['ffpa_flavor.65'] if all(flags) else [])
+
+
+def western_rewards(events):
+    # Run the actual options in review mode to exclude the one-time IG reactions.
+    s = Country()
+    choices = (
+        ('investment', 'mediterranean_congress', ('mediterranean_industrial_credit',
+         'mediterranean_concessions', 'mediterranean_banking_compact')),
+        ('cadastre', 'western_cadastre', ('western_uniform_cadastre_burden',
+         'western_municipal_vetoes', 'western_military_survey_corps')),
+        ('citizenship', 'western_civic_extension', ('western_universal_citizenship',
+         'western_provincial_civic_compact', 'western_service_citizenship')),
+        ('representation', 'western_representation', ('western_common_electoral_roll',
+         'western_provincial_delegations', 'western_crown_senate', 'western_notables_senate')),
+    )
+    for offset, group, sync in ((0, 'western_fiscal', 'ffpa_sync_byz_western_fiscal_v3'),
+                                (2, 'western_civic', 'ffpa_sync_byz_western_civic_v3')):
+        pair = choices[offset:offset + 2]
+        for left, right in product(range(4), range(len(pair[1][2]) + 1)):
+            s.country = s.scope(country_definition='cd:BYZ', states=[])
+            variables = s.country['variables']
+            sources = []
+            for event, ((choice, review, rewards), index) in enumerate(zip(pair, (left, right)), 30 + offset):
+                options = fields(events[f'ffpa_flavor.{event}'], 'option')
+                assert len(options) == len(rewards)
+                if not index:
+                    continue
+                option = options[index - 1]
+                base = 'ffpa_byz_' + rewards[index - 1]
+                sources.append(base + '_v2')
+                assert base + '_v3_tt' in fields(option, 'custom_tooltip')
+                assert [v for b in fields(option, 'hidden_effect') for v in fields(b, sync)] == ['yes']
+                assert not fields(option, 'add_modifier')
+                variables[f'ffpa_byz_{review}_review_v2'] = 1
+                s.run(option)
+                assert variables[f'ffpa_byz_western_{choice}_choice_v2'] == min(index, 3)
+                if event == 33 and index >= 3:
+                    assert variables[base + '_variant_v2'] == 1
+                    for monarchy in ('yes', 'no'):
+                        s.country['country_has_monarchy_law'] = monarchy
+                        eligible = (monarchy == 'yes') == (index == 3)
+                        assert s.cond(one(option, 'trigger')) == eligible
+            check_reward(s, group, f'{left}_{right}', sources)
+
+
+def public_rewards():
+    s = Country()
+    refresh = 'ffpa_refresh_byz_public_polity_tier_modifier_v1'
+    journal = 'je_ffpa_byz_public_polity_v1'
+    active = one(s.effects[refresh], 'if')
+    assert one(one(active, 'hidden_effect'), 'ffpa_ensure_byz_public_polity_intact_v3') == 'yes'
+    assert one(one(s.effects[refresh], 'else'), 'ffpa_clear_byz_public_polity_intact_v3') == 'yes'
+    for effect in ('monthly_byz_public_polity', 'byz_public_new_decree', 'byz_public_benefaction',
+                   'byz_public_representation'):
+        assert one(s.effects[f'ffpa_{effect}_v1'], refresh) == 'yes'
+    s.country['journals'].add(journal)
+    pillars = ('law', 'welfare', 'recognition')
+    for states in product((None, 0, 1, 2, 3), repeat=3):
+        s.country['variables'] = {f'ffpa_byz_public_{p}_state_v1': v for p, v in zip(pillars, states)
+                                  if v is not None}
+        mask = sum(1 << i for i, state in enumerate(states) if state == 0)
+        sources = [f'ffpa_byz_public_{p}_intact_v1' for p, v in zip(pillars, states) if v == 0]
+        s.run(refresh)
+        check_reward(s, 'public_polity_intact', mask, sources)
+    for case in ('inactive', 'failed', 'foreign'):
+        s.country['country_definition'] = 'cd:GRE' if case == 'foreign' else 'cd:BYZ'
+        s.country['journals'] = set() if case == 'inactive' else {journal}
+        s.country['variables'] = {f'ffpa_byz_public_{p}_state_v1': 0 for p in pillars}
+        if case == 'failed':
+            s.country['variables']['ffpa_byz_public_polity_failure_cooldown_v1'] = 1
+        s.country['modifiers']['ffpa_cons_byz_public_polity_intact_7_v3'] = (inf, 1)
+        s.run(refresh)
+        assert not s.country['modifiers'], case
+
+
+def refinement_recovery():
+    s = Country()
+    ensure = 'ffpa_ensure_byz_refinement_v3'
+    migration = one(s.effects['ffpa_migrate_byz_refinement_v3'], 'if')
+    sync = one(migration, 'hidden_effect')
+    assert one(one(sync, 'if'), 'ffpa_sync_byz_public_polity_intact_v3') == 'yes'
+    assert one(one(sync, 'else'), 'ffpa_clear_byz_public_polity_intact_v3') == 'yes'
+    monthly = one(one(s.effects[ensure], 'if'), 'else')
+    for group in ('restoration_hegemony', 'western_fiscal', 'western_civic'):
+        assert one(sync, f'ffpa_sync_byz_{group}_v3') == 'yes'
+        assert one(monthly, f'ffpa_ensure_byz_{group}_v3') == 'yes'
+    formation = one(read('on_actions', EAST + '_on_actions')['ffpa_on_eastern_mediterranean_country_formed'], 'effect')
+    for entry in (formation, s.effects['ffpa_ensure_eastern_mediterranean_v2']):
+        branch, = (b for b in fields(entry, 'if') if fields(b, ensure))
+        assert one(branch, ensure) == 'yes' and s.cond(one(branch, 'limit'))
+    for i, senate in enumerate(('crown', 'notables'), 1):
+        s.country = s.scope(country_definition='cd:BYZ', states=[])
+        s.country['journals'].add('je_ffpa_byz_public_polity_v1')
+        s.country['variables'].update(ffpa_byz_balkans_restored_complete_v1=1, ffpa_byz_public_law_state_v1=0,
+                                      ffpa_byz_western_civic_extension_fired_v1=1,
+                                      ffpa_byz_western_investment_choice_v2=1,
+                                      ffpa_byz_western_representation_choice_v2=3)
+        legacy = ('ffpa_byz_balkans_restored_v2', 'ffpa_byz_public_law_intact_v1',
+                  'ffpa_byz_mediterranean_industrial_credit_v2', f'ffpa_byz_western_{senate}_senate_v2',
+                  'ffpa_byz_western_universal_citizenship' if i == 1 else 'ffpa_byz_western_provincial_civic_compact')
+        s.country['modifiers'].update(dict.fromkeys(legacy, (inf, 1)))
+        s.run(ensure)
+        assert s.country['variables']['ffpa_byz_refinement_migrated_v3'] == 1
+        assert s.country['variables']['ffpa_byz_western_citizenship_choice_v2'] == i
+        assert s.country['variables'][f'ffpa_byz_western_{senate}_senate_variant_v2'] == 1
+        assert set(s.country['modifiers']) == {'ffpa_cons_byz_restoration_hegemony_1_v3',
+            'ffpa_cons_byz_public_polity_intact_1_v3', 'ffpa_cons_byz_western_fiscal_1_0_v3',
+            f'ffpa_cons_byz_western_civic_{i}_{i + 2}_v3'}
+        before = deepcopy(s.country)
+        s.country['modifiers'] = MappingProxyType(s.country['modifiers'])
+        s.run('ffpa_migrate_byz_refinement_v3')
+        s.run(ensure)
+        assert s.country == before and not s.events
+        s.country['modifiers'] = dict(s.country['modifiers'])
+        s.country['country_definition'] = 'cd:GRE'
+        exit_branch, = (b for b in fields(formation, 'else_if') if fields(b, 'ffpa_clear_byz_western_civic_v3'))
+        s.run(['if', '=', exit_branch])
+        assert not s.country['modifiers'] and s.country['variables'] == before['variables']
+    print('PASS: 169 BYZ aggregate rewards, 13 western options, 125 public states, legacy recovery and tag exit.')
 
 
 def governance():
@@ -584,9 +986,8 @@ def installed_types(roots):
             r'^(?:(?:REPLACE|INJECT|REPLACE_OR_CREATE):)?([\w-]+)\s*=\s*\{',
             f.read_text(encoding='utf-8-sig'), re.M)}
     types = keys('modifier_type_definitions')
-    mods = {**read('static_modifiers', EAST+'_modifiers'), **read('static_modifiers', GOV+'_modifiers')}
-    checked = {k for name, block in mods.items() if name.startswith(('ffpa_region_', 'ffpa_byz_', 'ffpa_gre_modern'))
-               for k, _, _ in entries(block) if k != 'icon' and (name.endswith('_v2') or
+    checked = {k for name, block in MODS.items() if name.startswith(('ffpa_region_', 'ffpa_byz_', 'ffpa_gre_modern', 'ffpa_cons_byz_'))
+               for k, _, _ in entries(block) if k != 'icon' and (name.endswith(('_v2', '_v3')) or
                name.startswith(('ffpa_region_', 'ffpa_byz_dynatoi_tier', 'ffpa_gre_modern', 'ffpa_byz_renovatio'))
                or name.endswith('_intact_v1'))}
     assert not checked-types, sorted(checked-types)
@@ -603,9 +1004,16 @@ if __name__ == '__main__':
     events = definitions(ROOT / 'events/ffpa_eastern_mediterranean_events.txt')
     foundation_and_routes(events)
     journal_recovery(events)
+    journals = read('journal_entries', EAST + '_journal_entries')
+    active_costs(journals)
+    consolidation(journals[NEW_ROME])
+    paid_buttons(journals)
     commonwealth()
     commonwealth_breakdowns()
-    campaigns()
+    campaigns(events)
+    western_rewards(events)
+    public_rewards()
+    refinement_recovery()
     governance()
     western_and_construction()
     if args.game_root:

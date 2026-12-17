@@ -52,12 +52,23 @@ def main():
     scalar(next(v for tip in fields(rebuild, 'custom_tooltip') for k, o, v in entries(tip) if k == 'gdp'), 'multiply', '=', 1.15)
     scalar(one(rebuild, 'any_scope_state'), 'count', '>=', 6)
     new_rome = one(journal_outcome(JE['je_ffpa_byz_new_rome'], 'complete'), 'trigger')
-    assert shared not in str(new_rome)
-    scalar(new_rome, 'government_legitimacy', '>=', 55)
-    scalar(one(new_rome, 'any_scope_state'), 'count', '>=', 6)
-    scalar(one(new_rome, 'any_scope_state'), 'market_access', '>=', '0.80')
-    scalar(one(new_rome, 'any_scope_state'), 'turmoil', '<', '0.15')
-    assert one(one(new_rome, 'capital'), 'state_region') == 's:STATE_EASTERN_THRACE'
+    stable = 'ffpa_byz_new_rome_stable_v3'
+    scalar(new_rome, stable, '=', 'yes')
+    assert shared not in str(new_rome) and shared not in str(TR[stable])
+    scalar(TR[stable], 'country_definition', '=', 'cd:BYZ')
+    scalar(TR[stable], 'government_legitimacy', '>=', 55)
+    scalar(TR[stable], 'bureaucracy', '>=', 0)
+    scalar(TR[stable], 'in_default', '=', 'no')
+    scalar(TR[stable], 'ffpa_has_no_insurrectionary_movement', '=', 'yes')
+    core = one(TR[stable], 'any_scope_state')
+    scalar(core, 'count', '>=', 6)
+    scalar(core, 'ffpa_is_byz_commonwealth_core_state', '=', 'yes')
+    scalar(core, 'market_access', '>=', '0.80')
+    scalar(core, 'turmoil', '<', '0.15')
+    scalar(core, 'devastation', '<', '0.10')
+    scalar(one(TR[stable], 'capital'), 'state_region', '=', 's:STATE_EASTERN_THRACE')
+    progress = one(one(new_rome, 'custom_tooltip'), 'scope:journal_entry')
+    scalar(progress, '"scripted_bar_progress(ffpa_byz_new_rome_consolidation_bar_v3)"', '>=', 24)
     for name, levels in [('tur_gate_of_two_continents', [4, 4, 4]), ('byz_restore_new_rome', [6, 6, 6, 4, 4])]:
         state = one(one(journal_outcome(JE['je_ffpa_' + name], 'complete'), 'trigger'), 'any_scope_state')
         buildings = fields(state, 'any_scope_building')
@@ -75,13 +86,31 @@ def main():
     assert {k for k, _, _ in entries(council)} == {'ffpa_tur_frontier_council_ready_v1', 'infamy', 'gold_reserves'}
     scalar(council, 'infamy', '<', 'infamy_threshold:infamous')
     scalar(council, 'gold_reserves', '>', 0)
-    for tag, leg, admin, civic, count, access in [('tur', 3, 5, 5, 6, '0.70'), ('byz', 2, 4, 4, 7, '0.75')]:
+    # Factor IDs, legitimacy, core states, market access (%) and accepted cultures.
+    thresholds = [('tur', 3, 5, 5, 50, 6, 70, 3), ('byz', 2, 4, 4, 55, 7, 80, 4)]
+    for tag, leg, admin, civic, legitimacy, count, access, cultures in thresholds:
         base = f'ffpa_{tag}_commonwealth_'
-        scalar(TR[base + f'administration_conditions_factor_{leg}'], 'government_legitimacy', '>=', 50)
+        scalar(TR[base + f'administration_conditions_factor_{leg}'], 'government_legitimacy', '>=', legitimacy)
         state = one(TR[base + f'administration_conditions_factor_{admin}'], 'any_scope_state')
         scalar(state, 'count', '>=', count)
-        scalar(state, 'market_access', '>=', access)
-        scalar(one(TR[base + f'civic_conditions_factor_{civic}'], 'calc_true_if'), 'amount', '>=', 3)
+        scalar(state, 'market_access', '>=', f'0.{access}')
+        accepted = one(TR[base + f'civic_conditions_factor_{civic}'], 'calc_true_if')
+        scalar(accepted, 'amount', '>=', cultures)
+        if tag == 'byz':
+            for axis in ('administration', 'civic', 'stability'):
+                gate = base + axis + '_conditions'
+                for i in range(1, 5):
+                    scalar(TR[gate], f'{gate}_factor_{i}', '=', 'yes')
+            scalar(state, 'ffpa_is_byz_commonwealth_core_state', '=', 'yes')
+            stable_states = one(TR[base + 'stability_conditions_factor_4'], 'any_scope_state')
+            scalar(stable_states, 'ffpa_is_byz_commonwealth_core_state', '=', 'yes')
+            scalar(stable_states, 'count', '>=', 7)
+            scalar(stable_states, 'turmoil', '<', '0.15')
+            groups = fields(accepted, 'cultural_acceptance_base')
+            assert len(groups) == 5 and {one(group, 'target') for group in groups} == {
+                'cu:turkish', 'cu:albanian', 'cu:bulgarian', 'cu:serb', 'cu:armenian'}
+            for group in groups:
+                scalar(group, 'value', '>=', 'acceptance_status_3')
     decision = definitions(ROOT / 'common/decisions/ffpa_eastern_mediterranean_decisions.txt')['ffpa_request_eastern_roman_title']
     event = definitions(ROOT / 'events/ffpa_eastern_mediterranean_events.txt')['ffpa_flavor.8']
     scalar(one(decision, 'possible'), 'government_legitimacy', '>=', 60)
@@ -92,14 +121,18 @@ def main():
     for lang in ('english', 'simp_chinese'):
         path = ROOT / f'localization/{lang}/ffpa_eastern_mediterranean_cmf_l_{lang}.yml'
         loc = parse_loc(path.read_text(encoding='utf-8-sig'), lang)
-        for tag, leg, admin, civic, count, access in [('tur', 3, 5, 5, 6, 70), ('byz', 2, 4, 4, 7, 75)]:
+        for tag, leg, admin, civic, legitimacy, count, access, cultures in thresholds:
             base = f'ffpa_{tag}_commonwealth_'
             for status in ('yes', 'no'):
-                assert '50' in loc[base + f'administration_conditions_factor_{leg}_status_{status}']
+                assert str(legitimacy) in loc[base + f'administration_conditions_factor_{leg}_status_{status}']
                 text = loc[base + f'administration_conditions_factor_{admin}_status_{status}']
                 assert str(count) in text and str(access) + '%' in text
                 text = loc[base + f'civic_conditions_factor_{civic}_status_{status}']
-                assert 'At least 3' in text if lang == 'english' else '至少3' in text
+                assert (f'At least {cultures}' if lang == 'english' else f'至少{cultures}') in text
+                if tag == 'byz':
+                    assert ('status 3' if lang == 'english' else '三级') in text
+                    text = loc[base + f'stability_conditions_factor_4_status_{status}']
+                    assert '7' in text and ('below 15%' if lang == 'english' else '低于15%') in text
     print('PASS: all 4096 BYZ territory subsets; shared entry rules, route/capital/commonwealth thresholds and title AI choices')
 
 
