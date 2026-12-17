@@ -993,28 +993,18 @@ ffpa_sync_byz_commonwealth_progress_bars_v2 = {
 	}
 }
 
+# Country -> owned JE. Absolute mirrors replace the engine's pre-pulse display update.
 ffpa_sync_tur_commonwealth_progress_bars = {
 	if = {
 		limit = {
-			ROOT = { country_definition = cd:TUR }
+			country_definition = cd:TUR
 			has_journal_entry = je_ffpa_tur_ottoman_commonwealth
-			has_variable = ffpa_tur_commonwealth_administration_v2
-			has_variable = ffpa_tur_commonwealth_civic_v2
-			has_variable = ffpa_tur_commonwealth_stability_v2
+			has_variable = ffpa_tur_commonwealth_consensus_v3
+			has_variable = ffpa_tur_commonwealth_backlash_v3
 		}
 		je:je_ffpa_tur_ottoman_commonwealth ?= {
-			set_bar_progress = {
-				value = root.var:ffpa_tur_commonwealth_administration_v2
-				name = ffpa_tur_commonwealth_administration_bar
-			}
-			set_bar_progress = {
-				value = root.var:ffpa_tur_commonwealth_civic_v2
-				name = ffpa_tur_commonwealth_civic_bar
-			}
-			set_bar_progress = {
-				value = root.var:ffpa_tur_commonwealth_stability_v2
-				name = ffpa_tur_commonwealth_stability_bar
-			}
+			set_bar_progress = { value = root.var:ffpa_tur_commonwealth_consensus_v3 name = ffpa_tur_commonwealth_consensus_bar_v3 }
+			set_bar_progress = { value = root.var:ffpa_tur_commonwealth_backlash_v3 name = ffpa_tur_commonwealth_backlash_bar_v3 }
 		}
 	}
 }
@@ -1149,44 +1139,167 @@ ffpa_ensure_byz_commonwealth_progress_v4 = {
 	}
 }
 
+# Country scope. Read the former axes once, before any new source of progress.
+# A missing axis inherits the legacy single counter, or contributes zero.
+ffpa_initialize_tur_cw_v3 = {
+	if = {
+		limit = { NOT = { has_variable = ffpa_tur_commonwealth_consensus_v3 } }
+		set_variable = {
+			name = ffpa_tur_commonwealth_consensus_v3
+			value = {
+				value = 0
+				if = { limit = { has_variable = ffpa_tur_commonwealth_administration_v2 } add = var:ffpa_tur_commonwealth_administration_v2 }
+				else_if = { limit = { has_variable = ffpa_tur_ottoman_commonwealth_months } add = var:ffpa_tur_ottoman_commonwealth_months }
+				if = { limit = { has_variable = ffpa_tur_commonwealth_civic_v2 } add = var:ffpa_tur_commonwealth_civic_v2 }
+				else_if = { limit = { has_variable = ffpa_tur_ottoman_commonwealth_months } add = var:ffpa_tur_ottoman_commonwealth_months }
+				if = { limit = { has_variable = ffpa_tur_commonwealth_stability_v2 } add = var:ffpa_tur_commonwealth_stability_v2 }
+				else_if = { limit = { has_variable = ffpa_tur_ottoman_commonwealth_months } add = var:ffpa_tur_ottoman_commonwealth_months }
+				multiply = 100
+				divide = 180
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = ffpa_tur_commonwealth_backlash_v3 } }
+		set_variable = { name = ffpa_tur_commonwealth_backlash_v3 value = 0 }
+	}
+}
+
+ffpa_refresh_tur_cw_v3 = {
+	clamp_variable = { name = ffpa_tur_commonwealth_consensus_v3 min = 0 max = 100 }
+	clamp_variable = { name = ffpa_tur_commonwealth_backlash_v3 min = 0 max = 100 }
+	if = {
+		limit = { has_modifier = ffpa_tur_commonwealth_backlash_mid_v3 OR = { var:ffpa_tur_commonwealth_backlash_v3 < 35 var:ffpa_tur_commonwealth_backlash_v3 >= 70 } }
+		remove_modifier = ffpa_tur_commonwealth_backlash_mid_v3
+	}
+	if = {
+		limit = { has_modifier = ffpa_tur_commonwealth_backlash_high_v3 var:ffpa_tur_commonwealth_backlash_v3 < 70 }
+		remove_modifier = ffpa_tur_commonwealth_backlash_high_v3
+	}
+	if = {
+		limit = { var:ffpa_tur_commonwealth_backlash_v3 >= 70 NOT = { has_modifier = ffpa_tur_commonwealth_backlash_high_v3 } }
+		add_modifier = ffpa_tur_commonwealth_backlash_high_v3
+	}
+	else_if = {
+		limit = { var:ffpa_tur_commonwealth_backlash_v3 >= 35 var:ffpa_tur_commonwealth_backlash_v3 < 70 NOT = { has_modifier = ffpa_tur_commonwealth_backlash_mid_v3 } }
+		add_modifier = ffpa_tur_commonwealth_backlash_mid_v3
+	}
+	ffpa_sync_tur_commonwealth_progress_bars = yes
+}
+
 ffpa_ensure_tur_commonwealth_progress_v3 = {
 	if = {
 		limit = {
-			ROOT = { country_definition = cd:TUR }
+			country_definition = cd:TUR
 			has_journal_entry = je_ffpa_tur_ottoman_commonwealth
+			NOT = { has_variable = ffpa_tur_ottoman_commonwealth_complete }
 		}
-		if = {
-			limit = { NOT = { has_variable = ffpa_tur_commonwealth_administration_v2 } }
-			if = {
-				limit = { has_variable = ffpa_tur_ottoman_commonwealth_months }
-				set_variable = { name = ffpa_tur_commonwealth_administration_v2 value = var:ffpa_tur_ottoman_commonwealth_months }
-			}
-			else = { set_variable = { name = ffpa_tur_commonwealth_administration_v2 value = 0 } }
-		}
-		if = {
-			limit = { NOT = { has_variable = ffpa_tur_commonwealth_civic_v2 } }
-			if = {
-				limit = { has_variable = ffpa_tur_ottoman_commonwealth_months }
-				set_variable = { name = ffpa_tur_commonwealth_civic_v2 value = var:ffpa_tur_ottoman_commonwealth_months }
-			}
-			else = { set_variable = { name = ffpa_tur_commonwealth_civic_v2 value = 0 } }
-		}
-		if = {
-			limit = { NOT = { has_variable = ffpa_tur_commonwealth_stability_v2 } }
-			if = {
-				limit = { has_variable = ffpa_tur_ottoman_commonwealth_months }
-				set_variable = { name = ffpa_tur_commonwealth_stability_v2 value = var:ffpa_tur_ottoman_commonwealth_months }
-			}
-			else = { set_variable = { name = ffpa_tur_commonwealth_stability_v2 value = 0 } }
-		}
-		clamp_variable = { name = ffpa_tur_commonwealth_administration_v2 min = 0 max = 60 }
-		clamp_variable = { name = ffpa_tur_commonwealth_civic_v2 min = 0 max = 60 }
-		clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }
-		remove_variable = ffpa_tur_ottoman_commonwealth_months
-		set_variable = ffpa_tur_commonwealth_progress_migrated_v2
-		set_variable = ffpa_tur_commonwealth_progress_migrated_v3
-		ffpa_sync_tur_commonwealth_progress_bars = yes
+		ffpa_initialize_tur_cw_v3 = yes
+		ffpa_refresh_tur_cw_v3 = yes
 	}
+}
+
+# All player actions and the monthly pulse settle the two deltas together.
+# .180 handles the loss immediately, before the player acknowledges the notification.
+ffpa_tur_cw_change_v3 = {
+	if = {
+		limit = {
+			ffpa_tur_has_ottoman_state_project_v1 = yes
+			has_journal_entry = je_ffpa_tur_ottoman_commonwealth
+			NOT = { has_variable = ffpa_tur_ottoman_commonwealth_complete }
+		}
+		ffpa_initialize_tur_cw_v3 = yes
+		change_variable = { name = ffpa_tur_commonwealth_consensus_v3 add = $CONSENSUS$ }
+		change_variable = { name = ffpa_tur_commonwealth_backlash_v3 add = $BACKLASH$ }
+		ffpa_refresh_tur_cw_v3 = yes
+		if = {
+			limit = { var:ffpa_tur_commonwealth_backlash_v3 >= 100 NOT = { has_variable = ffpa_tur_cw_setback_pending_v3 } }
+			set_variable = ffpa_tur_cw_setback_pending_v3
+			trigger_event = { id = ffpa_tur_flavor.180 popup = yes }
+		}
+	}
+}
+
+ffpa_tur_cw_add_consensus_4_v3 = {
+	if = {
+		limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		custom_tooltip = ffpa_tur_cw_add_consensus_4_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 4 BACKLASH = 0 } }
+	}
+}
+
+ffpa_tur_cw_add_consensus_6_v3 = {
+	if = {
+		limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		custom_tooltip = ffpa_tur_cw_add_consensus_6_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 6 BACKLASH = 0 } }
+	}
+}
+
+ffpa_tur_cw_add_consensus_7_v3 = {
+	if = {
+		limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		custom_tooltip = ffpa_tur_cw_add_consensus_7_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 7 BACKLASH = 0 } }
+	}
+}
+
+ffpa_tur_cw_add_consensus_10_v3 = {
+	if = {
+		limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		custom_tooltip = ffpa_tur_cw_add_consensus_10_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 10 BACKLASH = 0 } }
+	}
+}
+
+ffpa_tur_cw_add_consensus_12_v3 = {
+	if = {
+		limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		custom_tooltip = ffpa_tur_cw_add_consensus_12_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 12 BACKLASH = 0 } }
+	}
+}
+
+ffpa_tur_cw_add_consensus_15_v3 = {
+	if = {
+		limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		custom_tooltip = ffpa_tur_cw_add_consensus_15_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 15 BACKLASH = 0 } }
+	}
+}
+
+ffpa_tur_cw_sub_backlash_10_v3 = {
+	if = {
+		limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		custom_tooltip = ffpa_tur_cw_sub_backlash_10_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 0 BACKLASH = -10 } }
+	}
+}
+
+ffpa_tur_cw_sub_backlash_12_v3 = {
+	if = {
+		limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		custom_tooltip = ffpa_tur_cw_sub_backlash_12_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 0 BACKLASH = -12 } }
+	}
+}
+
+ffpa_cleanup_tur_cw_v3 = {
+	remove_variable = ffpa_tur_commonwealth_consensus_v3
+	remove_variable = ffpa_tur_commonwealth_backlash_v3
+	remove_variable = ffpa_tur_cw_setback_pending_v3
+	remove_variable = ffpa_tur_ottoman_commonwealth_months
+	remove_variable = ffpa_tur_commonwealth_administration_v2
+	remove_variable = ffpa_tur_commonwealth_civic_v2
+	remove_variable = ffpa_tur_commonwealth_stability_v2
+	remove_variable = ffpa_tur_commonwealth_event_cooldown_v2
+	remove_variable = ffpa_tur_commonwealth_progress_migrated_v3
+	remove_variable = ffpa_tur_language_event_scheduled_v3
+	remove_variable = ffpa_tur_representation_event_scheduled_v3
+	remove_variable = ffpa_tur_military_oath_event_scheduled_v3
+	if = { limit = { has_modifier = ffpa_tur_commonwealth_backlash_mid_v3 } remove_modifier = ffpa_tur_commonwealth_backlash_mid_v3 }
+	if = { limit = { has_modifier = ffpa_tur_commonwealth_backlash_high_v3 } remove_modifier = ffpa_tur_commonwealth_backlash_high_v3 }
+	if = { limit = { has_modifier = ffpa_tur_commonwealth_setback_v3 } remove_modifier = ffpa_tur_commonwealth_setback_v3 }
 }
 
 # Guarded repair and scheduling for saves made with earlier Eastern

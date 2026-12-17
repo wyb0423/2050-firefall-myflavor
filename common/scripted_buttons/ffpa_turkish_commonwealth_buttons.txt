@@ -1,0 +1,123 @@
+ffpa_tur_cw_community_congress_button_v3 = {
+	name = "ffpa_tur_cw_community_congress_button_v3"
+	desc = "ffpa_tur_cw_community_congress_button_v3_desc"
+	visible = { country_definition = cd:TUR }
+	cooldown = { months = 24 }
+	possible = {
+		hidden_trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		in_default = no
+		bureaucracy >= 0
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				in_default = no
+				has_variable = ffpa_tur_commonwealth_consensus_v3 var:ffpa_tur_commonwealth_consensus_v3 < 100
+				has_variable = ffpa_tur_commonwealth_backlash_v3 var:ffpa_tur_commonwealth_backlash_v3 < 70
+			}
+			add = 10
+		}
+	}
+	effect = {
+		add_modifier = { name = ffpa_tur_cw_community_congress_v3 months = 12 }
+		add_modifier = { name = ffpa_tur_cw_community_congress_expenses_v3 months = 12 multiplier = ffpa_fiscal_weekly_small_v1 }
+		custom_tooltip = ffpa_tur_cw_community_congress_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 12 BACKLASH = 12 } }
+	}
+}
+
+ffpa_tur_cw_civic_service_button_v3 = {
+	name = "ffpa_tur_cw_civic_service_button_v3"
+	desc = "ffpa_tur_cw_civic_service_button_v3_desc"
+	visible = { country_definition = cd:TUR }
+	cooldown = { months = 30 }
+	possible = {
+		hidden_trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		in_default = no
+		NOT = { has_law_or_variant = law_type:law_peasant_levies }
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				in_default = no
+				has_variable = ffpa_tur_commonwealth_consensus_v3 var:ffpa_tur_commonwealth_consensus_v3 < 100
+				has_variable = ffpa_tur_commonwealth_backlash_v3 var:ffpa_tur_commonwealth_backlash_v3 < 70
+			}
+			add = 10
+		}
+	}
+	effect = {
+		add_modifier = { name = ffpa_tur_cw_civic_service_v3 months = 12 }
+		custom_tooltip = ffpa_tur_cw_civic_service_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 15 BACKLASH = 15 } }
+	}
+}
+
+ffpa_tur_cw_multilingual_schools_button_v3 = {
+	name = "ffpa_tur_cw_multilingual_schools_button_v3"
+	desc = "ffpa_tur_cw_multilingual_schools_button_v3_desc"
+	visible = { country_definition = cd:TUR }
+	cooldown = { months = 24 }
+	possible = {
+		hidden_trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		in_default = no
+		custom_tooltip = { text = ffpa_tur_cw_university_v3_tt ffpa_tur_university_levels_v2 >= 8 }
+		institution_investment_level = { institution = institution_schools value >= 2 }
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				in_default = no
+				has_variable = ffpa_tur_commonwealth_consensus_v3 var:ffpa_tur_commonwealth_consensus_v3 < 100
+				has_variable = ffpa_tur_commonwealth_backlash_v3 var:ffpa_tur_commonwealth_backlash_v3 < 70
+			}
+			add = 10
+		}
+	}
+	effect = {
+		add_modifier = { name = ffpa_tur_cw_multilingual_schools_v3 months = 12 }
+		add_modifier = { name = ffpa_tur_cw_multilingual_schools_expenses_v3 months = 12 multiplier = ffpa_fiscal_weekly_small_v1 }
+		custom_tooltip = ffpa_tur_cw_multilingual_schools_v3_tt
+		hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 12 BACKLASH = 8 } }
+	}
+}
+
+ffpa_tur_cw_social_buffer_button_v3 = {
+	name = "ffpa_tur_cw_social_buffer_button_v3"
+	desc = "ffpa_tur_cw_social_buffer_button_v3_desc"
+	visible = { country_definition = cd:TUR }
+	cooldown = { months = 18 }
+	possible = {
+		hidden_trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+		in_default = no
+		custom_tooltip = { text = ffpa_tur_cw_buffer_available_v3_tt has_variable = ffpa_tur_commonwealth_backlash_v3 var:ffpa_tur_commonwealth_backlash_v3 > 0 }
+	}
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				in_default = no
+				has_variable = ffpa_tur_commonwealth_backlash_v3 var:ffpa_tur_commonwealth_backlash_v3 >= 25
+			}
+			add = 10
+		}
+	}
+	effect = {
+		if = {
+			limit = { has_variable = ffpa_tur_commonwealth_backlash_v3 var:ffpa_tur_commonwealth_backlash_v3 >= 70 }
+			add_modifier = { name = ffpa_tur_cw_emergency_buffer_v3 months = 12 }
+			add_modifier = { name = ffpa_tur_cw_social_buffer_expenses_v3 months = 12 multiplier = ffpa_fiscal_weekly_medium_v1 }
+			custom_tooltip = ffpa_tur_cw_social_buffer_medium_v3_tt
+			hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 0 BACKLASH = -40 } }
+		}
+		else = {
+			add_modifier = { name = ffpa_tur_cw_social_buffer_v3 months = 12 }
+			add_modifier = { name = ffpa_tur_cw_social_buffer_expenses_v3 months = 12 multiplier = ffpa_fiscal_weekly_small_v1 }
+			custom_tooltip = ffpa_tur_cw_social_buffer_small_v3_tt
+			hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 0 BACKLASH = -25 } }
+		}
+	}
+}

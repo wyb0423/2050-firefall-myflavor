@@ -564,3 +564,77 @@ ffpa_byz_new_rome_consolidation_bar_v3 = {
 		}
 	}
 }
+
+# Native changes precede the JE pulse in 1.15. The pulse writes absolute values.
+ffpa_tur_commonwealth_consensus_bar_v3 = {
+	name = ffpa_tur_commonwealth_consensus_bar_v3
+	desc = ffpa_tur_commonwealth_consensus_bar_v3_caption
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+	monthly_progress = {
+		progress_condition = {
+			limit = { ffpa_tur_cw_baseline_v3 = yes }
+			add = { desc = ffpa_tur_cw_baseline_v3_desc value = 0.5 }
+			else = { add = { desc = ffpa_tur_cw_baseline_v3_desc value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_tur_cw_advanced_v3 = yes }
+			add = { desc = ffpa_tur_cw_advanced_v3_desc value = 0.5 }
+			else = { add = { desc = ffpa_tur_cw_advanced_v3_desc value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_tur_cw_baseline_v3 = no }
+			subtract = { desc = ffpa_tur_cw_baseline_loss_v3_desc value = 0.5 }
+			else = { add = { desc = ffpa_tur_cw_baseline_loss_v3_desc value = 0 } }
+		}
+	}
+}
+
+ffpa_tur_commonwealth_backlash_bar_v3 = {
+	name = ffpa_tur_commonwealth_backlash_bar_v3
+	desc = ffpa_tur_commonwealth_backlash_bar_v3_caption
+	default_bad = yes
+	is_inverted = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+	monthly_progress = {
+		progress_condition = {
+			limit = { ffpa_tur_cw_reform_opposition_v3 = yes }
+			add = { desc = ffpa_tur_cw_reform_opposition_v3_desc value = 0.75 }
+			else = { add = { desc = ffpa_tur_cw_reform_opposition_v3_desc value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_tur_cw_low_legitimacy_v3 = yes }
+			add = { desc = ffpa_tur_cw_low_legitimacy_v3_desc value = 1 }
+			else = { add = { desc = ffpa_tur_cw_low_legitimacy_v3_desc value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_tur_cw_radical_movement_v3 = yes }
+			add = { desc = ffpa_tur_cw_radical_movement_v3_desc value = 0.75 }
+			else = { add = { desc = ffpa_tur_cw_radical_movement_v3_desc value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_tur_cw_civil_peace_v3 = yes }
+			subtract = { desc = ffpa_tur_cw_civil_peace_v3_desc value = 1 }
+			else = { add = { desc = ffpa_tur_cw_civil_peace_v3_desc value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_tur_cw_high_legitimacy_v3 = yes }
+			subtract = { desc = ffpa_tur_cw_high_legitimacy_v3_desc value = 0.5 }
+			else = { add = { desc = ffpa_tur_cw_high_legitimacy_v3_desc value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_tur_cw_calm_core_v3 = yes }
+			subtract = { desc = ffpa_tur_cw_calm_core_v3_desc value = 0.5 }
+			else = { add = { desc = ffpa_tur_cw_calm_core_v3_desc value = 0 } }
+		}
+		progress_condition = {
+			limit = { ffpa_tur_cw_mediation_v3 = yes }
+			subtract = { desc = ffpa_tur_cw_mediation_v3_desc value = 0.5 }
+			else = { add = { desc = ffpa_tur_cw_mediation_v3_desc value = 0 } }
+		}
+	}
+}

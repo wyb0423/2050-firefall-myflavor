@@ -78,16 +78,44 @@ ffpa_flavor.3 = {
 	trigger = {
 		country_definition = cd:TUR
 		ffpa_tur_has_ottoman_state_project_v1 = yes
+		has_variable = ffpa_tur_ottoman_commonwealth_complete
+		NOT = { has_variable = ffpa_tur_cw_settled_v3 }
 	}
 
 	option = {
 		name = ffpa_flavor.3.a
 		default_option = yes
+		set_variable = ffpa_tur_cw_settled_v3
 		add_primary_culture = cu:ffpa_ottoman
 		add_modifier = { name = ffpa_ottoman_civic_compact }
 		ffpa_apply_ottoman_interest_group_names = yes
 		ffpa_apply_tur_ottoman_constitutionalism_v1 = yes
 		ffpa_ensure_tur_commonwealth_frontier_integration_v2 = yes
+		custom_tooltip = {
+			text = ffpa_tur_cw_homelands_v3_tt
+			# Country -> owned state. A split region must never confer a homeland.
+			every_scope_state = {
+				limit = {
+					is_incorporated = yes
+					is_split_state = no
+					OR = {
+						ffpa_is_tur_commonwealth_core_state = yes
+						AND = { ffpa_is_tur_cw_peripheral_state_v3 = yes turmoil < 0.25 }
+					}
+				}
+				# State -> region for the homeland, then state -> resident pops.
+				state_region = {
+					if = { limit = { NOT = { is_homeland = cu:ffpa_ottoman } } add_homeland = cu:ffpa_ottoman }
+				}
+				every_scope_pop = {
+					limit = {
+						pop_acceptance >= acceptance_status_3
+						NOT = { culture = cu:ffpa_ottoman }
+					}
+					change_pop_culture = { target = cu:ffpa_ottoman value = 0.20 }
+				}
+			}
+		}
 		ai_chance = { factor = 1 }
 	}
 }
@@ -473,14 +501,7 @@ ffpa_flavor.11 = {
 		default_option = yes
 		add_modifier = { name = ffpa_tur_central_tax_register years = 8 }
 		add_radicals = { value = 0.03 interest_group = ig:ig_landowners }
-		if = {
-			limit = { has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
-			custom_tooltip = ffpa_commonwealth_progress_administration_plus_8_tt
-			hidden_effect = {
-				change_variable = { name = ffpa_tur_commonwealth_administration_v2 add = 8 }
-				clamp_variable = { name = ffpa_tur_commonwealth_administration_v2 min = 0 max = 60 }
-			}
-		}
+		ffpa_tur_cw_add_consensus_4_v3 = yes
 		ai_chance = {
 			factor = 1.3
 			modifier = {
@@ -493,14 +514,7 @@ ffpa_flavor.11 = {
 		name = ffpa_flavor.11.b
 		add_modifier = { name = ffpa_tur_provincial_tax_bargain years = 8 }
 		add_loyalists = { value = 0.04 interest_group = ig:ig_landowners }
-		if = {
-			limit = { has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
-			custom_tooltip = ffpa_commonwealth_progress_stability_plus_8_tt
-			hidden_effect = {
-				change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = 8 }
-				clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }
-			}
-		}
+		ffpa_tur_cw_add_consensus_4_v3 = yes
 		ai_chance = {
 			factor = 1
 			modifier = {
@@ -508,10 +522,6 @@ ffpa_flavor.11 = {
 				add = 0.5
 			}
 		}
-	}
-
-	after = {
-		ffpa_sync_tur_commonwealth_progress_bars = yes
 	}
 }
 
@@ -541,30 +551,14 @@ ffpa_flavor.12 = {
 		name = ffpa_flavor.12.a
 		default_option = yes
 		add_modifier = { name = ffpa_tur_common_electoral_roll years = 8 }
-		if = {
-			limit = { has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
-			custom_tooltip = ffpa_commonwealth_progress_civic_plus_8_tt
-			hidden_effect = {
-				change_variable = { name = ffpa_tur_commonwealth_civic_v2 add = 8 }
-				clamp_variable = { name = ffpa_tur_commonwealth_civic_v2 min = 0 max = 60 }
-			}
-		}
+		ffpa_tur_cw_add_consensus_4_v3 = yes
 		ai_chance = { factor = 1.2 }
 	}
 	option = {
 		name = ffpa_flavor.12.b
 		add_modifier = { name = ffpa_tur_communal_electoral_colleges years = 8 }
 		add_loyalists = { value = 0.03 interest_group = ig:ig_devout }
-		if = {
-			limit = { has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
-			custom_tooltip = ffpa_commonwealth_progress_civic_plus_4_stability_plus_6_tt
-			hidden_effect = {
-				change_variable = { name = ffpa_tur_commonwealth_civic_v2 add = 4 }
-				change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = 6 }
-				clamp_variable = { name = ffpa_tur_commonwealth_civic_v2 min = 0 max = 60 }
-				clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }
-			}
-		}
+		ffpa_tur_cw_add_consensus_6_v3 = yes
 		ai_chance = { factor = 1 }
 	}
 	option = {
@@ -572,21 +566,8 @@ ffpa_flavor.12 = {
 		trigger = { country_has_monarchy_law = yes }
 		add_modifier = { name = ffpa_tur_appointed_upper_chamber years = 8 }
 		add_radicals = { value = 0.03 interest_group = ig:ig_intelligentsia }
-		if = {
-			limit = { has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
-			custom_tooltip = ffpa_commonwealth_progress_administration_plus_6_stability_plus_6_tt
-			hidden_effect = {
-				change_variable = { name = ffpa_tur_commonwealth_administration_v2 add = 6 }
-				change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = 6 }
-				clamp_variable = { name = ffpa_tur_commonwealth_administration_v2 min = 0 max = 60 }
-				clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }
-			}
-		}
+		ffpa_tur_cw_add_consensus_7_v3 = yes
 		ai_chance = { factor = 0.8 }
-	}
-
-	after = {
-		ffpa_sync_tur_commonwealth_progress_bars = yes
 	}
 }
 
@@ -600,40 +581,37 @@ ffpa_flavor.13 = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_registers.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
-	trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+	trigger = {
+		country_definition = cd:TUR
+		ffpa_tur_has_ottoman_state_project_v1 = yes
+		has_journal_entry = je_ffpa_tur_ottoman_commonwealth
+		has_variable = ffpa_tur_language_event_scheduled_v3
+		NOT = { has_variable = ffpa_tur_language_event_fired_v2 }
+	}
 	immediate = {
 		set_variable = ffpa_tur_language_event_fired_v2
 		remove_variable = ffpa_tur_language_event_scheduled_v3
 	}
 	option = {
 		name = ffpa_flavor.13.a
-		default_option = yes
-		add_modifier = { name = ffpa_imperial_multilingual_chancery years = 6 }
-		custom_tooltip = ffpa_commonwealth_progress_administration_plus_6_civic_plus_8_tt
-		hidden_effect = {
-			change_variable = { name = ffpa_tur_commonwealth_administration_v2 add = 6 }
-			change_variable = { name = ffpa_tur_commonwealth_civic_v2 add = 8 }
-			clamp_variable = { name = ffpa_tur_commonwealth_administration_v2 min = 0 max = 60 }
-			clamp_variable = { name = ffpa_tur_commonwealth_civic_v2 min = 0 max = 60 }
-		}
-		add_loyalists = { value = 0.03 interest_group = ig:ig_intelligentsia }
-		ai_chance = { factor = 1.3 }
-	}
-	option = {
-		name = ffpa_flavor.13.b
-		add_modifier = { name = ffpa_imperial_central_chancery years = 6 }
-		custom_tooltip = ffpa_commonwealth_progress_administration_plus_10_civic_minus_3_tt
-		hidden_effect = {
-			change_variable = { name = ffpa_tur_commonwealth_administration_v2 add = 10 }
-			change_variable = { name = ffpa_tur_commonwealth_civic_v2 subtract = 3 }
-			clamp_variable = { name = ffpa_tur_commonwealth_administration_v2 min = 0 max = 60 }
-			clamp_variable = { name = ffpa_tur_commonwealth_civic_v2 min = 0 max = 60 }
+		if = {
+			limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+			add_modifier = { name = ffpa_tur_cw_event_language_rights_v3 years = 6 }
+			custom_tooltip = ffpa_tur_cw_event_language_rights_v3_tt
+			hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 10 BACKLASH = 10 } }
 		}
 		ai_chance = { factor = 1 }
 	}
-
-	after = {
-		ffpa_sync_tur_commonwealth_progress_bars = yes
+	option = {
+		name = ffpa_flavor.13.b
+		default_option = yes
+		if = {
+			limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+			add_modifier = { name = ffpa_tur_cw_event_bilingual_pilot_v3 years = 6 }
+			custom_tooltip = ffpa_tur_cw_event_bilingual_pilot_v3_tt
+			hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 6 BACKLASH = -10 } }
+		}
+		ai_chance = { factor = 1 }
 	}
 }
 
@@ -647,39 +625,37 @@ ffpa_flavor.14 = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
-	trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+	trigger = {
+		country_definition = cd:TUR
+		ffpa_tur_has_ottoman_state_project_v1 = yes
+		has_journal_entry = je_ffpa_tur_ottoman_commonwealth
+		has_variable = ffpa_tur_representation_event_scheduled_v3
+		NOT = { has_variable = ffpa_tur_representation_event_fired_v2 }
+	}
 	immediate = {
 		set_variable = ffpa_tur_representation_event_fired_v2
 		remove_variable = ffpa_tur_representation_event_scheduled_v3
 	}
 	option = {
 		name = ffpa_flavor.14.a
-		default_option = yes
-		add_modifier = { name = ffpa_imperial_provincial_representation years = 6 }
-		custom_tooltip = ffpa_commonwealth_progress_civic_plus_8_stability_plus_4_tt
-		hidden_effect = {
-			change_variable = { name = ffpa_tur_commonwealth_civic_v2 add = 8 }
-			change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = 4 }
-			clamp_variable = { name = ffpa_tur_commonwealth_civic_v2 min = 0 max = 60 }
-			clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }
-		}
-		ai_chance = { factor = 1.2 }
-	}
-	option = {
-		name = ffpa_flavor.14.b
-		add_modifier = { name = ffpa_imperial_notables_compromise years = 6 }
-		custom_tooltip = ffpa_commonwealth_progress_administration_plus_6_stability_plus_8_tt
-		hidden_effect = {
-			change_variable = { name = ffpa_tur_commonwealth_administration_v2 add = 6 }
-			change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = 8 }
-			clamp_variable = { name = ffpa_tur_commonwealth_administration_v2 min = 0 max = 60 }
-			clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }
+		if = {
+			limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+			add_modifier = { name = ffpa_tur_cw_event_joint_councils_v3 years = 6 }
+			custom_tooltip = ffpa_tur_cw_event_joint_councils_v3_tt
+			hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 12 BACKLASH = 8 } }
 		}
 		ai_chance = { factor = 1 }
 	}
-
-	after = {
-		ffpa_sync_tur_commonwealth_progress_bars = yes
+	option = {
+		name = ffpa_flavor.14.b
+		default_option = yes
+		if = {
+			limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+			add_modifier = { name = ffpa_tur_cw_event_fiscal_audit_v3 years = 6 }
+			custom_tooltip = ffpa_tur_cw_event_fiscal_audit_v3_tt
+			hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 6 BACKLASH = -12 } }
+		}
+		ai_chance = { factor = 1 }
 	}
 }
 
@@ -693,39 +669,37 @@ ffpa_flavor.15 = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
-	trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+	trigger = {
+		country_definition = cd:TUR
+		ffpa_tur_has_ottoman_state_project_v1 = yes
+		has_journal_entry = je_ffpa_tur_ottoman_commonwealth
+		has_variable = ffpa_tur_military_oath_event_scheduled_v3
+		NOT = { has_variable = ffpa_tur_military_oath_event_fired_v2 }
+	}
 	immediate = {
 		set_variable = ffpa_tur_military_oath_event_fired_v2
 		remove_variable = ffpa_tur_military_oath_event_scheduled_v3
 	}
 	option = {
 		name = ffpa_flavor.15.a
-		default_option = yes
-		add_modifier = { name = ffpa_imperial_common_oath years = 6 }
-		custom_tooltip = ffpa_commonwealth_progress_civic_plus_8_stability_plus_6_tt
-		hidden_effect = {
-			change_variable = { name = ffpa_tur_commonwealth_civic_v2 add = 8 }
-			change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = 6 }
-			clamp_variable = { name = ffpa_tur_commonwealth_civic_v2 min = 0 max = 60 }
-			clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }
-		}
-		ai_chance = { factor = 1.2 }
-	}
-	option = {
-		name = ffpa_flavor.15.b
-		add_modifier = { name = ffpa_imperial_separate_regiments years = 6 }
-		custom_tooltip = ffpa_commonwealth_progress_administration_plus_4_stability_plus_10_tt
-		hidden_effect = {
-			change_variable = { name = ffpa_tur_commonwealth_administration_v2 add = 4 }
-			change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = 10 }
-			clamp_variable = { name = ffpa_tur_commonwealth_administration_v2 min = 0 max = 60 }
-			clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }
+		if = {
+			limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+			add_modifier = { name = ffpa_tur_cw_event_joint_command_v3 years = 6 }
+			custom_tooltip = ffpa_tur_cw_event_joint_command_v3_tt
+			hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 12 BACKLASH = 12 } }
 		}
 		ai_chance = { factor = 1 }
 	}
-
-	after = {
-		ffpa_sync_tur_commonwealth_progress_bars = yes
+	option = {
+		name = ffpa_flavor.15.b
+		default_option = yes
+		if = {
+			limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+			add_modifier = { name = ffpa_tur_cw_event_regional_brigades_v3 years = 6 }
+			custom_tooltip = ffpa_tur_cw_event_regional_brigades_v3_tt
+			hidden_effect = { ffpa_tur_cw_change_v3 = { CONSENSUS = 6 BACKLASH = -12 } }
+		}
+		ai_chance = { factor = 1 }
 	}
 }
 

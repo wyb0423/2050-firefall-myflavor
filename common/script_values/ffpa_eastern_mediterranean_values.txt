@@ -168,3 +168,22 @@ ffpa_gre_islands_and_mainland_growth = {
 	}
 }
 ffpa_gre_islands_and_mainland_progress = { value = ffpa_gre_islands_and_mainland_growth multiply = 100 divide = 20 min = 0 max = 100 }
+
+# Country variables are authoritative. Rates are also available to the CMF forecast.
+ffpa_tur_cw_consensus_monthly_v3 = {
+	value = 0
+	if = { limit = { ffpa_tur_cw_baseline_v3 = yes } add = 0.5 }
+	if = { limit = { ffpa_tur_cw_advanced_v3 = yes } add = 0.5 }
+	if = { limit = { ffpa_tur_cw_baseline_v3 = no } add = -0.5 }
+}
+
+ffpa_tur_cw_backlash_monthly_v3 = {
+	value = 0
+	if = { limit = { ffpa_tur_cw_reform_opposition_v3 = yes } add = 0.75 }
+	if = { limit = { ffpa_tur_cw_low_legitimacy_v3 = yes } add = 1 }
+	if = { limit = { ffpa_tur_cw_radical_movement_v3 = yes } add = 0.75 }
+	if = { limit = { ffpa_tur_cw_civil_peace_v3 = yes } add = -1 }
+	if = { limit = { ffpa_tur_cw_high_legitimacy_v3 = yes } add = -0.5 }
+	if = { limit = { ffpa_tur_cw_calm_core_v3 = yes } add = -0.5 }
+	if = { limit = { ffpa_tur_cw_mediation_v3 = yes } add = -0.5 }
+}

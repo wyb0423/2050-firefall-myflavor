@@ -582,33 +582,62 @@ ffpa_tur_flavor.61 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_western_pact_complete_v1
 		has_variable = ffpa_tur_front_western_pact_result_pending_v2
+		ffpa_tur_has_republican_state_project_v1 = yes
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_5_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_republican_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_republican_state_project_v1 = yes has_variable = ffpa_tur_front_western_pact_result_pending_v2 }
-            remove_variable = ffpa_tur_front_western_pact_result_pending_v2
-            set_variable = { name = ffpa_tur_front_western_pact_settlement_choice_v2 value = 5 }
-            ffpa_apply_tur_frontier_settlement_5_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_western_pact_postwar_target_v2 } } set_variable = ffpa_tur_front_western_pact_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.170 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_6_v2_option
-        trigger = { ffpa_tur_has_republican_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_republican_state_project_v1 = yes has_variable = ffpa_tur_front_western_pact_result_pending_v2 }
-            remove_variable = ffpa_tur_front_western_pact_result_pending_v2
-            set_variable = { name = ffpa_tur_front_western_pact_settlement_choice_v2 value = 6 }
-            ffpa_apply_tur_frontier_settlement_6_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_western_pact_postwar_target_v2 } } set_variable = ffpa_tur_front_western_pact_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.170 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.61.a
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_western_pact_result_pending_v2 ffpa_tur_has_republican_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_western_pact_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_western_pact_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_western_pact_central_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_western_pact_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_5_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 5 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2
+				ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ffpa_tur_flavor.61.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_western_pact_result_pending_v2 ffpa_tur_has_republican_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_western_pact_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_western_pact_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_western_pact_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_western_pact_accord_v3 years = 5 }
+			# Same regional test as the republic pact. Never improve relations with self.
+			every_country = {
+				limit = { NOT = { this = root } ffpa_tur_pact_balkans_local_v2 = yes }
+				change_relations = { country = root value = 20 }
+			}
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_3_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -3 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2
+				ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.69 = {
@@ -676,33 +705,57 @@ ffpa_tur_flavor.62 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_mosul_complete_v1
 		has_variable = ffpa_tur_front_mosul_result_pending_v2
+		ffpa_tur_has_republican_state_project_v1 = yes
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_5_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_republican_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_republican_state_project_v1 = yes has_variable = ffpa_tur_front_mosul_result_pending_v2 }
-            remove_variable = ffpa_tur_front_mosul_result_pending_v2
-            set_variable = { name = ffpa_tur_front_mosul_settlement_choice_v2 value = 5 }
-            ffpa_apply_tur_frontier_settlement_5_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_mosul_postwar_target_v2 } } set_variable = ffpa_tur_front_mosul_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.171 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_6_v2_option
-        trigger = { ffpa_tur_has_republican_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_republican_state_project_v1 = yes has_variable = ffpa_tur_front_mosul_result_pending_v2 }
-            remove_variable = ffpa_tur_front_mosul_result_pending_v2
-            set_variable = { name = ffpa_tur_front_mosul_settlement_choice_v2 value = 6 }
-            ffpa_apply_tur_frontier_settlement_6_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_mosul_postwar_target_v2 } } set_variable = ffpa_tur_front_mosul_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.171 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.62.a
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mosul_result_pending_v2 ffpa_tur_has_republican_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_mosul_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_mosul_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_mosul_central_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_mosul_staff_v3 years = 5 }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_5_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 5 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_mosul_settlement_pending_v2
+				ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ffpa_tur_flavor.62.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mosul_result_pending_v2 ffpa_tur_has_republican_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_mosul_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_mosul_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_mosul_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_mosul_accord_v3 years = 5 }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_4_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -4 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_mosul_settlement_pending_v2
+				ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.70 = {
@@ -770,60 +823,69 @@ ffpa_tur_flavor.63 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_rumelia_complete_v1
 		has_variable = ffpa_tur_front_rumelia_result_pending_v2
+		OR = { ffpa_tur_has_ottoman_state_project_v1 = yes ffpa_tur_has_directorate_state_project_v1 = yes }
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_1_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_rumelia_result_pending_v2 }
-            remove_variable = ffpa_tur_front_rumelia_result_pending_v2
-            set_variable = { name = ffpa_tur_front_rumelia_settlement_choice_v2 value = 1 }
-            ffpa_apply_tur_frontier_settlement_1_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } } set_variable = ffpa_tur_front_rumelia_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.172 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_2_v2_option
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_rumelia_result_pending_v2 }
-            remove_variable = ffpa_tur_front_rumelia_result_pending_v2
-            set_variable = { name = ffpa_tur_front_rumelia_settlement_choice_v2 value = 2 }
-            ffpa_apply_tur_frontier_settlement_2_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } } set_variable = ffpa_tur_front_rumelia_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.172 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.63.a
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_rumelia_result_pending_v2 OR = { ffpa_tur_has_ottoman_state_project_v1 = yes ffpa_tur_has_directorate_state_project_v1 = yes } }
+			remove_variable = ffpa_tur_front_rumelia_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_rumelia_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_rumelia_central_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_rumelia_staff_v3 years = 5 }
+			add_modifier = { name = ffpa_tur_front_rumelia_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_7_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 7 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2
+				ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 
-    option = {
-        name = ffpa_tur_frontier_settlement_3_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_directorate_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_directorate_state_project_v1 = yes has_variable = ffpa_tur_front_rumelia_result_pending_v2 }
-            remove_variable = ffpa_tur_front_rumelia_result_pending_v2
-            set_variable = { name = ffpa_tur_front_rumelia_settlement_choice_v2 value = 3 }
-            ffpa_apply_tur_frontier_settlement_3_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } } set_variable = ffpa_tur_front_rumelia_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.172 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
-
-    option = {
-        name = ffpa_tur_frontier_settlement_4_v2_option
-        trigger = { ffpa_tur_has_directorate_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_directorate_state_project_v1 = yes has_variable = ffpa_tur_front_rumelia_result_pending_v2 }
-            remove_variable = ffpa_tur_front_rumelia_result_pending_v2
-            set_variable = { name = ffpa_tur_front_rumelia_settlement_choice_v2 value = 4 }
-            ffpa_apply_tur_frontier_settlement_4_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_rumelia_postwar_target_v2 } } set_variable = ffpa_tur_front_rumelia_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.172 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.63.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_rumelia_result_pending_v2 OR = { ffpa_tur_has_ottoman_state_project_v1 = yes ffpa_tur_has_directorate_state_project_v1 = yes } }
+			remove_variable = ffpa_tur_front_rumelia_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_rumelia_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_rumelia_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_rumelia_accord_v3 years = 5 }
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes var:ffpa_tur_porte_charter_choice_v1 ?= 2 }
+				add_modifier = { name = ffpa_tur_vilayet_autonomy_bonus_v2 years = 5 }
+			}
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+				ffpa_tur_cw_add_consensus_12_v3 = yes
+				ffpa_tur_cw_sub_backlash_10_v3 = yes
+			}
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_MACEDONIA }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_BULGARIA }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_5_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -5 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2
+				ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.71 = {
@@ -891,33 +953,65 @@ ffpa_tur_flavor.64 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_aegean_cyprus_complete_v1
 		has_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2
+		ffpa_tur_has_ottoman_state_project_v1 = yes
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_1_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2 }
-            remove_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2
-            set_variable = { name = ffpa_tur_front_aegean_cyprus_settlement_choice_v2 value = 1 }
-            ffpa_apply_tur_frontier_settlement_1_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 } } set_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.173 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_2_v2_option
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2 }
-            remove_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2
-            set_variable = { name = ffpa_tur_front_aegean_cyprus_settlement_choice_v2 value = 2 }
-            ffpa_apply_tur_frontier_settlement_2_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 } } set_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.173 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.64.a
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_aegean_cyprus_central_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_aegean_cyprus_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_ATTICA }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_CYPRUS }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2
+				ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ffpa_tur_flavor.64.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_aegean_cyprus_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_aegean_cyprus_accord_v3 years = 5 }
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes var:ffpa_tur_porte_charter_choice_v1 ?= 2 }
+				add_modifier = { name = ffpa_tur_vilayet_autonomy_bonus_v2 years = 5 }
+			}
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_ATTICA }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_CYPRUS }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_4_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -4 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2
+				ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.72 = {
@@ -985,60 +1079,101 @@ ffpa_tur_flavor.65 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_levant_complete_v1
 		has_variable = ffpa_tur_front_levant_result_pending_v2
+		OR = { ffpa_tur_has_ottoman_state_project_v1 = yes ffpa_tur_has_directorate_state_project_v1 = yes }
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_1_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_levant_result_pending_v2 }
-            remove_variable = ffpa_tur_front_levant_result_pending_v2
-            set_variable = { name = ffpa_tur_front_levant_settlement_choice_v2 value = 1 }
-            ffpa_apply_tur_frontier_settlement_1_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_levant_postwar_target_v2 } } set_variable = ffpa_tur_front_levant_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.174 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_2_v2_option
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_levant_result_pending_v2 }
-            remove_variable = ffpa_tur_front_levant_result_pending_v2
-            set_variable = { name = ffpa_tur_front_levant_settlement_choice_v2 value = 2 }
-            ffpa_apply_tur_frontier_settlement_2_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_levant_postwar_target_v2 } } set_variable = ffpa_tur_front_levant_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.174 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.65.a
+		trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_levant_result_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_levant_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_levant_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_levant_central_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_levant_staff_v3 years = 5 }
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+				ffpa_tur_cw_add_consensus_15_v3 = yes
+			}
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_SYRIA }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_LEBANON }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_levant_settlement_pending_v2
+				ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 
-    option = {
-        name = ffpa_tur_frontier_settlement_3_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_directorate_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_directorate_state_project_v1 = yes has_variable = ffpa_tur_front_levant_result_pending_v2 }
-            remove_variable = ffpa_tur_front_levant_result_pending_v2
-            set_variable = { name = ffpa_tur_front_levant_settlement_choice_v2 value = 3 }
-            ffpa_apply_tur_frontier_settlement_3_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_levant_postwar_target_v2 } } set_variable = ffpa_tur_front_levant_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.174 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.65.c
+		trigger = { ffpa_tur_has_directorate_state_project_v1 = yes }
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_levant_result_pending_v2 ffpa_tur_has_directorate_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_levant_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_levant_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_levant_central_state_v3 years = 10 }
+				add_modifier = { name = ffpa_tur_levant_freight_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_levant_staff_v3 years = 5 }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_levant_settlement_pending_v2
+				ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 
-    option = {
-        name = ffpa_tur_frontier_settlement_4_v2_option
-        trigger = { ffpa_tur_has_directorate_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_directorate_state_project_v1 = yes has_variable = ffpa_tur_front_levant_result_pending_v2 }
-            remove_variable = ffpa_tur_front_levant_result_pending_v2
-            set_variable = { name = ffpa_tur_front_levant_settlement_choice_v2 value = 4 }
-            ffpa_apply_tur_frontier_settlement_4_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_levant_postwar_target_v2 } } set_variable = ffpa_tur_front_levant_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.174 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.65.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_levant_result_pending_v2 OR = { ffpa_tur_has_ottoman_state_project_v1 = yes ffpa_tur_has_directorate_state_project_v1 = yes } }
+			remove_variable = ffpa_tur_front_levant_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_levant_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_levant_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_levant_accord_v3 years = 5 }
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes var:ffpa_tur_porte_charter_choice_v1 ?= 2 }
+				add_modifier = { name = ffpa_tur_vilayet_autonomy_bonus_v2 years = 5 }
+			}
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+				ffpa_tur_cw_add_consensus_10_v3 = yes
+				ffpa_tur_cw_sub_backlash_12_v3 = yes
+			}
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_SYRIA }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_LEBANON }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_5_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -5 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_levant_settlement_pending_v2
+				ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.73 = {
@@ -1106,60 +1241,70 @@ ffpa_tur_flavor.66 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_mesopotamia_complete_v1
 		has_variable = ffpa_tur_front_mesopotamia_result_pending_v2
+		OR = { ffpa_tur_has_ottoman_state_project_v1 = yes ffpa_tur_has_directorate_state_project_v1 = yes }
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_1_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_mesopotamia_result_pending_v2 }
-            remove_variable = ffpa_tur_front_mesopotamia_result_pending_v2
-            set_variable = { name = ffpa_tur_front_mesopotamia_settlement_choice_v2 value = 1 }
-            ffpa_apply_tur_frontier_settlement_1_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } } set_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.175 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_2_v2_option
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_mesopotamia_result_pending_v2 }
-            remove_variable = ffpa_tur_front_mesopotamia_result_pending_v2
-            set_variable = { name = ffpa_tur_front_mesopotamia_settlement_choice_v2 value = 2 }
-            ffpa_apply_tur_frontier_settlement_2_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } } set_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.175 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.66.a
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mesopotamia_result_pending_v2 OR = { ffpa_tur_has_ottoman_state_project_v1 = yes ffpa_tur_has_directorate_state_project_v1 = yes } }
+			remove_variable = ffpa_tur_front_mesopotamia_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_mesopotamia_central_state_v3 years = 10 }
+				if = {
+					limit = { root = { ffpa_tur_has_directorate_state_project_v1 = yes } }
+					add_modifier = { name = ffpa_tur_mesopotamia_engineers_v3 years = 10 }
+				}
+			}
+			add_modifier = { name = ffpa_tur_front_mesopotamia_staff_v3 years = 5 }
+			add_modifier = { name = ffpa_tur_front_mesopotamia_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_BAGHDAD }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_MOSUL }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2
+				ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 
-    option = {
-        name = ffpa_tur_frontier_settlement_3_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_directorate_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_directorate_state_project_v1 = yes has_variable = ffpa_tur_front_mesopotamia_result_pending_v2 }
-            remove_variable = ffpa_tur_front_mesopotamia_result_pending_v2
-            set_variable = { name = ffpa_tur_front_mesopotamia_settlement_choice_v2 value = 3 }
-            ffpa_apply_tur_frontier_settlement_3_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } } set_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.175 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
-
-    option = {
-        name = ffpa_tur_frontier_settlement_4_v2_option
-        trigger = { ffpa_tur_has_directorate_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_directorate_state_project_v1 = yes has_variable = ffpa_tur_front_mesopotamia_result_pending_v2 }
-            remove_variable = ffpa_tur_front_mesopotamia_result_pending_v2
-            set_variable = { name = ffpa_tur_front_mesopotamia_settlement_choice_v2 value = 4 }
-            ffpa_apply_tur_frontier_settlement_4_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 } } set_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.175 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.66.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_mesopotamia_result_pending_v2 OR = { ffpa_tur_has_ottoman_state_project_v1 = yes ffpa_tur_has_directorate_state_project_v1 = yes } }
+			remove_variable = ffpa_tur_front_mesopotamia_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_mesopotamia_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_mesopotamia_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_mesopotamia_accord_v3 years = 5 }
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes var:ffpa_tur_porte_charter_choice_v1 ?= 2 }
+				add_modifier = { name = ffpa_tur_vilayet_autonomy_bonus_v2 years = 5 }
+			}
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_BAGHDAD }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_MOSUL }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_5_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -5 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2
+				ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.74 = {
@@ -1227,33 +1372,77 @@ ffpa_tur_flavor.67 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_egypt_complete_v1
 		has_variable = ffpa_tur_front_egypt_result_pending_v2
+		ffpa_tur_has_ottoman_state_project_v1 = yes
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_1_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_egypt_result_pending_v2 }
-            remove_variable = ffpa_tur_front_egypt_result_pending_v2
-            set_variable = { name = ffpa_tur_front_egypt_settlement_choice_v2 value = 1 }
-            ffpa_apply_tur_frontier_settlement_1_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_egypt_postwar_target_v2 } } set_variable = ffpa_tur_front_egypt_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.176 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_2_v2_option
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_egypt_result_pending_v2 }
-            remove_variable = ffpa_tur_front_egypt_result_pending_v2
-            set_variable = { name = ffpa_tur_front_egypt_settlement_choice_v2 value = 2 }
-            ffpa_apply_tur_frontier_settlement_2_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_egypt_postwar_target_v2 } } set_variable = ffpa_tur_front_egypt_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.176 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.67.a
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_egypt_result_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_egypt_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_egypt_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_egypt_central_state_v3 years = 10 }
+			}
+			custom_tooltip = ffpa_tur_egypt_grain_corridor_v3_tt
+			hidden_effect = {
+				set_variable = ffpa_tur_egypt_grain_corridor_v3
+				if = {
+					limit = { NOT = { has_variable = ffpa_tur_capital_reserve_v1 } }
+					set_variable = { name = ffpa_tur_capital_reserve_v1 value = 50 }
+				}
+				change_variable = { name = ffpa_tur_capital_reserve_v1 add = 25 }
+				clamp_variable = { name = ffpa_tur_capital_reserve_v1 min = 0 max = 100 }
+				if = {
+					limit = { has_journal_entry = je_ffpa_tur_bread_and_capital_v1 }
+					ffpa_refresh_tur_supply_tier_modifier_v1 = yes
+					ffpa_sync_permanent_governance_progress_bars_v1 = yes
+				}
+			}
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_LOWER_EGYPT }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_4_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 4 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_egypt_settlement_pending_v2
+				ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ffpa_tur_flavor.67.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_egypt_result_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_egypt_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_egypt_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_egypt_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_egypt_accord_v3 years = 5 }
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes var:ffpa_tur_porte_charter_choice_v1 ?= 2 }
+				add_modifier = { name = ffpa_tur_vilayet_autonomy_bonus_v2 years = 5 }
+			}
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_LOWER_EGYPT }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_6_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -6 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_egypt_settlement_pending_v2
+				ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.75 = {
@@ -1321,33 +1510,65 @@ ffpa_tur_flavor.68 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_ifriqiya_complete_v1
 		has_variable = ffpa_tur_front_ifriqiya_result_pending_v2
+		ffpa_tur_has_ottoman_state_project_v1 = yes
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_1_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_ifriqiya_result_pending_v2 }
-            remove_variable = ffpa_tur_front_ifriqiya_result_pending_v2
-            set_variable = { name = ffpa_tur_front_ifriqiya_settlement_choice_v2 value = 1 }
-            ffpa_apply_tur_frontier_settlement_1_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 } } set_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.177 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_2_v2_option
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_ifriqiya_result_pending_v2 }
-            remove_variable = ffpa_tur_front_ifriqiya_result_pending_v2
-            set_variable = { name = ffpa_tur_front_ifriqiya_settlement_choice_v2 value = 2 }
-            ffpa_apply_tur_frontier_settlement_2_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 } } set_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.177 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.68.a
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_ifriqiya_result_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_ifriqiya_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_ifriqiya_central_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_ifriqiya_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_TUNISIA }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_TRIPOLI }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_5_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 5 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2
+				ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ffpa_tur_flavor.68.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_ifriqiya_result_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_ifriqiya_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_ifriqiya_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_ifriqiya_accord_v3 years = 5 }
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes var:ffpa_tur_porte_charter_choice_v1 ?= 2 }
+				add_modifier = { name = ffpa_tur_vilayet_autonomy_bonus_v2 years = 5 }
+			}
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_TUNISIA }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_TRIPOLI }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_5_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -5 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2
+				ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.76 = {
@@ -2895,6 +3116,7 @@ ffpa_tur_flavor.102 = {
     option = { name = ffpa_tur_flavor.102.a default_option = yes add_modifier = ffpa_tur_federal_reunion_v2 ffpa_ensure_tur_formation_core_claims_v1 = yes ai_chance = { factor = 1 } }
 }
 
+# Legacy second-stage settlements only. New completion events resolve in one decision.
 ffpa_tur_flavor.170 = {
     type = country_event
     placement = ROOT
@@ -3070,33 +3292,58 @@ ffpa_tur_flavor.161 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_caucasus_corridor_complete_v1
 		has_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2
+		ffpa_tur_has_directorate_state_project_v1 = yes
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_3_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_directorate_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_directorate_state_project_v1 = yes has_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2 }
-            remove_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2
-            set_variable = { name = ffpa_tur_front_caucasus_corridor_settlement_choice_v2 value = 3 }
-            ffpa_apply_tur_frontier_settlement_3_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 } } set_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.178 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_4_v2_option
-        trigger = { ffpa_tur_has_directorate_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_directorate_state_project_v1 = yes has_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2 }
-            remove_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2
-            set_variable = { name = ffpa_tur_front_caucasus_corridor_settlement_choice_v2 value = 4 }
-            ffpa_apply_tur_frontier_settlement_4_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 } } set_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.178 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.161.a
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2 ffpa_tur_has_directorate_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_caucasus_corridor_central_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_caucasus_corridor_staff_v3 years = 5 }
+			add_modifier = { name = ffpa_tur_front_caucasus_corridor_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2
+				ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ffpa_tur_flavor.161.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2 ffpa_tur_has_directorate_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_caucasus_corridor_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_caucasus_corridor_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_caucasus_corridor_accord_v3 years = 5 }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_4_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -4 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2
+				ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.163 = {
@@ -3182,33 +3429,69 @@ ffpa_tur_flavor.162 = {
 		country_definition = cd:TUR
 		has_variable = ffpa_tur_front_hejaz_red_sea_complete_v1
 		has_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2
+		ffpa_tur_has_ottoman_state_project_v1 = yes
 	}
-    option = {
-        name = ffpa_tur_frontier_settlement_1_v2_option
-        default_option = yes
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2 }
-            remove_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2
-            set_variable = { name = ffpa_tur_front_hejaz_red_sea_settlement_choice_v2 value = 1 }
-            ffpa_apply_tur_frontier_settlement_1_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 } } set_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.179 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
 
-    option = {
-        name = ffpa_tur_frontier_settlement_2_v2_option
-        trigger = { ffpa_tur_has_ottoman_state_project_v1 = yes }
-        if = { limit = { country_definition = cd:TUR ffpa_tur_has_ottoman_state_project_v1 = yes has_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2 }
-            remove_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2
-            set_variable = { name = ffpa_tur_front_hejaz_red_sea_settlement_choice_v2 value = 2 }
-            ffpa_apply_tur_frontier_settlement_2_v2 = yes
-            if = { limit = { any_scope_state = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 } } set_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 trigger_event = { id = ffpa_tur_flavor.179 days = 1 popup = yes } }
-            else = { ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes }
-        }
-        ai_chance = { factor = 1 }
-    }
+	option = {
+		name = ffpa_tur_flavor.162.a
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_hejaz_red_sea_central_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_hejaz_red_sea_staff_v3 years = 5 }
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_HEDJAZ }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2
+				ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = ffpa_tur_flavor.162.b
+		default_option = yes
+		if = {
+			limit = { country_definition = cd:TUR has_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2 ffpa_tur_has_ottoman_state_project_v1 = yes }
+			remove_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2
+			# Only state instances transferred during this agenda receive ten-year aid.
+			every_scope_state = {
+				limit = { has_variable = ffpa_tur_hejaz_red_sea_postwar_target_v2 }
+				add_modifier = { name = ffpa_tur_front_hejaz_red_sea_local_state_v3 years = 10 }
+			}
+			add_modifier = { name = ffpa_tur_front_hejaz_red_sea_accord_v3 years = 10 }
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes var:ffpa_tur_porte_charter_choice_v1 ?= 2 }
+				add_modifier = { name = ffpa_tur_vilayet_autonomy_bonus_v2 years = 5 }
+			}
+			add_modifier = { name = ffpa_tur_front_hejaz_red_sea_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			if = {
+				limit = { ffpa_tur_has_ottoman_state_project_v1 = yes has_journal_entry = je_ffpa_tur_ottoman_commonwealth }
+				ffpa_tur_cw_add_consensus_12_v3 = yes
+				ffpa_tur_cw_sub_backlash_12_v3 = yes
+			}
+			ffpa_tur_front_homeland_v3 = { REGION = STATE_HEDJAZ }
+			if = {
+				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
+				custom_tooltip = ffpa_tur_front_balance_minus_4_v3_tt
+				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -4 } }
+			}
+			hidden_effect = {
+				remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2
+				ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes
+			}
+		}
+		ai_chance = { factor = 1 }
+	}
 }
 
 ffpa_tur_flavor.164 = {
@@ -3829,4 +4112,41 @@ ffpa_tur_flavor.135 = {
 	duration = 3
 	trigger = { country_definition = cd:TUR has_variable = ffpa_tur_cukurova_euphrates_works_complete_v1 }
 	option = { name = ffpa_tur_flavor.135.a default_option = yes ai_chance = { factor = 1 } }
+}
+
+# Repeatable, recoverable setback. Resolve on arrival so leaving the notice
+# open cannot postpone the penalty or charge it again on acknowledgement.
+ffpa_tur_flavor.180 = {
+	type = country_event
+	placement = ROOT
+	title = ffpa_tur_flavor.180.t
+	desc = ffpa_tur_flavor.180.d
+	flavor = ffpa_tur_flavor.180.f
+	event_image = { video = "unspecific_politicians_arguing" }
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_ottoman_commonwealth.dds"
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	duration = 3
+	trigger = {
+		country_definition = cd:TUR
+		ffpa_tur_has_ottoman_state_project_v1 = yes
+		has_journal_entry = je_ffpa_tur_ottoman_commonwealth
+		has_variable = ffpa_tur_cw_setback_pending_v3
+		has_variable = ffpa_tur_commonwealth_consensus_v3
+		has_variable = ffpa_tur_commonwealth_backlash_v3
+		var:ffpa_tur_commonwealth_backlash_v3 >= 100
+	}
+	immediate = {
+		remove_variable = ffpa_tur_cw_setback_pending_v3
+		change_variable = { name = ffpa_tur_commonwealth_consensus_v3 subtract = 25 }
+		set_variable = { name = ffpa_tur_commonwealth_backlash_v3 value = 40 }
+		if = { limit = { has_modifier = ffpa_tur_commonwealth_setback_v3 } remove_modifier = ffpa_tur_commonwealth_setback_v3 }
+		add_modifier = { name = ffpa_tur_commonwealth_setback_v3 years = 5 }
+		ffpa_refresh_tur_cw_v3 = yes
+	}
+	option = {
+		name = ffpa_tur_flavor.180.a
+		default_option = yes
+		custom_tooltip = ffpa_tur_cw_setback_v3_tt
+		ai_chance = { factor = 1 }
+	}
 }

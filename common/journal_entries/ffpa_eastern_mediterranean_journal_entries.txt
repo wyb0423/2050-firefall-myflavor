@@ -105,46 +105,30 @@ je_ffpa_tur_rebuild_anatolia = {
 je_ffpa_tur_ottoman_commonwealth = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_ottoman_commonwealth.dds"
 	group = je_group_historical_content
-	scripted_progress_bar = ffpa_tur_commonwealth_administration_bar
-	scripted_progress_bar = ffpa_tur_commonwealth_civic_bar
-	scripted_progress_bar = ffpa_tur_commonwealth_stability_bar
+	modifiers_while_active = { ffpa_tur_commonwealth_transition_strain_v3 }
+	scripted_progress_bar = ffpa_tur_commonwealth_consensus_bar_v3
+	scripted_progress_bar = ffpa_tur_commonwealth_backlash_bar_v3
+	scripted_button = ffpa_tur_cw_community_congress_button_v3
+	scripted_button = ffpa_tur_cw_civic_service_button_v3
+	scripted_button = ffpa_tur_cw_multilingual_schools_button_v3
+	scripted_button = ffpa_tur_cw_social_buffer_button_v3
 
-	immediate = {
-		ffpa_ensure_tur_commonwealth_progress_v3 = yes
-	}
+	immediate = { ffpa_ensure_tur_commonwealth_progress_v3 = yes }
 
 	on_monthly_pulse = {
 		effect = {
-			ffpa_ensure_tur_commonwealth_progress_v3 = yes
-
-			if = {
-				limit = { ffpa_tur_commonwealth_administration_conditions = yes }
-				change_variable = { name = ffpa_tur_commonwealth_administration_v2 add = ffpa_tur_commonwealth_administration_rate_v2 }
+			ffpa_tur_cw_change_v3 = {
+				CONSENSUS = ffpa_tur_cw_consensus_monthly_v3
+				BACKLASH = ffpa_tur_cw_backlash_monthly_v3
 			}
-			else = {
-				change_variable = { name = ffpa_tur_commonwealth_administration_v2 subtract = 1 }
-			}
-			clamp_variable = { name = ffpa_tur_commonwealth_administration_v2 min = 0 max = 60 }
-
 			if = {
-				limit = { ffpa_tur_commonwealth_civic_conditions = yes }
-				change_variable = { name = ffpa_tur_commonwealth_civic_v2 add = ffpa_tur_commonwealth_civic_rate_v2 }
-			}
-			else = { change_variable = { name = ffpa_tur_commonwealth_civic_v2 subtract = 1 } }
-			clamp_variable = { name = ffpa_tur_commonwealth_civic_v2 min = 0 max = 60 }
-
-			if = {
-				limit = { ffpa_tur_commonwealth_stability_conditions = yes }
-				change_variable = { name = ffpa_tur_commonwealth_stability_v2 add = ffpa_tur_commonwealth_stability_rate_v2 }
-			}
-			else = { change_variable = { name = ffpa_tur_commonwealth_stability_v2 subtract = 1 } }
-			clamp_variable = { name = ffpa_tur_commonwealth_stability_v2 min = 0 max = 60 }
-
-			if = {
-				limit = { NOT = { has_variable = ffpa_tur_commonwealth_event_cooldown_v2 } }
+				limit = {
+					has_variable = ffpa_tur_commonwealth_consensus_v3
+					NOT = { has_variable = ffpa_tur_commonwealth_event_cooldown_v2 }
+				}
 				if = {
 					limit = {
-						var:ffpa_tur_commonwealth_administration_v2 >= 18
+						var:ffpa_tur_commonwealth_consensus_v3 >= 25
 						NOT = { has_variable = ffpa_tur_language_event_fired_v2 }
 						NOT = { has_variable = ffpa_tur_language_event_scheduled_v3 }
 					}
@@ -154,7 +138,7 @@ je_ffpa_tur_ottoman_commonwealth = {
 				}
 				else_if = {
 					limit = {
-						var:ffpa_tur_commonwealth_civic_v2 >= 30
+						var:ffpa_tur_commonwealth_consensus_v3 >= 55
 						NOT = { has_variable = ffpa_tur_representation_event_fired_v2 }
 						NOT = { has_variable = ffpa_tur_representation_event_scheduled_v3 }
 					}
@@ -164,7 +148,7 @@ je_ffpa_tur_ottoman_commonwealth = {
 				}
 				else_if = {
 					limit = {
-						var:ffpa_tur_commonwealth_stability_v2 >= 42
+						var:ffpa_tur_commonwealth_consensus_v3 >= 80
 						NOT = { has_variable = ffpa_tur_military_oath_event_fired_v2 }
 						NOT = { has_variable = ffpa_tur_military_oath_event_scheduled_v3 }
 					}
@@ -173,25 +157,14 @@ je_ffpa_tur_ottoman_commonwealth = {
 					trigger_event = { id = ffpa_flavor.15 days = 7 }
 				}
 			}
-
-			ffpa_sync_tur_commonwealth_progress_bars = yes
 		}
 	}
 
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
-		trigger = { NOT = { country_definition = cd:TUR } }
-		effect = {
-			remove_variable = ffpa_tur_commonwealth_administration_v2
-			remove_variable = ffpa_tur_commonwealth_civic_v2
-			remove_variable = ffpa_tur_commonwealth_stability_v2
-			remove_variable = ffpa_tur_commonwealth_event_cooldown_v2
-			remove_variable = ffpa_tur_commonwealth_progress_migrated_v3
-			remove_variable = ffpa_tur_language_event_scheduled_v3
-			remove_variable = ffpa_tur_representation_event_scheduled_v3
-			remove_variable = ffpa_tur_military_oath_event_scheduled_v3
-		}
+		trigger = { NOT = { ffpa_tur_has_ottoman_state_project_v1 = yes } }
+		effect = { ffpa_cleanup_tur_cw_v3 = yes }
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -199,35 +172,27 @@ je_ffpa_tur_ottoman_commonwealth = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			custom_tooltip = {
-				text = ffpa_tur_commonwealth_administration_complete_tt
-				scope:journal_entry = {
-					"scripted_bar_progress(ffpa_tur_commonwealth_administration_bar)" >= 60
-				}
+			hidden_trigger = {
+				ffpa_tur_has_ottoman_state_project_v1 = yes
+				NOT = { has_variable = ffpa_tur_ottoman_commonwealth_complete }
 			}
 			custom_tooltip = {
-				text = ffpa_tur_commonwealth_civic_complete_tt
-				scope:journal_entry = {
-					"scripted_bar_progress(ffpa_tur_commonwealth_civic_bar)" >= 60
-				}
+				text = ffpa_tur_cw_consensus_complete_v3_tt
+				has_variable = ffpa_tur_commonwealth_consensus_v3
+				var:ffpa_tur_commonwealth_consensus_v3 >= 100
 			}
 			custom_tooltip = {
-				text = ffpa_tur_commonwealth_stability_complete_tt
-				scope:journal_entry = {
-					"scripted_bar_progress(ffpa_tur_commonwealth_stability_bar)" >= 60
-				}
+				text = ffpa_tur_cw_backlash_safe_v3_tt
+				has_variable = ffpa_tur_commonwealth_backlash_v3
+				var:ffpa_tur_commonwealth_backlash_v3 < 70
 			}
+			ffpa_tur_cw_inclusive_laws_v3 = yes
+			custom_tooltip = { text = ffpa_tur_cw_acceptance_v3_tt ffpa_tur_cw_acceptance_v3 = yes }
+			custom_tooltip = { text = ffpa_tur_cw_regional_proof_v3_tt ffpa_tur_cw_regional_proof_v3 = yes }
 		}
 		effect = {
 			set_variable = ffpa_tur_ottoman_commonwealth_complete
-			remove_variable = ffpa_tur_commonwealth_administration_v2
-			remove_variable = ffpa_tur_commonwealth_civic_v2
-			remove_variable = ffpa_tur_commonwealth_stability_v2
-			remove_variable = ffpa_tur_commonwealth_event_cooldown_v2
-			remove_variable = ffpa_tur_commonwealth_progress_migrated_v3
-			remove_variable = ffpa_tur_language_event_scheduled_v3
-			remove_variable = ffpa_tur_representation_event_scheduled_v3
-			remove_variable = ffpa_tur_military_oath_event_scheduled_v3
+			ffpa_cleanup_tur_cw_v3 = yes
 			trigger_event = { id = ffpa_flavor.3 }
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_tur_ottoman_commonwealth_completion_preview } } }
