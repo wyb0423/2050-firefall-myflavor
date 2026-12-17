@@ -8,11 +8,13 @@ ffpa_ottoman = {
 
 	obsessions = {
 		coffee
-		tea
+		tobacco
 	}
 
 	traditions = {
 		tradition_rumelian
+		arab_cultural_sphere
+		tradition_persianate
 	}
 
 	male_common_first_names = {
