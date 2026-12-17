@@ -13,7 +13,6 @@ je_ffpa_tur_rebuild_anatolia = {
 	}
 
 	scripted_progress_bar = ffpa_tur_rebuild_anatolia_growth_bar
-	status_desc = { first_valid = { desc = ffpa_tur_rebuild_anatolia_growth_status } }
 	immediate = {
 		set_variable = {
 			name = ffpa_tur_rebuild_anatolia_start_gdp
@@ -363,7 +362,6 @@ je_ffpa_gre_islands_and_mainland = {
 	}
 
 	scripted_progress_bar = ffpa_gre_islands_and_mainland_growth_bar
-	status_desc = { first_valid = { desc = ffpa_gre_islands_and_mainland_growth_status } }
 	immediate = {
 		set_variable = {
 			name = ffpa_gre_islands_and_mainland_start_gdp
@@ -453,10 +451,56 @@ je_ffpa_byz_new_rome = {
 		hidden_trigger = { NOT = { has_variable = ffpa_byz_new_rome_complete } }
 	}
 
+	modifiers_while_active = { ffpa_byz_new_rome_consolidation_strain_v3 }
+	scripted_progress_bar = ffpa_byz_new_rome_consolidation_bar_v3
+	scripted_button = ffpa_byz_new_rome_inspection_button_v3
+	progressbar = no
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_variable = ffpa_byz_new_rome_consolidation_v3 } }
+			set_variable = { name = ffpa_byz_new_rome_consolidation_v3 value = 0 }
+		}
+		remove_variable = ffpa_byz_new_rome_rebuild_v3
+		# Country -> new journal. Repeated country repairs never reset an active bar.
+		je:je_ffpa_byz_new_rome ?= {
+			set_bar_progress = { name = ffpa_byz_new_rome_consolidation_bar_v3 value = root.var:ffpa_byz_new_rome_consolidation_v3 }
+		}
+	}
+
+	# The native bar owns monthly changes. Only snapshot it here, never apply a second tick.
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					country_definition = cd:BYZ
+					has_variable = ffpa_byz_new_rome_consolidation_v3
+					NOT = { has_variable = ffpa_byz_new_rome_rebuild_v3 }
+				}
+				set_variable = {
+					name = ffpa_byz_new_rome_consolidation_v3
+					value = "scope:journal_entry.scripted_bar_progress(ffpa_byz_new_rome_consolidation_bar_v3)"
+				}
+			}
+		}
+	}
+
 	outcome = {
 		conclusion_desc = je_standard_failure_conclusion_desc
 		flags = { hidden invalid_outcome }
-		trigger = { NOT = { country_definition = cd:BYZ } }
+		trigger = {
+			OR = {
+				NOT = { country_definition = cd:BYZ }
+				has_variable = ffpa_byz_new_rome_rebuild_v3
+			}
+		}
+		effect = {
+			remove_variable = ffpa_byz_new_rome_rebuild_v3
+			if = {
+				limit = { NOT = { country_definition = cd:BYZ } }
+				remove_variable = ffpa_byz_new_rome_consolidation_v3
+			}
+		}
 	}
 	outcome = {
 		header = je_standard_completion_header
@@ -464,35 +508,20 @@ je_ffpa_byz_new_rome = {
 		color = "gold_positive"
 		conclusion_desc = je_standard_completion_conclusion_desc
 		trigger = {
-			capital = { state_region = s:STATE_EASTERN_THRACE }
-			government_legitimacy >= 55
-			bureaucracy >= 0
-			in_default = no
-			ffpa_has_no_insurrectionary_movement = yes
-			any_scope_state = {
-				count >= 6
-				OR = {
-					state_region = s:STATE_EASTERN_THRACE
-					state_region = s:STATE_ATTICA
-					state_region = s:STATE_THESSALIA
-					state_region = s:STATE_MACEDONIA
-					state_region = s:STATE_SKOPIA
-					state_region = s:STATE_WESTERN_THRACE
-					state_region = s:STATE_NORTHERN_THRACE
-					state_region = s:STATE_HUDAVENDIGAR
-					state_region = s:STATE_AYDIN
-					state_region = s:STATE_WEST_AEGEAN_ISLANDS
-					state_region = s:STATE_EAST_AEGEAN_ISLANDS
-					state_region = s:STATE_ALBANIA
-				}
-				market_access >= 0.80
-				turmoil < 0.15
-				devastation < 0.10
+			hidden_trigger = {
+				has_variable = ffpa_byz_new_rome_consolidation_v3
+				NOT = { has_variable = ffpa_byz_new_rome_rebuild_v3 }
+			}
+			ffpa_byz_new_rome_stable_v3 = yes
+			custom_tooltip = {
+				text = ffpa_ui_byz_new_rome_consolidated_v3_tt
+				scope:journal_entry = { "scripted_bar_progress(ffpa_byz_new_rome_consolidation_bar_v3)" >= 24 }
 			}
 		}
 		effect = {
 			set_variable = ffpa_byz_new_rome_complete
-			add_journal_entry = { type = je_ffpa_byz_restore_new_rome }
+			remove_variable = ffpa_byz_new_rome_consolidation_v3
+			ffpa_ensure_byz_new_rome_works_v3 = yes
 			set_variable = ffpa_byz_polity_council_pending_v2
 			trigger_event = { id = ffpa_flavor.6 popup = yes }
 		}
@@ -561,6 +590,10 @@ je_ffpa_byz_rhomaic_commonwealth = {
 }
 
 je_ffpa_byz_rhomaic_commonwealth_v2 = {
+	modifiers_while_active = { ffpa_byz_commonwealth_admin_cost_v3 }
+	scripted_button = ffpa_byz_cw_admin_code_button_v3
+	scripted_button = ffpa_byz_cw_civic_naturalization_button_v3
+	scripted_button = ffpa_byz_cw_regional_fund_button_v3
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_rhomaic_commonwealth.dds"
 	group = je_group_historical_content
 	scripted_progress_bar = ffpa_byz_commonwealth_administration_bar
@@ -703,6 +736,7 @@ je_ffpa_byz_rhomaic_commonwealth_v2 = {
 }
 
 je_ffpa_byz_restore_new_rome = {
+	modifiers_while_active = { ffpa_byz_new_rome_works_burden_v3 }
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restore_new_rome_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	group = je_group_historical_content

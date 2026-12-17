@@ -43,7 +43,8 @@ je_ffpa_byz_restore_balkans = {
 			remove_variable = ffpa_byz_balkans_campaign_months_v2
 			remove_variable = ffpa_byz_balkans_withdrawn_v2
 			ffpa_byz_balkans_restore_provinces_v2 = yes
-			ffpa_byz_check_renovatio_v2 = yes
+			custom_tooltip = ffpa_byz_balkans_hegemony_v3_tt
+			hidden_effect = { ffpa_byz_settle_campaign_reward_v3 = yes }
 			trigger_event = { id = ffpa_flavor.40 days = 1 popup = yes }
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_balkans_completion_preview } } }
@@ -132,7 +133,8 @@ je_ffpa_byz_restore_anatolia = {
 			remove_variable = ffpa_byz_anatolia_campaign_months_v2
 			remove_variable = ffpa_byz_anatolia_withdrawn_v2
 			ffpa_byz_anatolia_restore_provinces_v2 = yes
-			ffpa_byz_check_renovatio_v2 = yes
+			custom_tooltip = ffpa_byz_anatolia_hegemony_v3_tt
+			hidden_effect = { ffpa_byz_settle_campaign_reward_v3 = yes }
 			trigger_event = { id = ffpa_flavor.41 days = 1 popup = yes }
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_anatolia_completion_preview } } }
@@ -224,7 +226,8 @@ je_ffpa_byz_restore_oriens = {
 			remove_variable = ffpa_byz_oriens_campaign_months_v2
 			remove_variable = ffpa_byz_oriens_withdrawn_v2
 			ffpa_byz_oriens_restore_provinces_v2 = yes
-			ffpa_byz_check_renovatio_v2 = yes
+			custom_tooltip = ffpa_byz_oriens_hegemony_v3_tt
+			hidden_effect = { ffpa_byz_settle_campaign_reward_v3 = yes }
 			trigger_event = { id = ffpa_flavor.42 days = 1 popup = yes }
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_oriens_completion_preview } } }
@@ -318,7 +321,8 @@ je_ffpa_byz_restore_aegyptus = {
 			remove_variable = ffpa_byz_aegyptus_campaign_months_v2
 			remove_variable = ffpa_byz_aegyptus_withdrawn_v2
 			ffpa_byz_aegyptus_restore_provinces_v2 = yes
-			ffpa_byz_check_renovatio_v2 = yes
+			custom_tooltip = ffpa_byz_aegyptus_hegemony_v3_tt
+			hidden_effect = { ffpa_byz_settle_campaign_reward_v3 = yes }
 			trigger_event = { id = ffpa_flavor.43 days = 1 popup = yes }
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_aegyptus_completion_preview } } }
@@ -412,7 +416,8 @@ je_ffpa_byz_restore_africa = {
 			remove_variable = ffpa_byz_africa_campaign_months_v2
 			remove_variable = ffpa_byz_africa_withdrawn_v2
 			ffpa_byz_africa_restore_provinces_v2 = yes
-			ffpa_byz_check_renovatio_v2 = yes
+			custom_tooltip = ffpa_byz_africa_hegemony_v3_tt
+			hidden_effect = { ffpa_byz_settle_campaign_reward_v3 = yes }
 			trigger_event = { id = ffpa_flavor.44 days = 1 popup = yes }
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_africa_completion_preview } } }
@@ -506,7 +511,8 @@ je_ffpa_byz_restore_italia = {
 			remove_variable = ffpa_byz_italia_campaign_months_v2
 			remove_variable = ffpa_byz_italia_withdrawn_v2
 			ffpa_byz_italia_restore_provinces_v2 = yes
-			ffpa_byz_check_renovatio_v2 = yes
+			custom_tooltip = ffpa_byz_italia_hegemony_v3_tt
+			hidden_effect = { ffpa_byz_settle_campaign_reward_v3 = yes }
 			trigger_event = { id = ffpa_flavor.45 days = 1 popup = yes }
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_italia_completion_preview } } }
@@ -600,7 +606,8 @@ je_ffpa_byz_restore_spania = {
 			remove_variable = ffpa_byz_spania_campaign_months_v2
 			remove_variable = ffpa_byz_spania_withdrawn_v2
 			ffpa_byz_spania_restore_provinces_v2 = yes
-			ffpa_byz_check_renovatio_v2 = yes
+			custom_tooltip = ffpa_byz_spania_hegemony_v3_tt
+			hidden_effect = { ffpa_byz_settle_campaign_reward_v3 = yes }
 			trigger_event = { id = ffpa_flavor.46 days = 1 popup = yes }
 		}
 		event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_byz_restore_spania_completion_preview } } }

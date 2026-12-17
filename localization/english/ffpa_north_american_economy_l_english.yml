@@ -81,7 +81,7 @@
  ffpa_usa_company_tenders_v1: "Open Procurement"
  ffpa_usa_market_grant_v1: "Market Transition Grant Expenses"
  ffpa_usa_industry_grant_v1: "Industrial Training Grant Expenses"
- ffpa_usa_grant_cost_hover_tt: "#bold Grant spending#!\nProjected weekly cost: #n @money![ROOT.GetCountry.MakeScope.ScriptValue('ffpa_usa_economy_weekly_grant_v1')|0]#! for #v two years#!.\nThe amount is fixed at selection; active country modifiers show the actual spending and remaining duration."
+ ffpa_usa_grant_cost_hover_tt: "#bold Grant spending#!\nProjected weekly cost: #n @money![ROOT.GetCountry.MakeScope.ScriptValue('ffpa_usa_economy_weekly_grant_v1')|D]#! for #v two years#!.\nThe amount is fixed at selection; active country modifiers show the actual spending and remaining duration."
  ffpa_usa_market_core_reward_tt: "#bold Mainland corridors#!\nUp to three registered core project states still owned at settlement:\n#p Construction efficiency +20%\nInfrastructure +20%#!\nDuration: #v permanent#!. Core states are selected by population at validation.\n\nNational: #p +1 company capacity#!, permanent."
  ffpa_usa_market_branches_reward_tt: "#bold Local branch lines#!\nAll registered project states still owned at settlement:\n#p Infrastructure +10%\nTaxation capacity +10%#!\nDuration: #v permanent#!.\n\nNational: #p +1 company capacity#!, permanent."
  ffpa_usa_company_entry_hover_tt: "[ROOT.GetCountry.GetCustom('ffpa_usa_industry_route_text_v1')]\n\n#bold Wider company access#!\nNational: #p +2 company capacity#! permanently; #p company construction bonus +10 percentage points#! for #v ten years#!.\nDoes not automatically establish companies or transfer factories."

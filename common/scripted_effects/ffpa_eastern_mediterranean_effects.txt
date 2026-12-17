@@ -447,6 +447,35 @@ ffpa_apply_ottoman_interest_group_traits_v1 = {
 	}
 }
 
+# Existing instances predate the bar and never ran the new immediate block.
+# As in the commonwealth repair, invalidate them once. The next country ensure
+# adds a fresh instance, whose immediate restores the snapshot to the native bar.
+ffpa_ensure_byz_new_rome_consolidation_v3 = {
+	if = {
+		limit = {
+			country_definition = cd:BYZ
+			has_journal_entry = je_ffpa_byz_new_rome
+			NOT = { has_variable = ffpa_byz_new_rome_complete }
+			NOT = { has_variable = ffpa_byz_new_rome_consolidation_v3 }
+		}
+		set_variable = { name = ffpa_byz_new_rome_consolidation_v3 value = 0 }
+		set_variable = ffpa_byz_new_rome_rebuild_v3
+	}
+}
+
+ffpa_ensure_byz_new_rome_works_v3 = {
+	if = {
+		limit = {
+			country_definition = cd:BYZ
+			has_variable = ffpa_byz_new_rome_complete
+			NOT = { has_variable = ffpa_byz_restore_new_rome_complete }
+			NOT = { has_journal_entry = je_ffpa_byz_restore_new_rome }
+			NOT = { has_inactive_journal_entry = je_ffpa_byz_restore_new_rome }
+		}
+		add_journal_entry = { type = je_ffpa_byz_restore_new_rome }
+	}
+}
+
 # Root = BYZ. Safe for both formation-time execution and old-save repair.
 ffpa_ensure_byzantine_formation_effects = {
 	if = {
@@ -454,9 +483,11 @@ ffpa_ensure_byzantine_formation_effects = {
 			country_definition = cd:BYZ
 			NOT = { has_variable = ffpa_byz_new_rome_complete }
 			NOT = { has_journal_entry = je_ffpa_byz_new_rome }
+			NOT = { has_inactive_journal_entry = je_ffpa_byz_new_rome }
 		}
 		add_journal_entry = { type = je_ffpa_byz_new_rome }
 	}
+	ffpa_ensure_byz_new_rome_consolidation_v3 = yes
 	if = {
 		limit = { country_definition = cd:BYZ ffpa_gre_has_roman_ambition_v2 = yes NOT = { has_variable = ffpa_gre_hellenic_destiny_complete_v1 } }
 		set_variable = ffpa_gre_hellenic_destiny_complete_v1
@@ -780,7 +811,6 @@ ffpa_ensure_western_integration_rewards_v2 = {
 			}
 			ffpa_clear_byz_western_citizenship_rewards_v1 = yes
 			set_variable = { name = ffpa_byz_western_citizenship_choice_v2 value = 1 }
-			add_modifier = { name = ffpa_byz_western_universal_citizenship_v2 }
 		}
 		else_if = {
 			limit = {
@@ -791,7 +821,6 @@ ffpa_ensure_western_integration_rewards_v2 = {
 			}
 			ffpa_clear_byz_western_citizenship_rewards_v1 = yes
 			set_variable = { name = ffpa_byz_western_citizenship_choice_v2 value = 2 }
-			add_modifier = { name = ffpa_byz_western_provincial_civic_compact_v2 }
 			every_scope_state = {
 				limit = {
 					ffpa_is_byzantine_western_integration_state = yes
@@ -802,6 +831,61 @@ ffpa_ensure_western_integration_rewards_v2 = {
 		}
 
 		ffpa_schedule_next_western_integration_reward_review_v2 = yes
+	}
+}
+
+# Country scope. Recover state snapshots and old choices BEFORE the v3 country
+# cleanups. Never infer a senate from the present government or replay a choice.
+ffpa_migrate_byz_refinement_v3 = {
+	if = {
+		limit = { country_definition = cd:BYZ NOT = { has_variable = ffpa_byz_refinement_migrated_v3 } }
+		ffpa_ensure_byz_new_rome_consolidation_v3 = yes
+		ffpa_byz_migrate_campaign_rewards_v2 = yes
+		ffpa_ensure_western_integration_rewards_v2 = yes
+		if = {
+			limit = {
+				var:ffpa_byz_western_representation_choice_v2 ?= 3
+				NOT = { has_variable = ffpa_byz_western_crown_senate_variant_v2 }
+				NOT = { has_variable = ffpa_byz_western_notables_senate_variant_v2 }
+			}
+			if = {
+				limit = { has_modifier = ffpa_byz_western_crown_senate_v2 NOT = { has_modifier = ffpa_byz_western_notables_senate_v2 } }
+				set_variable = ffpa_byz_western_crown_senate_variant_v2
+			}
+			else_if = {
+				limit = { has_modifier = ffpa_byz_western_notables_senate_v2 NOT = { has_modifier = ffpa_byz_western_crown_senate_v2 } }
+				set_variable = ffpa_byz_western_notables_senate_variant_v2
+			}
+		}
+		hidden_effect = {
+			ffpa_sync_byz_restoration_hegemony_v3 = yes
+			ffpa_sync_byz_western_fiscal_v3 = yes
+			ffpa_sync_byz_western_civic_v3 = yes
+			if = {
+				limit = { has_journal_entry = je_ffpa_byz_public_polity_v1 NOT = { has_variable = ffpa_byz_public_polity_failure_cooldown_v1 } }
+				ffpa_sync_byz_public_polity_intact_v3 = yes
+			}
+			else = { ffpa_clear_byz_public_polity_intact_v3 = yes }
+		}
+		set_variable = ffpa_byz_refinement_migrated_v3
+	}
+}
+
+# Formation and monthly repair share the migration gate. The public polity
+# updates its own tier after its monthly state transitions.
+ffpa_ensure_byz_refinement_v3 = {
+	if = {
+		limit = { country_definition = cd:BYZ }
+		if = {
+			limit = { NOT = { has_variable = ffpa_byz_refinement_migrated_v3 } }
+			ffpa_migrate_byz_refinement_v3 = yes
+		}
+		else = {
+			ffpa_ensure_western_integration_rewards_v2 = yes
+			ffpa_ensure_byz_restoration_hegemony_v3 = yes
+			ffpa_ensure_byz_western_fiscal_v3 = yes
+			ffpa_ensure_byz_western_civic_v3 = yes
+		}
 	}
 }
 
@@ -987,6 +1071,7 @@ ffpa_ensure_byz_commonwealth_journal_v4 = {
 			ROOT = { country_definition = cd:BYZ }
 			has_journal_entry = je_ffpa_byz_rhomaic_commonwealth
 			NOT = { has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2 }
+			NOT = { has_inactive_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2 }
 		}
 		add_journal_entry = { type = je_ffpa_byz_rhomaic_commonwealth_v2 }
 	}
@@ -1006,6 +1091,7 @@ ffpa_ensure_byz_commonwealth_journal_v4 = {
 			has_variable = ffpa_byz_commonwealth_journal_rebuild_v4
 			NOT = { has_journal_entry = je_ffpa_byz_rhomaic_commonwealth }
 			NOT = { has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2 }
+			NOT = { has_inactive_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2 }
 			NOT = { has_variable = ffpa_byz_rhomaic_commonwealth_complete }
 		}
 		add_journal_entry = { type = je_ffpa_byz_rhomaic_commonwealth_v2 }
@@ -1124,7 +1210,7 @@ ffpa_ensure_eastern_mediterranean_v2 = {
 	if = {
 		limit = { ROOT = { country_definition = cd:BYZ } }
 		ffpa_ensure_byzantine_formation_effects = yes
-		ffpa_byz_migrate_campaign_rewards_v2 = yes
+		ffpa_ensure_byz_refinement_v3 = yes
 		ffpa_byz_check_renovatio_v2 = yes
 		if = {
 			limit = { has_variable = ffpa_byz_new_rome_complete NOT = { has_variable = ffpa_byz_polity_route_v2 } NOT = { has_variable = ffpa_byz_polity_council_pending_v2 } }
@@ -1147,7 +1233,6 @@ ffpa_ensure_eastern_mediterranean_v2 = {
 		ffpa_ensure_byz_commonwealth_journal_v4 = yes
 		ffpa_ensure_byz_commonwealth_progress_v4 = yes
 		ffpa_ensure_byz_rhomaic_civic_compact_v2 = yes
-		ffpa_ensure_western_integration_rewards_v2 = yes
 		ffpa_ensure_byz_western_citizenship_incorporation_v1 = yes
 
 		if = {
@@ -1180,14 +1265,7 @@ ffpa_ensure_eastern_mediterranean_v2 = {
 
 		ffpa_check_western_integration_events = yes
 
-		if = {
-			limit = {
-				has_variable = ffpa_byz_new_rome_complete
-				NOT = { has_variable = ffpa_byz_restore_new_rome_complete }
-				NOT = { has_journal_entry = je_ffpa_byz_restore_new_rome }
-			}
-			add_journal_entry = { type = je_ffpa_byz_restore_new_rome }
-		}
+		ffpa_ensure_byz_new_rome_works_v3 = yes
 
 		if = {
 			limit = {
@@ -2405,6 +2483,7 @@ ffpa_byz_open_commonwealth_v2 = {
 		limit = {
 			country_definition = cd:BYZ
 			ffpa_byz_has_active_rhomaic_commonwealth_v2 = no
+			NOT = { has_inactive_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2 }
 			NOT = { has_variable = ffpa_byz_rhomaic_commonwealth_complete }
 		}
 		add_journal_entry = { type = je_ffpa_byz_rhomaic_commonwealth_v2 }
@@ -2441,9 +2520,9 @@ ffpa_byz_change_campaign_pressure_v2 = {
 }
 
 ffpa_byz_balkans_restore_provinces_v2 = {
-	add_modifier = ffpa_byz_balkans_restored_v2
 	every_scope_state = {
 		limit = {
+			NOT = { has_modifier = ffpa_byz_balkans_restored_state_v2 }
 			OR = {
 				state_region = s:STATE_SLOVENIA
 				state_region = s:STATE_CROATIA
@@ -2475,9 +2554,9 @@ ffpa_byz_balkans_restore_provinces_v2 = {
 }
 
 ffpa_byz_anatolia_restore_provinces_v2 = {
-	add_modifier = ffpa_byz_anatolia_restored_v2
 	every_scope_state = {
 		limit = {
+			NOT = { has_modifier = ffpa_byz_anatolia_restored_state_v2 }
 			OR = {
 				state_region = s:STATE_HUDAVENDIGAR
 				state_region = s:STATE_AYDIN
@@ -2517,9 +2596,9 @@ ffpa_byz_oriens_release_campaign_claims_v2 = {
 }
 
 ffpa_byz_oriens_restore_provinces_v2 = {
-	add_modifier = ffpa_byz_oriens_restored_v2
 	every_scope_state = {
 		limit = {
+			NOT = { has_modifier = ffpa_byz_oriens_restored_state_v2 }
 			OR = {
 				state_region = s:STATE_CYPRUS
 				state_region = s:STATE_TRANSJORDAN
@@ -2553,9 +2632,9 @@ ffpa_byz_aegyptus_release_campaign_claims_v2 = {
 }
 
 ffpa_byz_aegyptus_restore_provinces_v2 = {
-	add_modifier = ffpa_byz_aegyptus_restored_v2
 	every_scope_state = {
 		limit = {
+			NOT = { has_modifier = ffpa_byz_aegyptus_restored_state_v2 }
 			OR = {
 				state_region = s:STATE_LOWER_EGYPT
 				state_region = s:STATE_MIDDLE_EGYPT
@@ -2588,9 +2667,9 @@ ffpa_byz_africa_release_campaign_claims_v2 = {
 }
 
 ffpa_byz_africa_restore_provinces_v2 = {
-	add_modifier = ffpa_byz_africa_restored_v2
 	every_scope_state = {
 		limit = {
+			NOT = { has_modifier = ffpa_byz_africa_restored_state_v2 }
 			OR = {
 				state_region = s:STATE_LIBYA
 				state_region = s:STATE_TRIPOLI
@@ -2645,9 +2724,9 @@ ffpa_byz_italia_release_campaign_claims_v2 = {
 }
 
 ffpa_byz_italia_restore_provinces_v2 = {
-	add_modifier = ffpa_byz_italia_restored_v2
 	every_scope_state = {
 		limit = {
+			NOT = { has_modifier = ffpa_byz_italia_restored_state_v2 }
 			OR = {
 				state_region = s:STATE_ISTRIA
 				state_region = s:STATE_PIEDMONT
@@ -2689,9 +2768,9 @@ ffpa_byz_spania_release_campaign_claims_v2 = {
 }
 
 ffpa_byz_spania_restore_provinces_v2 = {
-	add_modifier = ffpa_byz_spania_restored_v2
 	every_scope_state = {
 		limit = {
+			NOT = { has_modifier = ffpa_byz_spania_restored_state_v2 }
 			OR = {
 				state_region = s:STATE_BALEARIC_ISLANDS
 				state_region = s:STATE_LOWER_ANDALUSIA
@@ -2701,6 +2780,16 @@ ffpa_byz_spania_restore_provinces_v2 = {
 			}
 		}
 		add_modifier = ffpa_byz_spania_restored_state_v2
+	}
+}
+
+# Run only on a new campaign victory. The seventh sync belongs to the
+# terminal check, which also repairs saves with seven victories but no finale.
+ffpa_byz_settle_campaign_reward_v3 = {
+	ffpa_byz_check_renovatio_v2 = yes
+	if = {
+		limit = { NOT = { has_variable = ffpa_byz_renovatio_imperii_complete_v1 } }
+		ffpa_sync_byz_restoration_hegemony_v3 = yes
 	}
 }
 
@@ -2718,7 +2807,7 @@ ffpa_byz_check_renovatio_v2 = {
 			has_variable = ffpa_byz_spania_restored_complete_v1
 		}
 		set_variable = ffpa_byz_renovatio_imperii_complete_v1
-		add_modifier = ffpa_byz_renovatio_imperii_v1
+		hidden_effect = { ffpa_sync_byz_restoration_hegemony_v3 = yes }
 		trigger_event = { id = ffpa_flavor.65 popup = yes }
 	}
 }
@@ -2762,5 +2851,91 @@ ffpa_byz_migrate_campaign_rewards_v2 = {
 			ffpa_byz_spania_restore_provinces_v2 = yes
 		}
 		set_variable = ffpa_byz_campaign_rewards_migrated_v2
+	}
+}
+
+ffpa_byz_new_rome_inspection_apply_v3 = {
+	if = {
+		limit = {
+			country_definition = cd:BYZ
+			has_journal_entry = je_ffpa_byz_new_rome
+			has_variable = ffpa_byz_new_rome_consolidation_v3
+			NOT = { has_variable = ffpa_byz_new_rome_rebuild_v3 }
+			var:ffpa_byz_new_rome_consolidation_v3 < 24
+		}
+		add_modifier = { name = ffpa_byz_new_rome_inspection_expenses_v3 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+		add_modifier = { name = ffpa_byz_new_rome_inspection_v3 months = 12 }
+		# Country -> owned core states -> country -> JE. Keep the timed relief local.
+		every_scope_state = {
+			limit = { ffpa_is_byz_commonwealth_core_state = yes }
+			add_modifier = { name = ffpa_byz_new_rome_inspection_relief_v3 months = 12 }
+		}
+		custom_tooltip = ffpa_byz_new_rome_inspection_progress_v3_tt
+		hidden_effect = {
+			je:je_ffpa_byz_new_rome ?= {
+				add_progress = { name = ffpa_byz_new_rome_consolidation_bar_v3 value = 4 }
+			}
+			set_variable = {
+				name = ffpa_byz_new_rome_consolidation_v3
+				value = "je:je_ffpa_byz_new_rome.scripted_bar_progress(ffpa_byz_new_rome_consolidation_bar_v3)"
+			}
+		}
+	}
+}
+
+ffpa_byz_cw_admin_code_apply_v3 = {
+	if = {
+		limit = {
+			country_definition = cd:BYZ
+			has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2
+			in_default = no
+			has_variable = ffpa_byz_commonwealth_administration_v2 var:ffpa_byz_commonwealth_administration_v2 < 60
+		}
+		add_modifier = { name = ffpa_byz_cw_admin_code_expenses_v3 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+		add_modifier = { name = ffpa_byz_cw_admin_code_v3 months = 12 }
+		custom_tooltip = ffpa_byz_cw_admin_code_progress_v3_tt
+		hidden_effect = {
+			change_variable = { name = ffpa_byz_commonwealth_administration_v2 add = 6 }
+			clamp_variable = { name = ffpa_byz_commonwealth_administration_v2 min = 0 max = 60 }
+			ffpa_sync_byz_commonwealth_progress_bars_v2 = yes
+		}
+	}
+}
+
+ffpa_byz_cw_civic_naturalization_apply_v3 = {
+	if = {
+		limit = {
+			country_definition = cd:BYZ
+			has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2
+			in_default = no
+			has_variable = ffpa_byz_commonwealth_civic_v2 var:ffpa_byz_commonwealth_civic_v2 < 60
+		}
+		add_modifier = { name = ffpa_byz_cw_civic_naturalization_expenses_v3 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+		add_modifier = { name = ffpa_byz_cw_civic_naturalization_v3 months = 12 }
+		custom_tooltip = ffpa_byz_cw_civic_naturalization_progress_v3_tt
+		hidden_effect = {
+			change_variable = { name = ffpa_byz_commonwealth_civic_v2 add = 6 }
+			clamp_variable = { name = ffpa_byz_commonwealth_civic_v2 min = 0 max = 60 }
+			ffpa_sync_byz_commonwealth_progress_bars_v2 = yes
+		}
+	}
+}
+
+ffpa_byz_cw_regional_fund_apply_v3 = {
+	if = {
+		limit = {
+			country_definition = cd:BYZ
+			has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2
+			in_default = no
+			has_variable = ffpa_byz_commonwealth_stability_v2 var:ffpa_byz_commonwealth_stability_v2 < 60
+		}
+		add_modifier = { name = ffpa_byz_cw_regional_fund_expenses_v3 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+		add_modifier = { name = ffpa_byz_cw_regional_fund_v3 months = 12 }
+		custom_tooltip = ffpa_byz_cw_regional_fund_progress_v3_tt
+		hidden_effect = {
+			change_variable = { name = ffpa_byz_commonwealth_stability_v2 add = 6 }
+			clamp_variable = { name = ffpa_byz_commonwealth_stability_v2 min = 0 max = 60 }
+			ffpa_sync_byz_commonwealth_progress_bars_v2 = yes
+		}
 	}
 }

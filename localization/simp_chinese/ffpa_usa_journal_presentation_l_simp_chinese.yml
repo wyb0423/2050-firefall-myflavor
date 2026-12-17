@@ -21,7 +21,7 @@
  ffpa_usa_ui_consumer: "行业结构：食品、纺织或日用品"
  ffpa_usa_ui_mix_tip: "对应行业至少一级已建建筑，就业率达到 #v 75%#!；只统计本国当前持有的本土州。"
  ffpa_usa_ui_industry_rules: "行业和州就业门槛：#v 75%#!。\n全部条件连续满足 #v 18个月#!；中断归零，无总期限。"
- ffpa_usa_ui_grants: "#bold 当前拨款#!  @money![JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_economy_total_grants_v1')|0] / 周"
+ ffpa_usa_ui_grants: "#bold 当前拨款#!  @money![JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_economy_total_grants_v1')|D] / 周"
  ffpa_usa_ui_grants_tip: "每笔拨款在选择时固定，持续两年。当前支出与剩余时间见生效中的国家修正。"
  ffpa_usa_ui_politics_heading: "#ffpa_section_header 联邦宪政议程#!  已议定 #v [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_ui_stage')|0] / 4#!"
  ffpa_usa_ui_phase_works: "工程组织"

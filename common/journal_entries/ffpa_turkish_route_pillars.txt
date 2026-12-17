@@ -1,6 +1,5 @@
 je_ffpa_tur_republic_modernization_v2 = {
 modifiers_while_active = { ffpa_tur_modernization_active_v2 }
-status_desc = { first_valid = { desc = je_ffpa_tur_republic_modernization_v2_status } }
  widget = { gui = "gui/ffpa_turkish_route_pillars.gui" name = "ffpa_tur_republic_modernization_cmf_icons" container = "custom_widget_container_je_icon" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_six_arrows_reform.dds"
 group = je_group_ffpa_turkish_reconstruction
@@ -27,7 +26,6 @@ should_be_pinned_by_default_uninvolved_or_context = yes
 
 je_ffpa_tur_republic_regional_pact_v2 = {
 modifiers_while_active = { ffpa_tur_pact_active_v2 }
-status_desc = { first_valid = { desc = je_ffpa_tur_republic_regional_pact_v2_status } }
  widget = { gui = "gui/ffpa_turkish_route_pillars.gui" name = "ffpa_tur_republic_regional_pact_cmf_icons" container = "custom_widget_container_je_icon" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_ankara_pact.dds"
 group = je_group_ffpa_turkish_reconstruction
@@ -53,7 +51,6 @@ should_be_pinned_by_default_uninvolved_or_context = yes
 
 je_ffpa_tur_directorate_landbridge_v2 = {
 modifiers_while_active = { ffpa_tur_landbridge_active_v2 }
-status_desc = { first_valid = { desc = je_ffpa_tur_directorate_landbridge_v2_status } }
  widget = { gui = "gui/ffpa_turkish_route_pillars.gui" name = "ffpa_tur_directorate_landbridge_cmf_icons" container = "custom_widget_container_je_icon" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_eurasian_bridge.dds"
 group = je_group_ffpa_turkish_reconstruction

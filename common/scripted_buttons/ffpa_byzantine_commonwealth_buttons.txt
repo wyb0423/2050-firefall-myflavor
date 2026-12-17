@@ -1,0 +1,66 @@
+ffpa_byz_new_rome_inspection_button_v3 = {
+	name = "ffpa_byz_new_rome_inspection_button_v3"
+	desc = "ffpa_byz_new_rome_inspection_button_v3_desc"
+	visible = { country_definition = cd:BYZ }
+	cooldown = { months = 18 }
+	possible = {
+		hidden_trigger = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_new_rome }
+		custom_tooltip = { text = ffpa_byz_new_rome_inspection_available_v3_tt has_variable = ffpa_byz_new_rome_consolidation_v3 NOT = { has_variable = ffpa_byz_new_rome_rebuild_v3 } var:ffpa_byz_new_rome_consolidation_v3 < 24 }
+	}
+	ai_chance = {
+		value = 0
+		if = { limit = { in_default = no gold_reserves > 0 } add = 10 }
+	}
+	effect = { ffpa_byz_new_rome_inspection_apply_v3 = yes }
+}
+
+ffpa_byz_cw_admin_code_button_v3 = {
+	name = "ffpa_byz_cw_admin_code_button_v3"
+	desc = "ffpa_byz_cw_admin_code_button_v3_desc"
+	visible = { country_definition = cd:BYZ }
+	cooldown = { months = 24 }
+	possible = {
+		hidden_trigger = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2 }
+		in_default = no
+		custom_tooltip = { text = ffpa_byz_cw_admin_code_available_v3_tt has_variable = ffpa_byz_commonwealth_administration_v2 var:ffpa_byz_commonwealth_administration_v2 < 60 }
+	}
+	ai_chance = {
+		value = 0
+		if = { limit = { in_default = no gold_reserves > 0 } add = 10 }
+	}
+	effect = { ffpa_byz_cw_admin_code_apply_v3 = yes }
+}
+
+ffpa_byz_cw_civic_naturalization_button_v3 = {
+	name = "ffpa_byz_cw_civic_naturalization_button_v3"
+	desc = "ffpa_byz_cw_civic_naturalization_button_v3_desc"
+	visible = { country_definition = cd:BYZ }
+	cooldown = { months = 24 }
+	possible = {
+		hidden_trigger = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2 }
+		in_default = no
+		custom_tooltip = { text = ffpa_byz_cw_civic_naturalization_available_v3_tt has_variable = ffpa_byz_commonwealth_civic_v2 var:ffpa_byz_commonwealth_civic_v2 < 60 }
+	}
+	ai_chance = {
+		value = 0
+		if = { limit = { in_default = no gold_reserves > 0 } add = 10 }
+	}
+	effect = { ffpa_byz_cw_civic_naturalization_apply_v3 = yes }
+}
+
+ffpa_byz_cw_regional_fund_button_v3 = {
+	name = "ffpa_byz_cw_regional_fund_button_v3"
+	desc = "ffpa_byz_cw_regional_fund_button_v3_desc"
+	visible = { country_definition = cd:BYZ }
+	cooldown = { months = 24 }
+	possible = {
+		hidden_trigger = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_rhomaic_commonwealth_v2 }
+		in_default = no
+		custom_tooltip = { text = ffpa_byz_cw_regional_fund_available_v3_tt has_variable = ffpa_byz_commonwealth_stability_v2 var:ffpa_byz_commonwealth_stability_v2 < 60 }
+	}
+	ai_chance = {
+		value = 0
+		if = { limit = { in_default = no gold_reserves > 0 } add = 10 }
+	}
+	effect = { ffpa_byz_cw_regional_fund_apply_v3 = yes }
+}

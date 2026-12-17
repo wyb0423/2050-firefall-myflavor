@@ -21,7 +21,7 @@
  ffpa_usa_ui_consumer: "Industry mix: food, textiles or household goods"
  ffpa_usa_ui_mix_tip: "At least one completed level in a relevant category at #v 75%#! employment, in a currently owned mainland state."
  ffpa_usa_ui_industry_rules: "Category and state employment threshold: #v 75%#!.\nMeet all conditions for #v 18 months#!; interruption resets continuity. No overall deadline."
- ffpa_usa_ui_grants: "#bold Current grants#!  @money![JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_economy_total_grants_v1')|0] / week"
+ ffpa_usa_ui_grants: "#bold Current grants#!  @money![JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_economy_total_grants_v1')|D] / week"
  ffpa_usa_ui_grants_tip: "Each grant is fixed at selection for two years. Active country modifiers show current spending and remaining duration."
  ffpa_usa_ui_politics_heading: "#ffpa_section_header Federal Constitutional Agenda#!  #v [JournalEntry.GetCountry.MakeScope.ScriptValue('ffpa_usa_ui_stage')|0] / 4#! settled"
  ffpa_usa_ui_phase_works: "Public works"

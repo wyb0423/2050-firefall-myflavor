@@ -1063,3 +1063,68 @@ ffpa_tur_straits_industrial_metropolis_v2 = {
 	state_construction_mult = 0.15
 	building_group_bg_manufacturing_throughput_add = 0.15
 }
+
+ffpa_byz_new_rome_consolidation_strain_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.10
+	state_tax_capacity_mult = -0.08
+	country_infamy_decay_mult = -0.15
+}
+
+ffpa_byz_new_rome_works_burden_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.08
+	country_government_wages_mult = 0.10
+	country_authority_add = -50
+}
+
+ffpa_byz_commonwealth_admin_cost_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.08
+	country_authority_add = -75
+}
+
+ffpa_byz_new_rome_inspection_relief_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_turmoil_effects_mult = -0.10
+}
+
+ffpa_byz_new_rome_inspection_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = -50
+}
+
+ffpa_byz_new_rome_inspection_expenses_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ffpa_byz_cw_admin_code_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.05
+}
+
+ffpa_byz_cw_admin_code_expenses_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ffpa_byz_cw_civic_naturalization_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = -75
+}
+
+ffpa_byz_cw_civic_naturalization_expenses_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ffpa_byz_cw_regional_fund_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	state_turmoil_effects_mult = -0.10
+}
+
+ffpa_byz_cw_regional_fund_expenses_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}

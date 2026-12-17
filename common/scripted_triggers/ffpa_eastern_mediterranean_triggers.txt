@@ -167,6 +167,23 @@ ffpa_is_byz_commonwealth_core_state = {
 	}
 }
 
+# Country -> owned state instances. The same twelve regions serve both journals.
+ffpa_byz_new_rome_stable_v3 = {
+	country_definition = cd:BYZ
+	capital = { state_region = s:STATE_EASTERN_THRACE }
+	government_legitimacy >= 55
+	bureaucracy >= 0
+	in_default = no
+	ffpa_has_no_insurrectionary_movement = yes
+	any_scope_state = {
+		count >= 6
+		ffpa_is_byz_commonwealth_core_state = yes
+		market_access >= 0.80
+		turmoil < 0.15
+		devastation < 0.10
+	}
+}
+
 ffpa_byz_commonwealth_administration_conditions = {
 	ffpa_byz_commonwealth_administration_conditions_factor_1 = yes
 	ffpa_byz_commonwealth_administration_conditions_factor_2 = yes
@@ -480,21 +497,21 @@ ffpa_tur_commonwealth_stability_conditions_factor_5 = { any_scope_state = { coun
 
 # Shared condition factors for the CMF hover display.
 ffpa_byz_commonwealth_administration_conditions_factor_1 = { country_definition = cd:BYZ }
-ffpa_byz_commonwealth_administration_conditions_factor_2 = { government_legitimacy >= 50 }
+ffpa_byz_commonwealth_administration_conditions_factor_2 = { government_legitimacy >= 55 }
 ffpa_byz_commonwealth_administration_conditions_factor_3 = { bureaucracy >= 0 }
-ffpa_byz_commonwealth_administration_conditions_factor_4 = { any_scope_state = { count >= 7 ffpa_is_byz_commonwealth_core_state = yes market_access >= 0.75 } }
+ffpa_byz_commonwealth_administration_conditions_factor_4 = { any_scope_state = { count >= 7 ffpa_is_byz_commonwealth_core_state = yes market_access >= 0.80 } }
 
 # Shared condition factors for the CMF hover display.
 ffpa_byz_commonwealth_civic_conditions_factor_1 = { country_definition = cd:BYZ }
 ffpa_byz_commonwealth_civic_conditions_factor_2 = { OR = { has_law_or_variant = law_type:law_cultural_exclusion has_law_or_variant = law_type:law_multicultural } }
 ffpa_byz_commonwealth_civic_conditions_factor_3 = { OR = { has_law_or_variant = law_type:law_freedom_of_conscience has_law_or_variant = law_type:law_total_separation } }
-ffpa_byz_commonwealth_civic_conditions_factor_4 = { calc_true_if = { amount >= 3 cultural_acceptance_base = { target = cu:turkish value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:albanian value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:bulgarian value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:serb value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:armenian value >= acceptance_status_3 } } }
+ffpa_byz_commonwealth_civic_conditions_factor_4 = { calc_true_if = { amount >= 4 cultural_acceptance_base = { target = cu:turkish value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:albanian value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:bulgarian value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:serb value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:armenian value >= acceptance_status_3 } } }
 
 # Shared condition factors for the CMF hover display.
 ffpa_byz_commonwealth_stability_conditions_factor_1 = { country_definition = cd:BYZ }
 ffpa_byz_commonwealth_stability_conditions_factor_2 = { is_at_war = no }
 ffpa_byz_commonwealth_stability_conditions_factor_3 = { ffpa_has_no_insurrectionary_movement = yes }
-ffpa_byz_commonwealth_stability_conditions_factor_4 = { any_scope_state = { count >= 7 ffpa_is_byz_commonwealth_core_state = yes turmoil < 0.18 } }
+ffpa_byz_commonwealth_stability_conditions_factor_4 = { any_scope_state = { count >= 7 ffpa_is_byz_commonwealth_core_state = yes turmoil < 0.15 } }
 
 # Country scope; shared by formation and the first Byzantine journal.
 ffpa_byz_foundation_territory_ready_v1 = {

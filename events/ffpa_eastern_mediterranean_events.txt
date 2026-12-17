@@ -1082,7 +1082,8 @@ ffpa_flavor.30 = {
 		default_option = yes
 		ffpa_clear_byz_mediterranean_investment_rewards_v1 = yes
 		set_variable = { name = ffpa_byz_western_investment_choice_v2 value = 1 }
-		add_modifier = { name = ffpa_byz_mediterranean_industrial_credit_v2 }
+		custom_tooltip = ffpa_byz_mediterranean_industrial_credit_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_fiscal_v3 = yes }
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_mediterranean_congress_review_v2 } }
 			add_loyalists = { value = 0.04 interest_group = ig:ig_industrialists }
@@ -1111,7 +1112,8 @@ ffpa_flavor.30 = {
 			}
 			add_modifier = ffpa_byz_mediterranean_port_rail_network_state_v2
 		}
-		add_modifier = { name = ffpa_byz_mediterranean_concessions_v2 }
+		custom_tooltip = ffpa_byz_mediterranean_concessions_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_fiscal_v3 = yes }
 		custom_tooltip = ffpa_western_integration_state_snapshot_tt
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_mediterranean_congress_review_v2 } }
@@ -1141,7 +1143,8 @@ ffpa_flavor.30 = {
 			}
 			add_modifier = ffpa_byz_mediterranean_development_banks_state_v2
 		}
-		add_modifier = { name = ffpa_byz_mediterranean_banking_compact_v2 }
+		custom_tooltip = ffpa_byz_mediterranean_banking_compact_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_fiscal_v3 = yes }
 		custom_tooltip = ffpa_western_integration_state_snapshot_tt
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_mediterranean_congress_review_v2 } }
@@ -1215,7 +1218,8 @@ ffpa_flavor.31 = {
 			}
 			add_modifier = ffpa_byz_western_uniform_cadastre_state_v2
 		}
-		add_modifier = { name = ffpa_byz_western_uniform_cadastre_burden_v2 }
+		custom_tooltip = ffpa_byz_western_uniform_cadastre_burden_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_fiscal_v3 = yes }
 		custom_tooltip = ffpa_western_integration_state_snapshot_tt
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_western_cadastre_review_v2 } }
@@ -1244,7 +1248,8 @@ ffpa_flavor.31 = {
 			}
 			add_modifier = ffpa_byz_western_municipal_tax_compact_state_v2
 		}
-		add_modifier = { name = ffpa_byz_western_municipal_vetoes_v2 }
+		custom_tooltip = ffpa_byz_western_municipal_vetoes_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_fiscal_v3 = yes }
 		custom_tooltip = ffpa_western_integration_state_snapshot_tt
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_western_cadastre_review_v2 } }
@@ -1278,7 +1283,8 @@ ffpa_flavor.31 = {
 			}
 			add_modifier = ffpa_byz_western_military_survey_state_v2
 		}
-		add_modifier = { name = ffpa_byz_western_military_survey_corps_v2 }
+		custom_tooltip = ffpa_byz_western_military_survey_corps_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_fiscal_v3 = yes }
 		custom_tooltip = ffpa_outer_western_integration_state_snapshot_tt
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_western_cadastre_review_v2 } }
@@ -1345,7 +1351,8 @@ ffpa_flavor.32 = {
 		default_option = yes
 		ffpa_clear_byz_western_citizenship_rewards_v1 = yes
 		set_variable = { name = ffpa_byz_western_citizenship_choice_v2 value = 1 }
-		add_modifier = { name = ffpa_byz_western_universal_citizenship_v2 }
+		custom_tooltip = ffpa_byz_western_universal_citizenship_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_civic_v3 = yes }
 		custom_tooltip = ffpa_byz_western_universal_incorporation_tt
 		hidden_effect = {
 			ffpa_refresh_byz_western_citizenship_incorporation_states_v1 = yes
@@ -1368,7 +1375,8 @@ ffpa_flavor.32 = {
 		name = ffpa_flavor.32.b
 		ffpa_clear_byz_western_citizenship_rewards_v1 = yes
 		set_variable = { name = ffpa_byz_western_citizenship_choice_v2 value = 2 }
-		add_modifier = { name = ffpa_byz_western_provincial_civic_compact_v2 }
+		custom_tooltip = ffpa_byz_western_provincial_civic_compact_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_civic_v3 = yes }
 		every_scope_state = {
 			limit = {
 				ffpa_is_byzantine_western_integration_state = yes
@@ -1403,7 +1411,8 @@ ffpa_flavor.32 = {
 		name = ffpa_flavor.32.c
 		ffpa_clear_byz_western_citizenship_rewards_v1 = yes
 		set_variable = { name = ffpa_byz_western_citizenship_choice_v2 value = 3 }
-		add_modifier = { name = ffpa_byz_western_service_citizenship_v2 }
+		custom_tooltip = ffpa_byz_western_service_citizenship_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_civic_v3 = yes }
 		every_scope_state = {
 			limit = {
 				ffpa_is_byzantine_outer_western_integration_state = yes
@@ -1482,7 +1491,8 @@ ffpa_flavor.33 = {
 		default_option = yes
 		ffpa_clear_byz_western_representation_rewards_v1 = yes
 		set_variable = { name = ffpa_byz_western_representation_choice_v2 value = 1 }
-		add_modifier = { name = ffpa_byz_western_common_electoral_roll_v2 }
+		custom_tooltip = ffpa_byz_western_common_electoral_roll_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_civic_v3 = yes }
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_western_representation_review_v2 } }
 			add_loyalists = { value = 0.02 interest_group = ig:ig_intelligentsia }
@@ -1512,7 +1522,8 @@ ffpa_flavor.33 = {
 			}
 			add_modifier = ffpa_byz_western_provincial_delegations_state_v2
 		}
-		add_modifier = { name = ffpa_byz_western_provincial_delegations_v2 }
+		custom_tooltip = ffpa_byz_western_provincial_delegations_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_civic_v3 = yes }
 		custom_tooltip = ffpa_western_integration_state_snapshot_tt
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_western_representation_review_v2 } }
@@ -1536,8 +1547,10 @@ ffpa_flavor.33 = {
 		trigger = { country_has_monarchy_law = yes }
 		ffpa_clear_byz_western_representation_rewards_v1 = yes
 		set_variable = { name = ffpa_byz_western_representation_choice_v2 value = 3 }
+		remove_variable = ffpa_byz_western_notables_senate_variant_v2
 		set_variable = ffpa_byz_western_crown_senate_variant_v2
-		add_modifier = { name = ffpa_byz_western_crown_senate_v2 }
+		custom_tooltip = ffpa_byz_western_crown_senate_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_civic_v3 = yes }
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_western_representation_review_v2 } }
 			add_loyalists = { value = 0.03 interest_group = ig:ig_landowners }
@@ -1556,8 +1569,10 @@ ffpa_flavor.33 = {
 		trigger = { NOT = { country_has_monarchy_law = yes } }
 		ffpa_clear_byz_western_representation_rewards_v1 = yes
 		set_variable = { name = ffpa_byz_western_representation_choice_v2 value = 3 }
+		remove_variable = ffpa_byz_western_crown_senate_variant_v2
 		set_variable = ffpa_byz_western_notables_senate_variant_v2
-		add_modifier = { name = ffpa_byz_western_notables_senate_v2 }
+		custom_tooltip = ffpa_byz_western_notables_senate_v3_tt
+		hidden_effect = { ffpa_sync_byz_western_civic_v3 = yes }
 		if = {
 			limit = { NOT = { has_variable = ffpa_byz_western_representation_review_v2 } }
 			add_loyalists = { value = 0.02 interest_group = ig:ig_landowners }
@@ -2592,6 +2607,7 @@ ffpa_flavor.65 = {
 	option = {
 		name = ffpa_flavor.65.a
 		default_option = yes
+		custom_tooltip = ffpa_byz_renovatio_hegemony_v3_tt
 	}
 }
 
