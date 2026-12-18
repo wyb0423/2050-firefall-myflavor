@@ -111,6 +111,7 @@ je_ffpa_tur_ottoman_commonwealth = {
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_ottoman_commonwealth.dds"
 	group = je_group_historical_content
 	modifiers_while_active = { ffpa_tur_commonwealth_transition_strain_v3 }
+	widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_commonwealth_cmf_icons" container = "custom_widget_container_je_icon" }
 	scripted_progress_bar = ffpa_tur_commonwealth_consensus_bar_v3
 	scripted_progress_bar = ffpa_tur_commonwealth_backlash_bar_v3
 	scripted_button = ffpa_tur_cw_community_congress_button_v3

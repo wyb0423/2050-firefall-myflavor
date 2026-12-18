@@ -15,7 +15,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_civil_code_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_civil_code_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_modernization_phases_1_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_1 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_modernization_phases_1_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_modernization_phases_1_running', 'ffpa_tur_cmf_modernization_phases_1')]" }
  }
  com_journal_entry_enactment_phase = {
     blockoverride "max_width" { max_width = 164 }
@@ -28,7 +28,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_literacy_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_literacy_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_literacy_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_modernization_phases_2_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_2 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_modernization_phases_2_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_modernization_phases_2_running', 'ffpa_tur_cmf_modernization_phases_2')]" }
  }
  com_journal_entry_enactment_phase = {
     blockoverride "max_width" { max_width = 164 }
@@ -41,7 +41,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_equality_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_equality_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_equality_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_modernization_phases_3_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_3 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_modernization_phases_3_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_modernization_phases_3_running', 'ffpa_tur_cmf_modernization_phases_3')]" }
  }
  } }
  widget = { size = { 504 40 } hbox = { spacing = 6
@@ -56,7 +56,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_defense_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_defense_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_defense_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_modernization_phases_4_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_4 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_modernization_phases_4_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_modernization_phases_4_running', 'ffpa_tur_cmf_modernization_phases_4')]" }
  }
  com_journal_entry_enactment_phase = {
     blockoverride "max_width" { max_width = 164 }
@@ -69,7 +69,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_tax_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_tax_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_tax_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_modernization_phases_5_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_5 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_modernization_phases_5_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_modernization_phases_5_running', 'ffpa_tur_cmf_modernization_phases_5')]" }
  }
  com_journal_entry_enactment_phase = {
     blockoverride "max_width" { max_width = 164 }
@@ -82,7 +82,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_reform_republicanism_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_reform_republicanism_complete_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_reform_republicanism_in_progress_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_modernization_phases_6_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_modernization_phases_6 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_modernization_phases_6_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_modernization_phases_6_running', 'ffpa_tur_cmf_modernization_phases_6')]" }
  }
  } }
  }
@@ -102,7 +102,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage1_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_landbridge_stage1_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_landbridge_stage1_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_landbridge_phases_1_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_landbridge_phases_1 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_landbridge_phases_1_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_landbridge_phases_1_running', 'ffpa_tur_cmf_landbridge_phases_1')]" }
  }
  com_journal_entry_enactment_phase = {
     blockoverride "max_width" { max_width = 249 }
@@ -115,7 +115,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage2_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_landbridge_stage2_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_landbridge_stage2_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_landbridge_phases_2_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_landbridge_phases_2 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_landbridge_phases_2_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_landbridge_phases_2_running', 'ffpa_tur_cmf_landbridge_phases_2')]" }
  }
  } }
  widget = { size = { 504 40 } hbox = { spacing = 6
@@ -130,7 +130,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage3_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_landbridge_stage3_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_landbridge_stage3_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_landbridge_phases_3_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_landbridge_phases_3 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_landbridge_phases_3_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_landbridge_phases_3_running', 'ffpa_tur_cmf_landbridge_phases_3')]" }
  }
  com_journal_entry_enactment_phase = {
     blockoverride "max_width" { max_width = 249 }
@@ -143,7 +143,7 @@ types ffpa_tur_route_pillar_widgets {
     blockoverride "past_phase_visibility" { visible = "[GetScriptedGui('ffpa_tur_landbridge_stage4_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]" }
     blockoverride "not_reached_phase_visibility" { visible = "[And(Not(GetScriptedGui('ffpa_tur_landbridge_stage4_v2_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)), Not(GetScriptedGui('ffpa_tur_landbridge_stage4_in_progress').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)))]" }
     tooltip = ffpa_tur_cmf_landbridge_phases_4_tt
-    blockoverride "phase_name" { text = ffpa_tur_cmf_landbridge_phases_4 }
+    blockoverride "phase_name" { text = "[SelectLocalization(GetScriptedGui('ffpa_tur_cmf_landbridge_phases_4_running_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End), 'ffpa_tur_cmf_landbridge_phases_4_running', 'ffpa_tur_cmf_landbridge_phases_4')]" }
  }
  } }
  }
@@ -167,60 +167,60 @@ types ffpa_tur_route_banner_widgets {
     }
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_civil_code_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_civil_code_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_civil_code_strain_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_civil_code_strain_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_reform_literacy_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_reform_literacy_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_literacy_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_literacy_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_literacy_strain_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_literacy_strain_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_reform_equality_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_reform_equality_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_equality_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_equality_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_equality_strain_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_equality_strain_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_reform_defense_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_reform_defense_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_defense_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_defense_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_defense_strain_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_defense_strain_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_reform_defense_industry_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_reform_tax_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_defense_industry_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_defense_industry_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_tax_strain_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_tax_strain_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_reform_tax_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_reform_republicanism_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_tax_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_tax_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_republicanism_strain_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_republicanism_strain_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_reform_republicanism_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_reform_push_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_republicanism_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_republicanism_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_push_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_push_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_reform_momentum_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_reform_consultation_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_momentum_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_momentum_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_consultation_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_consultation_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_transition_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
@@ -286,39 +286,60 @@ types ffpa_tur_route_banner_widgets {
     }
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_dir_stage1_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_landbridge_stage_works_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_dir_stage1_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_dir_stage1_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_landbridge_stage_works_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_landbridge_stage_works_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_dir_stage2_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_tur_landbridge_procurement_expenses_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_dir_stage2_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_dir_stage2_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_landbridge_procurement_expenses_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_landbridge_procurement_expenses_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_dir_stage3_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_1_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_dir_stage3_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_dir_stage3_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_1_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_1_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_dir_stage3_international_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_2_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_dir_stage3_international_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_dir_stage3_international_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_2_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_2_v3').GetTooltip]"
    }
    icon = {
-    visible = "[GetScriptedGui('ffpa_tur_directorate_landbridge_legacy_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_3_1_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
     using = tooltip_se
     size = { 35 35 }
-    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_directorate_landbridge_legacy_v2').GetIcon]"
-    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_directorate_landbridge_legacy_v2').GetTooltip]"
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_3_1_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_3_1_v3').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_3_2_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_3_2_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_3_2_v3').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_4_1_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_4_1_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_4_1_v3').GetTooltip]"
+   }
+   icon = {
+    visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_4_2_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
+    using = tooltip_se
+    size = { 35 35 }
+    texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_4_2_v3').GetIcon]"
+    tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_4_2_v3').GetTooltip]"
    }
   }
  }

@@ -31,6 +31,7 @@
 - 恢复 Firefall 最终数据库中缺失的 `BYZ` 身份和 GRE → BYZ 成立链。
 - 保持原版 `TUR`，不创建第二个等价土耳其 tag。
 - 定义 `ffpa_ottoman`、`ffpa_rhomaic`、TUR/BYZ 专属政体与政府称谓，以及 BYZ 动态国名、旗帜和党名适配。
+- `ffpa_ottoman` 的传统为 `tradition_rumelian`、`arab_cultural_sphere`、`tradition_persianate`，痴迷商品为咖啡与烟草。`ffpa_flavor.3` 对已整合且未分裂的 11 个核心州和动乱低于 25% 的七线目标州补充故土。仅在符合条件的州内，将接纳等级至少为 3 的非该文化人口的 20% 转入新文化。保持 Firefall 原文化和 TUR 定义不变。
 - 为 TUR 提供两个通用及三条建国路线各两个国家集团候选名称，为 BYZ 提供两个通用及五类政体各一个候选名称；这些条目只扩展随机名称池，不自动改名。
 - 定义 BYZ、奥斯曼共同体、安卡拉共和国与重建总署九组利益集团风味名称使用的十四个 `ig_trait_ffpa_*` trait；每组映射仍保留至少一个原版槽位。
 - 提供东地中海状态机使用的意识形态与文化接受 modifier 类型。
@@ -59,6 +60,9 @@
 - `common/journal_entries/ffpa_eastern_mediterranean_precursors.txt`、`common/journal_entries/ffpa_turkish_route_pillars.txt`
 - `common/{script_values,scripted_buttons,scripted_triggers,scripted_effects,scripted_guis}/ffpa_turkish_route_pillars*.txt`（含单独命名的 `ffpa_turkish_route_pillar_buttons.txt`）
 - `common/scripted_buttons/ffpa_turkish_frontier_buttons.txt`
+- `common/scripted_buttons/ffpa_turkish_commonwealth_buttons.txt`、`common/scripted_buttons/ffpa_byzantine_commonwealth_buttons.txt`
+- `tools/generate_consolidated_modifiers.py` 生成 `common/{static_modifiers,scripted_effects}/ffpa_consolidated_modifiers_gen.txt` 和双语 `ffpa_consolidated_modifiers_gen_l_*.yml`。
+- `tools/generate_cmf_project_widgets.py` 同步 `common/{script_values,scripted_guis}/ffpa_journal_forecasts.txt` 和双语 `ffpa_journal_forecasts_l_*.yml`。预测和施工月数只读，生成源及产物同批提交。
 - `common/company_types/ffpa_turkish_companies.txt`（两家公司共用原版名贵商品，见 §7）
 - `gui/ffpa_turkish_route_pillars.gui`、两份 `ffpa_turkish_route_pillars_l_*.yml`
 - `music/ffpa_superevent_cues.txt`、双语 `ffpa_superevent_cues_l_*.yml`：全仓仅六首超事件触发曲（TUR 四首、BYZ 两首，`mood = no`），不设日常情绪曲和播放器分类；六首用户本地提供音源均已转码为 Ogg 并启用对应事件 cue；公开发布前必须核验外部录音与改编授权及补全署名。音源交接见 [视听计划 §3](../superpowers/specs/2026-12-09-tur-art-and-audio-plan.md)。
@@ -117,11 +121,21 @@
 - `namespace = ffpa_flavor` 的既有东地中海事件 ID 空间，以及新增 TUR 内容专用的 `namespace = ffpa_tur_flavor`。
 - `on_country_formed`、月度迁移检查、首次选举和 BYZ 公民权白名单州动态整合入口。
 - BYZ 成立时与 TUR 取得奥斯曼共同体身份时的一次性 trait 分配；`ffpa_byzantine_interest_group_traits_v1`、`ffpa_byzantine_devout_loyal_trait_v1`、`ffpa_ottoman_interest_group_traits_v1` 分别门控状态补发及 BYZ 虔信者忠诚槽的东正教归正。
-- 版本化迁移、一次性事件标记、共同体三轴进退和清理路径。
+- 版本化迁移、一次性事件标记、土耳其共同体双条、拜占庭共同体三轴及各自的清理路径。
+
+### v3 进度、国家修正和读档
+
+- 高门的 `ffpa_tur_commonwealth_consensus_v3` 与 `ffpa_tur_commonwealth_backlash_v3` 取值 0–100。旧三轴只在缺少共识时按总和 ÷ 180 换算，旧条休眠。四个按钮共用 `ffpa_tur_cw_change_v3`，社会缓冲按阻力是否达到 70 分别减 40 或 25，不消耗共识。阻力满值触发 `.180`，共识减 25，阻力回到 40。完成需共识满、阻力低于 70、包容法律与五组中至少四组达标。跨区实证需七线任一完成或完整持有，或至少三个已整合、未分裂、动乱低于 15% 的外围州。
+- 三路线开线使用各自的八年动员。十线 `ffpa_tur_flavor.61–68/.161–162` 一次选择结算，保留 `.170–179` 处理既有标识，新链不再调度。埃及直供写入 `ffpa_tur_egypt_grain_corridor_v3`，首都储备立即加 25（上限 100），此后月度加 1。储备达到 80 时维护成本并入安全档。
+- 六矢手动开工，最多两项并行。沿用 `ffpa_tur_reform_<矢>_active_v2` 和 `*_months_v2`，满 18 月验收。违约、法律失效或中段待选时暂停。第 8 月触发 `.181–186`，`*_mid_pending_v3` 和 `*_mid_fired_v3` 分别记录待选与已触发。每项阵痛独立挂卸，日志失效去除阵痛并保留工程进度。
+- 陆桥 `ffpa_tur_landbridge_stage<N>_active_v3`、`*_months_v3` 记录四段串行施工，每段 12 月，违约暂停。第二、三段第 6 月分别触发 `.187/.188`，第三段完成后等 `.121` 选定条款，才能启动第四段。
+- BYZ `ffpa_byz_new_rome_consolidation_v3` 保留原生巩固条的小数进度。首都与内政稳定每月加 1，和平且合法性至少 75 再加 0.5，失稳减 0.5。满 24 仍须稳定，可付费巡视。复兴工程和共同体各有活动负担。共同体行政与稳定分别需七个核心州达到 80% 市场接入、动乱低于 15%，公民轴需五种文化中四种接纳达标。法典、归化、区域基金三个按钮分别推进三轴。
+- `ffpa_migrate_tur_byz_refinement_v3` 以 `ffpa_tur_byz_refinement_migrated_v3` 区分 TUR（1）与 BYZ（2），新局、成立和同版读档分别核对。重复调用不得改写原选择或再次派发。旧二次结算票据清除时要保留有效主结算。只在现有入口处理能识别的旧状态，不保证更早版本存档兼容。
+- 12 组 `ffpa_cons_*_v3` 由 `ffpa_sync_*_v3` 按选择和完成记录重算，`ffpa_ensure_*_v3` 用于补挂。三线宪制、边疆、六矢、陆桥、行政、本土与海峡国策，以及 BYZ 光复、西方财税、西方公民、公共体各组内只占一格。三项原 20 年支柱遗产不再派发。州奖励、文化接纳协议和共享地区建设契约维持各自归属。
 
 **边界与风险**
 
-- 变量名带 `_v1` / `_v2` 的键都是存档 API，不是可清理的命名噪音。
+- 变量名带 `_v1`、`_v2`、`_v3` 的键均按存档 API 管理。
 - `ffpa_tur_state_project_v1` 的值 1/2/3 分别固定表示高门、共和国、重建总署；路线终局、工程、海峡和地区治理选择变量同样属于存档 API。后续政体变化不得自动重写建国路线。
 - `ffpa_tur_republic_interest_group_identity_v1` 与 `ffpa_tur_directorate_interest_group_identity_v1` 是路线身份包的状态补发门控；只能在严格 TUR、匹配路线且终局选择已存在时设置。
 - `ffpa_tur_front_<front>_complete_v1`、`ffpa_tur_front_<front>_retry_cooldown_v1`、`ffpa_tur_front_<front>_resolution_pending_v1`、`ffpa_tur_temporary_claim_<state>_v1`、十条前线 JE 与 `ffpa_tur_flavor.60–84/.161–166/.170–179` 都是存档 API；州范围或状态语义变化时必须版本化迁移。
@@ -172,6 +186,8 @@
 
 ## 东地中海模块修改的额外验证
 
+- 运行 `python3 tools/generate_consolidated_modifiers.py --check` 和 `python3 tests/check_tur_byz_refinement_v3.py --game-root GAME --upstream CMF --upstream ... --upstream FIREFALL --upstream COMPAT`。按加载顺序逐一传入实际依赖，包含提供四种文化接纳词条的 1.15 兼容包。专项核对生成修正、四条完整路线的永久国家修正上限（各 7 格）、两次迁移、前线、共同体、六矢、月数与双语文案。实机样本见[日志回归](../journal-regression.md)。
+
 - Firefall 开局尚无 TUR/GRE/BYZ country 对象时，其他国家不得获得其政府类型、决议、JE、事件、迁移变量或国家集团候选名称；对应 tag 形成后这些内容只对正确 country definition 开放。
 - GRE 自有《爱琴海的十字路口》（`je_ffpa_gre_hellenic_destiny_v1`）现代希腊与新罗马雄心双路线互斥且不锁君主制，原版 `je_greek_nationalism` 与 `greece.5` 人口撤离不再生效；BYZ 成立保留已有宣称，`formation.3` 只授予巴尔干与安纳托利亚核心宣称；TUR 不被替换。
 - BYZ《新罗马再加冕》不重复验收 10/12 领土，三条政体路线（`ffpa_byz_polity_route_v2`）互斥且均开启《罗马人的共同体》；共同体三轴支持各自加速因子，完成奖励不重复。
@@ -182,7 +198,7 @@
 - 黑海、高原和丘库罗瓦—幼发拉底工程只奖励实际工程州，连同安纳托利亚干线满足四选三后计划大会只触发一次；海峡三种制度互斥并只作用于 TUR 拥有的东色雷斯。
 - 鲁米利亚、东方水利贸易和非洲港口治理会议只消费既有地区完成查询，不授予宣称、不重复触发，也不读取地区 JE 内部字段。
 - TUR 成立时补齐 Firefall 成立清单中的 11 州核心宣称；已有领土或其他来源宣称不被重写，核心宣称不因前线结束或标签变化清理。
-- 共和国、重建总署和高门只显示各自前线及正确解锁顺序；活动或待结算前线占用唯一槽位，成功、部分超时、主动撤回、战争中延迟结算和五年重试均能幂等收尾。
+- 共和国、重建总署和高门只显示各自前线及正确解锁顺序；活动或待结算前线按前线分别占槽，最多两条，成功、部分超时、主动撤回、战争中延迟结算和五年重试均能幂等收尾。
 - 临时宣称只在边疆委员会授权时添加；清理必须同时要求逐州来源标记，保留已取得州和启动前已有的宣称，前线成功不得自动完成地区建设。
 - FFPA 管理的 TUR 不显示或完成 Tech & Res 奥斯曼崩溃日志；旧活动实例失效时不拆分领土，并在一年清理窗口吸收已排程事件对 TUR 崩溃变量的回写；未标记 TUR 保持上游行为。
 - TUR 常驻央地日志的两个极端计时分别推进且离开极端会倒退；首都供应异常严格对应谷物、首都运输、首都电力和首都市场接入四项，失败后的首都地区与国家修正均随时间衰减，并固定留在失败时的首都州。

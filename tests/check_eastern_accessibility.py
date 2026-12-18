@@ -49,8 +49,19 @@ def main():
 
     rebuild = one(journal_outcome(JE['je_ffpa_tur_rebuild_anatolia'], 'complete'), 'trigger')
     scalar(one(rebuild, 'calc_true_if'), 'amount', '>=', 8)
-    scalar(next(v for tip in fields(rebuild, 'custom_tooltip') for k, o, v in entries(tip) if k == 'gdp'), 'multiply', '=', 1.15)
+    scalar(next(v for tip in fields(rebuild, 'custom_tooltip') for k, o, v in entries(tip) if k == 'gdp'), 'multiply', '=', '1.20')
     scalar(one(rebuild, 'any_scope_state'), 'count', '>=', 6)
+    scalar(rebuild, 'government_legitimacy', '>=', 50)
+    scalar(rebuild, 'bureaucracy', '>=', 0)
+    scalar(rebuild, 'ffpa_has_no_insurrectionary_movement', '=', 'yes')
+    tur = JE['je_ffpa_tur_ottoman_commonwealth']
+    assert len(fields(tur, 'scripted_button')) == 4
+    gate = one(journal_outcome(tur, 'complete'), 'trigger')
+    assert 'ffpa_tur_cw_regional_proof_v3' in str(gate)
+    scalar(TR['ffpa_tur_cw_baseline_v3'], 'government_legitimacy', '>=', 60)
+    scalar(one(TR['ffpa_tur_cw_advanced_v3'], 'any_scope_state'), 'turmoil', '<', '0.12')
+    assert len(fields(JE['je_ffpa_byz_rhomaic_commonwealth_v2'], 'scripted_button')) == 3
+    assert len(fields(JE['je_ffpa_byz_new_rome'], 'scripted_button')) == 1
     new_rome = one(journal_outcome(JE['je_ffpa_byz_new_rome'], 'complete'), 'trigger')
     stable = 'ffpa_byz_new_rome_stable_v3'
     scalar(new_rome, stable, '=', 'yes')
@@ -81,7 +92,7 @@ def main():
         scalar(block, 'bureaucracy', '>=', 0)
         scalar(one(block, 'any_scope_state'), 'count', '>=', count)
         if name != 'porte_charter':
-            scalar(block, 'literacy_rate', '>=', '0.25')
+            scalar(block, 'literacy_rate', '>=', '0.50')
     council = TR['ffpa_tur_ai_frontier_council_ready_v1']
     assert {k for k, _, _ in entries(council)} == {'ffpa_tur_frontier_council_ready_v1', 'infamy', 'gold_reserves'}
     scalar(council, 'infamy', '<', 'infamy_threshold:infamous')
@@ -121,6 +132,7 @@ def main():
     for lang in ('english', 'simp_chinese'):
         path = ROOT / f'localization/{lang}/ffpa_eastern_mediterranean_cmf_l_{lang}.yml'
         loc = parse_loc(path.read_text(encoding='utf-8-sig'), lang)
+        assert 'ffpa_byz_commonwealth_civic_bar_cmf_tooltip' not in loc
         for tag, leg, admin, civic, legitimacy, count, access, cultures in thresholds:
             base = f'ffpa_{tag}_commonwealth_'
             for status in ('yes', 'no'):

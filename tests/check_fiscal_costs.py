@@ -20,7 +20,7 @@ def main():
     for file in (ROOT/'common/static_modifiers').glob('*.txt'):
         mods.update({k:v for k,v in definitions(file).items() if k.startswith('ffpa_')})
     fiscal={k:v for k,v in mods.items() if fields(v,'country_expenses_add') or fields(v,'country_tax_income_add')}
-    assert len(fiscal)==33, 'Review fiscal coverage when adding/removing an owned monetary modifier'
+    assert len(fiscal)==42, 'Review fiscal coverage when adding/removing an owned monetary modifier'
     for key,block in fiscal.items():
         assert [k for k,_,_ in entries(block) if k!='icon']==['country_expenses_add'], (key,'Do not scale nonfinancial effects by a money amount')
         assert one(block,'country_expenses_add')=='1',key
@@ -38,7 +38,7 @@ def main():
         'ffpa_byz_supply_veterans_reform_cost_v1':'ffpa_byz_supply_veterans_reform_expenses_v2',
     }
     calls=[]; seen_pairs=set()
-    for folder in ('common/scripted_effects','events'):
+    for folder in ('common/scripted_effects','common/scripted_buttons','events'):
         for file in (ROOT/folder).glob('*.txt'):
             if not file.name.startswith('ffpa_'):continue
             for top,body in definitions(file).items():
@@ -74,30 +74,55 @@ def main():
                         assert s.country['modifiers']==before
                         s.tick(base[0]);assert not s.country['modifiers'],name
     assert seen_pairs==set(pairs)
-    assert {name for name,_ in calls}==set(fiscal), 'An owned fiscal modifier has no checked application'
+    fee = 'ffpa_tur_capital_supply_expenses_v2'
+    assert {name for name,_ in calls} == set(fiscal) - {fee}, 'An owned fiscal modifier has no checked application'
     effects=definitions(ROOT/'common/scripted_effects/ffpa_permanent_governance_effects.txt')
     for body in effects.values():
         for parent,key,value in walk(body):
             if key=='remove_modifier' and value in pairs:
                 assert pairs[value] in fields(parent,'remove_modifier'),(value,'Missing companion cleanup')
-    # Permanent reserve fee is added once, preserved during a band, and removed on tier loss/cleanup.
-    s.effects=effects;s.country=s.scope(gdp=52000000);s.now=0
-    s.country['variables']['ffpa_tur_capital_reserve_v1']=80
-    refresh='ffpa_tur_refresh_capital_country_tiers_v2'
-    # Only this shorthand is needed by the existing reserve branch.
-    def normalize(block):
-        return [x for k,o,v in entries(block) for x in (k,o,(['name','=',v] if k=='add_modifier' and isinstance(v,str) else normalize(v) if isinstance(v,list) else v))]
-    s.effects={k:normalize(v) for k,v in effects.items()}
-    s.run(refresh);fee='ffpa_tur_capital_supply_expenses_v2'
-    snapshot=s.country['modifiers'][fee];assert snapshot==(math.inf,2500)
-    s.country['gdp']*=10;s.run(refresh);assert s.country['modifiers'][fee]==snapshot
-    s.country['variables']['ffpa_tur_capital_reserve_v1']=29;s.run(refresh);assert fee not in s.country['modifiers']
-    s.country['variables']['ffpa_tur_capital_reserve_v1']=80;s.run(refresh)
-    clear=s.effects['ffpa_clear_tur_supply_tier_modifiers_v1']
+    # The secure band now carries its maintenance without scaling nonfinancial effects by GDP.
+    secure = 'ffpa_tur_capital_supply_secure_v1'
+    assert float(one(mods[secure], 'country_government_wages_mult')) == .06
+    assert float(one(mods[secure], 'country_bureaucracy_mult')) == -.03
+    from check_byz_reform_notification import ReformScript
+    sim = ReformScript('TUR')
+    sim.country.update(gdp=52000000)
+    for reserve in (80, 100, 79, 29, 80):
+        sim.country['variables']['ffpa_tur_capital_reserve_v1'] = reserve
+        for _ in range(2):
+            sim.run('ffpa_tur_refresh_capital_country_tiers_v2')
+            assert (secure in sim.country['modifiers']) == (reserve >= 80)
+            assert fee not in sim.country['modifiers']
+    clear = effects['ffpa_clear_tur_supply_tier_modifiers_v1']
     assert 'ffpa_tur_clear_capital_city_tiers_v2' in str(clear)
-    for k,o,v in entries(clear):
-        if k=='if': s.run([k,o,v])
-    assert fee not in s.country['modifiers']
+    for k, op, v in entries(clear):
+        if k == 'if':
+            sim.run([k, op, v])
+    assert secure not in sim.country['modifiers'] and fee not in sim.country['modifiers']
+
+    expected = dict(tur_cw_community_congress=24, tur_cw_civic_service=30,
+                    tur_cw_multilingual_schools=24, tur_cw_social_buffer=18,
+                    tur_rebuild_rail_repair=24, tur_rebuild_provincial_order=24,
+                    byz_new_rome_inspection=18, byz_cw_admin_code=24,
+                    byz_cw_civic_naturalization=24, byz_cw_regional_fund=24)
+    buttons = {k: v for file in (ROOT/'common/scripted_buttons').glob('ffpa*.txt')
+               for k, v in definitions(file).items()}
+    eastern = definitions(ROOT/'common/scripted_effects/ffpa_eastern_mediterranean_effects.txt')
+    for slug, cooldown in expected.items():
+        button = buttons['ffpa_' + slug + '_button_v3']
+        assert int(one(one(button, 'cooldown'), 'months')) == cooldown
+        action = one(button, 'effect')
+        if slug.startswith('byz_'):
+            apply = 'ffpa_' + slug + '_apply_v3'
+            assert one(action, apply) == 'yes'
+            action = eastern[apply]
+        timed = [v for _, k, v in walk(action) if k == 'add_modifier']
+        assert timed and all(0 < int(one(v, 'months')) < cooldown for v in timed), slug
+        for v in timed:
+            if one(v, 'name') in fiscal:
+                assert one(v, 'multiplier') in ('ffpa_fiscal_weekly_small_v1', 'ffpa_fiscal_weekly_medium_v1')
+    print('PASS: 10 action cooldowns exceed every benefit and fee duration. Secure supply uses one slot.')
     print(f'PASS: {len(fiscal)} fiscal modifiers, {len(calls)} applications, root-scoped GDP, split costs, matching expiry, emergency doubling and reserve cleanup.')
     print('NOT TESTED: engine scope construction, tooltip rendering, actual budget entries or old timed snapshot migration.')
 

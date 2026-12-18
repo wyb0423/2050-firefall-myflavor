@@ -36,7 +36,6 @@ ffpa_tur_capital_supply_secure_v1_icon_visible = { scope = country is_valid = { 
 
 ffpa_tur_capital_supply_serviceable_v1_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_capital_supply_serviceable_v1 } }
 
-ffpa_tur_capital_supply_expenses_v2_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_capital_supply_expenses_v2 } }
 
 ffpa_tur_capital_supply_purchase_cost_v1_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_capital_supply_purchase_cost_v1 } }
 
@@ -52,11 +51,15 @@ ffpa_byz_public_welfare_proactive_v2_icon_visible = { scope = country is_valid =
 
 ffpa_byz_public_law_proactive_v2_icon_visible = { scope = country is_valid = { has_modifier = ffpa_byz_public_law_proactive_v2 } }
 
-ffpa_byz_public_law_intact_v1_icon_visible = { scope = country is_valid = { has_modifier = ffpa_byz_public_law_intact_v1 } }
+ffpa_cons_byz_public_polity_intact_1_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_cons_byz_public_polity_intact_1_v3 } }
 
-ffpa_byz_public_welfare_intact_v1_icon_visible = { scope = country is_valid = { has_modifier = ffpa_byz_public_welfare_intact_v1 } }
+ffpa_cons_byz_public_polity_intact_2_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_cons_byz_public_polity_intact_2_v3 } }
 
-ffpa_byz_public_recognition_intact_v1_icon_visible = { scope = country is_valid = { has_modifier = ffpa_byz_public_recognition_intact_v1 } }
+ffpa_cons_byz_public_polity_intact_3_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_cons_byz_public_polity_intact_3_v3 } }
+ffpa_cons_byz_public_polity_intact_4_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_cons_byz_public_polity_intact_4_v3 } }
+ffpa_cons_byz_public_polity_intact_5_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_cons_byz_public_polity_intact_5_v3 } }
+ffpa_cons_byz_public_polity_intact_6_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_cons_byz_public_polity_intact_6_v3 } }
+ffpa_cons_byz_public_polity_intact_7_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_cons_byz_public_polity_intact_7_v3 } }
 
 ffpa_byz_public_new_decree_cost_v1_icon_visible = { scope = country is_valid = { has_modifier = ffpa_byz_public_new_decree_cost_v1 } }
 
@@ -111,14 +114,14 @@ scope = country
  is_valid = { OR = {
 has_modifier = ffpa_tur_center_local_crisis_v2
 has_modifier = ffpa_tur_center_central_crisis_v2
-has_modifier = ffpa_tur_center_reform_tax_v2
-has_modifier = ffpa_tur_center_reform_audit_v2
-has_modifier = ffpa_tur_center_legacy_1_v2
-has_modifier = ffpa_tur_center_legacy_2_v2
-has_modifier = ffpa_tur_center_legacy_3_v2
-has_modifier = ffpa_tur_center_legacy_4_v2
-has_modifier = ffpa_tur_center_legacy_5_v2
-has_modifier = ffpa_tur_center_legacy_6_v2
+has_modifier = ffpa_cons_tur_center_administration_1_v3
+has_modifier = ffpa_cons_tur_center_administration_2_v3
+has_modifier = ffpa_cons_tur_center_administration_3_1_v3
+has_modifier = ffpa_cons_tur_center_administration_3_2_v3
+has_modifier = ffpa_cons_tur_center_administration_3_3_v3
+has_modifier = ffpa_cons_tur_center_administration_3_4_v3
+has_modifier = ffpa_cons_tur_center_administration_3_5_v3
+has_modifier = ffpa_cons_tur_center_administration_3_6_v3
 has_modifier = ffpa_tur_center_dispute_140_a_v2
 has_modifier = ffpa_tur_center_dispute_140_b_v2
 has_modifier = ffpa_tur_center_dispute_141_a_v2
@@ -156,7 +159,6 @@ has_modifier = ffpa_tur_capital_dispute_148_a_v2
 has_modifier = ffpa_tur_capital_dispute_148_b_v2
   has_modifier = ffpa_tur_capital_supply_secure_v1
   has_modifier = ffpa_tur_capital_supply_serviceable_v1
-  has_modifier = ffpa_tur_capital_supply_expenses_v2
   has_modifier = ffpa_tur_capital_supply_purchase_cost_v1
   has_modifier = ffpa_tur_capital_granary_release_v1
   has_modifier = ffpa_tur_capital_emergency_rationing_v1
@@ -171,9 +173,13 @@ ffpa_byz_public_cmf_icons_visible = {
   has_modifier = ffpa_byz_public_recognition_proactive_v2
   has_modifier = ffpa_byz_public_welfare_proactive_v2
   has_modifier = ffpa_byz_public_law_proactive_v2
-  has_modifier = ffpa_byz_public_law_intact_v1
-  has_modifier = ffpa_byz_public_welfare_intact_v1
-  has_modifier = ffpa_byz_public_recognition_intact_v1
+  has_modifier = ffpa_cons_byz_public_polity_intact_1_v3
+  has_modifier = ffpa_cons_byz_public_polity_intact_2_v3
+  has_modifier = ffpa_cons_byz_public_polity_intact_3_v3
+  has_modifier = ffpa_cons_byz_public_polity_intact_4_v3
+  has_modifier = ffpa_cons_byz_public_polity_intact_5_v3
+  has_modifier = ffpa_cons_byz_public_polity_intact_6_v3
+  has_modifier = ffpa_cons_byz_public_polity_intact_7_v3
   has_modifier = ffpa_byz_public_new_decree_cost_v1
   has_modifier = ffpa_byz_public_benefaction_cost_v1
   has_modifier = ffpa_byz_public_benefaction_expenses_v2
@@ -303,36 +309,36 @@ ffpa_tur_center_central_crisis_v2_icon_visible = {
 scope = country is_valid = { has_modifier = ffpa_tur_center_central_crisis_v2 }
 }
 
-ffpa_tur_center_reform_tax_v2_icon_visible = {
-scope = country is_valid = { has_modifier = ffpa_tur_center_reform_tax_v2 }
+ffpa_cons_tur_center_administration_1_v3_icon_visible = {
+scope = country is_valid = { has_modifier = ffpa_cons_tur_center_administration_1_v3 }
 }
 
-ffpa_tur_center_reform_audit_v2_icon_visible = {
-scope = country is_valid = { has_modifier = ffpa_tur_center_reform_audit_v2 }
+ffpa_cons_tur_center_administration_2_v3_icon_visible = {
+scope = country is_valid = { has_modifier = ffpa_cons_tur_center_administration_2_v3 }
 }
 
-ffpa_tur_center_legacy_1_v2_icon_visible = {
-scope = country is_valid = { has_modifier = ffpa_tur_center_legacy_1_v2 }
+ffpa_cons_tur_center_administration_3_1_v3_icon_visible = {
+scope = country is_valid = { has_modifier = ffpa_cons_tur_center_administration_3_1_v3 }
 }
 
-ffpa_tur_center_legacy_2_v2_icon_visible = {
-scope = country is_valid = { has_modifier = ffpa_tur_center_legacy_2_v2 }
+ffpa_cons_tur_center_administration_3_2_v3_icon_visible = {
+scope = country is_valid = { has_modifier = ffpa_cons_tur_center_administration_3_2_v3 }
 }
 
-ffpa_tur_center_legacy_3_v2_icon_visible = {
-scope = country is_valid = { has_modifier = ffpa_tur_center_legacy_3_v2 }
+ffpa_cons_tur_center_administration_3_3_v3_icon_visible = {
+scope = country is_valid = { has_modifier = ffpa_cons_tur_center_administration_3_3_v3 }
 }
 
-ffpa_tur_center_legacy_4_v2_icon_visible = {
-scope = country is_valid = { has_modifier = ffpa_tur_center_legacy_4_v2 }
+ffpa_cons_tur_center_administration_3_4_v3_icon_visible = {
+scope = country is_valid = { has_modifier = ffpa_cons_tur_center_administration_3_4_v3 }
 }
 
-ffpa_tur_center_legacy_5_v2_icon_visible = {
-scope = country is_valid = { has_modifier = ffpa_tur_center_legacy_5_v2 }
+ffpa_cons_tur_center_administration_3_5_v3_icon_visible = {
+scope = country is_valid = { has_modifier = ffpa_cons_tur_center_administration_3_5_v3 }
 }
 
-ffpa_tur_center_legacy_6_v2_icon_visible = {
-scope = country is_valid = { has_modifier = ffpa_tur_center_legacy_6_v2 }
+ffpa_cons_tur_center_administration_3_6_v3_icon_visible = {
+scope = country is_valid = { has_modifier = ffpa_cons_tur_center_administration_3_6_v3 }
 }
 
 ffpa_tur_center_dispute_140_a_v2_icon_visible = {
@@ -413,7 +419,9 @@ ffpa_tur_frontier_cmf_icons_visible_v3 = {
 	scope = country
 	is_valid = {
 		OR = {
-			has_modifier = ffpa_tur_frontier_mobilization_v2
+			has_modifier = ffpa_tur_frontier_mobilization_porte_v3
+			has_modifier = ffpa_tur_frontier_mobilization_republic_v3
+			has_modifier = ffpa_tur_frontier_mobilization_directorate_v3
 			has_modifier = ffpa_tur_frontier_withdrawal_v2
 			has_modifier = ffpa_tur_frontier_failure_v2
 			has_modifier = ffpa_tur_frontier_settlement_1_v2
@@ -425,7 +433,9 @@ ffpa_tur_frontier_cmf_icons_visible_v3 = {
 		}
 	}
 }
-ffpa_tur_frontier_mobilization_icon_visible_v3 = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_mobilization_v2 } }
+ffpa_tur_frontier_mobilization_porte_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_mobilization_porte_v3 } }
+ffpa_tur_frontier_mobilization_republic_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_mobilization_republic_v3 } }
+ffpa_tur_frontier_mobilization_directorate_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_mobilization_directorate_v3 } }
 ffpa_tur_frontier_withdrawal_icon_visible_v3 = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_withdrawal_v2 } }
 ffpa_tur_frontier_failure_icon_visible_v3 = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_failure_v2 } }
 ffpa_tur_frontier_settlement_1_icon_visible_v3 = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_settlement_1_v2 } }
@@ -434,3 +444,15 @@ ffpa_tur_frontier_settlement_3_icon_visible_v3 = { scope = country is_valid = { 
 ffpa_tur_frontier_settlement_4_icon_visible_v3 = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_settlement_4_v2 } }
 ffpa_tur_frontier_settlement_5_icon_visible_v3 = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_settlement_5_v2 } }
 ffpa_tur_frontier_settlement_6_icon_visible_v3 = { scope = country is_valid = { has_modifier = ffpa_tur_frontier_settlement_6_v2 } }
+
+ffpa_tur_commonwealth_cmf_icons_visible = {
+ scope = country
+ is_valid = { OR = {
+  has_modifier = ffpa_tur_commonwealth_backlash_mid_v3
+  has_modifier = ffpa_tur_commonwealth_backlash_high_v3
+  has_modifier = ffpa_tur_commonwealth_setback_v3
+ } }
+}
+ffpa_tur_commonwealth_backlash_mid_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_commonwealth_backlash_mid_v3 } }
+ffpa_tur_commonwealth_backlash_high_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_commonwealth_backlash_high_v3 } }
+ffpa_tur_commonwealth_setback_v3_icon_visible = { scope = country is_valid = { has_modifier = ffpa_tur_commonwealth_setback_v3 } }

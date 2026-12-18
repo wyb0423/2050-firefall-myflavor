@@ -286,6 +286,15 @@ def progress_tooltips(result, header):
     """Generate native captions and country-scoped forecasts from the monthly formulas."""
     values, guis, strings, captions = [header], [header], {}, {}
 
+    # CMF phase labels can be evaluated before initialization or after completion.
+    # Only read an existing country counter. The GUI selects the running label separately.
+    counters = [f'ffpa_tur_reform_{arrow}_months_v2' for arrow in
+                ('civil_code', 'literacy', 'equality', 'defense', 'tax', 'republicanism')]
+    counters += [f'ffpa_tur_landbridge_stage{i}_months_v3' for i in range(1, 5)]
+    for counter in counters:
+        values.append(f'{counter}_display = {{ value = 0 if = {{ limit = {{ has_variable = {counter} }} '
+                      f'add = var:{counter} }} }}\n')
+
     def amount_row(effect, key, label, inverted):
         color = '-' if inverted else '+'
         number = f"[ROOT.GetCountry.MakeScope.ScriptValue('{key}')|{color}=2]"
@@ -307,7 +316,7 @@ def progress_tooltips(result, header):
             tip = bar + '_breakdown'
             label = '$' + one(block, 'name') + '$'
             fractional = (bar.startswith(('ffpa_byz_commonwealth_', 'ffpa_tur_commonwealth_')) or
-                          bar in ('ffpa_tur_register_balance_bar_v1', 'ffpa_byz_dynatoi_pressure_bar_v1',
+                          bar in ('ffpa_byz_new_rome_consolidation_bar_v3', 'ffpa_tur_register_balance_bar_v1', 'ffpa_byz_dynatoi_pressure_bar_v1',
                                   'ffpa_usa_gov_credit_bar', 'ffpa_usa_gov_risk_bar'))
             precision = 1 if fractional else 0
             # Victorian Century face: name, highlighted percentage, then current/maximum; only the name opens the forecast.
@@ -338,12 +347,13 @@ def progress_tooltips(result, header):
                          'ffpa_tur_capital_famine_factor'),
                         ('{ value = 0 if = { limit = { ffpa_tur_capital_engineering_count_v2 >= 2 } add = 1 } }',
                          'ffpa_tur_capital_engineering_factor_v2'),
-                    ]
-                    rows += [
                         ('{ value = 0 if = { limit = { ffpa_tur_capital_external_pressure_v2 = yes } subtract = 2 } }',
                          'ffpa_tur_capital_external_pressure_factor_v2'),
                         ('{ value = 0 if = { limit = { is_at_war = yes } subtract = 1 } }',
                          'ffpa_tur_capital_war_factor_v2'),
+                        # Native reserve rows reference delta_1 through delta_9 by ID. Append only.
+                        ('{ value = 0 if = { limit = { has_variable = ffpa_tur_egypt_grain_corridor_v3 } add = 1 } }',
+                         'ffpa_tur_capital_egypt_grain_factor_v3'),
                     ]
                 for i, (value, label) in enumerate(rows, 1):
                     key = f'{bar}_delta_{i}'
@@ -422,8 +432,8 @@ def progress_tooltips(result, header):
     result['common/scripted_guis/ffpa_journal_forecasts.txt'] = ''.join(guis)
     result['common/script_values/ffpa_journal_forecasts.txt'] = ''.join(values)
     for lang, total, halved, unscaled in (
-        ('english', 'Monthly total', 'Land survey halves the sources above ×0.5', '#grey Land survey: not yet in effect#!'),
-        ('simp_chinese', '每月合计', '田产清丈：以上来源减半 ×0.5', '#grey 田产清丈：尚未生效#!'),
+        ('english', 'Monthly total', 'Land ownership review halves the sources above ×0.5', '#grey Land ownership review: not yet in effect#!'),
+        ('simp_chinese', '每月合计', '土地产权核查：以上来源减半 ×0.5', '#grey 土地产权核查：尚未生效#!'),
     ):
         catalog = dict(strings, ffpa_ui_monthly_total=total, ffpa_ui_halved=halved, ffpa_ui_unscaled=unscaled)
         catalog.update({key: text[lang] for key, text in captions.items()})

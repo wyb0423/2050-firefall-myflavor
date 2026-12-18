@@ -190,8 +190,8 @@ def arithmetic_checks():
         expected += .70 - (.25 if survey == 1 else 0)
         assert abs(calc(values['ffpa_byz_dynatoi_monthly_pressure_gain_v1'], state) - expected) < 1e-8
         count += 1
-    for anomalies, famine, completed, war, pressure in itertools.product(
-            itertools.product((False, True), repeat=4), ('yes', 'no'), (False, True), ('yes', 'no'), (False, True)):
+    for anomalies, famine, completed, war, pressure, egypt in itertools.product(
+            itertools.product((False, True), repeat=4), ('yes', 'no'), (False, True), ('yes', 'no'), (False, True), (False, True)):
         grain, transport, electricity, access = anomalies
         threshold = .35 if completed else .25
         state = {'market_capital': {'market': {'mg:grain': {'market_goods_pricier': threshold+.01 if grain else threshold}}},
@@ -208,11 +208,14 @@ def arithmetic_checks():
             assert calc(values['ffpa_tur_capital_supply_anomaly_count_v1'], partial) == sum(anomalies[1:])
         no_city = {k: v for k, v in state.items() if k != 'capital'}
         assert calc(values['ffpa_tur_capital_supply_anomaly_count_v1'], no_city) == int(grain)
+        if egypt:
+            state['has_variable'].add('ffpa_tur_egypt_grain_corridor_v3')
         actual = calc(values['ffpa_tur_capital_monthly_reserve_change_v1'],state)
-        expected = (3,1,-2,-5,-8)[sum(anomalies)] - (10 if famine == 'yes' else 0) + int(completed)
+        expected = (3,1,-2,-5,-8)[sum(anomalies)] - (10 if famine == 'yes' else 0) + int(completed) + int(egypt)
         if pressure: expected -= 2
         if war == 'yes': expected -= 1
-        assert actual == expected == calc(reserve_bar, state)
+        rows = sum(number(f'ffpa_tur_capital_reserve_bar_v1_delta_{i}', state) for i in range(1, 11))
+        assert actual == expected == calc(reserve_bar, state) == rows
         for reserve in (0,1,50,99,100): assert 0 <= max(0,min(100,reserve+actual)) <= 100
         count += 1
     pulse = definitions(ROOT/'common/scripted_effects/ffpa_permanent_governance_effects.txt')['ffpa_monthly_tur_capital_supply_v1']
@@ -281,7 +284,23 @@ def governance_effect_checks(loc):
     assert one(one(one(one(guards[guard], 'is_valid'), 'OR'), 'any_scope_state'), 'has_modifier') == mod
     eastern = definitions(ROOT / 'common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt')
     check_state_icon(gui, loc, eastern, guard, mod, mod + '_icon_tt')
-    assert set(modifiers) <= covered | state_mods, set(modifiers) - covered - state_mods
+    retired = {'ffpa_tur_capital_supply_expenses_v2', 'ffpa_tur_center_reform_tax_v2',
+               'ffpa_tur_center_reform_audit_v2', *(f'ffpa_tur_center_legacy_{i}_v2' for i in range(1, 7)),
+               *(f'ffpa_byz_public_{p}_intact_v1' for p in ('law', 'welfare', 'recognition'))}
+    assert retired <= modifiers.keys() and not retired & covered
+    assert set(modifiers) - retired <= covered | state_mods, set(modifiers) - retired - covered - state_mods
+    generated = definitions(ROOT / 'common/static_modifiers/ffpa_consolidated_modifiers_gen.txt')
+    current = {m for m in generated if m.startswith(('ffpa_cons_byz_public_', 'ffpa_cons_tur_center_'))}
+    assert len(current) == 15 and current <= covered
+    for name in ('ffpa_byz_public', 'ffpa_tur_register', 'ffpa_tur_commonwealth', 'ffpa_tur_frontier'):
+        body = gui.split('type ' + name + '_cmf_icons =', 1)[1].split('\n }\n', 1)[0]
+        outer = name + '_cmf_icons_visible' + ('_v3' if name == 'ffpa_tur_frontier' else '')
+        assert f"GetScriptedGui('{outer}')" in body.split('icon = {', 1)[0]
+        rendered = re.findall(r"GetTimedModifier\('([^']+)'\).GetIcon", body)
+        gates = fields(one(one(guards[outer], 'is_valid'), 'OR'), 'has_modifier')
+        assert sorted(rendered) == sorted(gates) and len(set(rendered)) == len(rendered), name
+    assert {f'ffpa_tur_commonwealth_{m}_v3' for m in ('backlash_mid', 'backlash_high', 'setback')} <= covered
+    assert {f'ffpa_tur_frontier_mobilization_{r}_v3' for r in ('porte', 'republic', 'directorate')} <= covered
     for lang in loc:
         assert len({m for m in modifiers if loc[lang][m] == loc[lang][state_mod]}) == 1
     return len(covered | state_mods)
@@ -388,13 +407,42 @@ def main():
                     native_journals.add(key)
                 else:
                     journal_count+=1;bar_count+=len(bars)
-    assert len(native_journals) == 35 and len(bar_modes) == 42
+    assert len(native_journals) == 36 and len(bar_modes) == 42
+    east = definitions(ROOT/'common/journal_entries/ffpa_eastern_mediterranean_journal_entries.txt')
+    assert fields(east['je_ffpa_tur_ottoman_commonwealth'], 'scripted_progress_bar') == [
+        'ffpa_tur_commonwealth_consensus_bar_v3', 'ffpa_tur_commonwealth_backlash_bar_v3']
+    assert one(east['je_ffpa_byz_new_rome'], 'scripted_progress_bar') == 'ffpa_byz_new_rome_consolidation_bar_v3'
+    dormant = {f'ffpa_tur_commonwealth_{k}_bar' for k in ('administration', 'civic', 'stability')}
+    assert not dormant.intersection(bar_modes)
+    burdens = {'tur_rebuild_anatolia': 'tur_anatolia_postwar_disorder',
+               'tur_ottoman_commonwealth': 'tur_commonwealth_transition_strain',
+               'tur_gate_of_two_continents': 'tur_straits_works_burden',
+               'byz_new_rome': 'byz_new_rome_consolidation_strain',
+               'byz_rhomaic_commonwealth_v2': 'byz_commonwealth_admin_cost',
+               'byz_restore_new_rome': 'byz_new_rome_works_burden'}
+    for je, modifier in burdens.items():
+        assert one(east['je_ffpa_' + je], 'modifiers_while_active') == ['ffpa_' + modifier + '_v3']
     pillars = {'je_ffpa_tur_republic_modernization_v2', 'je_ffpa_tur_republic_regional_pact_v2',
                'je_ffpa_tur_directorate_landbridge_v2'}
-    assert native_modifiers == pillars | {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
+    assert native_modifiers == pillars | {'je_ffpa_' + j for j in burdens} | {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
                                           'je_ffpa_tur_reconstruction_directorate'}
-    assert len(banners) == 32 and native_modifiers & banners == pillars
+    assert len(banners) == 33 and native_modifiers & banners == pillars | {
+        'je_ffpa_tur_ottoman_commonwealth', 'je_ffpa_tur_gate_of_two_continents', 'je_ffpa_byz_restore_new_rome'}
     assert (ROOT / 'gui/ffpa_turkish_route_pillars.gui').read_text().count('datamodel = "[JournalEntry.GetTimedModifiers]"') == 2
+    pillar_gui = (ROOT / 'gui/ffpa_turkish_route_pillars.gui').read_text()
+    pillar_guards = definitions(ROOT / 'common/scripted_guis/ffpa_turkish_route_pillars.txt')
+    for journal in pillars:
+        name = journal.removeprefix('je_').removesuffix('_v2') + '_cmf_icons'
+        body = pillar_gui.split('type ' + name + ' =', 1)[1].split('\n }\n', 1)[0]
+        outer = name + '_visible'
+        assert f"GetScriptedGui('{outer}')" in body.split('icon = {', 1)[0]
+        gates = fields(one(one(pillar_guards[outer], 'is_valid'), 'OR'), 'has_modifier')
+        icons = re.findall(r"GetTimedModifier\('([^']+)'\).GetIcon", body)
+        assert icons and sorted(icons) == sorted(gates) and len(set(icons)) == len(icons)
+        for icon in icons:
+            guard = icon + '_pillar_visible'
+            assert f"GetScriptedGui('{guard}')" in body and f"GetTimedModifier('{icon}').GetTooltip" in body
+            assert one(one(pillar_guards[guard], 'is_valid'), 'has_modifier') == icon
     tur_gate_banner_checks(loc)
     layout = (ROOT / 'gui/ffpa_journal_layout.gui').read_text()
     for required in ('size = { 560 120 }', 'JournalEntry.GetType.GetGroup.GetIllustration', 'JournalEntry.GetIcon',
@@ -426,12 +474,12 @@ def main():
     for file in (ROOT/'common/scripted_progress_bars').glob('ffpa*.txt'):
         for bar,block in definitions(file).items():
             checked_bars.add(bar)
-            for field in (('name','desc') if bar_modes[bar]=='native' else ('desc','second_desc')):
+            for field in (('name','desc') if bar in dormant or bar_modes[bar]=='native' else ('desc','second_desc')):
                 key=one(block,field).strip('"')
                 assert all(key in loc[lang] for lang in loc),key
             assert fields(block, 'monthly_progress'), bar
             assert '_crisis_bar' not in bar
-            if 'campaign_elapsed_bar' in bar or bar.endswith('_elapsed_bar_v2') or 'dynatoi_pressure' in bar or bar == 'ffpa_usa_gov_risk_bar':
+            if 'campaign_elapsed_bar' in bar or bar.endswith('_elapsed_bar_v2') or 'dynatoi_pressure' in bar or bar in ('ffpa_usa_gov_risk_bar', 'ffpa_tur_commonwealth_backlash_bar_v3'):
                 assert one(block, 'default_bad') == one(block, 'is_inverted') == 'yes'
             if 'pillar_bar' in bar:
                 assert one(block, 'default_green') == 'yes' and one(block, 'max_value') == '100'
@@ -446,10 +494,10 @@ def main():
                     if bar == 'ffpa_tur_register_balance_bar_v1':
                         assert 'ffpa_tur_center_target_v2' in caption
                     elif bar.endswith('_growth_bar'):
-                        assert '|0]%#!' in caption
+                        assert '|0]%#!' in caption and caption.count('|D]') == caption.count('@money!') == 2
                     else:
                         assert '#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!' in caption, bar
-    assert checked_bars==set(bar_modes), 'Missing progress bar definition'
+    assert checked_bars == set(bar_modes) | dormant, 'Missing progress bar definition'
     for key,value in loc['english'].items():
         for ref in re.findall(r"(?:GetCustom|ScriptValue|GetScriptValueDesc)\('([^']+)'\)",value):
             if 'cmf' in key: assert ref in catalogs,ref

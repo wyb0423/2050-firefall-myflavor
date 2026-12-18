@@ -147,8 +147,8 @@ class Country(ReformScript):
 
 class JournalCountry(Country):
     """Only the active JE scopes and native bar operations used by the four buttons."""
-    def __init__(self):
-        super().__init__()
+    def __init__(self, tag='BYZ'):
+        super().__init__(tag)
         self.values.update(read('script_values', 'ffpa_fiscal_values'))
         self.bars = {}
         self.country.update(gdp=52000000, capital=self.scope(state_region='s:STATE_EASTERN_THRACE'),
@@ -226,6 +226,7 @@ def consolidation(new):
     pulse = one(one(new, 'on_monthly_pulse'), 'effect')
     complete = one(journal_outcome(new, 'complete'), 'trigger')
     s = JournalCountry()
+    s.values.update(read('script_values', 'ffpa_journal_forecasts'))
     s.country['journals'].add(NEW_ROME)
     variables = s.country['variables']
     regions = fields(one(s.triggers['ffpa_is_byz_commonwealth_core_state'], 'OR'), 'state_region')
@@ -234,9 +235,12 @@ def consolidation(new):
 
     def rate():
         delta = 0
-        for part in fields(monthly, 'progress_condition'):
+        for i, part in enumerate(fields(monthly, 'progress_condition'), 1):
             change = without(part, 'limit', 'else') if s.cond(one(part, 'limit')) else one(part, 'else')
-            delta += s.calc(change, s.country)
+            amount = s.calc(change, s.country)
+            assert s.value(f'{BAR}_delta_{i}', s.country) == amount
+            delta += amount
+        assert s.value(BAR + '_monthly_total', s.country) == delta
         return delta
 
     # A pre-bar save must restart the JE once. A later reload retains fractional progress.
@@ -974,25 +978,27 @@ def western_and_construction():
     assert one(mods['ffpa_region_adriatic_arsenals'],'building_naval_administration_throughput_add') == '0.15'
 
 
-def installed_types(roots):
+def installed_keys(roots, folder):
     # Later files at the same relative path replace earlier sources before key overrides.
-    def keys(folder):
-        merged = {}
-        for root in roots:
-            assert (root/'common').exists(), root
-            for f in (root/'common'/folder).rglob('*.txt'):
-                merged[f.relative_to(root)] = f
-        return {k for f in merged.values() for k in re.findall(
-            r'^(?:(?:REPLACE|INJECT|REPLACE_OR_CREATE):)?([\w-]+)\s*=\s*\{',
-            f.read_text(encoding='utf-8-sig'), re.M)}
-    types = keys('modifier_type_definitions')
+    merged = {}
+    for root in roots:
+        assert (root/'common').exists(), root
+        for f in (root/'common'/folder).rglob('*.txt'):
+            merged[f.relative_to(root)] = f
+    return {k for f in merged.values() for k in re.findall(
+        r'^(?:(?:REPLACE|INJECT|REPLACE_OR_CREATE):)?([\w-]+)\s*=\s*\{',
+        f.read_text(encoding='utf-8-sig'), re.M)}
+
+
+def installed_types(roots):
+    types = installed_keys(roots, 'modifier_type_definitions')
     checked = {k for name, block in MODS.items() if name.startswith(('ffpa_region_', 'ffpa_byz_', 'ffpa_gre_modern', 'ffpa_cons_byz_'))
                for k, _, _ in entries(block) if k != 'icon' and (name.endswith(('_v2', '_v3')) or
                name.startswith(('ffpa_region_', 'ffpa_byz_dynatoi_tier', 'ffpa_gre_modern', 'ffpa_byz_renovatio'))
                or name.endswith('_intact_v1'))}
     assert not checked-types, sorted(checked-types)
-    assert {'military_drill','enlistment_offices','trench_works','general_staff'} <= keys('technology/technologies')
-    assert {'building_arms_industry','building_munition_plant','building_artillery_foundry'} <= keys('buildings')
+    assert {'military_drill','enlistment_offices','trench_works','general_staff'} <= installed_keys(roots, 'technology/technologies')
+    assert {'building_arms_industry','building_munition_plant','building_artillery_foundry'} <= installed_keys(roots, 'buildings')
     print(f'PASS: {len(checked)} installed modifier types, four military technologies and three armament buildings.')
 
 
