@@ -1,6 +1,7 @@
 """Cross-module TUR/BYZ regression using installed modifier types and the real scripted effects."""
 import argparse
 from copy import deepcopy
+from itertools import product
 from math import inf
 from pathlib import Path
 import re
@@ -8,7 +9,8 @@ import subprocess
 import sys
 
 from check_byz_overhaul_v2 import REGIONS, GENERATED, installed_keys
-from check_tur_overhaul_v2 import FRONTS, TurJournalCountry, phase2_country, read
+from check_tur_overhaul_v2 import FRONTS, TurJournalCountry, phase2_country, read, walk_assignments
+from check_usa_governance import without
 from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 from validate_localization import parse as parse_loc
 
@@ -37,8 +39,20 @@ def generated(game, upstream):
     vanilla = installed_keys([game], 'modifier_type_definitions')
     installed = installed_keys([game, *upstream, ROOT], 'modifier_type_definitions')
     mods = read('static_modifiers', GENERATED)
+    assert len(mods) == 80
+    syncs = read('scripted_effects', GENERATED)
+    live = {one(call, 'ID') for effect in syncs.values()
+            for key, call in walk_assignments(effect) if key == 'ffpa_cons_keep_v3'}
+    assert len(live) == 135 and set(mods) <= live
+    for module in ('turkish_flavor', 'permanent_governance', 'eastern_mediterranean'):
+        mods.update({k: v for k, v in read('static_modifiers', f'ffpa_{module}_modifiers').items() if k in live})
+    assert mods.keys() == live
+    for lang in ('english', 'simp_chinese'):
+        keys = {key for path in (ROOT / 'localization' / lang).glob('*.yml')
+                for key in parse_loc(path.read_text(encoding='utf-8-sig'), lang)}
+        assert live <= keys, (lang, live - keys)
     types = {k for body in mods.values() for k, _, _ in entries(body) if k != 'icon'}
-    assert mods and types and types <= installed, types - installed
+    assert len(types) == 67 and types <= installed, types - installed
     print('Types supplied by the load stack beyond vanilla:', sorted(types - vanilla))
     retired = re.compile(r'\badd_modifier\s*=\s*(?:\{\s*name\s*=\s*)?(' + '|'.join(RETIRED) + r')\b')
     for folder in ('common', 'events'):
@@ -46,7 +60,7 @@ def generated(game, upstream):
             script = re.sub(r'#.*', '', path.read_text(encoding='utf-8-sig'))
             assert not retired.search(script), path
             assert not re.search(r'\bid\s*=\s*ffpa_tur_flavor\.17\d\b', script), path
-    print(f'PASS: {len(mods)} generated modifiers, {len(types)} installed types, no retired grants or follow-ups.')
+    print(f'PASS: {len(mods)} active modifiers, {len(types)} installed types, no retired grants or follow-ups.')
 
 
 def migrate(s, tag):
@@ -62,10 +76,30 @@ def steady(s, tag, expected, legacy):
     mods = s.country['modifiers']
     mods.update(dict.fromkeys(legacy, (inf, 1)))
     migrate(s, tag)
-    assert not legacy.intersection(mods) and not RETIRED.intersection(mods), mods
-    assert set(mods) == expected and len(mods) <= 7 and not s.events, mods
+    assert not (legacy - expected).intersection(mods) and not RETIRED.intersection(mods), mods
+    assert set(mods) == expected and not s.events, mods
     assert all(duration == inf for duration, _ in mods.values())
     return len(mods)
+
+
+def founding_reward():
+    # .102 can precede the route choice. All three constitutions share this first reward.
+    grant = ['if', '=', one(one(EVENTS['ffpa_tur_flavor.102'], 'option'), 'if')]
+    for route, (debates, _) in ROUTES.items():
+        s = phase2_country()
+        v, mods = s.country['variables'], s.country['modifiers']
+        v['ffpa_tur_overhaul_migrated_v2'] = 1
+        s.run(grant)
+        assert mods == {'ffpa_tur_federal_reunion_v2': (inf, 1)}
+        project = 'ottoman' if route == 'porte' else route
+        s.run(f'ffpa_set_tur_state_project_{project}_v1')
+        assert mods == {'ffpa_tur_federal_reunion_v2': (inf, 1)}
+        v[f'ffpa_tur_{route}_{debates.split()[0]}_choice_v1'] = 1
+        for other in ROUTES:
+            s.run(f'ffpa_ensure_tur_{other}_constitution_v3')
+        s.run(grant)
+        assert mods == {f'ffpa_cons_tur_{route}_constitution_1_v3': (inf, 1)}
+    print('PASS: .102 founding reward before, during and after all three route choices.')
 
 
 def full_routes():
@@ -80,9 +114,14 @@ def full_routes():
                  ffpa_tur_anatolian_plan_congress_choice_v1=1, ffpa_tur_straits_convention_choice_v1=1)
         v.update({f'ffpa_tur_{route}_{name}_choice_v1': 1 for name in debates.split()})
         v.update({f'ffpa_tur_front_{name}_complete_v1': 1 for name in fronts.split()})
-        expected = {f'ffpa_cons_tur_{route}_constitution_1111_v3',
+        expected = {f'ffpa_cons_tur_{route}_constitution_11_v3',
+                    ('ffpa_tur_porte_waqf_autonomy_v2', 'ffpa_tur_rep_civilian_supremacy_v2',
+                     'ffpa_tur_dir_central_corps_v2')[i - 1],
+                    ('ffpa_tur_porte_central_charter_v2', 'ffpa_tur_republic_assembly_settlement_v2',
+                     'ffpa_tur_directorate_etatist_settlement_v2')[i - 1],
                     f'ffpa_cons_tur_frontier_hegemony_{route}_{255 if i == 1 else 15}_v3',
-                    'ffpa_cons_tur_anatolia_straits_policy_1_1_v3', 'ffpa_tur_capital_supply_secure_v1',
+                    'ffpa_tur_anatolian_state_combines_v1', 'ffpa_tur_straits_open_passage_country_v2',
+                    'ffpa_tur_capital_supply_secure_v1',
                     f'ffpa_cons_tur_center_administration_3_{choice}_v3'}
         old = RETIRED | {'ffpa_tur_federal_reunion_v2', 'ffpa_tur_center_reform_tax_v2',
                          'ffpa_tur_center_reform_audit_v2', f'ffpa_tur_center_legacy_{choice}_v2'}
@@ -119,9 +158,11 @@ def full_routes():
            'ffpa_byz_western_universal_citizenship'}
     old.update(f'ffpa_byz_{region}_restored_v2' for region in REGIONS)
     old.update(f'ffpa_byz_public_{key}_intact_v1' for key in ('law', 'welfare', 'recognition'))
-    expected = keep | {'ffpa_cons_byz_western_civic_1_1_v3', 'ffpa_cons_byz_western_fiscal_1_1_v3',
+    expected = keep | {'ffpa_byz_western_universal_citizenship_v2', 'ffpa_byz_western_common_electoral_roll_v2',
+                       'ffpa_byz_mediterranean_industrial_credit_v2', 'ffpa_byz_western_uniform_cadastre_burden_v2',
                        'ffpa_cons_byz_restoration_hegemony_full_v3', 'ffpa_cons_byz_public_polity_intact_7_v3'}
     counts['BYZ'] = steady(s, 'BYZ', expected, old)
+    assert counts == dict(porte=9, republic=10, directorate=9, BYZ=9), counts
     print('PASS: full route permanent slots after two migrations', counts)
 
 
@@ -192,6 +233,36 @@ def culture_and_fronts():
         assert s.country['variables'][reserve] == end
         assert s.country['variables']['ffpa_tur_egypt_grain_corridor_v3'] == 1
     print('PASS: culture, 11 core and 31 peripheral regions, 10 settlements, 3 mobilizations and Egypt +25.')
+
+
+def settlement_cleanup():
+    s = phase2_country()
+    for slug in FRONTS:
+        # No state instances in this fixture. Retain the real country cleanup.
+        cleanup = f'ffpa_cleanup_tur_front_{slug}_predecessor_tracking_v1'
+        region = one(s.effects[cleanup], 'every_state_region')
+        state = f'ffpa_cleanup_tur_front_{slug}_predecessor_state_v1'
+        assert one(one(region, 'every_scope_state'), state) == 'yes'
+        s.effects[cleanup] = without(s.effects[cleanup], 'every_state_region')
+    for slug in FRONTS:
+        prefix = 'ffpa_tur_front_' + slug
+        saved = {f'ffpa_tur_front_{f}_completion_predecessor_ready_v1': 1 for f in FRONTS}
+        for pending, journal, result, resolving in product((False, True), repeat=4):
+            s.country['journals'] = {'je_' + prefix} if journal else set()
+            expected = dict(saved)
+            if result:
+                expected[prefix + '_result_pending_v2'] = 1
+            if resolving:
+                expected[prefix + '_resolution_pending_v1'] = 1
+            s.country['variables'] = dict(expected)
+            if pending:
+                s.country['variables'][prefix + '_settlement_pending_v2'] = 1
+                if not (journal or result or resolving):
+                    del expected[prefix + '_completion_predecessor_ready_v1']
+            for _ in range(2):
+                s.run('ffpa_migrate_tur_front_settlements_v3')
+                assert s.country['variables'] == expected and not s.events and not s.country['modifiers']
+    print('PASS: 160 combinations of front settlement, journal, result and resolution, twice each.')
 
 
 def commonwealth():
@@ -359,6 +430,19 @@ def arrows(upstream):
         s.run(one(button, 'effect'))
     assert s.value('ffpa_tur_modernization_active_count_v3', s.country) == 2
     assert set(s.country['modifiers']) == {f'ffpa_tur_reform_{a}_strain_v3' for a in ARROWS[:2]}
+    # Two projects reach the same threshold together, in their original order.
+    for _ in range(8):
+        s.run(pulse)
+    assert s.events == ['ffpa_tur_flavor.181', 'ffpa_tur_flavor.182']
+    for _ in range(2):
+        s.run(pulse)
+        assert all(s.country['variables'][f'ffpa_tur_reform_{a}_months_v2'] == 8 for a in ARROWS[:2])
+    for incident in s.events:
+        s.run(one(EVENTS[incident], 'immediate'))
+        s.run(fields(EVENTS[incident], 'option')[1])
+    for _ in range(12):
+        s.run(pulse)
+    assert s.events == [f'ffpa_tur_flavor.{i}' for i in (181, 182, 110, 111)]
     print('PASS: two Firefall starts and all laws ready, 2-project cap, 6 midpoints, completions and cancellations.')
 
 
@@ -441,8 +525,10 @@ if __name__ == '__main__':
                         help='In load order, including Firefall and 1.15 compatibility definitions')
     args = parser.parse_args()
     generated(args.game_root, args.upstream)
+    founding_reward()
     full_routes()
     culture_and_fronts()
+    settlement_cleanup()
     commonwealth()
     arrows(args.upstream)
     presentation()

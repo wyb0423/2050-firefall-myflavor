@@ -47,12 +47,22 @@ def totals(*names):
 
 
 def check_reward(s, group, suffix, sources):
-    """Exactly one permanent country slot with the sum of the old components."""
     key = f'ffpa_cons_byz_{group}_{suffix}_v3'
-    expected = {key: (inf, 1)} if sources else {}
+    if group.startswith('western_'):
+        names = set(sources)
+    elif group == 'restoration_hegemony' and suffix != 'full':
+        names = set()
+        for section in (7, 24, 96):
+            part = suffix & section
+            if part and part & (part - 1):
+                names.add(f'ffpa_cons_byz_restoration_hegemony_{part}_v3')
+            elif part:
+                names.add(f'ffpa_byz_{list(REGIONS)[part.bit_length() - 1]}_restored_v2')
+    else:
+        names = {key} if sources else set()
+    expected = dict.fromkeys(names, (inf, 1))
     assert s.country['modifiers'] == expected, (key, s.country['modifiers'])
-    if sources:
-        assert totals(key) == totals(*sources), (key, sources)
+    assert totals(*names) == totals(*sources), (key, sources)
     # A healthy monthly ensure must not even temporarily remove the reward.
     ensure = f'ffpa_ensure_byz_{group}_v3'
     s.country['modifiers'] = MappingProxyType(expected)
@@ -809,9 +819,9 @@ def refinement_recovery():
         assert s.country['variables']['ffpa_byz_refinement_migrated_v3'] == 1
         assert s.country['variables']['ffpa_byz_western_citizenship_choice_v2'] == i
         assert s.country['variables'][f'ffpa_byz_western_{senate}_senate_variant_v2'] == 1
-        assert set(s.country['modifiers']) == {'ffpa_cons_byz_restoration_hegemony_1_v3',
-            'ffpa_cons_byz_public_polity_intact_1_v3', 'ffpa_cons_byz_western_fiscal_1_0_v3',
-            f'ffpa_cons_byz_western_civic_{i}_{i + 2}_v3'}
+        assert set(s.country['modifiers']) == {'ffpa_byz_balkans_restored_v2',
+            'ffpa_cons_byz_public_polity_intact_1_v3', 'ffpa_byz_mediterranean_industrial_credit_v2',
+            f'ffpa_byz_western_{senate}_senate_v2', legacy[-1] + '_v2'}
         before = deepcopy(s.country)
         s.country['modifiers'] = MappingProxyType(s.country['modifiers'])
         s.run('ffpa_migrate_byz_refinement_v3')
@@ -822,7 +832,7 @@ def refinement_recovery():
         exit_branch, = (b for b in fields(formation, 'else_if') if fields(b, 'ffpa_clear_byz_western_civic_v3'))
         s.run(['if', '=', exit_branch])
         assert not s.country['modifiers'] and s.country['variables'] == before['variables']
-    print('PASS: 169 BYZ aggregate rewards, 13 western options, 125 public states, legacy recovery and tag exit.')
+    print('PASS: 169 BYZ non-empty reward states, 13 western options, 125 public states, legacy recovery and tag exit.')
 
 
 def governance():

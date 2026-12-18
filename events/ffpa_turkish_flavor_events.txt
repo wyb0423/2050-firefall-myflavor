@@ -601,10 +601,7 @@ ffpa_tur_flavor.61 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_5_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 5 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2
-				ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = western_pact } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -631,10 +628,7 @@ ffpa_tur_flavor.61 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_3_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -3 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2
-				ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = western_pact } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -724,10 +718,7 @@ ffpa_tur_flavor.62 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_5_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 5 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_mosul_settlement_pending_v2
-				ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = mosul } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -749,10 +740,7 @@ ffpa_tur_flavor.62 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_4_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -4 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_mosul_settlement_pending_v2
-				ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = mosul } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -843,10 +831,7 @@ ffpa_tur_flavor.63 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_7_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 7 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2
-				ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = rumelia } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -879,10 +864,7 @@ ffpa_tur_flavor.63 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_5_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -5 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2
-				ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = rumelia } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -974,10 +956,7 @@ ffpa_tur_flavor.64 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2
-				ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = aegean_cyprus } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1005,10 +984,7 @@ ffpa_tur_flavor.64 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_4_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -4 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2
-				ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = aegean_cyprus } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1105,10 +1081,7 @@ ffpa_tur_flavor.65 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_levant_settlement_pending_v2
-				ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = levant } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1131,10 +1104,7 @@ ffpa_tur_flavor.65 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_levant_settlement_pending_v2
-				ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = levant } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1167,10 +1137,7 @@ ffpa_tur_flavor.65 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_5_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -5 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_levant_settlement_pending_v2
-				ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = levant } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1267,10 +1234,7 @@ ffpa_tur_flavor.66 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2
-				ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = mesopotamia } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1298,10 +1262,7 @@ ffpa_tur_flavor.66 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_5_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -5 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2
-				ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = mesopotamia } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1406,10 +1367,7 @@ ffpa_tur_flavor.67 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_4_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 4 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_egypt_settlement_pending_v2
-				ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = egypt } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1436,10 +1394,7 @@ ffpa_tur_flavor.67 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_6_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -6 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_egypt_settlement_pending_v2
-				ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = egypt } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1531,10 +1486,7 @@ ffpa_tur_flavor.68 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_5_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 5 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2
-				ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = ifriqiya } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -1562,10 +1514,7 @@ ffpa_tur_flavor.68 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_5_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -5 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2
-				ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = ifriqiya } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -3173,8 +3122,8 @@ ffpa_tur_flavor.170 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_western_pact_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_western_pact_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_western_pact_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_western_pact_settlement_pending_v2 } remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2 ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_western_pact_settlement_pending_v2 } remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2 ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_western_pact_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = western_pact } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_western_pact_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = western_pact } } }
 }
 
 ffpa_tur_flavor.171 = {
@@ -3191,8 +3140,8 @@ ffpa_tur_flavor.171 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_mosul_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_mosul_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_mosul_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_mosul_settlement_pending_v2 } remove_variable = ffpa_tur_front_mosul_settlement_pending_v2 ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_mosul_settlement_pending_v2 } remove_variable = ffpa_tur_front_mosul_settlement_pending_v2 ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_mosul_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = mosul } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_mosul_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = mosul } } }
 }
 
 ffpa_tur_flavor.172 = {
@@ -3209,8 +3158,8 @@ ffpa_tur_flavor.172 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_rumelia_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_rumelia_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_rumelia_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_rumelia_settlement_pending_v2 } remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2 ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_rumelia_settlement_pending_v2 } remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2 ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_rumelia_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = rumelia } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_rumelia_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = rumelia } } }
 }
 
 ffpa_tur_flavor.173 = {
@@ -3227,8 +3176,8 @@ ffpa_tur_flavor.173 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_aegean_cyprus_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_aegean_cyprus_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_aegean_cyprus_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 } remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 } remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = aegean_cyprus } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = aegean_cyprus } } }
 }
 
 ffpa_tur_flavor.174 = {
@@ -3245,8 +3194,8 @@ ffpa_tur_flavor.174 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_levant_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_levant_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_levant_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_levant_settlement_pending_v2 } remove_variable = ffpa_tur_front_levant_settlement_pending_v2 ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_levant_settlement_pending_v2 } remove_variable = ffpa_tur_front_levant_settlement_pending_v2 ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_levant_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = levant } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_levant_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = levant } } }
 }
 
 ffpa_tur_flavor.175 = {
@@ -3263,8 +3212,8 @@ ffpa_tur_flavor.175 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_mesopotamia_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_mesopotamia_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_mesopotamia_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 } remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 } remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = mesopotamia } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = mesopotamia } } }
 }
 
 ffpa_tur_flavor.176 = {
@@ -3281,8 +3230,8 @@ ffpa_tur_flavor.176 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_egypt_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_egypt_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_egypt_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_egypt_settlement_pending_v2 } remove_variable = ffpa_tur_front_egypt_settlement_pending_v2 ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_egypt_settlement_pending_v2 } remove_variable = ffpa_tur_front_egypt_settlement_pending_v2 ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_egypt_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = egypt } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_egypt_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = egypt } } }
 }
 
 ffpa_tur_flavor.177 = {
@@ -3299,8 +3248,8 @@ ffpa_tur_flavor.177 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_ifriqiya_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_ifriqiya_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_ifriqiya_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 } remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 } remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = ifriqiya } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = ifriqiya } } }
 }
 
 ffpa_tur_flavor.161 = {
@@ -3354,10 +3303,7 @@ ffpa_tur_flavor.161 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2
-				ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = caucasus_corridor } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -3379,10 +3325,7 @@ ffpa_tur_flavor.161 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_4_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -4 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2
-				ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = caucasus_corridor } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -3436,8 +3379,8 @@ ffpa_tur_flavor.178 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_caucasus_corridor_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_caucasus_corridor_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_caucasus_corridor_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 } remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 } remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = caucasus_corridor } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = caucasus_corridor } } }
 }
 
 ffpa_tur_flavor.162 = {
@@ -3491,10 +3434,7 @@ ffpa_tur_flavor.162 = {
 				custom_tooltip = ffpa_tur_front_balance_plus_6_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = 6 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2
-				ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = hejaz_red_sea } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -3527,10 +3467,7 @@ ffpa_tur_flavor.162 = {
 				custom_tooltip = ffpa_tur_front_balance_minus_4_v3_tt
 				hidden_effect = { ffpa_shift_tur_front_balance_v3 = { DELTA = -4 } }
 			}
-			hidden_effect = {
-				remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2
-				ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes
-			}
+			hidden_effect = { ffpa_finish_tur_front_settlement_v3 = { FRONT = hejaz_red_sea } }
 		}
 		ai_chance = { factor = 1 }
 	}
@@ -3584,8 +3521,8 @@ ffpa_tur_flavor.179 = {
     option = { name = ffpa_tur_postwar_1_option_v2 custom_tooltip = { text = ffpa_tur_postwar_1_tt_v2 } default_option = yes ffpa_apply_tur_hejaz_red_sea_postwar_v2_1 = yes ai_chance = { factor = 1 } }
     option = { name = ffpa_tur_postwar_2_option_v2 custom_tooltip = { text = ffpa_tur_postwar_2_tt_v2 } ffpa_apply_tur_hejaz_red_sea_postwar_v2_2 = yes ai_chance = { factor = 0.6 } }
     option = { name = ffpa_tur_postwar_3_option_v2 custom_tooltip = { text = ffpa_tur_postwar_3_tt_v2 } ffpa_apply_tur_hejaz_red_sea_postwar_v2_3 = yes ai_chance = { factor = 0.3 } }
-    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 } remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes } ai_chance = { factor = 0.2 } }
-    after = { if = { limit = { has_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 } remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes } }
+    option = { name = ffpa_tur_postwar_decline_v2 if = { limit = { has_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = hejaz_red_sea } } ai_chance = { factor = 0.2 } }
+    after = { if = { limit = { has_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 } ffpa_finish_tur_front_settlement_v3 = { FRONT = hejaz_red_sea } } }
 }
 
 ffpa_tur_flavor.110 = {

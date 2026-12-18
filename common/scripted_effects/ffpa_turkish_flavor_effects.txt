@@ -4304,127 +4304,37 @@ ffpa_migrate_tur_projects_v3 = {
 
 # Only the retired second window relinquishes its state snapshots.
 # The active journal or the first, unanswered result still owns those targets.
+ffpa_finish_tur_front_settlement_v3 = {
+	remove_variable = ffpa_tur_front_$FRONT$_settlement_pending_v2
+	ffpa_cleanup_tur_front_$FRONT$_predecessor_tracking_v1 = yes
+}
+
+ffpa_migrate_tur_front_settlement_v3 = {
+	if = {
+		limit = { has_variable = ffpa_tur_front_$FRONT$_settlement_pending_v2 }
+		remove_variable = ffpa_tur_front_$FRONT$_settlement_pending_v2
+		if = {
+			limit = {
+				NOT = { has_journal_entry = je_ffpa_tur_front_$FRONT$ }
+				NOT = { has_variable = ffpa_tur_front_$FRONT$_result_pending_v2 }
+				NOT = { has_variable = ffpa_tur_front_$FRONT$_resolution_pending_v1 }
+			}
+			ffpa_cleanup_tur_front_$FRONT$_predecessor_tracking_v1 = yes
+		}
+	}
+}
+
 ffpa_migrate_tur_front_settlements_v3 = {
-	if = {
-		limit = { has_variable = ffpa_tur_front_western_pact_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_western_pact_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_western_pact }
-				NOT = { has_variable = ffpa_tur_front_western_pact_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_western_pact_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_western_pact_predecessor_tracking_v1 = yes
-		}
-	}
-	if = {
-		limit = { has_variable = ffpa_tur_front_mosul_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_mosul_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_mosul }
-				NOT = { has_variable = ffpa_tur_front_mosul_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_mosul_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_mosul_predecessor_tracking_v1 = yes
-		}
-	}
-	if = {
-		limit = { has_variable = ffpa_tur_front_rumelia_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_rumelia_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_rumelia }
-				NOT = { has_variable = ffpa_tur_front_rumelia_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_rumelia_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_rumelia_predecessor_tracking_v1 = yes
-		}
-	}
-	if = {
-		limit = { has_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_aegean_cyprus_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_aegean_cyprus }
-				NOT = { has_variable = ffpa_tur_front_aegean_cyprus_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_aegean_cyprus_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_aegean_cyprus_predecessor_tracking_v1 = yes
-		}
-	}
-	if = {
-		limit = { has_variable = ffpa_tur_front_levant_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_levant_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_levant }
-				NOT = { has_variable = ffpa_tur_front_levant_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_levant_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_levant_predecessor_tracking_v1 = yes
-		}
-	}
-	if = {
-		limit = { has_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_mesopotamia_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_mesopotamia }
-				NOT = { has_variable = ffpa_tur_front_mesopotamia_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_mesopotamia_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_mesopotamia_predecessor_tracking_v1 = yes
-		}
-	}
-	if = {
-		limit = { has_variable = ffpa_tur_front_egypt_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_egypt_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_egypt }
-				NOT = { has_variable = ffpa_tur_front_egypt_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_egypt_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_egypt_predecessor_tracking_v1 = yes
-		}
-	}
-	if = {
-		limit = { has_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_ifriqiya_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_ifriqiya }
-				NOT = { has_variable = ffpa_tur_front_ifriqiya_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_ifriqiya_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_ifriqiya_predecessor_tracking_v1 = yes
-		}
-	}
-	if = {
-		limit = { has_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_caucasus_corridor_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_caucasus_corridor }
-				NOT = { has_variable = ffpa_tur_front_caucasus_corridor_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_caucasus_corridor_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_caucasus_corridor_predecessor_tracking_v1 = yes
-		}
-	}
-	if = {
-		limit = { has_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2 }
-		remove_variable = ffpa_tur_front_hejaz_red_sea_settlement_pending_v2
-		if = {
-			limit = {
-				NOT = { has_journal_entry = je_ffpa_tur_front_hejaz_red_sea }
-				NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_result_pending_v2 }
-				NOT = { has_variable = ffpa_tur_front_hejaz_red_sea_resolution_pending_v1 }
-			}
-			ffpa_cleanup_tur_front_hejaz_red_sea_predecessor_tracking_v1 = yes
-		}
-	}
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = western_pact }
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = mosul }
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = rumelia }
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = aegean_cyprus }
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = levant }
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = mesopotamia }
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = egypt }
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = ifriqiya }
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = caucasus_corridor }
+	ffpa_migrate_tur_front_settlement_v3 = { FRONT = hejaz_red_sea }
 }
 
 # The marker records the last migrated identity (1 TUR, 2 BYZ). A change

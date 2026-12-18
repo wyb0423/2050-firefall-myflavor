@@ -136,8 +136,9 @@ def check_constitutions(events):
                            ('cadastre', 'combines', 'technical_corps'))[route - 1]:
                 s.country['variables'][f'ffpa_tur_{route_name}_{debate}_choice_v1'] = 1
             s.run('ffpa_ensure_tur_overhaul_country_rewards_v2')
-            combined = f'ffpa_cons_tur_{route_name}_constitution_111{number}_v3'
-            assert set(s.country['modifiers']) == {combined}, s.country['modifiers']
+            combined = f'ffpa_cons_tur_{route_name}_constitution_11_v3'
+            third = ('porte_waqf_autonomy', 'rep_civilian_supremacy', 'dir_central_corps')[route - 1]
+            assert set(s.country['modifiers']) == {combined, f'ffpa_tur_{third}_v2', new}, s.country['modifiers']
             assert new in str(s.effects[f'ffpa_clear_tur_{route_name}_constitution_v3'])
             before = dict(s.country['modifiers'])
             s.run('ffpa_migrate_tur_overhaul_v2')
@@ -288,7 +289,11 @@ def check_optional_industry_choices(companies, restore):
         assert c.country['variables'].get(congress) == option
     third = 'ffpa_tur_landbridge_stage3_choice_v2'
     for action in ('sync', 'ensure'):
-        effect = phase2_country().effects[f'ffpa_{action}_tur_landbridge_master_v3']
+        effects = phase2_country().effects
+        effect = effects[f'ffpa_{action}_tur_landbridge_master_v3']
+        if action == 'ensure':
+            assert effect == ['ffpa_sync_tur_landbridge_master_v3', '=', 'yes']
+            effect = effects[effect[0]]
         limits = [body for k, body in walk_assignments(effect) if k == 'limit' and 'var:' + third in body]
         assert sorted((op, v) for b in limits for k, op, v in entries(b) if k == 'var:' + third) == [('?=', '1'), ('?=', '2')]
         assert all(third in fields(b, 'has_variable') for b in limits)
@@ -441,9 +446,11 @@ def check_route_pillars(events, game_root, firefall_root):
     terminal = 'ffpa_tur_route_terminal_v2'
     effect = phase2_country().effects['ffpa_sync_tur_frontier_hegemony_v3']
     limits = [body for k, body in walk_assignments(effect) if k == 'limit' and 'var:' + terminal in body]
-    assert sorted((op, v) for b in limits for k, op, v in entries(b) if k == 'var:' + terminal) == [('?=', '1'), ('?=', '2')]
+    # Both the full result and the partial slot must check the real terminal.
+    assert sorted((op, v) for b in limits for k, op, v in entries(b) if k == 'var:' + terminal) == [
+        ('?=', '1'), ('?=', '1'), ('?=', '2'), ('?=', '2')]
     assert all(terminal in fields(b, 'has_variable') for b in limits)
-    rewards = {1: 'ffpa_cons_tur_frontier_hegemony_porte_128_v3',
+    rewards = {1: 'ffpa_tur_porte_two_seas_sovereign_v2',
                2: 'ffpa_cons_tur_frontier_hegemony_republic_12_v3',
                3: 'ffpa_cons_tur_landbridge_master_4_1_v3'}
     for route in (None, 1, 2, 3):
@@ -681,11 +688,14 @@ def check_tier_refresh(effects):
     for _ in range(2):
         sim.run(effects['ffpa_tur_clear_capital_city_tiers_v2'], city, country)
     assert not city['modifiers']
-    for stage, balance in product((0, 2), (9, 10, 14, 15, 34, 35, 65, 66, 85, 86, 90, 91)):
+    for terminal, stage, balance in product((None, 1, 2, 3), range(4),
+                                            (9, 10, 11, 14, 15, 16, 34, 35, 65, 66, 84, 85, 86, 89, 90, 91)):
+        if terminal is not None:
+            country['variables']['ffpa_tur_route_terminal_v2'] = terminal
         country['variables'].update(ffpa_tur_center_reform_stage_v2=stage, ffpa_tur_register_balance_v1=balance)
         for _ in range(2):
             sim.run(effects['ffpa_refresh_tur_register_tier_modifier_v1'])
-        low, high = (10, 90) if stage == 2 else (15, 85)
+        low, high = (10, 90) if stage >= 2 or terminal == 2 else (15, 85)
         expected = ('ffpa_tur_center_local_crisis_v2' if balance < low else
                     'ffpa_tur_register_provincial_balance_v1' if balance < 35 else
                     'ffpa_tur_register_mediated_equilibrium_v1' if balance <= 65 else
@@ -877,7 +887,7 @@ def check_projects_and_identity(events, eastern_events, game_root):
     s.run(country_branch)
     before = dict(s.country['modifiers'])
     s.run(country_branch)
-    assert s.country['modifiers'] == before and set(before) == {'ffpa_cons_tur_anatolia_straits_policy_0_3_v3'}
+    assert s.country['modifiers'] == before and set(before) == {'ffpa_tur_straits_fortified_narrows_country_v2'}
 
     shared = read('journal_entries', 'ffpa_imperial_regional_development')
     tur_shared = {'via_egnatia', 'danube_thrace_corridor', 'aegean_maritime_network', 'nile_works',

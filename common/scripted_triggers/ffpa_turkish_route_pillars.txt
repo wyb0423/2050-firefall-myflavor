@@ -2,6 +2,20 @@ ffpa_tur_modernization_ready_v2 = {
 ffpa_tur_has_republican_state_project_v1 = yes hidden_trigger = { has_variable = ffpa_tur_republic_settlement_choice_v1 }
 }
 
+ffpa_tur_reform_idle_v3 = {
+	NOT = { has_variable = ffpa_tur_reform_$ARROW$_complete_v2 }
+	NOT = { has_variable = ffpa_tur_reform_$ARROW$_active_v2 }
+	NOT = { has_variable = ffpa_tur_reform_$ARROW$_pending_v2 }
+}
+
+ffpa_tur_reform_available_v3 = {
+	ffpa_tur_modernization_ready_v2 = yes
+	has_journal_entry = je_ffpa_tur_republic_modernization_v2
+	NOT = { has_variable = ffpa_tur_reform_$ARROW$_active_v2 }
+	NOT = { has_variable = ffpa_tur_reform_$ARROW$_complete_v2 }
+	NOT = { has_variable = ffpa_tur_reform_$ARROW$_pending_v2 }
+}
+
 ffpa_tur_pact_ready_v2 = {
 ffpa_tur_has_republican_state_project_v1 = yes hidden_trigger = { has_variable = ffpa_tur_republic_settlement_choice_v1 } country_rank >= rank_value:minor_power
 }

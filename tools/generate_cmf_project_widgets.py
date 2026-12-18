@@ -12,6 +12,8 @@ def fmt(block):
     return ' '.join(f'{k} {op} '+('{ '+fmt(v)+' }' if isinstance(v,list) else v) for k,op,v in entries(block))
 
 
+# Old progress still loads, but only the consensus and backlash bars have a journal.
+DORMANT_BARS = {f'ffpa_tur_commonwealth_{axis}_bar' for axis in ('administration', 'civic', 'stability')}
 TUR_PILLAR_BARS = {
     'ffpa_tur_rebuild_anatolia_growth_bar', 'ffpa_gre_islands_and_mainland_growth_bar',
     'ffpa_tur_modernization_bar_v2', 'ffpa_tur_pact_bar_v2', 'ffpa_tur_landbridge_bar_v2',
@@ -321,12 +323,14 @@ def progress_tooltips(result, header):
             precision = 1 if fractional else 0
             # Victorian Century face: name, highlighted percentage, then current/maximum; only the name opens the forecast.
             value = f"[JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|{precision}]/{maximum}"
-            name = f'#tooltip:[ROOT.GetCountry.GetTooltipTag],{tip} {label}#!'
+            name = label if bar in DORMANT_BARS else f'#tooltip:[ROOT.GetCountry.GetTooltipTag],{tip} {label}#!'
             share = '#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!'
             captions[bar + '_caption'] = {'simp_chinese': f'{name}：{share}（{value}）',
                                           'english': f'{name}: {share} ({value})'}
-            strings[tip] = f"[GetScriptedGui('{tip}').ExecuteTooltip(GuiScope.SetRoot(Country.MakeScope).End)]"
             assert one(block, 'desc') == bar + '_caption'
+            if bar in DORMANT_BARS:
+                continue
+            strings[tip] = f"[GetScriptedGui('{tip}').ExecuteTooltip(GuiScope.SetRoot(Country.MakeScope).End)]"
             effect = [f'{tip} = {{ scope = country effect = {{\n']
             if bar in (TUR_CENTER_BAR, TUR_CAPITAL_BAR):
                 # Structural factors explain the equilibrium target, not independent monthly increments.

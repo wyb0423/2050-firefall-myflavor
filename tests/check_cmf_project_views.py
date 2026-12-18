@@ -95,6 +95,11 @@ def main():
     # Generated native captions provide a scope-safe second hover with literal zero and a final total.
     forecasts = definitions(ROOT / 'common/scripted_guis/ffpa_journal_forecasts.txt')
     values = definitions(ROOT / 'common/script_values/ffpa_journal_forecasts.txt')
+    dormant = {f'ffpa_tur_commonwealth_{axis}_bar' for axis in ('administration', 'civic', 'stability')}
+    mounted = {bar for path in (ROOT / 'common/journal_entries').glob('*.txt')
+               for body in definitions(path).values() for bar in fields(body, 'scripted_progress_bar')}
+    assert not dormant & mounted and len(forecasts) == 15
+    assert all(name.removesuffix('_breakdown') in mounted for name in forecasts)
     for path in (ROOT / 'common/scripted_progress_bars').glob('ffpa*.txt'):
         for bar, block in definitions(path).items():
             if '_campaign_elapsed_bar' in bar or '_pillar_bar_' in bar or bar.endswith(('_cores_bar_v2', '_elapsed_bar_v2')) or bar in TUR_PILLAR_BARS:
@@ -106,6 +111,14 @@ def main():
                         caption = catalog[one(block, 'desc')]
                         assert bar + '_tooltip' in caption and bar + '_tooltip' in catalog
                         assert '|0]' in caption and '#tooltippable' not in caption
+                continue
+            if bar in dormant:
+                assert bar + '_breakdown' not in forecasts and not any(k.startswith(bar) for k in values)
+                for lang in ('english', 'simp_chinese'):
+                    filename = f'localization/{lang}/ffpa_journal_forecasts_l_{lang}.yml'
+                    catalog = parse_localization(generated[filename].lstrip('\ufeff'), lang)
+                    assert {k for k in catalog if k.startswith(bar)} == {one(block, 'desc')}
+                    assert '_breakdown' not in catalog[one(block, 'desc')]
                 continue
             total = bar + '_monthly_total'
             body = one(forecasts[bar + '_breakdown'], 'effect')

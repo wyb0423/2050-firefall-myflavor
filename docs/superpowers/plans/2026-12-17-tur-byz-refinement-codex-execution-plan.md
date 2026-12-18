@@ -23,7 +23,7 @@
 |---|---|---|---|
 | **1. TUR 边疆完成事件与 BYZ 高度雷同、套模板感严重** | TUR 10 前线与 BYZ 7 战区复刻了完全相同的“通用 2 选 1 完成窗 + 通用 3 档花钱安置二弹窗（`.170–.179` vs `.100–.106`）”，甚至开线动员修正 3 条数值一模一样 | 彻底砍掉 TUR 的第二段通用花钱安置弹窗（`.170–.179` 休眠保兼容），将 10 条前线完成事件改写为**一地一案 + 路线分化 + 跨系统联动**的单弹窗抉择；三路线开线动员彻底分化；顺手修正 BYZ 安置文案年化/周化误差 | **R4** |
 | **2. `ffpa_ottoman` 文化与 Firefall `turkish` 100% 重合；《奥斯曼共同体》与 BYZ 镜像克隆且偏易** | Firefall 上游 `turkish` 已自带 `tradition_rumelian` 与 `{ coffee tea }`，导致 `ffpa_ottoman` 零机械增量；`je_ffpa_tur_ottoman_commonwealth` 与 BYZ 共用 3 绿条骨架及 6 个 `ffpa_imperial_*` 修正 | `ffpa_ottoman` 扩展为 **3 传统**（`tradition_rumelian` + `arab_cultural_sphere` + `tradition_persianate`）+ `{ coffee tobacco }`，完成时对全部已整合安纳托利亚 11 核州及已整合稳定外围前线州授故土并转化 20% 已接纳人口；日志彻底放弃三绿条，重构为**「帝国共识」+「守旧阻力（自然回落 + 无损减压）」+ 跨区版图硬实证 + 4 枚现代政经按钮** | **R2 + R5** |
-| **3. 永久修正过多过零散（TUR 常驻 20–22 格、BYZ 18 格）** | 建国 3 辩论 + 终局、7 前线、6 矢、3 阶中枢、3 阶陆桥、西方 4 会议、公共体 3 支柱各自独立挂格，且多出 3 个 20 年冗余过渡遗产 | 引入确定性 Python 生成器 `tools/generate_consolidated_modifiers.py` 预生成组合/进阶聚合静态修正，实现**单一公共修正随进度动态追加异质词条**，将 TUR 压至 **5–6 格**、BYZ 压至 **5–6 格**，并吸收 3 个 20 年冗余遗产与合并《首都供给状态》双格 | **R2（生成）+ R3/R4/R6（接入）** |
+| **3. 永久修正过多过零散** | 建国、边疆、改革、会议和战区进度互相独立 | 方案 B 在小组内合并，完整成果优先。计入额外保留奖励的四个样本为 9、10、9、9 格 | **R2（生成）+ R3/R4/R6（接入）** |
 | **4. 《重建安纳托利亚》顶部文本与进度条重复，GDP 展示精确到个位的原始大数字** | `status_desc` 与 `*_growth_bar_caption` 及 tooltip 三重重复，且错将 raw GDP 涨幅标注为“完成 X%”；全仓用 `|0` 展示 GDP/大额金额，未启用 Vic3 `1.15` 原生 `|D` | 删除 TUR《重建安纳托利亚》、GRE《群岛与大陆》及 TUR 三支柱日志的冗余 `status_desc`；修复完成度标签矛盾；全仓（含东地中海与北美）大额 GDP 与货币统一改为原生 **`@money![...|D]`** 动态 `K/M/B` 格式 | **R1** |
 | **5. 前期/支柱日志（如《六矢纲领》）门槛过低、缺乏互动与期间阵痛** | Firefall 2050 开局即带现代法律，`ffpa_tur_monthly_modernization_v2` 的 `*_ready_v2` 会当月瞬间秒通；按钮 0 成本无并发上限；BYZ《新罗马再加冕》去重后建国次月秒通 | **TUR**：《六矢纲领》废秒通、18 月施工、最多并发 2 项（双开叠双倍阵痛）、2050 级高门槛（含机构等级）、6 套单矢阵痛 + 6 场中段冲突事件；同步强化《重建安纳托利亚》、三线建国、《两洲之门》、《欧亚大陆陆桥》施工期 debuff 与互动；**BYZ**：《新罗马再加冕》加持续阵痛 + `0–24` 稳态巩固条 + 按钮；《复兴新罗马》加施工负担；《罗马人的共同体》加行政成本、提门槛与 3 枚互动按钮 | **R3 + R6** |
 | **6. 贯穿全仓：贴合 2050 架空未来近现代政经语境** | 既有东地中海文本残留“维拉耶特、瓦克夫、坦志麦特、御前、朝觐、化武功为文治、枢密院、帕夏、皇室巡幸、田产清丈、地契、簿册”等过偏十九世纪古风词 | 确立**全仓 2050 近未来现代通用政经语境红线**，新增/改写文本全面去古风，并专门执行一次全仓东地中海既有本地化排查与双语清扫 | **R7（全量清扫）+ 全模块遵守** |
@@ -42,7 +42,7 @@
 3. **Victoria 3 `1.15` 静态修正聚合约束（极易踩坑！）**：
    - Vic3 `1.15` **不存在**运行时动态增删词条的 `dynamic_modifier`，`add_modifier` 仅支持静态修正 + 可选标量 `multiplier`；
    - **严禁将 `country_expenses_add = 1`（需 GDP `multiplier`）与普通固定百分比词条放进同一个静态修正**！否则乘数会把百分比词条放大数千倍！因此《首都供给状态》合并储备 ≥80 双格时，须用固定比例维护词条（已验证 `1.15` 存在：`country_government_wages_mult = 0.06` + `country_bureaucracy_mult = -0.03`）替代独立的 `ffpa_tur_capital_supply_expenses_v2`；
-   - 由 `tools/generate_consolidated_modifiers.py` 批量生成的组合静态修正（如 127 种战区位掩码）**严禁**手写维护，必须由生成器输出并支持 `--check` 校验；本地化键统一使用 `$BASE_NAME$` / `$BASE_DESC$` 复用，避免文本爆炸。
+   - 组合静态修正由生成器维护，支持 `--check`。组内位掩码不超过三项，同屏分组使用不同名称，保留事件引用的双语通用键。
 4. **进度条与 CMF 表现层硬门禁（对照 `tests/check_cmf_presentation.py` & `check_playset_guardrails.py`）**：
    - 进度条 `desc` / `second_desc` 展开双语间接引用后**严禁含 `\n`**；
    - 禁用 `#tooltippable` 整行下划线，禁用条面 `|2]`；
@@ -58,7 +58,7 @@
 6. **玩家可见条件零裸变量（对照 `tests/check_visible_variable_conditions.py`）**：
    - 所有日志 `possible`、非隐藏 `outcome.trigger`、按钮 `possible`、决议 `possible` 及它们调用的 `scripted_trigger` 中，**严禁裸露 `has_variable` 或 `var:` 比较**；内部状态进 `hidden_trigger`，玩家可见门槛用 `custom_tooltip` 绑定 `ffpa_journal_ui_l_*.yml`。
 7. **存档 API 与旧定义保留**：
-   - 禁止删除既有 `_v1`/`_v2`/`_v3` 静态修正定义、旧事件定义（如 `.170–.179`）与存档变量定义；旧对象设为休眠/不再新派发，并由幂等迁移 `ffpa_migrate_tur_byz_refinement_v3` 统一把旧版零散修正切换至新公共成长修正。
+   - 保留既有变量、旧事件和仍有用途的修正定义。2026-12-18 确认无需接续 784 版存档，仅移除 704 个闲置组合。旧版零散奖励仍走原迁移入口。
 8. **全局 2050 架空未来近现代政经语境红线**：
    - 本 Mod 设定为 **2050 大崩溃后近未来重建**。所有本次新增及改写的日志名、按钮名、修正名、事件标题/选项/正文，一律使用现代通用的宪政、行政、能源、航运、防务、社群治理词汇，严禁堆砌过偏十九世纪的古风专有名词（详单见 **R7**）。
 9. **双语编码与实机纪律**：
@@ -159,7 +159,7 @@ flowchart TD
 
 ### R2（Wave 1 · Lane 1B）：`ffpa_ottoman` 文化重构 & 公共成长修正确定性生成器
 
-**目标**：彻底赋予 `ffpa_ottoman` 真实的跨帝国机械身份，并搭建 Python 生成器将 TUR/BYZ 20 格级零散永久修正压缩为 **5–6 格动态成长的公共修正**。
+**目标**是保留奥斯曼文化适配，并按 2026-12-18 确认的方案 B 精简永久修正。数值、条件、期限与授予时点以风味包 `6a03384` 为准。
 
 #### 2.1 `ffpa_ottoman` 文化重构（`common/cultures/ffpa_imperial_cultures.txt`）
 
@@ -186,35 +186,35 @@ flowchart TD
 - `localization/english/ffpa_consolidated_modifiers_gen_l_english.yml`（UTF-8 BOM）
 - `localization/simp_chinese/ffpa_consolidated_modifiers_gen_l_simp_chinese.yml`（UTF-8 BOM）
 
-**核心工程机制**：
-- 每组公共成长修正对外只使用**一个固定的玩家可见名称与说明**（所有组合子键的本地化通过 `$ffpa_cons_<group>_name$` 与 `$ffpa_cons_<group>_desc$` 复用，双语总行数精简且零冗余）；
-- 每个 `ffpa_sync_<group>_v3` scripted effect 先清除该组所有旧子键（以及对应的旧版零散 `_v1`/`_v2` 修正），再根据当前已完成的存档变量组合计算精确的聚合子键并挂载——**在玩家修正栏中永远只占 1 个槽位，每完成一条前线/一项改革/一场辩论，该唯一修正的词条列表便实时无损追加新词条**；
+**方案 B 的生成规则**
+- 只在小组内组合。同屏小组按内容命名，沿用事件预览引用的通用名称与说明键。共生成 80 个组合，另外复用 55 个不同的单项。
+- `ffpa_sync_<group>_v3` 与 `ffpa_ensure_<group>_v3` 共用条件，排除不应持有的条目并补足缺项。保留身份、选择顺序及原有缺答分支，单项立即生效。
 - 生成器内部执行**词条去重相加**（相同 modifier_type 的浮点值按四舍五入至 4 位小数求和，求和为 `0` 的条目自动省略），并输出精确汇总统计供评审与测试断言。
 
-#### 2.3 10 组公共成长修正精确归组矩阵（TUR 压至 ~6 格、BYZ 压至 ~6 格）
+#### 2.3 方案 B 的 12 组永久奖励与生成数量
 
 | # | 阵营 | 公共修正显示名（2050 现代语境） | 刷新 Effect API | 吸收的既有零散来源 | 组合结构与预估定义数 | 特殊规则 |
 |---|---|---|---|---|---|---|
-| 1 | TUR 高门 | 《高门宪政体制》 | `ffpa_sync_tur_porte_constitution_v3` | 建国初政 `federal_reunion_v2` + `.10`（2选）+ `.11`（3选）+ `.12`（3选）+ `.13` 终局宪章（3选） | 阶段递进 + 组合（含中间态约 80 个） | `ffpa_ottoman_civic_compact`（10 文化接纳表）独立保 1 格 |
-| 2 | TUR 共和国 | 《安卡拉宪政体制》 | `ffpa_sync_tur_republic_constitution_v3` | 建国初政 `federal_reunion_v2` + `.20`（2选）+ `.21`（2选）+ `.22`（2选）+ `.23` 终局奠基（3选） | 阶段递进 + 组合（约 38 个） | `ffpa_tur_anatolian_citizenship`（10 文化接纳表）独立保 1 格 |
-| 3 | TUR 重建总署 | 《国家重建总署纲领》 | `ffpa_sync_tur_directorate_constitution_v3` | 建国初政 `federal_reunion_v2` + `.30`（2选）+ `.31`（3选）+ `.32`（3选）+ `.33` 终局总纲（3选） | 阶段递进 + 组合（约 80 个） | — |
-| 4 | TUR 三线共用 | 《边疆整合伟业》（按路线显式定名：两海边疆伟业 / 共和国边疆安全体系 / 欧亚走廊边疆体系） | `ffpa_sync_tur_frontier_hegemony_v3` | 高门 7 前线国家永久奖 + `.139` 终局；总署 4 前线国家永久奖；共和国 2 前线国家永久奖 + `.119` 终局（含吸收原 20 年 `pact_legacy_v2` 精华） | 高门 7-bit + 终局（128 个）；总署 4-bit（15 个）；共和国 2-bit + 协约/终局（7 个） | 各前线**永久州修正**保持独立不变 |
-| 5 | TUR 共和国 | 《六矢现代法典》 | `ffpa_sync_tur_six_arrows_codex_v3` | 6 项现代改革永久奖励（含国防双分支 `.22` 联动）+ 完成 6/6 时吸收原 20 年 `modernization_legacy_v2` 精华（不再发 20 年重复修正） | 5-bit × 国防 3 态（0/文官/军工）= 95 个 | 施工期改用单矢阵痛修正，取消旧 `reform_momentum_v2` |
-| 6 | TUR 重建总署 | 《欧亚大陆陆桥总纲》 | `ffpa_sync_tur_landbridge_master_v3` | 阶段 1 → 阶段 2 → 阶段 3（国资/外投双选）→ 阶段 4 终局（吸收原 20 年 `landbridge_legacy_v2` 与 `.129` 永久公司奖励） | 纯线性进阶（**6 个**） | 彻底消灭阶段 4 同一天发 2 个近名修正的臃肿现象 |
-| 7 | TUR 共用 | 《国家现代行政体制》 | `ffpa_sync_tur_center_administration_v3` | 《中枢与行省》阶段 1（税籍）→ 阶段 2（审计院）→ 阶段 3 终局大典 `.145`（6 种路线遗产） | 纯线性进阶（**8 个**） | 完成后 3 格变 1 格 |
-| 8 | TUR 共用 | 《安纳托利亚与海峡国策》 | `ffpa_sync_tur_anatolia_straits_policy_v3` | 安纳托利亚规划大会 `.40`（3选） × 新海峡公约 `.41`（3选） | 4×4 − 1 = **15 个** | 州修正留在东色雷斯，国家层 2 格变 1 格 |
-| 9 | BYZ | 《东罗马光复伟业》 | `ffpa_sync_byz_restoration_hegemony_v3` | 七大战区国家永久奖励（`balkans`..`spania`）+ 全七战区终局 `ffpa_byz_renovatio_imperii_v1` | 7-bit + 终局（128 个） | 8 格变 1 格；各战区州修正保持独立 |
-| 10a | BYZ | 《西方行省财税与基建协定》 | `ffpa_sync_byz_western_fiscal_v3` | 西方整合 `.30`（3选） × `.31`（3选）国家永久修正 | 4×4 − 1 = **15 个** | 拆分 10a/10b 避免 200+ 组合爆炸，4 格压为 2 格 |
-| 10b | BYZ | 《西方行省公民与代议宪章》 | `ffpa_sync_byz_western_civic_v3` | 西方整合 `.32`（3选） × `.33`（4选）国家永久修正 | 4×5 − 1 = **19 个** | 同上 |
-| 11 | BYZ | 《东罗马公共体稳态》 | `ffpa_sync_byz_public_polity_intact_v3` | 法统完好 × 福祉完好 × 认同完好 3 个独立健康修正 | 3-bit（**7 个**） | 3 格压为 1 格；由 `ffpa_refresh_byz_public_polity_tier_modifier_v1` 调用 |
+| 1 | TUR 高门 | 《高门宪政体制》 | `ffpa_sync_tur_porte_constitution_v3` | 建国初政 `federal_reunion_v2` + `.10`（2选）+ `.11`（3选）+ `.12`（3选）+ `.13` 终局宪章（3选） | 前两场与初政合并，生成 8 个 | `ffpa_ottoman_civic_compact`（10 文化接纳表）独立保 1 格 |
+| 2 | TUR 共和国 | 《安卡拉宪政体制》 | `ffpa_sync_tur_republic_constitution_v3` | 建国初政 `federal_reunion_v2` + `.20`（2选）+ `.21`（2选）+ `.22`（2选）+ `.23` 终局奠基（3选） | 前两场与初政合并，生成 6 个 | `ffpa_tur_anatolian_citizenship`（10 文化接纳表）独立保 1 格 |
+| 3 | TUR 重建总署 | 《国家重建总署纲领》 | `ffpa_sync_tur_directorate_constitution_v3` | 建国初政 `federal_reunion_v2` + `.30`（2选）+ `.31`（3选）+ `.32`（3选）+ `.33` 终局总纲（3选） | 前两场与初政合并，生成 8 个 | — |
+| 4 | TUR 三线共用 | 《边疆整合伟业》（按路线显式定名：两海边疆伟业 / 共和国边疆安全体系 / 欧亚走廊边疆体系） | `ffpa_sync_tur_frontier_hegemony_v3` | 高门 7 前线国家永久奖 + `.139` 终局；总署 4 前线国家永久奖；共和国 2 前线国家永久奖 + `.119` 终局（含吸收原 20 年 `pact_legacy_v2` 精华） | 高门 3＋3＋2，另两线各 2＋2，共生成 17 个 | 只计实际完成奖励，永久州修正保持独立 |
+| 5 | TUR 共和国 | 《六矢现代法典》 | `ffpa_sync_tur_six_arrows_codex_v3` | 6 项现代改革永久奖励（含国防双分支 `.22` 联动）+ 完成 6/6 时吸收原 20 年 `modernization_legacy_v2` 精华（不再发 20 年重复修正） | 三对改革及两个国防完成态，生成 13 个 | 全部完成且国防选择明确才合一 |
+| 6 | TUR 重建总署 | 《欧亚大陆陆桥总纲》 | `ffpa_sync_tur_landbridge_master_v3` | 阶段 1 → 阶段 2 → 阶段 3（国资/外投双选）→ 阶段 4 终局（吸收原 20 年 `landbridge_legacy_v2` 与 `.129` 永久公司奖励） | 分阶段生成 6 个 | 第三段等待选择时保留二段收益 |
+| 7 | TUR 共用 | 《国家现代行政体制》 | `ffpa_sync_tur_center_administration_v3` | 《中枢与行省》阶段 1（税籍）→ 阶段 2（审计院）→ 阶段 3 终局大典 `.145`（6 种路线遗产） | 分阶段生成 8 个 | 完成后 3 格变 1 格 |
+| 8 | TUR 共用 | 《安纳托利亚与海峡国策》 | `ffpa_sync_tur_anatolia_straits_policy_v3` | 安纳托利亚规划大会 `.40`（3选） × 新海峡公约 `.41`（3选） | 两场会议独立，均复用单项 | 东色雷斯州修正保持独立 |
+| 9 | BYZ | 《东罗马光复伟业》 | `ffpa_sync_byz_restoration_hegemony_v3` | 七大战区国家永久奖励（`balkans`..`spania`）+ 全七战区终局 `ffpa_byz_renovatio_imperii_v1` | 东部、非洲、西部及终局，生成 7 个 | 七区齐全且终局标记存在才合一 |
+| 10a | BYZ | 《西方行省财税与基建协定》 | `ffpa_sync_byz_western_fiscal_v3` | 西方整合 `.30`（3选） × `.31`（3选）国家永久修正 | 两场会议独立，均复用单项 | 投资与地籍各一格 |
+| 10b | BYZ | 《西方行省公民与代议宪章》 | `ffpa_sync_byz_western_civic_v3` | 西方整合 `.32`（3选） × `.33`（4选）国家永久修正 | 两场会议独立，均复用单项 | 公民权与代议各一格，保留元老院两种变体 |
+| 11 | BYZ | 《东罗马公共体稳态》 | `ffpa_sync_byz_public_polity_intact_v3` | 法统完好 × 福祉完好 × 认同完好 3 个独立健康修正 | 三支柱生成 7 个 | 3 格压为 1 格；由 `ffpa_refresh_byz_public_polity_tier_modifier_v1` 调用 |
 
 **额外非生成单格合并（手写修改 `ffpa_permanent_governance_modifiers.txt` & `effects`）**：
 - **TUR《面包与首都》储备 ≥80 档**：移除单独的 `ffpa_tur_capital_supply_expenses_v2` 调用，将其财政维护成本以固定百分比方式直接内嵌进 `ffpa_tur_capital_supply_secure_v1`（`country_government_wages_mult = 0.06`、`country_bureaucracy_mult = -0.03`，已核实 `1.15` 合法），确保《面包与首都》国家层常驻最多仅占 **1 格**；
-- **稳态总槽位验证**：改造后 TUR 后期永久国家修正稳定在 **5–6 格**（宪制总纲 + 边疆伟业 + 支柱纲领 + 行政体制 + 本土海峡国策 + 公民协议/首都状态），BYZ 稳定在 **6 格**（政体路线 + 罗马共同体 + 光复伟业 + 西方财税 + 西方公民 + 公共体稳态/军制遗产），较此前 **20–22 / 18 格** 减负超 **70%**！
+- **稳态验收**按高门、共和国、总署、拜占庭的顺序，只计本次分组的满额收益分别为 7、8、8、6 格。`full_routes()` 加上其他保留收益后分别为 9、10、9、9 格。按完整 ID 集合断言，其他进度另测。
 
 **调度性能约束**：
-- 所有 `ffpa_sync_*_v3` **仅在对应事件选项、阶段完成、tag 变更、以及一次性的 `ffpa_migrate_tur_byz_refinement_v3`（与轻量 `ensure` 缺项补发）中调用**，禁止在月度 pulse 中无条件 remove/add 刷新（除非确实缺失或状态变化，如公共体三支柱变化时才重算）；
-- 7-bit 掩码路由使用生成器的二叉树 `if/else`（最大深度仅 7 次 trigger 判定）或分段 `if/else_if`（按 `bit6..bit0` 逐位二分），在 Vic3 脚本引擎中耗时微秒级且零临时变量污染。
+- 事件和月度恢复均按既有选择同步。正确持有时无写入，缺项、错档或存在多余项才调整。
+- 小组分别判断，先核对完整成果，避免生成跨组组合。禁止引入临时进度变量。
 
 ---
 
@@ -369,7 +369,7 @@ flowchart TD
    - **6 场中段冲突事件**（每矢施工进度 `months >= 8` 时各触发一次，设 `*_mid_fired_v3` 防重入）：
      - `ffpa_tur_flavor.181`（世俗法典听证僵局）、`.182`（乡村学区预算超支）、`.183`（职场平权法案劳资拉锯）、`.184`（国防部文官审计风波）、`.185`（现代税籍清算抗税潮）、`.186`（大国民议会选区重划之争）；
      - 每场提供 2 选 1 博弈：**强硬推进**（承担 24 月短期激进/成本代价，施工进度直接 `+4` 月并给小额现代派忠诚） vs **议会缓冲妥协**（减轻当下阵痛压力，但进度 `-2` 月或短期效率小降）。
-   - **完工加码并入公共修正**：每矢完工立刻撤除对应 `*_strain_v3`，并在 `ffpa_tur_flavor.110–.114/.127` 中将较旧版适度强化约 `+15%–25%` 的实质奖励统一通过 **`ffpa_sync_tur_six_arrows_codex_v3`** 写入唯一的《六矢现代法典》公共成长修正；完成 6/6 时 `.130` 不再发 20 年 `ffpa_tur_modernization_legacy_v2`，改由 `ffpa_sync_tur_six_arrows_codex_v3` 直接点亮满编完成态额外加成（合法性 `+5`、官僚 `+8%`、教育 `+5%`）！
+   - **完工加码并入公共修正**：每矢完工立刻撤除对应 `*_strain_v3`，并在 `ffpa_tur_flavor.110–.114/.127` 中将较旧版适度强化约 `+15%–25%` 的实质奖励统一通过 **`ffpa_sync_tur_six_arrows_codex_v3`** 按三组同步，满额后合并为《六矢现代法典》；完成 6/6 时 `.130` 不再发 20 年 `ffpa_tur_modernization_legacy_v2`，改由 `ffpa_sync_tur_six_arrows_codex_v3` 直接点亮满编完成态额外加成（合法性 `+5`、官僚 `+8%`、教育 `+5%`）！
 
 #### 2.6.2 TUR 其他前中期与支柱日志提难与期间 Debuff
 
@@ -383,7 +383,7 @@ flowchart TD
 2. **TUR 三线建国日志**（`je_ffpa_tur_charter_of_the_porte`、`je_ffpa_tur_second_foundation_of_ankara`、`je_ffpa_tur_reconstruction_directorate`）：
    - 强化现有 `modifiers_while_active` 制宪阵痛：高门 `-8%` 官僚 + `-50` 权威；共和国 `-150` 权威 + `-5%` 官僚；总署 `-8%` 官僚 + `country_government_wages_mult = 0.05`（保留原有微幅主题加成）；
    - 将共和国与总署的验收识字率门槛从 `0.25` 抬升至适配 2050 的 **`0.50`**；
-   - 3 场辩论（`.10–.12`/`.20–.22`/`.30–.32`）与终局（`.13`/`.23`/`.33`）全部改调对应路线的 `ffpa_sync_tur_*_constitution_v3` 写入唯一《建国宪制总纲》公共修正（同时吸收 `ffpa_tur_federal_reunion_v2`）。
+   - 三场辩论及终局调用对应路线的 `ffpa_sync_tur_*_constitution_v3`。建国初政和前两场合为一格，第三场和终局分别生效。
 3. **《两洲之门》（`je_ffpa_tur_gate_of_two_continents`）**：
    - 保留东色雷斯的 `ffpa_tur_straits_construction_drive`；
    - 同步为国家挂载 **`modifiers_while_active = { ffpa_tur_straits_works_burden_v3 }`**（`country_bureaucracy_mult = -0.06`、`country_government_wages_mult = 0.06`），完工自动撤销。
@@ -505,7 +505,7 @@ flowchart TD
 
 遵循 `AGENTS.md`：保留全部既有 `_v1`/`_v2` 变量与静态修正定义不删除；新增统一幂等入口 `ffpa_migrate_tur_byz_refinement_v3`（由 `ffpa_tur_byz_refinement_migrated_v3` 门控），挂入 `ffpa_ensure_tur_flavor_v1` 与 `ffpa_ensure_eastern_mediterranean_v2`：
 
-1. **零散永久修正平滑聚合**：检测并移除旧版零散国家永久修正（建国辩论与终局、前线/战区 `_country_v2`/`_restored_v2`、六矢 6 项与旧 20 年遗产、陆桥 1–3 阶与旧 20 年遗产、中枢 1–2 阶与遗产、本土/海峡、西方整合 4 项、公共体 3 独立支柱、`ffpa_tur_capital_supply_expenses_v2`），并依据既有选择/完成变量一次性调用对应的 `ffpa_sync_*_v3` 换挂全新公共成长修正；
+1. **永久奖励迁移**先从旧状态恢复选择和完成标记，再由 `ffpa_sync_*_v3` 挂载正确的小组。保留仍应持有的单项，移除多余旧项，避免重复派发。
 2. **进行中《新奥斯曼共同体整合》旧档兼容**：若旧档正在运行 `je_ffpa_tur_ottoman_commonwealth` 且存在旧三轴变量（`*_administration_v2`/`*_civic_v2`/`*_stability_v2`），按 `(admin + civic + stability) * 100 / 180` 折算初始化 `ffpa_tur_commonwealth_consensus_v3`，初始化 `ffpa_tur_commonwealth_backlash_v3 = 0` 并立即同步两条新进度条；
 3. **进行中《六矢纲领》与《欧亚大陆陆桥》旧档兼容**：保留已完成项；正在进行中的改革保留月数进度并补挂对应的施工阵痛修正；清除残留的 `.170–.179` 待弹窗标记 `ffpa_tur_front_*_settlement_pending_v2`；
 4. **进行中 BYZ《新罗马再加冕》旧档兼容**：若旧档仍挂着未完成的 `je_ffpa_byz_new_rome`，初始化 `ffpa_byz_new_rome_consolidation_v3 = 0` 并同步进度条，绝不静默跳过；
@@ -515,7 +515,7 @@ flowchart TD
 
 ## 5. 全量验证命令清单与交付门槛
 
-施工完成后，按顺序执行以下全部静态与脚本回归校验（不得省略任何一项；命令中的 `GAME` 与 `CONTENT_LOAD` 替换为本机实际只读路径）：
+按实际加载顺序准备 `UPSTREAM_ARGS` 数组，每项为 `--upstream` 和对应目录，包括 CMF、Tech & Res、Firefall、1.15 兼容包及启用的核心平衡包。`AFTER_CMF_ARGS` 为去掉 CMF 参数后的数组。按下列顺序验证，组合对照需本地 Git 历史含 `6a03384`。
 
 ```bash
 # 1. 生成器一致性自检（全部生成产物 100% 匹配生成器）
@@ -526,15 +526,16 @@ python3 tools/generate_cmf_project_widgets.py --check
 # 2. 本地化、可见变量、表现层与财政成本硬门禁
 python3 tests/validate_localization.py
 python3 tests/check_visible_variable_conditions.py
-python3 tests/check_cmf_presentation.py --game-root "$GAME"
+python3 tests/check_cmf_presentation.py --game-root "$GAME" --cmf-root "$CMF" "${AFTER_CMF_ARGS[@]}"
 python3 tests/check_cmf_project_views.py
 python3 tests/check_fiscal_costs.py
 python3 tests/check_event_picture_sizes.py
 
 # 3. 东地中海全套与本轮新增专项回归
-python3 tests/check_tur_byz_refinement_v3.py --game-root "$GAME"
+python3 tests/check_tur_byz_refinement_v3.py --game-root "$GAME" "${UPSTREAM_ARGS[@]}"
+python3 tests/check_grouped_rewards.py
 python3 tests/check_tur_overhaul_v2.py --game-root "$GAME" --firefall-root "$FIREFALL"
-python3 tests/check_byz_overhaul_v2.py --game-root "$GAME"
+python3 tests/check_byz_overhaul_v2.py --game-root "$GAME" "${UPSTREAM_ARGS[@]}"
 python3 tests/check_eastern_accessibility.py
 python3 tests/test_tur_route_interest_group_identity.py
 
@@ -551,7 +552,7 @@ git status --short --branch
 
 1. **图 1 对标验收**：高门/总署/共和国各完成 1–2 条代表前线（优先黎凡特、埃及、高加索、西部誓约），确认单弹窗直接结算、不再弹出 `.170–.179` 通用二弹窗，且埃及选粮仓直供后《面包与首都》储备立涨 `+25`；
 2. **图 2 对标验收**：高门打开《新奥斯曼共同体整合》，验证双进度条（共识绿条 + 守旧阻力红条）显示正常、健康治国下阻力每月稳定回落、「社会协商与公共缓冲」无损降压、完成后 `ffpa_ottoman` 显示 3 传统与 `咖啡/烟草` 痴迷，且安纳托利亚 11 核州及已整合稳定前线州正确获得故土与 20% 人口转化；
-3. **图 3 对标验收**：模拟/游玩至中后期打开国家修正栏，确认 TUR 常驻永久国家修正精简至 5–6 格、BYZ 精简至 6 格，每次完成新前线或新改革时对应公共修正悬浮词条实时增长，无双格维护费或 20 年重复遗产；
+3. **图 3 对标验收**按第 2.3 节的四个样本核对永久国家修正，逐次检查新前线和新改革的增量，同一项不重复计入，也不恢复旧的 20 年支柱遗产。
 4. **图 4 对标验收**：打开 TUR《重建安纳托利亚》与 GRE《群岛与大陆》，确认顶部重复文本消失、进度条与条件提示全部以 `44.6M` / `51.3M` / `1.25B` 动态单位显示；
 5. **难度与互动验收**：共和国开启《六矢纲领》确认 2050 开局不再当月秒通、双开上限与双倍阵痛体感清晰、第 8 月中段冲突事件正常弹出；BYZ 成立后确认《新罗马再加冕》不再次月秒通；
 6. **2050 语境与读档验收**：抽查新增与清扫后的 TUR/BYZ 日志与事件，确认无生硬十九世纪古风词；同一局内保存并读档确认公共修正与进度条无重复派发。

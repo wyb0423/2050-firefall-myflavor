@@ -9,57 +9,6 @@ ffpa_tur_landbridge_stage1_months_v3_display = { value = 0 if = { limit = { has_
 ffpa_tur_landbridge_stage2_months_v3_display = { value = 0 if = { limit = { has_variable = ffpa_tur_landbridge_stage2_months_v3 } add = var:ffpa_tur_landbridge_stage2_months_v3 } }
 ffpa_tur_landbridge_stage3_months_v3_display = { value = 0 if = { limit = { has_variable = ffpa_tur_landbridge_stage3_months_v3 } add = var:ffpa_tur_landbridge_stage3_months_v3 } }
 ffpa_tur_landbridge_stage4_months_v3_display = { value = 0 if = { limit = { has_variable = ffpa_tur_landbridge_stage4_months_v3 } add = var:ffpa_tur_landbridge_stage4_months_v3 } }
-ffpa_tur_commonwealth_administration_bar_delta_11 = { value = 0 if = { limit = { ffpa_tur_commonwealth_administration_conditions = yes } add = 1 } }
-ffpa_tur_commonwealth_administration_bar_delta_12 = { value = 0 if = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_1 = no } subtract = 1 } }
-ffpa_tur_commonwealth_administration_bar_delta_13 = { value = 0 if = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_1 = yes ffpa_tur_commonwealth_administration_conditions_factor_2 = no } subtract = 1 } }
-ffpa_tur_commonwealth_administration_bar_delta_14 = { value = 0 if = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_1 = yes ffpa_tur_commonwealth_administration_conditions_factor_2 = yes ffpa_tur_commonwealth_administration_conditions_factor_3 = no } subtract = 1 } }
-ffpa_tur_commonwealth_administration_bar_delta_15 = { value = 0 if = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_1 = yes ffpa_tur_commonwealth_administration_conditions_factor_2 = yes ffpa_tur_commonwealth_administration_conditions_factor_3 = yes ffpa_tur_commonwealth_administration_conditions_factor_4 = no } subtract = 1 } }
-ffpa_tur_commonwealth_administration_bar_delta_16 = { value = 0 if = { limit = { ffpa_tur_commonwealth_administration_conditions_factor_1 = yes ffpa_tur_commonwealth_administration_conditions_factor_2 = yes ffpa_tur_commonwealth_administration_conditions_factor_3 = yes ffpa_tur_commonwealth_administration_conditions_factor_4 = yes ffpa_tur_commonwealth_administration_conditions_factor_5 = no } subtract = 1 } }
-ffpa_tur_commonwealth_administration_bar_delta_17 = { value = 0 if = { limit = { ffpa_tur_commonwealth_administration_conditions = yes ffpa_tur_commonwealth_administration_rate_v2 > 1 } add = 0.5 } }
-ffpa_tur_commonwealth_administration_bar_monthly_total = {
- value = 0
- add = ffpa_tur_commonwealth_administration_bar_delta_11
- add = ffpa_tur_commonwealth_administration_bar_delta_12
- add = ffpa_tur_commonwealth_administration_bar_delta_13
- add = ffpa_tur_commonwealth_administration_bar_delta_14
- add = ffpa_tur_commonwealth_administration_bar_delta_15
- add = ffpa_tur_commonwealth_administration_bar_delta_16
- add = ffpa_tur_commonwealth_administration_bar_delta_17
-}
-ffpa_tur_commonwealth_civic_bar_delta_11 = { value = 0 if = { limit = { ffpa_tur_commonwealth_civic_conditions = yes } add = 1 } }
-ffpa_tur_commonwealth_civic_bar_delta_12 = { value = 0 if = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_1 = no } subtract = 1 } }
-ffpa_tur_commonwealth_civic_bar_delta_13 = { value = 0 if = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_1 = yes ffpa_tur_commonwealth_civic_conditions_factor_2 = no } subtract = 1 } }
-ffpa_tur_commonwealth_civic_bar_delta_14 = { value = 0 if = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_1 = yes ffpa_tur_commonwealth_civic_conditions_factor_2 = yes ffpa_tur_commonwealth_civic_conditions_factor_3 = no } subtract = 1 } }
-ffpa_tur_commonwealth_civic_bar_delta_15 = { value = 0 if = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_1 = yes ffpa_tur_commonwealth_civic_conditions_factor_2 = yes ffpa_tur_commonwealth_civic_conditions_factor_3 = yes ffpa_tur_commonwealth_civic_conditions_factor_4 = no } subtract = 1 } }
-ffpa_tur_commonwealth_civic_bar_delta_16 = { value = 0 if = { limit = { ffpa_tur_commonwealth_civic_conditions_factor_1 = yes ffpa_tur_commonwealth_civic_conditions_factor_2 = yes ffpa_tur_commonwealth_civic_conditions_factor_3 = yes ffpa_tur_commonwealth_civic_conditions_factor_4 = yes ffpa_tur_commonwealth_civic_conditions_factor_5 = no } subtract = 1 } }
-ffpa_tur_commonwealth_civic_bar_delta_17 = { value = 0 if = { limit = { ffpa_tur_commonwealth_civic_conditions = yes ffpa_tur_commonwealth_civic_rate_v2 > 1 } add = 0.5 } }
-ffpa_tur_commonwealth_civic_bar_monthly_total = {
- value = 0
- add = ffpa_tur_commonwealth_civic_bar_delta_11
- add = ffpa_tur_commonwealth_civic_bar_delta_12
- add = ffpa_tur_commonwealth_civic_bar_delta_13
- add = ffpa_tur_commonwealth_civic_bar_delta_14
- add = ffpa_tur_commonwealth_civic_bar_delta_15
- add = ffpa_tur_commonwealth_civic_bar_delta_16
- add = ffpa_tur_commonwealth_civic_bar_delta_17
-}
-ffpa_tur_commonwealth_stability_bar_delta_11 = { value = 0 if = { limit = { ffpa_tur_commonwealth_stability_conditions = yes } add = 1 } }
-ffpa_tur_commonwealth_stability_bar_delta_12 = { value = 0 if = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_1 = no } subtract = 1 } }
-ffpa_tur_commonwealth_stability_bar_delta_13 = { value = 0 if = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_1 = yes ffpa_tur_commonwealth_stability_conditions_factor_2 = no } subtract = 1 } }
-ffpa_tur_commonwealth_stability_bar_delta_14 = { value = 0 if = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_1 = yes ffpa_tur_commonwealth_stability_conditions_factor_2 = yes ffpa_tur_commonwealth_stability_conditions_factor_3 = no } subtract = 1 } }
-ffpa_tur_commonwealth_stability_bar_delta_15 = { value = 0 if = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_1 = yes ffpa_tur_commonwealth_stability_conditions_factor_2 = yes ffpa_tur_commonwealth_stability_conditions_factor_3 = yes ffpa_tur_commonwealth_stability_conditions_factor_4 = no } subtract = 1 } }
-ffpa_tur_commonwealth_stability_bar_delta_16 = { value = 0 if = { limit = { ffpa_tur_commonwealth_stability_conditions_factor_1 = yes ffpa_tur_commonwealth_stability_conditions_factor_2 = yes ffpa_tur_commonwealth_stability_conditions_factor_3 = yes ffpa_tur_commonwealth_stability_conditions_factor_4 = yes ffpa_tur_commonwealth_stability_conditions_factor_5 = no } subtract = 1 } }
-ffpa_tur_commonwealth_stability_bar_delta_17 = { value = 0 if = { limit = { ffpa_tur_commonwealth_stability_conditions = yes ffpa_tur_commonwealth_stability_rate_v2 > 1 } add = 0.5 } }
-ffpa_tur_commonwealth_stability_bar_monthly_total = {
- value = 0
- add = ffpa_tur_commonwealth_stability_bar_delta_11
- add = ffpa_tur_commonwealth_stability_bar_delta_12
- add = ffpa_tur_commonwealth_stability_bar_delta_13
- add = ffpa_tur_commonwealth_stability_bar_delta_14
- add = ffpa_tur_commonwealth_stability_bar_delta_15
- add = ffpa_tur_commonwealth_stability_bar_delta_16
- add = ffpa_tur_commonwealth_stability_bar_delta_17
-}
 ffpa_byz_commonwealth_administration_bar_delta_9 = { value = 0 if = { limit = { ffpa_byz_commonwealth_administration_conditions = yes } add = 1 } }
 ffpa_byz_commonwealth_administration_bar_delta_10 = { value = 0 if = { limit = { ffpa_byz_commonwealth_administration_conditions_factor_1 = no } subtract = 1 } }
 ffpa_byz_commonwealth_administration_bar_delta_11 = { value = 0 if = { limit = { ffpa_byz_commonwealth_administration_conditions_factor_1 = yes ffpa_byz_commonwealth_administration_conditions_factor_2 = no } subtract = 1 } }

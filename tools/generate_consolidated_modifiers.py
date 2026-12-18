@@ -2,12 +2,14 @@
 
 Run with --check to compare all four files byte-for-byte without writing.
 A decision is an ordered {condition: subtree} mapping with an optional None
-fallback. A leaf names one static modifier or is None (no earned reward).
+fallback. A list applies independent slots. A leaf names one static
+modifier or is None (no earned reward).
 """
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from decimal import Decimal, ROUND_HALF_UP
+from typing import Union
 
 from ffpa_script import ROOT, definitions, entries, parse
 
@@ -65,6 +67,7 @@ def project(route):
 
 def masks(bits, finish, mask=0, sources=()):
     """Branch on exactly one flag per level, without any temporary game state."""
+    assert len(bits) <= 3, "Split independent rewards before enumerating masks"
     if not bits:
         return finish(mask, sources)
     condition, source = bits[-1]
@@ -78,45 +81,61 @@ def masks(bits, finish, mask=0, sources=()):
 class Group:
     name: str
     guard: str = ""
-    tree: dict = field(default_factory=dict)
+    tree: Union[dict, list] = field(default_factory=dict)
     variants: dict = field(default_factory=dict)
-    obsolete: set = field(default_factory=set)
+    legacy: set = field(default_factory=set)
 
-    def reward(self, suffix, sources, label=None):
+    def single(self, source):
+        self.legacy.add(source)
+        return "ffpa_" + source
+
+    def reward(self, suffix, sources, label=None, *, title=None):
         if not sources:
             return None
+        self.legacy.update(sources)
         label = label or self.name
         key = f"ffpa_cons_{label}_{suffix}_v3"
         assert key not in self.variants and len(set(sources)) == len(sources), key
-        self.variants[key] = (label, sources)
-        self.obsolete.update(sources)
+        self.variants[key] = (label, sources, title)
         return key
 
 
 def constitution(route):
     group = Group(f"tur_{route}_constitution", project(route))
     stages = CONSTITUTIONS[route]
-    group.obsolete.update(f"tur_{name}_v1" for name in stages[-1][1])
+    group.legacy.update(f"tur_{name}_v1" for name in stages[-1][1])
 
-    def build(stage, code, sources):
-        if stage == len(stages):
-            return group.reward(code, sources)
-        debate, options = stages[stage]
-        branches = {
-            choice(f"tur_{route}_{debate}_choice_v1", i):
-                build(stage + 1, code + str(i), sources + (f"tur_{name}_v2",))
-            for i, name in enumerate(options, 1)
-        }
-        # The pre-v2 migration can recover just the final charter from a
-        # legacy modifier. Keep it without inventing any debate decisions.
-        if stage == 0:
-            branches[None] = build(3, "000", sources)
-        else:
-            branches[None] = group.reward("0" if code == "000" else code, sources)
-        return branches
+    def debate(stage):
+        field, names = stages[stage]
+        return options(f"tur_{route}_{field}_choice_v1", *(f"tur_{n}_v2" for n in names))
 
-    group.tree = build(0, "", ("tur_federal_reunion_v2",))
+    def answered(stage):
+        return "OR = { " + " ".join(f"AND = {{ {test} }}" for test, _ in debate(stage)) + " }"
+
+    base = ("tur_federal_reunion_v2",)
+    first = {}
+    for i, (condition, source) in enumerate(debate(0), 1):
+        pair = base + (source,)
+        second = {test: group.reward(f"{i}{j}", pair + (other,))
+                  for j, (test, other) in enumerate(debate(1), 1)}
+        second[None] = group.reward(i, pair)
+        first[condition] = second
+    first[None] = group.single(base[0])
+    # Stop at a missing debate. Pre-v2 saves can also have only the final charter.
+    valid = f"{answered(0)} {answered(1)}"
+    final = f"OR = {{ NOT = {{ {answered(0)} }} AND = {{ {answered(1)} {answered(2)} }} }}"
+    group.tree = [first, {valid: singles(group, debate(2))}, {final: singles(group, debate(3))}]
     return group
+
+
+def section(group, bits, offset, title, label=None, *, reuse=True):
+    """Enumerate only this slot. Keep original bit positions for every retained ID."""
+    def finish(mask, sources):
+        if reuse and len(sources) == 1:
+            return group.single(sources[0])
+        return group.reward(mask << offset, sources, label, title=title)
+
+    return masks(bits, finish)
 
 
 def frontier():
@@ -125,51 +144,59 @@ def frontier():
         bits = [(has(f"tur_front_{front}_complete_v1"), f"tur_front_{front}_country_v2")
                 for front in fronts]
         label = f"{group.name}_{route}"
-
-        def finish(mask, sources):
-            return group.reward(mask, sources, label)
-
-        # Early ownership can qualify for .139/.119 without earning the
-        # individual campaign rewards. Keep the terminal bit independent.
         if route == "porte":
-            group.tree[project(route)] = {
-                choice("tur_route_terminal_v2", 1): masks(bits, finish, 128, ("tur_porte_two_seas_sovereign_v2",)),
-                None: masks(bits, finish),
-            }
+            bits.append((choice("tur_route_terminal_v2", 1), "tur_porte_two_seas_sovereign_v2"))
+            slots = [
+                section(group, bits[:3], 0, ("Aegean and Levant", "爱琴海与黎凡特"), label),
+                section(group, bits[3:6], 3, ("Mesopotamia and North Africa", "两河与北非"), label),
+                section(group, bits[6:], 6, ("Red Sea Coast", "红海沿岸"), label),
+            ]
         elif route == "republic":
-            # The pact can finish before either front and before .119.
+            # The terminal flag alone never grants the pact.
             pact = ("tur_pact_legacy_v2",)
-            group.tree[project(route)] = {
-                has("tur_pact_complete_v2"): {
-                    choice("tur_route_terminal_v2", 2):
-                        masks(bits, finish, 12, pact + ("tur_republic_golden_order_v2",)),
-                    None: masks(bits, finish, 4, pact),
-                },
-                None: masks(bits, finish),
-            }
+            terminal = pact + ("tur_republic_golden_order_v2",)
+            slots = [
+                section(group, bits, 0, ("National Borders", "国民边疆"), label),
+                {has("tur_pact_complete_v2"): {
+                    choice("tur_route_terminal_v2", 2): group.reward(12, terminal, label, title=("Golden Order", "黄金秩序")),
+                    None: group.reward(4, pact, label, title=("Regional Pact", "区域协约")),
+                }},
+            ]
+            bits.extend(zip((has("tur_pact_complete_v2"), choice("tur_route_terminal_v2", 2)), terminal))
         else:
-            group.tree[project(route)] = masks(bits, finish)
+            slots = [
+                section(group, bits[:2], 0, ("Rumelia and Levant", "鲁米利亚与黎凡特"), label),
+                section(group, bits[2:], 2, ("Energy Corridor", "能源走廊"), label),
+            ]
+        group.tree[project(route)] = {
+            " ".join(test for test, _ in bits):
+                group.reward((1 << len(bits)) - 1, tuple(src for _, src in bits), label),
+            None: slots,
+        }
     return group
 
 
 def six_arrows():
     group = Group("tur_six_arrows_codex", project("republic"))
-    group.obsolete.add("tur_reform_momentum_v2")
+    group.legacy.add("tur_reform_momentum_v2")
     bits = [(has(f"tur_reform_{arrow}_complete_v2"), f"tur_reform_{arrow}_v2") for arrow in ARROWS]
-
-    def finish(mask, sources):
-        if len(sources) == 6:
-            sources += ("tur_modernization_legacy_v2",)
-        return group.reward(mask, sources)
-
-    # A missing .22 choice does not silently select civilian defence.
-    defense = has("tur_reform_defense_complete_v2")
-    group.tree = {
-        f"{defense} {choice('tur_republic_civil_military_choice_v1', i)}":
-            masks(bits, finish, i << 5, (source,))
-        for i, source in enumerate(("tur_reform_defense_v2", "tur_reform_defense_industry_v2"), 1)
-    }
-    group.tree[None] = masks(bits, finish)
+    last = {}
+    title = ("Six Arrows · Constitution and Defence", "六矢·宪政与国防")
+    for i, source in enumerate(("tur_reform_defense_v2", "tur_reform_defense_industry_v2"), 1):
+        defense = has("tur_reform_defense_complete_v2") + " " + choice("tur_republic_civil_military_choice_v1", i)
+        mask = i << 5
+        full = tuple(src for _, src in bits) + (source, "tur_modernization_legacy_v2")
+        group.tree[defense + " " + " ".join(test for test, _ in bits)] = group.reward(mask | 31, full)
+        last[defense] = {
+            bits[4][0]: group.reward(mask | 16, (bits[4][1], source), title=title),
+            None: group.reward(mask, (source,), title=title),
+        }
+    last[None] = {bits[4][0]: group.reward(16, (bits[4][1],), title=title)}
+    group.tree[None] = [
+        section(group, bits[:2], 0, ("Six Arrows · Civil Law and Education", "六矢·民法与教育"), reuse=False),
+        section(group, bits[2:4], 2, ("Six Arrows · Labour and Taxation", "六矢·劳动与财税"), reuse=False),
+        last,
+    ]
     return group
 
 
@@ -209,14 +236,13 @@ def administration():
     return group
 
 
+def singles(group, choices):
+    return {test: group.single(source) for test, source in choices}
+
+
 def pair(name, left, right):
-    """Two independently answerable conferences, including either one alone."""
     group = Group(name)
-    for i, (condition, source) in enumerate([(None, None)] + left):
-        row = {test: group.reward(f"{i}_{j}", tuple(s for s in (source, other) if s))
-               for j, (test, other) in enumerate(right, 1)}
-        row[None] = group.reward(f"{i}_0", (source,)) if source else None
-        group.tree[condition] = row
+    group.tree = [singles(group, left), singles(group, right)]
     return group
 
 
@@ -235,7 +261,7 @@ def conferences():
                           "byz_mediterranean_concessions_v2", "byz_mediterranean_banking_compact_v2"),
                   options("byz_western_cadastre_choice_v2", "byz_western_uniform_cadastre_burden_v2",
                           "byz_western_municipal_vetoes_v2", "byz_western_military_survey_corps_v2"))
-    fiscal.obsolete.update(("byz_mediterranean_industrial_credit", "byz_mediterranean_port_rail_fund",
+    fiscal.legacy.update(("byz_mediterranean_industrial_credit", "byz_mediterranean_port_rail_fund",
                             "byz_mediterranean_development_banks", "byz_western_uniform_cadastre_cost",
                             "byz_western_provincial_tax_compact"))
     yield fiscal
@@ -249,7 +275,7 @@ def conferences():
                  options("byz_western_citizenship_choice_v2", "byz_western_universal_citizenship_v2",
                          "byz_western_provincial_civic_compact_v2", "byz_western_service_citizenship_v2"),
                  representation)
-    civic.obsolete.update(("byz_western_universal_citizenship", "byz_western_provincial_civic_compact",
+    civic.legacy.update(("byz_western_universal_citizenship", "byz_western_provincial_civic_compact",
                            "byz_western_common_electoral_roll", "byz_western_provincial_delegations",
                            "byz_western_crown_senate"))
     yield civic
@@ -258,16 +284,17 @@ def conferences():
 def restoration():
     group = Group("byz_restoration_hegemony")
     bits = [(has(f"byz_{area}_restored_complete_v1"), f"byz_{area}_restored_v2") for area in CAMPAIGNS]
-    group.obsolete.update(f"byz_{area}_restored_v1" for area in CAMPAIGNS)
-
-    def finish(mask, sources):
-        plain = group.reward(mask, sources)
-        if len(sources) == 7:
-            return {has("byz_renovatio_imperii_complete_v1"):
-                    group.reward("full", sources + ("byz_renovatio_imperii_v1",)), None: plain}
-        return plain
-
-    group.tree = masks(bits, finish)
+    group.legacy.update(f"byz_{area}_restored_v1" for area in CAMPAIGNS)
+    full = tuple(src for _, src in bits) + ("byz_renovatio_imperii_v1",)
+    finished = " ".join(test for test, _ in bits) + " " + has("byz_renovatio_imperii_complete_v1")
+    group.tree = {
+        finished: group.reward("full", full),
+        None: [
+            section(group, bits[:3], 0, ("Eastern Provinces", "东部行省")),
+            section(group, bits[3:5], 3, ("African Provinces", "非洲行省")),
+            section(group, bits[5:], 5, ("Western Provinces", "西部行省")),
+        ],
+    }
     return group
 
 
@@ -278,35 +305,35 @@ def public_polity():
     group.tree = masks(bits, group.reward)
     return group
 
-# Each entry supplies the expected number of states, one icon and one
-# bilingual name/description pair. No per-combination prose is duplicated.
+# Generated counts exclude existing single rewards. Keep the generic
+# name and description keys for event previews even for zero-count groups.
 LABELS = {
     "tur_porte_constitution": (
-        84, "charter", "Constitutional Order of the Porte", "高门宪政体制",
+        8, "charter", "Constitutional Order of the Porte", "高门宪政体制",
         "The constitution allocates powers between the central government, provincial councils and public foundations.",
         "宪法划定中央政府与各省议会的权限，也规定了公共基金的管理办法。"),
     "tur_republic_constitution": (
-        42, "assembly", "Ankara Constitutional Order", "安卡拉宪政体制",
+        6, "assembly", "Ankara Constitutional Order", "安卡拉宪政体制",
         "Delegates in Ankara debate the education budget and who should set defence policy.",
         "安卡拉的制宪议程把教育经费和国防决策权一并交给代表们讨论。"),
     "tur_directorate_constitution": (
-        84, "directorate", "National Reconstruction Directorate Programme", "国家重建总署纲领",
+        8, "directorate", "National Reconstruction Directorate Programme", "国家重建总署纲领",
         "The Directorate coordinates land registration, industrial investment and technical training across the provinces.",
         "重建总署统筹各省的土地登记、产业投资和技术人员培训。"),
     "tur_frontier_hegemony_porte": (
-        255, "frontier_front", "Integration of the Two Seas", "两海边疆伟业",
+        10, "frontier_front", "Integration of the Two Seas", "两海边疆伟业",
         "Provincial authorities coordinate border security and the return of public services along the two coasts.",
         "沿海各省协调边境防务，分区恢复交通和公共服务。"),
     "tur_frontier_hegemony_republic": (
-        11, "ankara_pact", "Republican Border Security System", "共和国边疆安全体系",
+        4, "ankara_pact", "Republican Border Security System", "共和国边疆安全体系",
         "Ankara combines border security with regional diplomacy to keep trade routes open.",
         "安卡拉通过边境防务和地区协商保障跨境通商。"),
     "tur_frontier_hegemony_directorate": (
-        15, "trade_corridor", "Eurasian Corridor Security System", "欧亚走廊边疆体系",
+        3, "trade_corridor", "Eurasian Corridor Security System", "欧亚走廊边疆体系",
         "The Directorate assigns engineers and border units to protect key transport and energy links.",
         "重建总署调派工程队与边防部队，共同保障运输干线和能源供应。"),
     "tur_six_arrows_codex": (
-        95, "six_arrows_reform", "Modern Code of the Six Arrows", "六矢现代法典",
+        13, "six_arrows_reform", "Modern Code of the Six Arrows", "六矢现代法典",
         "Each completed reform adds a chapter to the code that governs public institutions and civil rights.",
         "每项改革完成后，主管部门将新的公民权利和公共机构职责写入法典。"),
     "tur_landbridge_master": (
@@ -318,19 +345,19 @@ LABELS = {
         "Central and provincial offices use the same tax records to check revenue and review public spending.",
         "中央与地方财政部门依据同一套税务登记资料核对收入、审查公共开支。"),
     "tur_anatolia_straits_policy": (
-        15, "straits", "Anatolia and the Straits Policy", "安纳托利亚与海峡国策",
+        0, "straits", "Anatolia and the Straits Policy", "安纳托利亚与海峡国策",
         "National planners weigh the needs of inland producers against the demands of shipping through the Straits.",
         "国家投资规划既要考虑内陆生产企业的运输需求，也要为海峡航运留出运力。"),
     "byz_restoration_hegemony": (
-        128, "imperial_restoration", "Eastern Roman Restoration", "东罗马光复伟业",
+        7, "imperial_restoration", "Eastern Roman Restoration", "东罗马光复伟业",
         "As each campaign ends, the government takes on responsibility for local security and economic recovery.",
         "每收复一地，东罗马政府就要接手当地的安全保障和经济重建。"),
     "byz_western_fiscal": (
-        15, "treasury_census", "Western Provincial Finance and Infrastructure Accord", "西方行省财税与基建协定",
+        0, "treasury_census", "Western Provincial Finance and Infrastructure Accord", "西方行省财税与基建协定",
         "Western provinces and the central government negotiate how to finance infrastructure and collect local taxes.",
         "西方各省与中央政府协商基建融资方案和地方税收征管办法。"),
     "byz_western_civic": (
-        19, "federal_compact", "Western Provincial Charter of Citizenship and Representation", "西方行省公民与代议宪章",
+        0, "federal_compact", "Western Provincial Charter of Citizenship and Representation", "西方行省公民与代议宪章",
         "The charter defines the rights of western residents and how they can participate in national politics.",
         "宪章规定西方各省居民的公民权利和参与国家政治的途径。"),
     "byz_public_polity_intact": (
@@ -381,57 +408,69 @@ def aggregate(source_blocks, sources):
     return result
 
 
-def render_tree(tree, depth, group, ensure):
-    pad = "\t" * depth
-    if not isinstance(tree, dict):
-        if tree is None:
-            # Losing the last healthy pillar is also a change of tier.
-            if ensure and group.name == "byz_public_polity_intact":
-                yield f"{pad}ffpa_clear_{group.name}_v3 = yes"
-        elif ensure:
-            yield (f"{pad}if = {{ limit = {{ NOT = {{ has_modifier = {tree} }} }} "
-                   f"ffpa_sync_{group.name}_v3 = yes }}")
-        else:
-            yield f"{pad}add_modifier = {tree}"
-        return
+def targets(tree):
+    if isinstance(tree, (dict, list)):
+        branches = tree.values() if isinstance(tree, dict) else tree
+        return set().union(*(targets(child) for child in branches))
+    return {tree} if tree else set()
 
-    keyword = "if"
-    for condition, child in tree.items():
-        if condition is None:
-            continue
-        yield f"{pad}{keyword} = {{"
-        yield f"{pad}\tlimit = {{ {condition} }}"
-        yield from render_tree(child, depth + 1, group, ensure)
-        yield f"{pad}}}"
-        keyword = "else_if"
-    fallback = list(render_tree(tree.get(None), depth + 1, group, ensure))
-    if fallback:
+
+def drop(keys, pad):
+    for key in sorted(keys):
+        yield f"{pad}ffpa_cons_drop_v3 = {{ ID = {key} }}"
+
+
+def render_tree(tree, depth):
+    """Remove only rejected branches. A shared ID still eligible below stays in place."""
+    pad = "\t" * depth
+    if isinstance(tree, list):
+        owned = set()
+        for slot in tree:
+            assert owned.isdisjoint(targets(slot))
+            owned.update(targets(slot))
+            yield from render_tree(slot, depth)
+    elif isinstance(tree, dict):
+        keys = targets(tree)
+        keyword = "if"
+        for condition, child in tree.items():
+            if condition is None:
+                continue
+            yield f"{pad}{keyword} = {{"
+            yield f"{pad}\tlimit = {{ {condition} }}"
+            yield from drop(keys - targets(child), pad + "\t")
+            yield from render_tree(child, depth + 1)
+            yield f"{pad}}}"
+            keyword = "else_if"
+        fallback = tree.get(None)
         yield f"{pad}else = {{"
-        yield from fallback
+        yield from drop(keys - targets(fallback), pad + "\t")
+        yield from render_tree(fallback, depth + 1)
         yield f"{pad}}}"
+    elif tree:
+        yield f"{pad}ffpa_cons_keep_v3 = {{ ID = {tree} }}"
 
 
 def effects(group):
-    # Removal is also callable after a tag change, when the former country's
-    # identity gate must no longer grant anything. Never touch state rewards.
+    active = targets(group.tree)
+    old = {"ffpa_" + source for source in group.legacy}
+    assert active - old == group.variants.keys()
     yield f"ffpa_clear_{group.name}_v3 = {{"
-    for key in sorted(["ffpa_" + source for source in group.obsolete] + list(group.variants)):
-        yield f"\tif = {{ limit = {{ has_modifier = {key} }} remove_modifier = {key} }}"
+    yield from drop(active | old, "\t")
     yield "}"
     tag = group.name.split("_")[0].upper()
     guard = f"country_definition = cd:{tag}"
     if group.guard:
         guard += " " + group.guard
-    for action in ("sync", "ensure"):
-        yield ""
-        yield f"ffpa_{action}_{group.name}_v3 = {{"
-        yield "\tif = {"
-        yield f"\t\tlimit = {{ {guard} }}"
-        if action == "sync":
-            yield f"\t\tffpa_clear_{group.name}_v3 = yes"
-        yield from render_tree(group.tree, 2, group, action == "ensure")
-        yield "\t}"
-        yield "}"
+    yield ""
+    yield f"ffpa_sync_{group.name}_v3 = {{"
+    yield "\tif = {"
+    yield f"\t\tlimit = {{ {guard} }}"
+    yield from drop(old - active, "\t\t")
+    yield from render_tree(group.tree, 2)
+    yield "\t}"
+    yield "}"
+    yield ""
+    yield f"ffpa_ensure_{group.name}_v3 = {{ ffpa_sync_{group.name}_v3 = yes }}"
 
 
 def localization(language, index, variants):
@@ -441,8 +480,9 @@ def localization(language, index, variants):
     for label, (_, _, en, zh, desc_en, desc_zh) in LABELS.items():
         yield f' ffpa_cons_{label}_name: "{(en, zh)[index]}"'
         yield f' ffpa_cons_{label}_desc: "#lore {(desc_en, desc_zh)[index]}#!"'
-    for key, (label, _) in variants.items():
-        yield f' {key}: "$ffpa_cons_{label}_name$"'
+    for key, (label, title) in variants.items():
+        name = title[index] if title else f"$ffpa_cons_{label}_name$"
+        yield f' {key}: "{name}"'
         yield f' {key}_desc: "$ffpa_cons_{label}_desc$"'
 
 
@@ -455,13 +495,19 @@ def generate():
     types = set()
     header = "# Generated by tools/generate_consolidated_modifiers.py. Do not edit."
     static = [header]
-    scripted = [header, "# Country scope. Sync on change, ensure on recovery, clear on exit."]
+    scripted = [header, "# Country scope. Sync and ensure use the same idempotent selection.",
+                "ffpa_cons_drop_v3 = {",
+                "\tif = { limit = { has_modifier = $ID$ } remove_modifier = $ID$ }",
+                "}",
+                "ffpa_cons_keep_v3 = {",
+                "\tif = { limit = { NOT = { has_modifier = $ID$ } } add_modifier = $ID$ }",
+                "}"]
     for group in groups:
-        assert group.obsolete <= blocks.keys(), group.obsolete - blocks.keys()
+        assert group.legacy <= blocks.keys(), group.legacy - blocks.keys()
         scripted.extend(("", *effects(group)))
-        for key, (label, sources) in group.variants.items():
+        for key, (label, sources, title) in group.variants.items():
             assert key not in variants, key
-            variants[key] = label, sources
+            variants[key] = label, title
             counts[label] += 1
             icon = f"gfx/interface/icons/ffpa_icons/ffpa_icon_{LABELS[label][1]}.dds"
             assert (ROOT / icon).is_file(), icon
@@ -470,11 +516,18 @@ def generate():
             static.extend(("", f"{key} = {{", f"\ticon = {icon}"))
             static.extend(f"\t{k} = {v}" for k, v in values.items())
             static.append("}")
-        print(f"{group.name}: {len(group.variants)} variants, {len(group.obsolete)} old modifiers")
+        print(f"{group.name}: {len(group.variants)} generated, {len(targets(group.tree))} active")
 
-    assert counts == {key: data[0] for key, data in LABELS.items()}, counts
+    assert all(counts[key] == data[0] for key, data in LABELS.items()), counts
     assert len({group.name for group in groups}) == 12
-    print(f"{len(groups)} sync effects, {len(variants)} modifiers, {len(types)} types")
+    active = set().union(*(targets(group.tree) for group in groups))
+    assert len(variants) == 80 and len(active) == 135
+    for key in active - variants.keys():
+        source = key[5:]
+        raw = {k: Decimal(v) for k, _, v in entries(blocks[source]) if k != "icon"}
+        assert raw == {k: Decimal(v) for k, v in aggregate(blocks, (source,)).items()}, key
+        types.update(raw)
+    print(f"{len(groups)} sync effects, {len(variants)} generated, {len(active)} active rewards, {len(types)} types")
     files = {
         f"common/static_modifiers/{STEM}.txt": static,
         f"common/scripted_effects/{STEM}.txt": scripted,
