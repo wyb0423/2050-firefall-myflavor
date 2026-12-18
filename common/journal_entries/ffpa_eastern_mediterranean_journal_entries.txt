@@ -12,6 +12,9 @@ je_ffpa_tur_rebuild_anatolia = {
 		hidden_trigger = { NOT = { has_variable = ffpa_tur_rebuild_anatolia_complete } }
 	}
 
+	modifiers_while_active = { ffpa_tur_anatolia_postwar_disorder_v3 }
+	scripted_button = ffpa_tur_rebuild_rail_repair_button_v3
+	scripted_button = ffpa_tur_rebuild_provincial_order_button_v3
 	scripted_progress_bar = ffpa_tur_rebuild_anatolia_growth_bar
 	immediate = {
 		set_variable = {
@@ -27,9 +30,10 @@ je_ffpa_tur_rebuild_anatolia = {
 			if = {
 				limit = {
 					NOT = { has_variable = ffpa_tur_industrial_congress_fired_v2 }
-					gdp > {
+					has_variable = ffpa_tur_rebuild_anatolia_start_gdp
+					gdp >= {
 						value = var:ffpa_tur_rebuild_anatolia_start_gdp
-						multiply = 1.10
+						multiply = 1.12
 					}
 				}
 				set_variable = ffpa_tur_industrial_congress_fired_v2
@@ -64,9 +68,10 @@ je_ffpa_tur_rebuild_anatolia = {
 				owns_entire_state_region = STATE_DIYARBAKIR
 				owns_entire_state_region = STATE_KARS
 			}
-			custom_tooltip = { text = ffpa_ui_gdp_growth_15_tt gdp > {
+			hidden_trigger = { has_variable = ffpa_tur_rebuild_anatolia_start_gdp }
+			custom_tooltip = { text = ffpa_ui_gdp_growth_15_tt gdp >= {
 				value = var:ffpa_tur_rebuild_anatolia_start_gdp
-				multiply = 1.15
+				multiply = 1.20
 			} }
 			government_legitimacy >= 50
 			bureaucracy >= 0
@@ -205,6 +210,7 @@ je_ffpa_tur_ottoman_commonwealth = {
 }
 
 je_ffpa_tur_gate_of_two_continents = {
+	modifiers_while_active = { ffpa_tur_straits_works_burden_v3 }
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_gate_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_straits.dds"
 	group = je_group_historical_content

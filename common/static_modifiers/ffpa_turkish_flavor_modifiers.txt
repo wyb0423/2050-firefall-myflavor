@@ -7,7 +7,8 @@ ffpa_tur_porte_charter_deliberations_v1 = {
 ffpa_tur_porte_charter_deliberations_active = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_legitimacy_base_add = 3
-	country_bureaucracy_mult = -0.05
+	country_bureaucracy_mult = -0.08
+	country_authority_add = -50
 	interest_group_ig_intelligentsia_approval_add = 1
 }
 
@@ -19,7 +20,8 @@ ffpa_tur_republic_foundation_convention_v1 = {
 ffpa_tur_republic_foundation_convention_active = {
 	icon = gfx/interface/icons/event_icons/event_election.dds
 	country_legitimacy_base_add = 3
-	country_authority_add = -100
+	country_authority_add = -150
+	country_bureaucracy_mult = -0.05
 	state_pop_qualifications_mult = 0.05
 }
 
@@ -32,7 +34,8 @@ ffpa_tur_directorate_reconstruction_mobilization_active = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_infrastructure_construction_efficiency_add = 0.08
 	state_infrastructure_add = 3
-	country_bureaucracy_mult = -0.05
+	country_bureaucracy_mult = -0.08
+	country_government_wages_mult = 0.05
 }
 
 # Mutually exclusive constitutional settlements for the Ottoman route.
@@ -1265,8 +1268,7 @@ ffpa_tur_reform_republicanism_v2 = {
 }
 ffpa_tur_modernization_active_v2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
-	country_bureaucracy_mult = -0.12
-	country_law_enactment_speed_mult = 0.05
+	country_bureaucracy_mult = -0.06
 }
 ffpa_tur_reform_momentum_v2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
@@ -1672,5 +1674,97 @@ ffpa_tur_cw_multilingual_schools_expenses_v3 = {
 
 ffpa_tur_cw_social_buffer_expenses_v3 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+}
+
+ffpa_tur_anatolia_postwar_disorder_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.10
+	state_tax_capacity_mult = -0.08
+	state_turmoil_effects_mult = 0.15
+}
+
+ffpa_tur_straits_works_burden_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.06
+	country_government_wages_mult = 0.06
+}
+
+ffpa_tur_rebuild_rail_repair_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_group_bg_infrastructure_construction_efficiency_add = 0.15
+	state_infrastructure_add = 5
+}
+
+ffpa_tur_rebuild_rail_repair_expenses_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_expenses_add = 1
+}
+
+ffpa_tur_rebuild_provincial_order_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_add = -100
+	state_turmoil_effects_mult = -0.20
+	country_bureaucracy_mult = 0.06
+}
+
+ffpa_tur_reform_civil_code_strain_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.08
+	interest_group_ig_devout_approval_add = -5
+	political_movement_radicalism_add = 0.15
+}
+
+ffpa_tur_reform_literacy_strain_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_government_wages_mult = 0.10
+	country_bureaucracy_mult = -0.06
+}
+
+ffpa_tur_reform_equality_strain_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_landowners_approval_add = -5
+	country_authority_add = -100
+}
+
+ffpa_tur_reform_defense_strain_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_armed_forces_approval_add = -5
+	building_training_rate_mult = -0.15
+}
+
+ffpa_tur_reform_tax_strain_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_tax_capacity_mult = -0.08
+	interest_group_ig_industrialists_approval_add = -3
+	interest_group_ig_landowners_approval_add = -3
+}
+
+ffpa_tur_reform_republicanism_strain_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_add = -100
+	country_legitimacy_base_add = -10
+}
+
+ffpa_tur_reform_push_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	political_movement_radicalism_add = 0.10
+	country_government_wages_mult = 0.04
+}
+
+ffpa_tur_reform_consultation_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_mult = 0.04
+	political_movement_radicalism_add = -0.08
+}
+
+ffpa_tur_landbridge_stage_works_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.08
+	country_government_wages_mult = 0.08
+}
+
+ffpa_tur_landbridge_procurement_expenses_v3 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_expenses_add = 1
 }

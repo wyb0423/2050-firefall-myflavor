@@ -266,3 +266,4 @@
  ffpa_tur_capital_war_factor_v2: "Wartime requisitions"
  je_ffpa_tur_imperial_registers_v1_completion_preview: "$ffpa_tur_flavor.145.t$\nChoose a permanent administrative settlement and end the balance review."
  ffpa_tur_center_drift_v2: "Drift towards 50 (15% monthly)"
+ ffpa_tur_capital_egypt_grain_factor_v3: "Direct grain deliveries from Egypt"

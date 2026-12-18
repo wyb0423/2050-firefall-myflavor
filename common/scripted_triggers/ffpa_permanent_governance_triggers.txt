@@ -330,12 +330,18 @@ ffpa_byz_general_staff_ready_v2 = {
 	bureaucracy >= 0
 }
 
+# The republic's terminal bonus now shares the frontier modifier.
+ffpa_tur_republic_terminal_v3 = {
+	country_definition = cd:TUR
+	hidden_trigger = { has_variable = ffpa_tur_route_terminal_v2 var:ffpa_tur_route_terminal_v2 ?= 2 }
+}
+
 ffpa_tur_center_low_crisis_v2 = {
-OR = { AND = { var:ffpa_tur_center_reform_stage_v2 < 2 NOT = { has_modifier = ffpa_tur_republic_golden_order_v2 } var:ffpa_tur_register_balance_v1 < 15 } AND = { OR = { var:ffpa_tur_center_reform_stage_v2 >= 2 has_modifier = ffpa_tur_republic_golden_order_v2 } var:ffpa_tur_register_balance_v1 < 10 } }
+OR = { AND = { var:ffpa_tur_center_reform_stage_v2 < 2 NOT = { ffpa_tur_republic_terminal_v3 = yes } var:ffpa_tur_register_balance_v1 < 15 } AND = { OR = { var:ffpa_tur_center_reform_stage_v2 >= 2 ffpa_tur_republic_terminal_v3 = yes } var:ffpa_tur_register_balance_v1 < 10 } }
 }
 
 ffpa_tur_center_high_crisis_v2 = {
-OR = { AND = { var:ffpa_tur_center_reform_stage_v2 < 2 NOT = { has_modifier = ffpa_tur_republic_golden_order_v2 } var:ffpa_tur_register_balance_v1 > 85 } AND = { OR = { var:ffpa_tur_center_reform_stage_v2 >= 2 has_modifier = ffpa_tur_republic_golden_order_v2 } var:ffpa_tur_register_balance_v1 > 90 } }
+OR = { AND = { var:ffpa_tur_center_reform_stage_v2 < 2 NOT = { ffpa_tur_republic_terminal_v3 = yes } var:ffpa_tur_register_balance_v1 > 85 } AND = { OR = { var:ffpa_tur_center_reform_stage_v2 >= 2 ffpa_tur_republic_terminal_v3 = yes } var:ffpa_tur_register_balance_v1 > 90 } }
 }
 
 ffpa_tur_center_reform_stage1_ready_v2 = {

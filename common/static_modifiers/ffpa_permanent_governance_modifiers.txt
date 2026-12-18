@@ -92,6 +92,8 @@ ffpa_tur_register_paper_centralism_failure_v1 = {
 
 ffpa_tur_capital_supply_secure_v1 = {
 icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+country_government_wages_mult = 0.06
+country_bureaucracy_mult = -0.03
 state_welfare_payments_add = 0.04
 state_mortality_mult = -0.03
 }

@@ -1323,6 +1323,7 @@ ffpa_ensure_eastern_mediterranean_v2 = {
 	if = {
 		limit = { ROOT = { country_definition = cd:BYZ } }
 		ffpa_ensure_byzantine_formation_effects = yes
+		ffpa_migrate_tur_byz_refinement_v3 = yes
 		ffpa_ensure_byz_refinement_v3 = yes
 		ffpa_byz_check_renovatio_v2 = yes
 		if = {

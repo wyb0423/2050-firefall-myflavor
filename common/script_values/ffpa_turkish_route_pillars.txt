@@ -51,3 +51,13 @@ ffpa_tur_motor_industry_levels_v2 = { value = "country_has_building_type_levels(
 ffpa_tur_railway_levels_v2 = { value = "country_has_building_type_levels(bt:building_railway)" }
 ffpa_tur_steel_mill_levels_v2 = { value = "country_has_building_type_levels(bt:building_steel_mill)" }
 ffpa_tur_university_levels_v2 = { value = "country_has_building_type_levels(bt:building_university)" }
+
+ffpa_tur_modernization_active_count_v3 = {
+	value = 0
+	if = { limit = { has_variable = ffpa_tur_reform_civil_code_active_v2 } add = 1 }
+	if = { limit = { has_variable = ffpa_tur_reform_literacy_active_v2 } add = 1 }
+	if = { limit = { has_variable = ffpa_tur_reform_equality_active_v2 } add = 1 }
+	if = { limit = { has_variable = ffpa_tur_reform_defense_active_v2 } add = 1 }
+	if = { limit = { has_variable = ffpa_tur_reform_tax_active_v2 } add = 1 }
+	if = { limit = { has_variable = ffpa_tur_reform_republicanism_active_v2 } add = 1 }
+}

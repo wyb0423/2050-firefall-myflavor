@@ -10,24 +10,84 @@ ffpa_tur_landbridge_ready_v2 = {
 ffpa_tur_has_directorate_state_project_v1 = yes hidden_trigger = { has_variable = ffpa_tur_directorate_settlement_choice_v1 }
 }
 
+ffpa_tur_reform_civil_code_laws_v2 = {
+	has_law_or_variant = law_type:law_total_separation
+}
+
 ffpa_tur_reform_civil_code_ready_v2 = {
-OR = { has_law_or_variant = law_type:law_total_separation has_law_or_variant = law_type:law_freedom_of_conscience } ffpa_tur_university_levels_v2 >= 10
+	ffpa_tur_reform_civil_code_laws_v2 = yes
+	custom_tooltip = { text = ffpa_ui_tur_civil_universities_v3_tt ffpa_tur_university_levels_v2 >= 15 }
+	bureaucracy >= 0
+}
+
+ffpa_tur_reform_literacy_laws_v2 = {
+	OR = {
+		has_law_or_variant = law_type:law_public_schools
+		has_law_or_variant = law_type:law_private_schools
+	}
 }
 
 ffpa_tur_reform_literacy_ready_v2 = {
-literacy_rate >= 0.45 OR = { has_law_or_variant = law_type:law_public_schools has_law_or_variant = law_type:law_private_schools } any_scope_state = { count >= 6 ffpa_is_tur_reconstruction_core_state_v1 = yes any_scope_building = { OR = { is_building_type = building_university is_building_type = building_government_administration } level >= 1 } }
+	ffpa_tur_reform_literacy_laws_v2 = yes
+	literacy_rate >= 0.65
+	institution_investment_level = { institution = institution_schools value >= 3 }
+	# Country -> six distinct core states -> buildings in each state.
+	any_scope_state = {
+		count >= 6
+		ffpa_is_tur_reconstruction_core_state_v1 = yes
+		any_scope_building = {
+			OR = { is_building_type = building_university is_building_type = building_government_administration }
+			level >= 1
+		}
+	}
+}
+
+ffpa_tur_reform_equality_laws_v2 = {
+	OR = {
+		has_law_or_variant = law_type:law_womens_suffrage
+		has_law_or_variant = law_type:law_women_in_the_workplace
+	}
+	OR = {
+		has_law_or_variant = law_type:law_worker_protections
+		has_law_or_variant = law_type:law_regulatory_bodies
+	}
 }
 
 ffpa_tur_reform_equality_ready_v2 = {
-OR = { has_law_or_variant = law_type:law_womens_suffrage has_law_or_variant = law_type:law_women_in_the_workplace } OR = { has_law_or_variant = law_type:law_worker_protections has_law_or_variant = law_type:law_regulatory_bodies }
+	ffpa_tur_reform_equality_laws_v2 = yes
+	OR = {
+		institution_investment_level = { institution = institution_workplace_safety value >= 2 }
+		institution_investment_level = { institution = institution_social_security value >= 2 }
+	}
+}
+
+ffpa_tur_reform_defense_laws_v2 = {
+	OR = {
+		has_law_or_variant = law_type:law_professional_army
+		has_law_or_variant = law_type:law_mass_conscription
+	}
 }
 
 ffpa_tur_reform_defense_ready_v2 = {
-OR = { army_size >= 80 ffpa_tur_arms_industry_levels_v2 >= 15 } OR = { has_law_or_variant = law_type:law_professional_army has_law_or_variant = law_type:law_mass_conscription }
+	ffpa_tur_reform_defense_laws_v2 = yes
+	OR = {
+		army_size >= 100
+		custom_tooltip = { text = ffpa_ui_tur_defense_industry_v3_tt ffpa_tur_arms_industry_levels_v2 >= 20 }
+	}
+}
+
+ffpa_tur_reform_tax_laws_v2 = {
+	OR = {
+		has_law_or_variant = law_type:law_proportional_taxation
+		has_law_or_variant = law_type:law_graduated_taxation
+	}
 }
 
 ffpa_tur_reform_tax_ready_v2 = {
-OR = { has_law_or_variant = law_type:law_proportional_taxation has_law_or_variant = law_type:law_graduated_taxation } gold_reserves > 0 ffpa_tur_tax_waste_fraction_v2 < 0.15
+	ffpa_tur_reform_tax_laws_v2 = yes
+	gold_reserves > 0
+	custom_tooltip = { text = ffpa_ui_tur_tax_waste_v3_tt ffpa_tur_tax_waste_fraction_v2 < 0.10 }
+	bureaucracy >= 150
 }
 
 ffpa_tur_pact_partner_v2 = {
@@ -82,15 +142,16 @@ ffpa_tur_landbridge_stage4_ready_v2 = {
 ffpa_tur_landbridge_ready_v2 = yes hidden_trigger = { NOT = { has_variable = ffpa_tur_landbridge_stage4_v2 } has_variable = ffpa_tur_landbridge_stage3_v2 has_variable = ffpa_tur_landbridge_stage3_choice_v2 } OR = { any_company = { count >= 2 prosperity >= 100 } AND = { gdp >= 100000000 ffpa_tur_steel_mill_levels_v2 >= 30 ffpa_tur_railway_levels_v2 >= 40 } }
 }
 
-ffpa_tur_reform_civil_code_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_total_separation has_law_or_variant = law_type:law_freedom_of_conscience } ffpa_tur_university_levels_v2 >= 5 bureaucracy >= 0 }
+# Compatibility aliases for the original CMF checks. No second threshold.
+ffpa_tur_reform_civil_code_manual_ready_v2 = { ffpa_tur_reform_civil_code_ready_v2 = yes }
 
-ffpa_tur_reform_literacy_manual_ready_v2 = { literacy_rate >= 0.35 OR = { has_law_or_variant = law_type:law_public_schools has_law_or_variant = law_type:law_private_schools } any_scope_state = { count >= 3 ffpa_is_tur_reconstruction_core_state_v1 = yes any_scope_building = { OR = { is_building_type = building_university is_building_type = building_government_administration } level >= 1 } } bureaucracy >= 0 }
+ffpa_tur_reform_literacy_manual_ready_v2 = { ffpa_tur_reform_literacy_ready_v2 = yes }
 
-ffpa_tur_reform_equality_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_womens_suffrage has_law_or_variant = law_type:law_women_in_the_workplace } government_legitimacy >= 50 bureaucracy >= 0 }
+ffpa_tur_reform_equality_manual_ready_v2 = { ffpa_tur_reform_equality_ready_v2 = yes }
 
-ffpa_tur_reform_defense_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_professional_army has_law_or_variant = law_type:law_mass_conscription } OR = { army_size >= 40 ffpa_tur_arms_industry_levels_v2 >= 8 } bureaucracy >= 0 }
+ffpa_tur_reform_defense_manual_ready_v2 = { ffpa_tur_reform_defense_ready_v2 = yes }
 
-ffpa_tur_reform_tax_manual_ready_v2 = { OR = { has_law_or_variant = law_type:law_proportional_taxation has_law_or_variant = law_type:law_graduated_taxation } gold_reserves > 0 ffpa_tur_tax_waste_fraction_v2 < 0.30 bureaucracy >= 0 }
+ffpa_tur_reform_tax_manual_ready_v2 = { ffpa_tur_reform_tax_ready_v2 = yes }
 
 ffpa_tur_pact_can_trade_v2 = {
 	ffpa_tur_pact_regional_country_v2 = yes
@@ -205,8 +266,6 @@ ffpa_tur_reform_republicanism_laws_v2 = {
 		has_law_or_variant = law_type:law_parliamentary_republic
 	}
 	OR = {
-		has_law_or_variant = law_type:law_landed_voting
-		has_law_or_variant = law_type:law_wealth_voting
 		has_law_or_variant = law_type:law_census_voting
 		has_law_or_variant = law_type:law_universal_suffrage
 		has_law_or_variant = law_type:law_labour_suffrage
@@ -215,14 +274,10 @@ ffpa_tur_reform_republicanism_laws_v2 = {
 
 ffpa_tur_reform_republicanism_ready_v2 = {
 	ffpa_tur_reform_republicanism_laws_v2 = yes
-	government_legitimacy >= 75
+	government_legitimacy >= 70
 }
 
-ffpa_tur_reform_republicanism_manual_ready_v2 = {
-	ffpa_tur_reform_republicanism_laws_v2 = yes
-	government_legitimacy >= 50
-	bureaucracy >= 0
-}
+ffpa_tur_reform_republicanism_manual_ready_v2 = { ffpa_tur_reform_republicanism_ready_v2 = yes }
 
 ffpa_tur_sumer_charter_v2 = {
 	OR = { has_variable = ffpa_tur_landbridge_stage1_v2 var:ffpa_tur_anatolian_plan_congress_choice_v1 ?= 1 }
@@ -230,4 +285,13 @@ ffpa_tur_sumer_charter_v2 = {
 
 ffpa_tur_corridor_charter_v2 = {
 	OR = { has_variable = ffpa_tur_landbridge_stage2_v2 AND = { has_variable = ffpa_tur_gate_of_two_continents_complete OR = { has_variable = ffpa_mesopotamian_waterworks_complete has_variable = ffpa_tur_front_caucasus_corridor_complete_v1 } } }
+}
+
+ffpa_tur_landbridge_under_construction_v3 = {
+	OR = {
+		has_variable = ffpa_tur_landbridge_stage1_active_v3
+		has_variable = ffpa_tur_landbridge_stage2_active_v3
+		has_variable = ffpa_tur_landbridge_stage3_active_v3
+		has_variable = ffpa_tur_landbridge_stage4_active_v3
+	}
 }

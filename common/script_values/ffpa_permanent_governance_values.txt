@@ -77,6 +77,7 @@ value = 0
  if = { limit = { ffpa_tur_capital_has_famine_v1 = yes } subtract = { value = 10 desc = ffpa_tur_capital_famine_factor } }
 
  if = { limit = { ffpa_tur_capital_engineering_count_v2 >= 2 } add = 1 }
+ if = { limit = { has_variable = ffpa_tur_egypt_grain_corridor_v3 } add = { value = 1 desc = ffpa_tur_capital_egypt_grain_factor_v3 } }
  if = { limit = { ffpa_tur_capital_external_pressure_v2 = yes } subtract = 2 }
  if = { limit = { is_at_war = yes } subtract = 1 }
 }

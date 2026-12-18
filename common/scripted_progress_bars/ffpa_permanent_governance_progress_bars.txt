@@ -49,6 +49,7 @@ name = ffpa_tur_capital_reserve_bar_v1
 		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_7 desc = ffpa_tur_capital_engineering_factor_v2 }
 		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_8 desc = ffpa_tur_capital_external_pressure_factor_v2 }
 		add = { value = ffpa_tur_capital_reserve_bar_v1_delta_9 desc = ffpa_tur_capital_war_factor_v2 }
+		if = { limit = { has_variable = ffpa_tur_egypt_grain_corridor_v3 } add = { value = 1 desc = ffpa_tur_capital_egypt_grain_factor_v3 } }
 	}
 }
 

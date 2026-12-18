@@ -60,7 +60,7 @@ ffpa_tur_second_foundation_completion_conditions_v1 = {
 	NOT = { country_has_monarchy_law = yes }
 	government_legitimacy >= 50
 	bureaucracy >= 0
-	literacy_rate >= 0.25
+	literacy_rate >= 0.50
 	is_at_war = no
 	ffpa_has_no_insurrectionary_movement = yes
 	any_scope_state = {
@@ -76,7 +76,7 @@ ffpa_tur_directorate_completion_conditions_v1 = {
 	custom_tooltip = { text = ffpa_ui_technical_corps_tt has_variable = ffpa_tur_directorate_technical_corps_choice_v1 }
 	government_legitimacy >= 50
 	bureaucracy >= 0
-	literacy_rate >= 0.25
+	literacy_rate >= 0.50
 	ffpa_has_no_insurrectionary_movement = yes
 	any_scope_state = {
 		count >= 4

@@ -139,7 +139,7 @@ ffpa_tur_rebuild_anatolia_baseline = {
 	value = gdp
 	if = { limit = { has_variable = ffpa_tur_rebuild_anatolia_start_gdp } value = var:ffpa_tur_rebuild_anatolia_start_gdp }
 }
-ffpa_tur_rebuild_anatolia_target = { value = ffpa_tur_rebuild_anatolia_baseline multiply = 1.15 }
+ffpa_tur_rebuild_anatolia_target = { value = ffpa_tur_rebuild_anatolia_baseline multiply = 1.20 }
 ffpa_tur_rebuild_anatolia_growth = {
 	value = 0
 	if = {
@@ -150,7 +150,7 @@ ffpa_tur_rebuild_anatolia_growth = {
 		multiply = 100
 	}
 }
-ffpa_tur_rebuild_anatolia_progress = { value = ffpa_tur_rebuild_anatolia_growth multiply = 100 divide = 15 min = 0 max = 100 }
+ffpa_tur_rebuild_anatolia_progress = { value = ffpa_tur_rebuild_anatolia_growth multiply = 100 divide = 20 min = 0 max = 100 }
 
 ffpa_gre_islands_and_mainland_baseline = {
 	value = gdp
