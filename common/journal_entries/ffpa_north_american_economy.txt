@@ -5,8 +5,8 @@ je_ffpa_usa_continental_market_v1 = {
  group = je_group_ffpa_north_america
  scripted_progress_bar = ffpa_usa_market_months_bar_v1
  scripted_button = ffpa_usa_economy_retry_button_v1
- is_shown_when_inactive = { ffpa_usa_market_eligible_v1 = yes }
- possible = { ffpa_usa_market_eligible_v1 = yes }
+ is_shown_when_inactive = { always = no }
+ possible = { always = no }
  immediate = { ffpa_usa_market_initialize_v1 = yes }
  on_monthly_pulse = { effect = { ffpa_usa_market_monthly_v1 = yes } }
  outcome = {
@@ -33,8 +33,8 @@ je_ffpa_usa_industrial_scale_v1 = {
  group = je_group_ffpa_north_america
  scripted_progress_bar = ffpa_usa_industry_months_bar_v1
  scripted_button = ffpa_usa_economy_retry_button_v1
- is_shown_when_inactive = { ffpa_usa_industry_eligible_v1 = yes }
- possible = { ffpa_usa_industry_eligible_v1 = yes }
+ is_shown_when_inactive = { always = no }
+ possible = { always = no }
  immediate = { ffpa_usa_industry_initialize_v1 = yes }
  on_monthly_pulse = { effect = { ffpa_usa_industry_monthly_v1 = yes } }
  outcome = {

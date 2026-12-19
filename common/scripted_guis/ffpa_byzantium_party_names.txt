@@ -17,6 +17,10 @@ ffpa_byz_agrarian_party_name_sgui = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_agrarian
 		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_agrarian
+		}
 		else = { custom_tooltip_no_bullet = ffpa_party_agrarian_fallback }
 	}
 }
@@ -32,6 +36,10 @@ ffpa_byz_anarchist_party_name_sgui = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_anarchist
 		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_anarchist
+		}
 		else = { custom_tooltip_no_bullet = ffpa_party_anarchist_fallback }
 	}
 }
@@ -46,6 +54,10 @@ ffpa_byz_communist_party_name_sgui = {
 		else_if = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_communist
+		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_communist
 		}
 		else = { custom_tooltip_no_bullet = ffpa_party_communist_fallback }
 	}
@@ -63,6 +75,10 @@ ffpa_byz_conservative_party_name_sgui = {
 			if = { limit = { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 1 } custom_tooltip_no_bullet = ffpa_party_tur_conservative_porte }
 			else = { custom_tooltip_no_bullet = ffpa_party_tur_conservative }
 		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_conservative
+		}
 		else = { custom_tooltip_no_bullet = ffpa_party_conservative_fallback }
 	}
 }
@@ -77,6 +93,10 @@ ffpa_byz_fascist_party_name_sgui = {
 		else_if = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_fascist
+		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_fascist
 		}
 		else = { custom_tooltip_no_bullet = ffpa_party_fascist_fallback }
 	}
@@ -94,6 +114,10 @@ ffpa_byz_free_trade_party_name_sgui = {
 			if = { limit = { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 3 } custom_tooltip_no_bullet = ffpa_party_tur_free_trade_directorate }
 			else = { custom_tooltip_no_bullet = ffpa_party_tur_free_trade }
 		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_free_trade
+		}
 		else = { custom_tooltip_no_bullet = ffpa_party_free_trade_fallback }
 	}
 }
@@ -110,6 +134,10 @@ ffpa_byz_liberal_party_name_sgui = {
 			if = { limit = { has_variable = ffpa_tur_state_project_v1 var:ffpa_tur_state_project_v1 = 2 } custom_tooltip_no_bullet = ffpa_party_tur_liberal_republic }
 			else = { custom_tooltip_no_bullet = ffpa_party_tur_liberal }
 		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_liberal
+		}
 		else = { custom_tooltip_no_bullet = ffpa_party_liberal_fallback }
 	}
 }
@@ -124,6 +152,10 @@ ffpa_byz_military_party_name_sgui = {
 		else_if = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_military
+		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_military
 		}
 		else = { custom_tooltip_no_bullet = ffpa_party_military_fallback }
 	}
@@ -140,6 +172,10 @@ ffpa_byz_radical_party_name_sgui = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_radical
 		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_radical
+		}
 		else = { custom_tooltip_no_bullet = ffpa_party_radical_fallback }
 	}
 }
@@ -154,6 +190,10 @@ ffpa_byz_religious_party_name_sgui = {
 		else_if = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_religious
+		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_religious
 		}
 		else = { custom_tooltip_no_bullet = ffpa_party_religious_fallback }
 	}
@@ -172,6 +212,10 @@ ffpa_byz_christian_party_name_sgui = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_christian
 		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_christian
+		}
 		else = { custom_tooltip_no_bullet = ffpa_party_christian_fallback }
 	}
 }
@@ -187,6 +231,10 @@ ffpa_byz_revolutionary_party_name_sgui = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_revolutionary
 		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_revolutionary
+		}
 		else = { custom_tooltip_no_bullet = ffpa_party_revolutionary_fallback }
 	}
 }
@@ -201,6 +249,10 @@ ffpa_byz_social_democrats_party_name_sgui = {
 		else_if = {
 			limit = { country_definition = cd:TUR }
 			custom_tooltip_no_bullet = ffpa_party_tur_social_democrats
+		}
+		else_if = {
+			limit = { country_definition = cd:USA }
+			custom_tooltip_no_bullet = ffpa_party_usa_social_democrats
 		}
 		else = { custom_tooltip_no_bullet = ffpa_party_social_democrats_fallback }
 	}

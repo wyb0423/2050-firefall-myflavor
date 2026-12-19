@@ -22,6 +22,7 @@ ffpa_global_ig_add_paternalistic = {
 			limit = {
 				OR = {
 					has_ideology = ideology:ideology_ffpa_provincial_compact
+					has_ideology = ideology:ideology_ffpa_usa_states_rights_v2
 				}
 			}
 			ffpa_global_ig_remove_paternalistic = yes
@@ -55,6 +56,14 @@ ffpa_global_ig_add_hierarchic = {
 			remove_ideology = ideology_hierarchic
 		}
 		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_ffpa_usa_states_rights_v2
+				}
+			}
+			ffpa_global_ig_remove_hierarchic = yes
+		}
+		else_if = {
 			limit = { NOT = { has_ideology = ideology:ideology_ffpa_global_ig_hierarchic } }
 			add_ideology = ideology_ffpa_global_ig_hierarchic
 		}
@@ -89,6 +98,8 @@ ffpa_global_ig_add_laissez_faire = {
 					has_ideology = ideology:ideology_ffpa_mediterranean_developmentalism
 					has_ideology = ideology:ideology_neoliberism
 					has_ideology = ideology:ideology_ffpa_usa_continental_market
+					has_ideology = ideology:ideology_ffpa_usa_commerce_recovery_v2
+					has_ideology = ideology:ideology_ffpa_usa_commerce_modern_v2
 				}
 			}
 			ffpa_global_ig_remove_laissez_faire = yes
@@ -127,6 +138,8 @@ ffpa_global_ig_add_reactionary = {
 					has_ideology = ideology:ideology_ffpa_anatolian_civic_statism
 					has_ideology = ideology:ideology_ffpa_new_rome_civicism
 					has_ideology = ideology:ideology_ffpa_usa_local_constitutionalism
+					has_ideology = ideology:ideology_ffpa_usa_local_autonomy_v2
+					has_ideology = ideology:ideology_ffpa_usa_open_civic_v2
 				}
 			}
 			ffpa_global_ig_remove_reactionary = yes
@@ -160,6 +173,14 @@ ffpa_global_ig_add_patriotic = {
 			remove_ideology = ideology_patriotic
 		}
 		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_ffpa_usa_civic_order_v2
+				}
+			}
+			ffpa_global_ig_remove_patriotic = yes
+		}
+		else_if = {
 			limit = { NOT = { has_ideology = ideology:ideology_ffpa_global_ig_civil_patriotism } }
 			add_ideology = ideology_ffpa_global_ig_civil_patriotism
 		}
@@ -188,6 +209,15 @@ ffpa_global_ig_add_isolationist = {
 			remove_ideology = ideology_isolationist
 		}
 		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_ffpa_usa_agrarian_protection_v2
+					has_ideology = ideology:ideology_ffpa_usa_modern_farm_coop_v2
+				}
+			}
+			ffpa_global_ig_remove_isolationist = yes
+		}
+		else_if = {
 			limit = { NOT = { has_ideology = ideology:ideology_ffpa_global_ig_rural_autonomy } }
 			add_ideology = ideology_ffpa_global_ig_rural_autonomy
 		}
@@ -219,6 +249,8 @@ ffpa_global_ig_add_moralist = {
 			limit = {
 				OR = {
 					has_ideology = ideology:ideology_ffpa_imperial_symphonia
+					has_ideology = ideology:ideology_ffpa_usa_denominational_tradition_v2
+					has_ideology = ideology:ideology_ffpa_usa_civic_charity_v2
 				}
 			}
 			ffpa_global_ig_remove_moralist = yes
@@ -252,6 +284,15 @@ ffpa_global_ig_add_proletarian = {
 			remove_ideology = ideology_proletarian
 		}
 		if = {
+			limit = {
+				OR = {
+					has_ideology = ideology:ideology_ffpa_usa_labor_defensive_v2
+					has_ideology = ideology:ideology_ffpa_usa_labor_modern_v2
+				}
+			}
+			ffpa_global_ig_remove_proletarian = yes
+		}
+		else_if = {
 			limit = { NOT = { has_ideology = ideology:ideology_ffpa_global_ig_proletarian } }
 			add_ideology = ideology_ffpa_global_ig_proletarian
 		}

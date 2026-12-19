@@ -411,5 +411,387 @@ types ffpa_na_cmf_project_widgets {
    }
   }
  }
+ type ffpa_usa_region_northeast_corridor_cmf_project = flowcontainer {
+  datacontext = "[JournalEntry.GetCountry]"
+  visible = "[JournalEntry.IsActive]"
+  direction = vertical
+  spacing = 8
+  flowcontainer = {
+   direction = vertical
+   textbox = { text = ffpa_usa_region_cmf_heading autoresize = yes }
+   textbox = { text = ffpa_usa_region_cmf_entry_heading autoresize = yes }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_entry_state_new_york')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_entry_state_pennsylvania')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_entry_state_massachusetts')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_entry_state_new_jersey')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_entry_state_connecticut')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_missing_state_new_york_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_missing_state_pennsylvania_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_missing_state_massachusetts_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_missing_state_new_jersey_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_missing_state_connecticut_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = ffpa_usa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
+   datamodel = "[Country.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_usa_region_northeast_corridor_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_row_0')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_row_1')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_row_2')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_row_3')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_row_4')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_northeast_corridor_cmf_project_row_5')]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_usa_region_great_lakes_cmf_project = flowcontainer {
+  datacontext = "[JournalEntry.GetCountry]"
+  visible = "[JournalEntry.IsActive]"
+  direction = vertical
+  spacing = 8
+  flowcontainer = {
+   direction = vertical
+   textbox = { text = ffpa_usa_region_cmf_heading autoresize = yes }
+   textbox = { text = ffpa_usa_region_cmf_entry_heading autoresize = yes }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_entry_state_michigan')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_entry_state_ohio')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_entry_state_illinois')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_entry_state_wisconsin')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_entry_state_indiana')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_missing_state_michigan_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_missing_state_ohio_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_missing_state_illinois_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_missing_state_wisconsin_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_great_lakes_cmf_project_missing_state_indiana_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = ffpa_usa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
+   datamodel = "[Country.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_usa_region_great_lakes_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_great_lakes_cmf_project_row_0')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_great_lakes_cmf_project_row_1')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_great_lakes_cmf_project_row_2')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_great_lakes_cmf_project_row_3')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_great_lakes_cmf_project_row_4')]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_usa_region_tva_grid_cmf_project = flowcontainer {
+  datacontext = "[JournalEntry.GetCountry]"
+  visible = "[JournalEntry.IsActive]"
+  direction = vertical
+  spacing = 8
+  flowcontainer = {
+   direction = vertical
+   textbox = { text = ffpa_usa_region_cmf_heading autoresize = yes }
+   textbox = { text = ffpa_usa_region_cmf_entry_heading autoresize = yes }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_entry_state_tennessee')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_entry_state_kentucky')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_entry_state_west_virginia')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_entry_state_north_carolina')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_entry_state_alabama')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_missing_state_tennessee_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_missing_state_kentucky_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_missing_state_west_virginia_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_missing_state_north_carolina_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_tva_grid_cmf_project_missing_state_alabama_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = ffpa_usa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
+   datamodel = "[Country.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_usa_region_tva_grid_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_tva_grid_cmf_project_row_0')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_tva_grid_cmf_project_row_1')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_tva_grid_cmf_project_row_2')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_tva_grid_cmf_project_row_3')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_tva_grid_cmf_project_row_4')]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_usa_region_gulf_energy_cmf_project = flowcontainer {
+  datacontext = "[JournalEntry.GetCountry]"
+  visible = "[JournalEntry.IsActive]"
+  direction = vertical
+  spacing = 8
+  flowcontainer = {
+   direction = vertical
+   textbox = { text = ffpa_usa_region_cmf_heading autoresize = yes }
+   textbox = { text = ffpa_usa_region_cmf_entry_heading autoresize = yes }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_entry_state_texas')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_entry_state_louisiana')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_entry_state_mississippi')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_entry_state_arkansas')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_missing_state_texas_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_missing_state_louisiana_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_missing_state_mississippi_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_missing_state_arkansas_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = ffpa_usa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
+   datamodel = "[Country.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_usa_region_gulf_energy_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_row_0')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_row_1')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_row_2')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_row_3')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_gulf_energy_cmf_project_row_4')]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_usa_region_heartland_grain_cmf_project = flowcontainer {
+  datacontext = "[JournalEntry.GetCountry]"
+  visible = "[JournalEntry.IsActive]"
+  direction = vertical
+  spacing = 8
+  flowcontainer = {
+   direction = vertical
+   textbox = { text = ffpa_usa_region_cmf_heading autoresize = yes }
+   textbox = { text = ffpa_usa_region_cmf_entry_heading autoresize = yes }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_entry_state_iowa')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_entry_state_kansas')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_entry_state_nebraska')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_entry_state_minnesota')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_entry_state_missouri')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_missing_state_iowa_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_missing_state_kansas_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_missing_state_nebraska_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_missing_state_minnesota_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_missing_state_missouri_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = ffpa_usa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
+   datamodel = "[Country.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_usa_region_heartland_grain_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_row_0')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_row_1')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_row_2')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_row_3')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_heartland_grain_cmf_project_row_4')]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_usa_region_pacific_silicon_cmf_project = flowcontainer {
+  datacontext = "[JournalEntry.GetCountry]"
+  visible = "[JournalEntry.IsActive]"
+  direction = vertical
+  spacing = 8
+  flowcontainer = {
+   direction = vertical
+   textbox = { text = ffpa_usa_region_cmf_heading autoresize = yes }
+   textbox = { text = ffpa_usa_region_cmf_entry_heading autoresize = yes }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_entry_state_california')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_entry_state_washington')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_entry_state_oregon')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_missing_state_california_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_missing_state_washington_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_missing_state_oregon_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = ffpa_usa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
+   datamodel = "[Country.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_usa_region_pacific_silicon_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_row_0')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_row_1')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_row_2')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_row_3')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_row_4')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_pacific_silicon_cmf_project_row_5')]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_usa_region_sunbelt_aerospace_cmf_project = flowcontainer {
+  datacontext = "[JournalEntry.GetCountry]"
+  visible = "[JournalEntry.IsActive]"
+  direction = vertical
+  spacing = 8
+  flowcontainer = {
+   direction = vertical
+   textbox = { text = ffpa_usa_region_cmf_heading autoresize = yes }
+   textbox = { text = ffpa_usa_region_cmf_entry_heading autoresize = yes }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_entry_state_georgia')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_entry_state_florida')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_entry_state_south_carolina')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_entry_state_arizona')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_entry_state_new_mexico')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_missing_state_georgia_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_missing_state_florida_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_missing_state_south_carolina_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_missing_state_arizona_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_missing_state_new_mexico_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = ffpa_usa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
+   datamodel = "[Country.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_usa_region_sunbelt_aerospace_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_row_0')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_row_1')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_row_2')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_row_3')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_sunbelt_aerospace_cmf_project_row_4')]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
+ type ffpa_usa_region_rocky_minerals_cmf_project = flowcontainer {
+  datacontext = "[JournalEntry.GetCountry]"
+  visible = "[JournalEntry.IsActive]"
+  direction = vertical
+  spacing = 8
+  flowcontainer = {
+   direction = vertical
+   textbox = { text = ffpa_usa_region_cmf_heading autoresize = yes }
+   textbox = { text = ffpa_usa_region_cmf_entry_heading autoresize = yes }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_entry_state_colorado')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_entry_state_utah')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_entry_state_wyoming')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_entry_state_montana')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_entry_state_nevada')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_entry_state_idaho')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_missing_state_colorado_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_missing_state_utah_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_missing_state_wyoming_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_missing_state_montana_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_missing_state_nevada_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = "[Country.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_missing_state_idaho_status')]" autoresize = yes multiline = yes max_width = 504 }
+   textbox = { text = ffpa_usa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }
+  }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
+   datamodel = "[Country.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     visible = "[GetScriptedGui('ffpa_usa_region_rocky_minerals_cmf_project_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_row_0')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_row_1')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_row_2')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_row_3')]" autoresize = yes multiline = yes max_width = 504 }
+     textbox = { text = "[State.GetCustom('ffpa_usa_region_rocky_minerals_cmf_project_row_4')]" autoresize = yes multiline = yes max_width = 504 }
+    }
+   }
+  }
+ }
 }
 ffpa_na_cmf_project = { name = "ffpa_na_cmf_project" }
+ffpa_usa_region_northeast_corridor_cmf_project = { name = "ffpa_usa_region_northeast_corridor_cmf_project" }
+ffpa_usa_region_great_lakes_cmf_project = { name = "ffpa_usa_region_great_lakes_cmf_project" }
+ffpa_usa_region_tva_grid_cmf_project = { name = "ffpa_usa_region_tva_grid_cmf_project" }
+ffpa_usa_region_gulf_energy_cmf_project = { name = "ffpa_usa_region_gulf_energy_cmf_project" }
+ffpa_usa_region_heartland_grain_cmf_project = { name = "ffpa_usa_region_heartland_grain_cmf_project" }
+ffpa_usa_region_pacific_silicon_cmf_project = { name = "ffpa_usa_region_pacific_silicon_cmf_project" }
+ffpa_usa_region_sunbelt_aerospace_cmf_project = { name = "ffpa_usa_region_sunbelt_aerospace_cmf_project" }
+ffpa_usa_region_rocky_minerals_cmf_project = { name = "ffpa_usa_region_rocky_minerals_cmf_project" }

@@ -52,7 +52,25 @@ def project_strings(result):
 
 def regional_views(result, header):
     text, bilingual = project_strings(result)
-    custom = [header]
+    projects=definitions(ROOT/'common/journal_entries/ffpa_imperial_regional_development.txt')
+    tur_defs=definitions(ROOT/'common/journal_entries/ffpa_turkish_reconstruction_programs.txt')
+    projects.update((j, tur_defs[j]) for j in TUR_PROJECTS)
+    gui, custom, sg, sv = state_project_widgets(projects, text, 'ffpa_region_cmf')
+    result['common/customizable_localization/ffpa_regional_development_cmf.txt']=header+custom
+    result['common/scripted_guis/ffpa_regional_development_cmf.txt']=header+sg
+    result['common/script_values/ffpa_regional_development_cmf.txt']=header+sv
+    result['gui/ffpa_regional_development_cmf.gui']=header+'types ffpa_regional_cmf_widgets {\n'+gui+'}\n'+project_instances(projects)
+    bilingual('ffpa_regional_development_cmf')
+
+
+def project_instances(projects):
+    names = (journal.removeprefix('je_') + '_cmf_project' for journal in projects)
+    return ''.join(f'{name} = {{ name = "{name}" }}\n' for name in names)
+
+
+def state_project_widgets(projects, text, stem):
+    """Share the state list layout, keeping each module's generated keys independent."""
+    gui, custom, sg, sv = [], [], [], []
 
     def colored(key,zh,en):
         text(key+'_yes','#p 达标#!  '+zh,'#p Met#!  '+en)
@@ -64,7 +82,7 @@ def regional_views(result, header):
         for condition,label in cases:
             custom.append(f' text = {{ trigger = {{ {condition} }} localization_key = {label} }}\n')
         if cases[-1][0] != 'always = yes':
-            custom.append(' text = { trigger = { always = yes } localization_key = ffpa_region_cmf_empty }\n')
+            custom.append(f' text = {{ trigger = {{ always = yes }} localization_key = {stem}_empty }}\n')
         custom.append('}\n')
         context = scope.capitalize()
         return f"""textbox = {{ text = "[{context}.GetCustom('{key}')]" autoresize = yes multiline = yes max_width = 504 }}"""
@@ -72,21 +90,21 @@ def regional_views(result, header):
     def country_check(condition,key):
         return custom_row(key,'country',[(condition,key+'_yes'), ('always = yes',key+'_no')])
 
-    text('ffpa_region_cmf_empty','','')
-    regional=definitions(ROOT/'common/journal_entries/ffpa_imperial_regional_development.txt')
-    tur_defs=definitions(ROOT/'common/journal_entries/ffpa_turkish_reconstruction_programs.txt')
-    # Existing data are simple ANDs of state predicates. Fail loudly on new shapes.
-    sg=[header]
-    sv=[header]
-    gui=[header,'types ffpa_regional_cmf_widgets {\n']
+    text(stem+'_empty','','')
     buildings=set()
-    text('ffpa_region_cmf_heading','#ffpa_section_header 逐州工程清单#!','#ffpa_section_header State-by-State Construction#!')
-    text('ffpa_region_cmf_entry_heading','#bold 开工时领土要求（当前对照）#!','#bold Territory Required at Activation (Current Comparison)#!')
-    text('ffpa_region_cmf_note','#ffpa_sub_note 领土清单只解释开工条件，不新增维持要求。下方只列实际考核的自有施工州；同一区域的分裂州分别检查，不跨州合并建筑。点击定位图标前往该州。#!' ,'#ffpa_sub_note The territory list explains activation; it adds no ongoing requirement. Only owned state instances assessed for completion appear below. Split states are checked separately; buildings are never pooled across states. Use the location icon to go to a state.#!')
-    text('ffpa_region_cmf_state_met','#p 本州全部达标#!','#p All requirements met in this state#!')
-    text('ffpa_region_cmf_state_unmet','#n 本州尚有缺项#!','#n This state has outstanding requirements#!')
-    text('ffpa_region_cmf_entry_only','仅开工领土；不列入下方施工考核','Activation territory only; not assessed for construction below')
-    for journal,block in list(regional.items())+[(j,tur_defs[j]) for j in TUR_PROJECTS]:
+    text(stem+'_heading','#ffpa_section_header 逐州工程清单#!','#ffpa_section_header State-by-State Construction#!')
+    if stem == 'ffpa_usa_region_cmf':
+        text(stem+'_entry_heading','#bold 须完整持有的州#!','#bold States Requiring Full Control#!')
+        text(stem+'_note','#ffpa_sub_note 各州单独验收。点击定位图标可前往该州。#!',
+             '#ffpa_sub_note Each state must qualify separately. Select the location icon to go to that state.#!')
+    else:
+        text(stem+'_entry_heading','#bold 开工时领土要求（当前对照）#!','#bold Territory Required at Activation (Current Comparison)#!')
+        text(stem+'_note','#ffpa_sub_note 领土清单只解释开工条件，不新增维持要求。下方只列实际考核的自有施工州；同一区域的分裂州分别检查，不跨州合并建筑。点击定位图标前往该州。#!' ,'#ffpa_sub_note The territory list explains activation; it adds no ongoing requirement. Only owned state instances assessed for completion appear below. Split states are checked separately; buildings are never pooled across states. Use the location icon to go to a state.#!')
+    text(stem+'_state_met','#p 本州全部达标#!','#p All requirements met in this state#!')
+    text(stem+'_state_unmet','#n 本州尚有缺项#!','#n This state has outstanding requirements#!')
+    if stem == 'ffpa_region_cmf':
+        text(stem+'_entry_only','仅开工领土；不列入下方施工考核','Activation territory only; not assessed for construction below')
+    for journal,block in projects.items():
         name=journal.removeprefix('je_')+'_cmf_project'
         complete=one(journal_outcome(block, 'complete'), 'trigger')
         states=fields(complete,'any_scope_state')
@@ -94,11 +112,16 @@ def regional_views(result, header):
         assert journal in TUR_PROJECTS or not extras
         regions=[one(s,'state_region') for s in states]
         entry=fields(one(block,'possible'),'owns_entire_state_region')
+        if stem == 'ffpa_usa_region_cmf':
+            widget = one(block, 'widget')
+            assert one(widget, 'gui') == '"gui/ffpa_north_american_cmf.gui"'
+            assert one(widget, 'name') == f'"{name}"' and one(widget, 'container') == '"custom_widget_container_4"'
+            assert regions and sorted(regions) == sorted('s:'+region for region in entry), journal
         sg.append(f'{name}_visible = {{ scope = state is_valid = {{ OR = {{ '+ ' '.join(f'state_region = {s}' for s in regions)+' } } }\n')
         country_rows = []
         for region in entry:
             key=f'{name}_entry_{region.lower()}'
-            tag=' $ffpa_region_cmf_entry_only$' if 's:'+region not in regions else ''
+            tag=f' ${stem}_entry_only$' if 's:'+region not in regions else ''
             colored(key,f'${region}$'+tag,f'${region}$'+tag)
             country_rows.append(country_check('owns_entire_state_region = '+region,key))
         for region in regions:
@@ -122,11 +145,12 @@ def regional_views(result, header):
             region=one(state,'state_region')
             prefix=name+'_'+region[2:].lower()
             match='state_region = '+region
-            slots[0].extend([(fmt(state),'ffpa_region_cmf_state_met'),(match,'ffpa_region_cmf_state_unmet')])
+            checks = []
             slot = 0
             for key,op,value in entries(state):
                 if key=='state_region':continue
                 lk=prefix+'_'+key
+                condition = fmt([key,op,value])
                 if key=='market_access':
                     assert op=='>='
                     colored(lk,f'市场接入：[ROOT.GetState.GetMarketAccess|%1] / 至少{float(value):.0%}',f'Market access: [ROOT.GetState.GetMarketAccess|%1] / at least {float(value):.0%}')
@@ -139,14 +163,25 @@ def regional_views(result, header):
                     assert len(level)==1 and len(list(entries(value)))==2
                     buildings.add(kind)
                     lk=prefix+'_'+kind
-                    current=f"[ROOT.GetState.MakeScope.ScriptValue('ffpa_region_cmf_{kind}_levels')|0]"
+                    current=f"[ROOT.GetState.MakeScope.ScriptValue('{stem}_{kind}_levels')|0]"
                     colored(lk,f'${kind}$：{current}/{level[0]}级',f'${kind}$: {current}/{level[0]} levels')
+                elif key=='custom_tooltip':
+                    # The JE owns the label and the full building alternatives or sum.
+                    # Keep only the underlying predicate in the State.GetCustom trigger.
+                    label=one(value,'text')
+                    (predicate,)= [item for item in entries(value) if item[0]!='text']
+                    assert op=='=' and label.startswith('ffpa_usa_reg_'), (journal, label)
+                    condition=fmt(list(predicate))
+                    lk=prefix+'_'+label
+                    colored(lk,f'${label}$',f'${label}$')
                 elif key=='devastation':
                     assert op=='<'
                     colored(lk,f'破坏程度：低于{float(value):.0%}',f'Devastation: below {float(value):.0%}')
                 else:raise AssertionError((journal,key))
                 slot += 1
-                slots.setdefault(slot,[]).extend([(match+' '+fmt([key,op,value]),lk+'_yes'),(match,lk+'_no')])
+                checks.append(condition)
+                slots.setdefault(slot,[]).extend([(match+' '+condition,lk+'_yes'),(match,lk+'_no')])
+            slots[0].extend([(' '.join([match, *checks]),stem+'_state_met'),(match,stem+'_state_unmet')])
         state_rows = [custom_row(f'{name}_row_{i}','state',cases) for i,cases in slots.items()]
         country_text = '\n   '.join(country_rows)
         state_text = '\n     '.join(state_rows)
@@ -158,10 +193,10 @@ def regional_views(result, header):
   spacing = 8
   flowcontainer = {{
    direction = vertical
-   textbox = {{ text = ffpa_region_cmf_heading autoresize = yes }}
-   textbox = {{ text = ffpa_region_cmf_entry_heading autoresize = yes }}
+   textbox = {{ text = {stem}_heading autoresize = yes }}
+   textbox = {{ text = {stem}_entry_heading autoresize = yes }}
    {country_text}
-   textbox = {{ text = ffpa_region_cmf_note autoresize = yes multiline = yes max_width = 504 }}
+   textbox = {{ text = {stem}_note autoresize = yes multiline = yes max_width = 504 }}
   }}
   flowcontainer = {{
    direction = vertical
@@ -189,16 +224,8 @@ def regional_views(result, header):
     for kind in sorted(buildings):
         # any_scope_building checks one building, so report the maximum level,
         # not a sum of distinct building instances that could falsely meet it.
-        sv.append(f'ffpa_region_cmf_{kind}_levels = {{ value = 0 every_scope_building = {{ limit = {{ is_building_type = {kind} }} min = this.level }} }}\n')
-    gui.append('}\n')
-    for journal in list(regional)+TUR_PROJECTS:
-        name=journal.removeprefix('je_')+'_cmf_project'
-        gui.append(f'{name} = {{ name = "{name}" }}\n')
-    result['common/customizable_localization/ffpa_regional_development_cmf.txt']=''.join(custom)
-    result['common/scripted_guis/ffpa_regional_development_cmf.txt']=''.join(sg)
-    result['common/script_values/ffpa_regional_development_cmf.txt']=''.join(sv)
-    result['gui/ffpa_regional_development_cmf.gui']=''.join(gui)
-    bilingual('ffpa_regional_development_cmf')
+        sv.append(f'{stem}_{kind}_levels = {{ value = 0 every_scope_building = {{ limit = {{ is_building_type = {kind} }} min = this.level }} }}\n')
+    return ''.join(gui), ''.join(custom), ''.join(sg), ''.join(sv)
 
 
 def north_american_views(result, header):
@@ -277,10 +304,15 @@ ffpa_na_cmf_building_completed = { scope = building is_valid = { level > 0 } }
      }}
 ''')
         gui.append('    }\n')
-    gui.append('   }\n  }\n }\n}\nffpa_na_cmf_project = { name = "ffpa_na_cmf_project" }\n')
+    projects = definitions(ROOT/'common/journal_entries/ffpa_usa_regional_works.txt')
+    assert len(projects) == 8 and all(j.startswith('je_ffpa_usa_region_') for j in projects)
+    widgets, custom, guards, levels = state_project_widgets(projects, text, 'ffpa_usa_region_cmf')
+    gui.extend(['   }\n  }\n }\n', widgets, '}\nffpa_na_cmf_project = { name = "ffpa_na_cmf_project" }\n',
+                project_instances(projects)])
     result['gui/ffpa_north_american_cmf.gui']=''.join(gui)
-    result['common/scripted_guis/ffpa_north_american_cmf.txt']=''.join(sg)
-    result['common/script_values/ffpa_north_american_cmf.txt']=header+'# Building scope: native completed level accessor, excluding the queue.\nffpa_na_cmf_completed_levels = { value = 0 add = this.level }\n'
+    result['common/customizable_localization/ffpa_usa_regional_works_cmf.txt']=header+custom
+    result['common/scripted_guis/ffpa_north_american_cmf.txt']=''.join(sg)+guards
+    result['common/script_values/ffpa_north_american_cmf.txt']=header+'# Building scope: native completed level accessor, excluding the queue.\nffpa_na_cmf_completed_levels = { value = 0 add = this.level }\n'+levels
     bilingual('ffpa_north_american_projects_cmf')
 
 
