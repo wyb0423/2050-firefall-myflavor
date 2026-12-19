@@ -1,0 +1,108 @@
+# Gate 2 owns the shared widgets, bar definitions and single country monthly callback.
+# Explicit mount only. The country state survives invalidation and restoration.
+je_ffpa_usa_continental_grid_v2 = {
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ group = je_group_ffpa_north_america
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_grid_effects_v2" container = "custom_widget_container_je_icon" }
+ scripted_progress_bar = ffpa_usa_grid_bar_v2
+ scripted_button = ffpa_usa_grid_intertie_button_v2
+ scripted_button = ffpa_usa_grid_rail_button_v2
+ scripted_button = ffpa_usa_grid_port_button_v2
+ is_shown_when_inactive = { always = no }
+ possible = { ffpa_usa_grid_eligible_v2 = yes }
+ immediate = { ffpa_usa_grid_initialize_v2 = yes }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { ffpa_usa_economy_tech_identity_v2 = yes } }
+  effect = { ffpa_usa_economy_tech_v2_suspend = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = {
+   custom_tooltip = {
+    text = ffpa_usa_grid_settled_tt_v2
+    has_variable = ffpa_usa_grid_complete_v2
+   }
+  }
+  event_outcome_desc = {
+   first_valid = { triggered_desc = { desc = je_ffpa_usa_continental_grid_v2_completion_preview } }
+  }
+ }
+ weight = 100
+ should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_ffpa_usa_advanced_industry_v2 = {
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+ group = je_group_ffpa_north_america
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_industry_effects_v2" container = "custom_widget_container_je_icon" }
+ scripted_progress_bar = ffpa_usa_industry_bar_v2
+ scripted_button = ffpa_usa_industry_standards_button_v2
+ scripted_button = ffpa_usa_industry_training_button_v2
+ is_shown_when_inactive = { always = no }
+ possible = { ffpa_usa_industry_eligible_v2 = yes }
+ immediate = { ffpa_usa_industry_initialize_v2 = yes }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { ffpa_usa_economy_tech_identity_v2 = yes } }
+  effect = { ffpa_usa_economy_tech_v2_suspend = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = {
+   custom_tooltip = {
+    text = ffpa_usa_industry_settled_tt_v2
+    has_variable = ffpa_usa_industry_complete_v2
+   }
+  }
+  event_outcome_desc = {
+   first_valid = { triggered_desc = { desc = je_ffpa_usa_advanced_industry_v2_completion_preview } }
+  }
+ }
+ weight = 100
+ should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_ffpa_usa_science_frontier_v2 = {
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ group = je_group_ffpa_north_america
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_science_effects_v2" container = "custom_widget_container_je_icon" }
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_science_phases_v2" container = "custom_widget_container_2" }
+ scripted_progress_bar = ffpa_usa_science_bar_v2
+ scripted_button = ffpa_usa_science_grants_button_v2
+ scripted_button = ffpa_usa_science_fellows_button_v2
+ is_shown_when_inactive = { always = no }
+ possible = { ffpa_usa_science_eligible_v2 = yes }
+ immediate = { ffpa_usa_science_initialize_v2 = yes }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { ffpa_usa_economy_tech_identity_v2 = yes } }
+  effect = { ffpa_usa_economy_tech_v2_suspend = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = {
+   custom_tooltip = {
+    text = ffpa_usa_science_settled_tt_v2
+    has_variable = ffpa_usa_science_stage3_complete_v2
+   }
+  }
+  event_outcome_desc = {
+   first_valid = { triggered_desc = { desc = je_ffpa_usa_science_frontier_v2_completion_preview } }
+  }
+ }
+ weight = 100
+ should_be_pinned_by_default_uninvolved_or_context = no
+}

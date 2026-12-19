@@ -1,0 +1,186 @@
+# Country scope except where marked. Explicitly added journals share these gates.
+ffpa_usa_economy_tech_identity_v2 = {
+ country_definition = cd:USA
+ is_revolutionary = no
+}
+
+ffpa_usa_grid_eligible_v2 = {
+ ffpa_usa_economy_tech_identity_v2 = yes
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_grid_complete_v2 } }
+}
+
+ffpa_usa_industry_eligible_v2 = {
+ ffpa_usa_economy_tech_identity_v2 = yes
+ ffpa_usa_grid_charter_v2 = yes
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_industry_complete_v2 } }
+}
+
+ffpa_usa_science_eligible_v2 = {
+ ffpa_usa_economy_tech_identity_v2 = yes
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_science_stage3_complete_v2 } }
+}
+
+# State -> building. The same connected facilities qualify for the completion lists.
+ffpa_usa_grid_state_v2 = {
+ ffpa_usa_is_mainland_state_v2 = yes
+ market_access >= 0.95
+ any_scope_building = {
+  level >= 1
+  occupancy >= 0.70
+  OR = {
+   is_building_type = building_railway
+   is_building_type = building_power_plant
+   is_building_type = building_power_grid_station
+   is_building_type = building_hydroelectric_power_plant
+   is_building_type = building_geothermal_power_plant
+   is_building_type = building_renewable_energy_power_plant
+   is_building_type = building_fusion_power_plant
+  }
+ }
+}
+
+ffpa_usa_grid_monthly_ready_v2 = {
+ ffpa_usa_grid_eligible_v2 = yes
+ ffpa_usa_grid_progress_value_v2 < 100
+ ffpa_usa_grid_coverage_v2 >= 80
+ any_scope_state = { ffpa_usa_grid_state_v2 = yes }
+}
+
+# Building scope. Count finished plant, never queued levels or service offices.
+ffpa_usa_manufacturing_building_v2 = {
+ level >= 1
+ OR = {
+  is_building_type = building_automotive_industry
+  is_building_type = building_robotics_industry
+  is_building_type = building_motor_industry
+  is_building_type = building_tooling_workshop
+  is_building_type = building_alloys_plant
+  is_building_type = building_steel_mill
+  is_building_type = building_chemical_plant
+  is_building_type = building_electronics_industry
+  is_building_type = building_processors_foundry
+  is_building_type = building_computer_assembly_plant
+ }
+}
+
+# State -> building. Used only at manufacturing acceptance.
+ffpa_usa_industry_state_v2 = {
+ ffpa_usa_is_mainland_state_v2 = yes
+ any_scope_building = { ffpa_usa_manufacturing_building_v2 = yes }
+}
+
+ffpa_usa_science_stage1_ready_v2 = {
+ ffpa_usa_university_levels_v2 >= 15
+ OR = {
+  literacy_rate >= 0.60
+  institution_investment_level = { institution = institution_schools value >= 3 }
+ }
+}
+
+# Country -> owned mainland state -> completed building.
+ffpa_usa_science_stage2_ready_v2 = {
+ has_variable = ffpa_usa_science_stage1_complete_v2
+ OR = { has_technology_researched = semiconductor has_technology_researched = computer }
+ any_scope_state = {
+  ffpa_usa_is_mainland_state_v2 = yes
+  any_scope_building = {
+   level >= 1
+   OR = {
+    is_building_type = building_electronics_industry
+    is_building_type = building_computer_assembly_plant
+    is_building_type = building_research_center
+   }
+  }
+ }
+}
+
+ffpa_usa_science_stage3_ready_v2 = {
+ has_variable = ffpa_usa_science_stage1_complete_v2
+ has_variable = ffpa_usa_science_stage2_complete_v2
+ OR = {
+  has_technology_researched = internet
+  has_technology_researched = automated_industrial_robots
+  has_technology_researched = smart_energy_grid
+ }
+ any_scope_state = {
+  ffpa_usa_is_mainland_state_v2 = yes
+  any_scope_building = {
+   level >= 1
+   OR = {
+    is_building_type = building_software_industry
+    is_building_type = building_datacenter_industry
+    is_building_type = building_robotics_industry
+   }
+  }
+ }
+}
+
+# A grant and a monthly tick obey the same prerequisites and stop at the same ballot.
+ffpa_usa_science_monthly_ready_v2 = {
+ ffpa_usa_science_eligible_v2 = yes
+ ffpa_usa_science_progress_value_v2 < ffpa_usa_science_ceiling_v2
+ trigger_if = {
+  limit = { has_variable = ffpa_usa_science_stage2_complete_v2 }
+  ffpa_usa_science_stage3_ready_v2 = yes
+ }
+ trigger_else_if = {
+  limit = { has_variable = ffpa_usa_science_stage1_complete_v2 }
+  ffpa_usa_science_stage2_ready_v2 = yes
+ }
+ trigger_else = { ffpa_usa_science_stage1_ready_v2 = yes }
+}
+
+# Button possible and execution both check the active journal and native timed lock.
+ffpa_usa_grid_can_build_v2 = {
+ ffpa_usa_grid_eligible_v2 = yes
+ has_journal_entry = je_ffpa_usa_continental_grid_v2
+ has_variable = ffpa_usa_grid_progress_v2
+ ffpa_usa_grid_progress_value_v2 < 100
+ NOT = { has_variable = $LOCK$ }
+ in_default = no
+}
+
+ffpa_usa_industry_can_invest_v2 = {
+ ffpa_usa_industry_eligible_v2 = yes
+ has_journal_entry = je_ffpa_usa_advanced_industry_v2
+ has_variable = ffpa_usa_industry_target_v2
+ NOT = { has_variable = ffpa_usa_industry_ready_v2 }
+ NOT = { has_variable = $LOCK$ }
+ in_default = no
+}
+
+ffpa_usa_science_can_fund_v2 = {
+ has_journal_entry = je_ffpa_usa_science_frontier_v2
+ has_variable = ffpa_usa_science_progress_v2
+ NOT = { has_variable = $LOCK$ }
+ in_default = no
+ ffpa_usa_science_monthly_ready_v2 = yes
+}
+
+# Company scope. An operating company owns actual building levels.
+ffpa_usa_industry_supplier_v2 = { company_owned_levels > 0 }
+
+# Country -> current company. Never substitute a different firm if the bidder disappeared.
+ffpa_usa_industry_bid_valid_v2 = {
+ exists = scope:ffpa_usa_industry_bidder_v2
+ any_company = { this = scope:ffpa_usa_industry_bidder_v2 ffpa_usa_industry_supplier_v2 = yes }
+}
+
+# Country. The event acquires the lock in immediate. A stale popup cannot consume a later ticket.
+ffpa_usa_et_can_open_v2 = {
+ ffpa_usa_economy_tech_identity_v2 = yes
+ has_variable = ffpa_usa_et_serial_v2
+ has_variable = ffpa_usa_et_pending_v2
+ var:ffpa_usa_et_pending_v2 ?= $EVENT$
+ NOT = { has_variable = ffpa_usa_et_open_v2 }
+}
+
+ffpa_usa_et_valid_reply_v2 = {
+ ffpa_usa_economy_tech_identity_v2 = yes
+ has_variable = ffpa_usa_et_open_v2
+ has_variable = ffpa_usa_et_pending_v2
+ var:ffpa_usa_et_pending_v2 ?= $EVENT$
+ has_variable = ffpa_usa_et_serial_v2
+ exists = scope:ffpa_usa_et_ticket_v2
+ scope:ffpa_usa_et_ticket_v2 = var:ffpa_usa_et_serial_v2
+}

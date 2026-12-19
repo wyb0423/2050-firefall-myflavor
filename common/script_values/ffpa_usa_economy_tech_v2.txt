@@ -1,0 +1,127 @@
+# Country scope. Safe before journal activation, during restoration and in previews.
+ffpa_usa_grid_progress_value_v2 = {
+ value = 0
+ if = { limit = { has_variable = ffpa_usa_grid_progress_v2 } value = var:ffpa_usa_grid_progress_v2 }
+}
+ffpa_usa_industry_progress_value_v2 = {
+ value = 0
+ if = { limit = { has_variable = ffpa_usa_industry_progress_v2 } value = var:ffpa_usa_industry_progress_v2 }
+}
+ffpa_usa_science_progress_value_v2 = {
+ value = 0
+ if = { limit = { has_variable = ffpa_usa_science_progress_v2 } value = var:ffpa_usa_science_progress_v2 }
+}
+ffpa_usa_industry_baseline_value_v2 = {
+ value = 0
+ if = { limit = { has_variable = ffpa_usa_industry_baseline_v2 } value = var:ffpa_usa_industry_baseline_v2 }
+}
+ffpa_usa_industry_target_value_v2 = {
+ value = 0
+ if = { limit = { has_variable = ffpa_usa_industry_target_v2 } value = var:ffpa_usa_industry_target_v2 }
+}
+
+# Country -> owned mainland states. Coverage is population weighted, not a state count.
+ffpa_usa_grid_population_v2 = {
+ value = 0
+ every_scope_state = { limit = { ffpa_usa_is_mainland_state_v2 = yes } add = state_population }
+}
+
+ffpa_usa_grid_coverage_v2 = {
+ value = 0
+ if = {
+  limit = { ffpa_usa_grid_population_v2 > 0 }
+  every_scope_state = {
+   limit = { ffpa_usa_is_mainland_state_v2 = yes market_access >= 0.95 }
+   add = state_population
+  }
+  multiply = 100
+  divide = ffpa_usa_grid_population_v2
+ }
+}
+
+ffpa_usa_grid_monthly_delta_v2 = {
+ value = 0
+ if = {
+  limit = { ffpa_usa_grid_monthly_ready_v2 = yes }
+  value = 100
+  subtract = ffpa_usa_grid_progress_value_v2
+  max = 3
+ }
+}
+
+# State -> building. Both the national inventory and hub ranking use completed levels.
+ffpa_usa_industry_state_levels_v2 = {
+ value = 0
+ every_scope_building = { limit = { ffpa_usa_manufacturing_building_v2 = yes } add = this.level }
+}
+
+ffpa_usa_industry_levels_v2 = {
+ value = 0
+ every_scope_state = { limit = { ffpa_usa_is_mainland_state_v2 = yes } add = ffpa_usa_industry_state_levels_v2 }
+}
+
+# Only the opening snapshot determines the target. min is a lower bound.
+ffpa_usa_industry_goal_v2 = {
+ value = ffpa_usa_industry_baseline_value_v2
+ multiply = 0.25
+ ceiling = yes
+ min = 10
+ add = ffpa_usa_industry_baseline_value_v2
+}
+
+ffpa_usa_industry_required_growth_v2 = {
+ value = ffpa_usa_industry_target_value_v2
+ subtract = ffpa_usa_industry_baseline_value_v2
+}
+
+# The monthly sample and the read-only forecast share this calculation.
+ffpa_usa_industry_ratio_v2 = {
+ value = 0
+ if = {
+  limit = { ffpa_usa_industry_required_growth_v2 > 0 }
+  value = ffpa_usa_industry_levels_v2
+  subtract = ffpa_usa_industry_baseline_value_v2
+  multiply = 100
+  divide = ffpa_usa_industry_required_growth_v2
+  min = 0
+  max = 100
+ }
+}
+
+ffpa_usa_industry_monthly_delta_v2 = {
+ value = 0
+ if = {
+  limit = {
+   ffpa_usa_industry_eligible_v2 = yes
+   has_variable = ffpa_usa_industry_target_v2
+   NOT = { has_variable = ffpa_usa_industry_ready_v2 }
+  }
+  value = ffpa_usa_industry_ratio_v2
+  subtract = ffpa_usa_industry_progress_value_v2
+ }
+}
+
+# Country -> mainland state -> university. Never include an offshore campus.
+ffpa_usa_university_levels_v2 = {
+ value = 0
+ every_scope_state = {
+  limit = { ffpa_usa_is_mainland_state_v2 = yes }
+  every_scope_building = { limit = { is_building_type = building_university level >= 1 } add = this.level }
+ }
+}
+
+ffpa_usa_science_ceiling_v2 = {
+ value = 33
+ if = { limit = { has_variable = ffpa_usa_science_stage2_complete_v2 } value = 100 }
+ else_if = { limit = { has_variable = ffpa_usa_science_stage1_complete_v2 } value = 66 }
+}
+
+ffpa_usa_science_monthly_delta_v2 = {
+ value = 0
+ if = {
+  limit = { ffpa_usa_science_monthly_ready_v2 = yes }
+  value = ffpa_usa_science_ceiling_v2
+  subtract = ffpa_usa_science_progress_value_v2
+  max = 2
+ }
+}
