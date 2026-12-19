@@ -1,0 +1,575 @@
+namespace = ffpa_usa_flavor
+
+ffpa_usa_flavor.100 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.100.t
+ desc = ffpa_usa_flavor.100.desc
+ flavor = ffpa_usa_flavor.100.flavor
+ gui_window = event_window_superevent_modern
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  country_definition = cd:USA
+  is_revolutionary = no
+  has_variable = ffpa_usa_formed_superevent_scheduled_v2
+  NOT = { has_variable = ffpa_usa_formed_superevent_fired_v2 }
+ }
+ immediate = {
+  remove_variable = ffpa_usa_formed_superevent_scheduled_v2
+  set_variable = ffpa_usa_formed_superevent_fired_v2
+ }
+ option = {
+  name = ffpa_usa_flavor.100.a
+  default_option = yes
+  custom_tooltip = ffpa_usa_founding_agenda_tt_v2
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.101 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.101.t
+ desc = ffpa_usa_flavor.101.desc
+ flavor = ffpa_usa_flavor.101.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_state_lines.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  country_definition = cd:USA
+  owns_entire_state_region = STATE_DISTRICT_OF_COLUMBIA
+  is_revolutionary = no
+  has_variable = ffpa_usa_capital_scheduled_v2
+  NOT = { has_variable = ffpa_usa_capital_fired_v2 }
+  NOT = { has_variable = ffpa_usa_capital_decided_v2 }
+  NOT = { has_variable = ffpa_usa_capital_choice_v2 }
+ }
+ immediate = {
+  remove_variable = ffpa_usa_capital_scheduled_v2
+  set_variable = ffpa_usa_capital_fired_v2
+  ffpa_usa_politics_ticket_v2 = { SERIAL = ffpa_usa_capital_serial_v2 }
+  save_scope_value_as = { name = ffpa_usa_capital_ticket_v2 value = var:ffpa_usa_capital_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.101.a
+  trigger = { hidden_trigger = { ffpa_usa_capital_can_decide_v2 = yes } }
+  if = {
+   limit = { ffpa_usa_capital_can_decide_v2 = yes }
+   custom_tooltip = ffpa_usa_capital_district_tt_v2
+   set_capital = STATE_DISTRICT_OF_COLUMBIA
+   add_modifier = { name = ffpa_usa_capital_expenses_v2 years = 3 multiplier = ffpa_fiscal_weekly_medium_v1 }
+   # Country -> District state. Target by region even when the old capital is still cached.
+   every_scope_state = {
+    limit = { state_region = s:STATE_DISTRICT_OF_COLUMBIA }
+    add_modifier = { name = ffpa_usa_district_rebuilding_v2 years = 10 }
+   }
+   hidden_effect = { ffpa_usa_capital_commit_v2 = { CHOICE = 1 } }
+  }
+  ai_chance = { factor = 8 }
+ }
+ option = {
+  name = ffpa_usa_flavor.101.b
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_capital_can_decide_v2 = yes exists = capital }
+   custom_tooltip = ffpa_usa_capital_founding_tt_v2
+   capital = { add_modifier = ffpa_usa_founding_seat_v2 }
+   hidden_effect = { ffpa_usa_capital_commit_v2 = { CHOICE = 2 } }
+  }
+  else_if = {
+   # District lost while open. Only the current ticket can release this reservation.
+   limit = { ffpa_usa_capital_ticket_valid_v2 = yes NOT = { has_variable = ffpa_usa_capital_decided_v2 } }
+   custom_tooltip = ffpa_usa_capital_postponed_tt_v2
+   remove_variable = ffpa_usa_capital_fired_v2
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.101.c
+  trigger = {
+   hidden_trigger = { ffpa_usa_capital_can_decide_v2 = yes }
+   custom_tooltip = { text = ffpa_usa_capital_inland_required_tt_v2 any_scope_state = { ffpa_usa_inland_seat_state_v2 = yes } }
+  }
+  show_as_unavailable = { always = yes }
+  if = {
+   limit = { ffpa_usa_capital_can_decide_v2 = yes any_scope_state = { ffpa_usa_inland_seat_state_v2 = yes } }
+   custom_tooltip = ffpa_usa_capital_inland_tt_v2
+   hidden_effect = { ffpa_usa_choose_inland_seat_v2 = yes }
+  }
+  ai_chance = { factor = 6 }
+ }
+}
+
+ffpa_usa_flavor.102 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.102.t
+ desc = ffpa_usa_flavor.102.desc
+ flavor = ffpa_usa_flavor.102.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_usa_convention_waiting_v2 = { ARTICLE = ffpa_usa_const_works_v2 }
+ }
+ immediate = { save_scope_value_as = { name = ffpa_usa_convention_ticket_v2 value = var:ffpa_usa_convention_serial_v2 } }
+ option = {
+  name = ffpa_usa_flavor.102.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_convention_valid_v2 = { ARTICLE = ffpa_usa_const_works_v2 } }
+   custom_tooltip = ffpa_usa_const_works_1_tt_v2
+   add_modifier = { name = ffpa_usa_settlement_national_works_v2 years = 5 }
+   add_radicals = { value = 0.015 interest_group = ig:ig_rural_folk }
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_const_works_v2 value = 1 }
+    ffpa_usa_convention_record_v2 = yes
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.102.b
+  if = {
+   limit = { ffpa_usa_convention_valid_v2 = { ARTICLE = ffpa_usa_const_works_v2 } }
+   custom_tooltip = ffpa_usa_const_works_2_tt_v2
+   add_modifier = { name = ffpa_usa_settlement_joint_grants_v2 years = 5 }
+   add_radicals = { value = 0.015 interest_group = ig:ig_industrialists }
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_const_works_v2 value = 2 }
+    ffpa_usa_convention_record_v2 = yes
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.103 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.103.t
+ desc = ffpa_usa_flavor.103.desc
+ flavor = ffpa_usa_flavor.103.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_usa_convention_waiting_v2 = { ARTICLE = ffpa_usa_const_titles_v2 }
+  has_variable = ffpa_usa_const_works_v2
+ }
+ immediate = { save_scope_value_as = { name = ffpa_usa_convention_ticket_v2 value = var:ffpa_usa_convention_serial_v2 } }
+ option = {
+  name = ffpa_usa_flavor.103.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_convention_valid_v2 = { ARTICLE = ffpa_usa_const_titles_v2 } }
+   custom_tooltip = ffpa_usa_const_titles_1_tt_v2
+   add_modifier = { name = ffpa_usa_settlement_bond_review_v2 years = 5 }
+   add_radicals = { value = 0.015 interest_group = ig:ig_trade_unions }
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_const_titles_v2 value = 1 }
+    set_variable = ffpa_usa_settlement_half_v2
+    ffpa_usa_convention_record_v2 = yes
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.103.b
+  if = {
+   limit = { ffpa_usa_convention_valid_v2 = { ARTICLE = ffpa_usa_const_titles_v2 } }
+   custom_tooltip = ffpa_usa_const_titles_2_tt_v2
+   add_modifier = { name = ffpa_usa_settlement_occupancy_v2 years = 5 }
+   add_radicals = { value = 0.015 interest_group = ig:ig_landowners }
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_const_titles_v2 value = 2 }
+    set_variable = ffpa_usa_settlement_half_v2
+    ffpa_usa_convention_record_v2 = yes
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.104 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.104.t
+ desc = ffpa_usa_flavor.104.desc
+ flavor = ffpa_usa_flavor.104.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_usa_convention_waiting_v2 = { ARTICLE = ffpa_usa_const_rep_v2 }
+  has_variable = ffpa_usa_const_titles_v2
+ }
+ immediate = { save_scope_value_as = { name = ffpa_usa_convention_ticket_v2 value = var:ffpa_usa_convention_serial_v2 } }
+ option = {
+  name = ffpa_usa_flavor.104.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_convention_valid_v2 = { ARTICLE = ffpa_usa_const_rep_v2 } }
+   custom_tooltip = ffpa_usa_const_rep_1_tt_v2
+   add_modifier = { name = ffpa_usa_settlement_civic_rolls_v2 years = 5 }
+   add_radicals = { value = 0.015 interest_group = ig:ig_petty_bourgeoisie }
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_const_rep_v2 value = 1 }
+    ffpa_usa_evolve_ig_intelligentsia_civic_v2 = yes
+    ffpa_usa_convention_record_v2 = yes
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.104.b
+  if = {
+   limit = { ffpa_usa_convention_valid_v2 = { ARTICLE = ffpa_usa_const_rep_v2 } }
+   custom_tooltip = ffpa_usa_const_rep_2_tt_v2
+   add_modifier = { name = ffpa_usa_settlement_delegations_v2 years = 5 }
+   add_radicals = { value = 0.015 interest_group = ig:ig_intelligentsia }
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_const_rep_v2 value = 2 }
+    ffpa_usa_convention_record_v2 = yes
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.105 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.105.t
+ desc = ffpa_usa_flavor.105.desc
+ flavor = ffpa_usa_flavor.105.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_usa_convention_waiting_v2 = { ARTICLE = ffpa_usa_const_oversight_v2 }
+  has_variable = ffpa_usa_const_rep_v2
+ }
+ immediate = { save_scope_value_as = { name = ffpa_usa_convention_ticket_v2 value = var:ffpa_usa_convention_serial_v2 } }
+ option = {
+  name = ffpa_usa_flavor.105.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_convention_valid_v2 = { ARTICLE = ffpa_usa_const_oversight_v2 } }
+   custom_tooltip = ffpa_usa_const_oversight_1_tt_v2
+   add_modifier = { name = ffpa_usa_settlement_audit_v2 years = 5 }
+   add_radicals = { value = 0.015 interest_group = ig:ig_armed_forces }
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_const_oversight_v2 value = 1 }
+    ffpa_usa_convention_record_v2 = yes
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.105.b
+  if = {
+   limit = { ffpa_usa_convention_valid_v2 = { ARTICLE = ffpa_usa_const_oversight_v2 } }
+   custom_tooltip = ffpa_usa_const_oversight_2_tt_v2
+   add_modifier = { name = ffpa_usa_settlement_emergency_v2 years = 5 }
+   add_radicals = { value = 0.015 interest_group = ig:ig_intelligentsia }
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_const_oversight_v2 value = 2 }
+    ffpa_usa_convention_record_v2 = yes
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.106 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.106.t
+ desc = ffpa_usa_flavor.106.desc
+ flavor = ffpa_usa_flavor.106.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_settlement_ready_v2 = yes }
+ immediate = {
+  set_variable = ffpa_usa_settlement_complete_v2
+  ffpa_usa_sync_opening_strains_v2 = yes
+  ffpa_usa_evolve_ig_petty_bourgeoisie_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.106.a
+  default_option = yes
+  custom_tooltip = ffpa_usa_settlement_result_tt_v2
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.110 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.110.t
+ desc = ffpa_usa_flavor.110.desc
+ flavor = ffpa_usa_flavor.110.flavor
+ gui_window = event_window_widescreen_classic
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_wide.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_charter_waiting_v2 = { STAGE = 1 } }
+ immediate = { save_scope_value_as = { name = ffpa_usa_charter_ticket_v2 value = var:ffpa_usa_charter_serial_v2 } }
+ option = {
+  name = ffpa_usa_flavor.110.a
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 1 CHAPTER = ffpa_usa_charter_governance_principles_v2 CHOICE = 1 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.110.b
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 1 CHAPTER = ffpa_usa_charter_governance_principles_v2 CHOICE = 2 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.110.c
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 1 CHAPTER = ffpa_usa_charter_governance_principles_v2 CHOICE = 3 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.110.d
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 1 CHAPTER = ffpa_usa_charter_governance_principles_v2 CHOICE = 4 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_charter_keep_v2
+  default_option = yes
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 1 CHAPTER = ffpa_usa_charter_governance_principles_v2 CHOICE = 0 }
+  }
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.111 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.111.t
+ desc = ffpa_usa_flavor.111.desc
+ flavor = ffpa_usa_flavor.111.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_charter_waiting_v2 = { STAGE = 2 } }
+ immediate = { save_scope_value_as = { name = ffpa_usa_charter_ticket_v2 value = var:ffpa_usa_charter_serial_v2 } }
+ option = {
+  name = ffpa_usa_flavor.111.a
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 2 CHAPTER = ffpa_usa_charter_distribution_of_power_v2 CHOICE = 1 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.111.b
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 2 CHAPTER = ffpa_usa_charter_distribution_of_power_v2 CHOICE = 2 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.111.c
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 2 CHAPTER = ffpa_usa_charter_distribution_of_power_v2 CHOICE = 3 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.111.d
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 2 CHAPTER = ffpa_usa_charter_distribution_of_power_v2 CHOICE = 4 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_charter_keep_v2
+  default_option = yes
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 2 CHAPTER = ffpa_usa_charter_distribution_of_power_v2 CHOICE = 0 }
+  }
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.112 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.112.t
+ desc = ffpa_usa_flavor.112.desc
+ flavor = ffpa_usa_flavor.112.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_charter_waiting_v2 = { STAGE = 3 } }
+ immediate = { save_scope_value_as = { name = ffpa_usa_charter_ticket_v2 value = var:ffpa_usa_charter_serial_v2 } }
+ option = {
+  name = ffpa_usa_flavor.112.a
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 3 CHAPTER = ffpa_usa_charter_economic_system_v2 CHOICE = 1 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.112.b
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 3 CHAPTER = ffpa_usa_charter_economic_system_v2 CHOICE = 2 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.112.c
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 3 CHAPTER = ffpa_usa_charter_economic_system_v2 CHOICE = 3 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.112.d
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 3 CHAPTER = ffpa_usa_charter_economic_system_v2 CHOICE = 4 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_charter_keep_v2
+  default_option = yes
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 3 CHAPTER = ffpa_usa_charter_economic_system_v2 CHOICE = 0 }
+  }
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.113 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.113.t
+ desc = ffpa_usa_flavor.113.desc
+ flavor = ffpa_usa_flavor.113.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_charter_waiting_v2 = { STAGE = 4 } }
+ immediate = { save_scope_value_as = { name = ffpa_usa_charter_ticket_v2 value = var:ffpa_usa_charter_serial_v2 } }
+ option = {
+  name = ffpa_usa_flavor.113.a
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 4 CHAPTER = ffpa_usa_charter_basic_law_v2 CHOICE = 1 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.113.b
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 4 CHAPTER = ffpa_usa_charter_basic_law_v2 CHOICE = 2 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.113.c
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 4 CHAPTER = ffpa_usa_charter_basic_law_v2 CHOICE = 3 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.113.d
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 4 CHAPTER = ffpa_usa_charter_basic_law_v2 CHOICE = 4 }
+  }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_charter_keep_v2
+  default_option = yes
+  custom_tooltip = ffpa_usa_charter_vote_tt_v2
+  hidden_effect = {
+   ffpa_usa_charter_vote_v2 = { STAGE = 4 CHAPTER = ffpa_usa_charter_basic_law_v2 CHOICE = 0 }
+  }
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.114 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.114.t
+ desc = ffpa_usa_flavor.114.desc
+ flavor = ffpa_usa_flavor.114.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_charter_waiting_v2 = { STAGE = 5 } }
+ immediate = { save_scope_value_as = { name = ffpa_usa_charter_ticket_v2 value = var:ffpa_usa_charter_serial_v2 } }
+ option = {
+  name = ffpa_usa_flavor.114.a
+  trigger = { ffpa_usa_charter_can_sign_v2 = yes }
+  show_as_unavailable = { always = yes }
+  custom_tooltip = ffpa_usa_charter_review_tt_v2
+  hidden_effect = { ffpa_usa_charter_sign_v2 = yes }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.114.b
+  trigger = { hidden_trigger = { ffpa_usa_charter_ticket_valid_v2 = { STAGE = 5 } } }
+  custom_tooltip = ffpa_usa_charter_revise_tt_v2
+  hidden_effect = { ffpa_usa_charter_revise_v2 = yes }
+  ai_chance = { factor = 0 }
+ }
+ option = {
+  name = ffpa_usa_flavor.114.c
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_charter_ticket_valid_v2 = { STAGE = 5 } }
+   remove_variable = ffpa_usa_charter_pending_v2
+  }
+  custom_tooltip = ffpa_usa_charter_resume_tt_v2
+  ai_chance = { factor = 1 }
+ }
+}

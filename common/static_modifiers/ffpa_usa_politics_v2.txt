@@ -1,0 +1,104 @@
+# Only the appropriation is scaled by weekly GDP. All state benefits are unscaled.
+ffpa_usa_capital_expenses_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+ country_expenses_add = 1
+}
+
+ffpa_usa_district_rebuilding_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ state_migration_pull_mult = 1.00
+ state_construction_mult = 0.35
+ state_infrastructure_mult = 0.25
+}
+
+ffpa_usa_founding_seat_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ state_tax_capacity_mult = 0.12
+ state_construction_mult = 0.10
+}
+
+ffpa_usa_inland_seat_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+ state_infrastructure_mult = 0.15
+ state_conscription_rate_mult = 0.15
+ state_building_barrack_max_level_add = 5
+}
+
+ffpa_usa_settlement_national_works_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+ country_bureaucracy_mult = -0.03
+ interest_group_ig_industrialists_approval_add = 2
+ interest_group_ig_rural_folk_approval_add = -2
+}
+
+ffpa_usa_settlement_joint_grants_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+ state_construction_mult = -0.03
+ interest_group_ig_rural_folk_approval_add = 2
+ interest_group_ig_industrialists_approval_add = -2
+}
+
+ffpa_usa_settlement_bond_review_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+ state_turmoil_effects_mult = 0.10
+ interest_group_ig_industrialists_approval_add = 2
+ interest_group_ig_trade_unions_approval_add = -2
+}
+
+ffpa_usa_settlement_occupancy_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+ state_tax_capacity_mult = -0.05
+ interest_group_ig_trade_unions_approval_add = 2
+ interest_group_ig_landowners_approval_add = -2
+}
+
+ffpa_usa_settlement_civic_rolls_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+ country_bureaucracy_mult = -0.05
+ interest_group_ig_intelligentsia_approval_add = 2
+ interest_group_ig_petty_bourgeoisie_approval_add = -2
+}
+
+ffpa_usa_settlement_delegations_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+ country_legitimacy_base_add = -3
+ interest_group_ig_petty_bourgeoisie_approval_add = 2
+ interest_group_ig_intelligentsia_approval_add = -2
+}
+
+ffpa_usa_settlement_audit_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+ country_law_enactment_speed_mult = -0.05
+ interest_group_ig_intelligentsia_approval_add = 2
+ interest_group_ig_armed_forces_approval_add = -2
+}
+
+ffpa_usa_settlement_emergency_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+ country_loan_interest_rate_mult = 0.05
+ interest_group_ig_armed_forces_approval_add = 2
+ interest_group_ig_intelligentsia_approval_add = -2
+}
+
+ffpa_usa_charter_transition_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+ country_bureaucracy_mult = -0.04
+ country_legitimacy_base_add = -3
+}
+
+ffpa_usa_charter_realignment_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+ country_bureaucracy_mult = -0.08
+ country_legitimacy_base_add = -6
+ interest_group_ig_petty_bourgeoisie_approval_add = -3
+ interest_group_ig_landowners_approval_add = -3
+}
+
+ffpa_usa_charter_reconstruction_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+ country_bureaucracy_mult = -0.12
+ country_legitimacy_base_add = -10
+ country_law_enactment_speed_mult = -0.15
+ interest_group_ig_petty_bourgeoisie_approval_add = -5
+ interest_group_ig_landowners_approval_add = -5
+}

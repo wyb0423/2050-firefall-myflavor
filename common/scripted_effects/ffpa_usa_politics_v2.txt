@@ -1,0 +1,363 @@
+# Country scope. Tickets distinguish a pending popup from an older, invalid copy.
+ffpa_usa_politics_ticket_v2 = {
+ if = {
+  limit = { NOT = { has_variable = $SERIAL$ } }
+  set_variable = { name = $SERIAL$ value = 0 }
+ }
+ change_variable = { name = $SERIAL$ add = 1 }
+}
+
+# Leave choices, draft, progress, finite costs and earned rewards intact.
+ffpa_usa_politics_v2_suspend = {
+ remove_variable = ffpa_usa_convention_pending_v2
+ remove_variable = ffpa_usa_charter_pending_v2
+ remove_variable = ffpa_usa_charter_paused_v2
+ remove_variable = ffpa_usa_formed_superevent_scheduled_v2
+ remove_variable = ffpa_usa_capital_scheduled_v2
+ if = {
+  limit = { NOT = { has_variable = ffpa_usa_capital_decided_v2 } }
+  remove_variable = ffpa_usa_capital_fired_v2
+ }
+ ffpa_usa_sync_opening_strains_v2 = yes
+}
+
+# Country -> optional active JE. Mirror the saved counter on recovery and after a tick.
+ffpa_usa_settlement_sync_bar_v2 = {
+ je:je_ffpa_usa_federal_settlement_v2 ?= {
+  set_bar_progress = { name = ffpa_usa_settlement_bar_v2 value = root.ffpa_usa_settlement_value_v2 }
+ }
+}
+
+# Gate 1 freezes readiness before this entry. Recovery never starts an event or ticks a month.
+ffpa_usa_politics_v2_ensure = {
+ if = {
+  limit = { ffpa_usa_politics_country_v2 = yes }
+  ffpa_usa_ensure_identity_v2 = yes
+  if = {
+   limit = { ffpa_usa_settlement_open_v2 = yes }
+   if = {
+    limit = { NOT = { has_variable = ffpa_usa_settlement_progress_v2 } }
+    set_variable = { name = ffpa_usa_settlement_progress_v2 value = 0 }
+   }
+   if = {
+    limit = {
+     NOT = { has_journal_entry = je_ffpa_usa_federal_settlement_v2 }
+     NOT = { has_inactive_journal_entry = je_ffpa_usa_federal_settlement_v2 }
+    }
+    add_journal_entry = { type = je_ffpa_usa_federal_settlement_v2 }
+   }
+   ffpa_usa_settlement_sync_bar_v2 = yes
+  }
+  if = {
+   limit = {
+    ffpa_usa_charter_open_v2 = yes
+    NOT = { has_journal_entry = je_ffpa_usa_charter_v2 }
+    NOT = { has_inactive_journal_entry = je_ffpa_usa_charter_v2 }
+   }
+   add_journal_entry = { type = je_ffpa_usa_charter_v2 }
+  }
+  if = {
+   limit = {
+    has_variable = ffpa_usa_charter_paused_v2
+    NOT = { exists = currently_enacting_law }
+   }
+   remove_variable = ffpa_usa_charter_paused_v2
+  }
+  ffpa_sync_usa_constitution_v2 = yes
+  ffpa_usa_sync_opening_strains_v2 = yes
+ }
+ else = { ffpa_usa_politics_v2_suspend = yes }
+}
+
+ffpa_usa_politics_v2_on_formed = {
+ ffpa_usa_politics_v2_ensure = yes
+ if = {
+  limit = {
+   ffpa_usa_politics_country_v2 = yes
+   NOT = { has_variable = ffpa_usa_formed_superevent_fired_v2 }
+   NOT = { has_variable = ffpa_usa_formed_superevent_scheduled_v2 }
+  }
+  set_variable = { name = ffpa_usa_formed_superevent_scheduled_v2 days = 1 }
+  trigger_event = { id = ffpa_usa_flavor.100 popup = yes }
+  if = {
+   limit = { ffpa_usa_capital_can_schedule_v2 = yes }
+   # If the District is lost before day 15, the unconsumed reservation expires.
+   set_variable = { name = ffpa_usa_capital_scheduled_v2 days = 16 }
+   trigger_event = { id = ffpa_usa_flavor.101 days = 15 popup = yes }
+  }
+ }
+}
+
+# Invoke once after monthly recovery. The JE outcome owns the sole .106 dispatch.
+ffpa_usa_politics_v2_monthly = {
+ if = {
+  limit = { ffpa_usa_politics_country_v2 = yes }
+  if = {
+   limit = { ffpa_usa_capital_can_schedule_v2 = yes }
+   set_variable = { name = ffpa_usa_capital_scheduled_v2 days = 1 }
+   trigger_event = { id = ffpa_usa_flavor.101 popup = yes }
+  }
+  if = {
+   limit = { has_variable = ffpa_usa_settlement_progress_v2 ffpa_usa_settlement_monthly_gain_v2 > 0 }
+   change_variable = { name = ffpa_usa_settlement_progress_v2 add = ffpa_usa_settlement_monthly_gain_v2 }
+   clamp_variable = { name = ffpa_usa_settlement_progress_v2 min = 0 max = 100 }
+   ffpa_usa_settlement_sync_bar_v2 = yes
+  }
+ }
+}
+
+ffpa_usa_capital_commit_v2 = {
+ set_variable = ffpa_usa_capital_decided_v2
+ set_variable = { name = ffpa_usa_capital_choice_v2 value = $CHOICE$ }
+ ffpa_sync_usa_constitution_v2 = yes
+}
+
+# Country -> most populous eligible owned state -> owner. set_capital takes a region key.
+ffpa_usa_choose_inland_seat_v2 = {
+ ordered_scope_state = {
+  limit = { ffpa_usa_inland_seat_state_v2 = yes }
+  order_by = state_population
+  position = 0
+  check_range_bounds = no
+  if = { limit = { state_region = s:STATE_ILLINOIS } owner = { set_capital = STATE_ILLINOIS } }
+  else_if = { limit = { state_region = s:STATE_OHIO } owner = { set_capital = STATE_OHIO } }
+  else_if = { limit = { state_region = s:STATE_MISSOURI } owner = { set_capital = STATE_MISSOURI } }
+  else_if = { limit = { state_region = s:STATE_KENTUCKY } owner = { set_capital = STATE_KENTUCKY } }
+  add_modifier = ffpa_usa_inland_seat_v2
+  owner = {
+   add_modifier = { name = ffpa_usa_capital_expenses_v2 years = 2 multiplier = ffpa_fiscal_weekly_small_v1 }
+   hidden_effect = { ffpa_usa_capital_commit_v2 = { CHOICE = 3 } }
+  }
+ }
+}
+
+ffpa_usa_convention_record_v2 = {
+ remove_variable = ffpa_usa_convention_pending_v2
+ ffpa_sync_usa_constitution_v2 = yes
+ ffpa_usa_sync_opening_strains_v2 = yes
+}
+
+# Ordinary legislation suspends the current popup, never the recorded votes.
+# on_law_enactment_ended still exposes the old law link, so resume manually.
+ffpa_usa_charter_v2_enactment_started = {
+ if = {
+  limit = {
+   ffpa_usa_charter_open_v2 = yes
+   has_variable = ffpa_usa_charter_stage_v2
+   NOT = { has_variable = ffpa_usa_charter_signing_v2 }
+  }
+  set_variable = ffpa_usa_charter_paused_v2
+  remove_variable = ffpa_usa_charter_pending_v2
+ }
+}
+
+ffpa_usa_charter_v2_enactment_ended = {
+ if = {
+  limit = {
+   ffpa_usa_politics_country_v2 = yes
+   has_variable = ffpa_usa_charter_paused_v2
+   NOT = { has_variable = ffpa_usa_charter_signing_v2 }
+  }
+  remove_variable = ffpa_usa_charter_paused_v2
+ }
+}
+
+# First entry is button-only. Later chapters follow an explicit vote, never a monthly pulse.
+ffpa_usa_charter_show_draft_v2 = {
+ if = {
+  limit = { ffpa_usa_charter_available_v2 = yes NOT = { exists = currently_enacting_law } }
+  remove_variable = ffpa_usa_charter_paused_v2
+  ffpa_usa_politics_ticket_v2 = { SERIAL = ffpa_usa_charter_serial_v2 }
+  set_variable = { name = ffpa_usa_charter_pending_v2 months = 4 }
+  if = {
+   limit = { var:ffpa_usa_charter_stage_v2 ?= 1 }
+   trigger_event = { id = ffpa_usa_flavor.110 popup = yes }
+  }
+  else_if = {
+   limit = { var:ffpa_usa_charter_stage_v2 ?= 2 }
+   trigger_event = { id = ffpa_usa_flavor.111 popup = yes }
+  }
+  else_if = {
+   limit = { var:ffpa_usa_charter_stage_v2 ?= 3 }
+   trigger_event = { id = ffpa_usa_flavor.112 popup = yes }
+  }
+  else_if = {
+   limit = { var:ffpa_usa_charter_stage_v2 ?= 4 }
+   trigger_event = { id = ffpa_usa_flavor.113 popup = yes }
+  }
+  else_if = {
+   limit = { var:ffpa_usa_charter_stage_v2 ?= 5 }
+   trigger_event = { id = ffpa_usa_flavor.114 popup = yes }
+  }
+ }
+}
+
+ffpa_usa_charter_vote_v2 = {
+ if = {
+  limit = { ffpa_usa_charter_ticket_valid_v2 = { STAGE = $STAGE$ } }
+  set_variable = { name = $CHAPTER$ value = $CHOICE$ }
+  change_variable = { name = ffpa_usa_charter_stage_v2 add = 1 }
+  remove_variable = ffpa_usa_charter_pending_v2
+  ffpa_usa_charter_show_draft_v2 = yes
+ }
+}
+
+ffpa_usa_charter_revise_v2 = {
+ if = {
+  limit = { ffpa_usa_charter_ticket_valid_v2 = { STAGE = 5 } }
+  remove_variable = ffpa_usa_charter_pending_v2
+  remove_variable = ffpa_usa_charter_retry_v2
+  remove_variable = ffpa_usa_charter_governance_principles_v2
+  remove_variable = ffpa_usa_charter_distribution_of_power_v2
+  remove_variable = ffpa_usa_charter_economic_system_v2
+  remove_variable = ffpa_usa_charter_basic_law_v2
+  set_variable = { name = ffpa_usa_charter_stage_v2 value = 1 }
+  ffpa_usa_charter_show_draft_v2 = yes
+ }
+}
+
+# Only count a chapter once its selected law has actually taken effect.
+ffpa_usa_charter_apply_law_v2 = {
+ if = {
+  limit = {
+   var:$CHAPTER$ ?= $CHOICE$
+   NOT = { has_law_or_variant = law_type:$LAW$ }
+  }
+  activate_law = law_type:$LAW$
+  if = {
+   limit = { has_law_or_variant = law_type:$LAW$ }
+   set_variable = $CHANGED$
+  }
+ }
+}
+
+ffpa_usa_charter_sign_v2 = {
+ if = {
+  limit = { ffpa_usa_charter_can_sign_v2 = yes }
+  set_variable = ffpa_usa_charter_signing_v2
+  remove_variable = ffpa_usa_charter_pending_v2
+  # Native government and dynamic name triggers re-evaluate the active laws.
+  # Governance comes last because the transition callback inspects the franchise.
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_economic_system_v2
+   CHOICE = 1
+   LAW = law_interventionism
+   CHANGED = ffpa_usa_charter_changed_economic_system_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_economic_system_v2
+   CHOICE = 2
+   LAW = law_laissez_faire
+   CHANGED = ffpa_usa_charter_changed_economic_system_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_economic_system_v2
+   CHOICE = 3
+   LAW = law_command_economy
+   CHANGED = ffpa_usa_charter_changed_economic_system_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_economic_system_v2
+   CHOICE = 4
+   LAW = law_cooperative_ownership
+   CHANGED = ffpa_usa_charter_changed_economic_system_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_basic_law_v2
+   CHOICE = 1
+   LAW = law_multicultural
+   CHANGED = ffpa_usa_charter_changed_basic_law_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_basic_law_v2
+   CHOICE = 2
+   LAW = law_cultural_exclusion
+   CHANGED = ffpa_usa_charter_changed_basic_law_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_basic_law_v2
+   CHOICE = 3
+   LAW = law_public_universities
+   CHANGED = ffpa_usa_charter_changed_basic_law_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_basic_law_v2
+   CHOICE = 4
+   LAW = law_modern_national_electric_system
+   CHANGED = ffpa_usa_charter_changed_basic_law_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_distribution_of_power_v2
+   CHOICE = 1
+   LAW = law_universal_suffrage
+   CHANGED = ffpa_usa_charter_changed_distribution_of_power_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_distribution_of_power_v2
+   CHOICE = 2
+   LAW = law_census_voting
+   CHANGED = ffpa_usa_charter_changed_distribution_of_power_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_distribution_of_power_v2
+   CHOICE = 3
+   LAW = law_technocracy
+   CHANGED = ffpa_usa_charter_changed_distribution_of_power_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_distribution_of_power_v2
+   CHOICE = 4
+   LAW = law_single_party_state
+   CHANGED = ffpa_usa_charter_changed_distribution_of_power_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_governance_principles_v2
+   CHOICE = 1
+   LAW = law_presidential_republic
+   CHANGED = ffpa_usa_charter_changed_governance_principles_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_governance_principles_v2
+   CHOICE = 2
+   LAW = law_parliamentary_republic
+   CHANGED = ffpa_usa_charter_changed_governance_principles_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_governance_principles_v2
+   CHOICE = 3
+   LAW = law_council_republic
+   CHANGED = ffpa_usa_charter_changed_governance_principles_v2
+  }
+  ffpa_usa_charter_apply_law_v2 = {
+   CHAPTER = ffpa_usa_charter_governance_principles_v2
+   CHOICE = 4
+   LAW = law_corporate_state
+   CHANGED = ffpa_usa_charter_changed_governance_principles_v2
+  }
+  if = {
+   limit = { ffpa_usa_charter_laws_match_v2 = yes ffpa_usa_charter_structure_valid_v2 = yes }
+   if = {
+    limit = { ffpa_usa_charter_change_count_v2 >= 3 }
+    add_modifier = { name = ffpa_usa_charter_reconstruction_v2 years = 5 }
+    add_radicals = { value = 0.05 interest_group = ig:ig_petty_bourgeoisie }
+    add_radicals = { value = 0.05 interest_group = ig:ig_landowners }
+   }
+   else_if = {
+    limit = { ffpa_usa_charter_change_count_v2 = 2 }
+    add_modifier = { name = ffpa_usa_charter_realignment_v2 years = 3 }
+   }
+   else_if = {
+    limit = { ffpa_usa_charter_change_count_v2 = 1 }
+    add_modifier = { name = ffpa_usa_charter_transition_v2 years = 2 }
+   }
+   set_variable = ffpa_usa_charter_signed_v2
+   remove_variable = ffpa_usa_charter_retry_v2
+   ffpa_usa_ensure_identity_v2 = yes
+  }
+  else = {
+   set_variable = ffpa_usa_charter_retry_v2
+   error_log = "FFPA USA charter v2 signature incomplete. Retained votes for manual review."
+  }
+  remove_variable = ffpa_usa_charter_signing_v2
+ }
+}

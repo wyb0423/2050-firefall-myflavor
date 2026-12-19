@@ -1,0 +1,60 @@
+ffpa_usa_settlement_convene_button_v2 = {
+ name = ffpa_usa_settlement_convene_button_v2
+ desc = ffpa_usa_settlement_convene_button_v2_desc
+ visible = { ffpa_usa_settlement_open_v2 = yes NOT = { has_variable = ffpa_usa_const_oversight_v2 } }
+ possible = { ffpa_usa_settlement_can_convene_v2 = yes }
+ cooldown = { months = 12 }
+ ai_chance = { value = 30 }
+ effect = {
+  if = {
+   limit = { ffpa_usa_settlement_can_convene_v2 = yes }
+   ffpa_usa_politics_ticket_v2 = { SERIAL = ffpa_usa_convention_serial_v2 }
+   set_variable = { name = ffpa_usa_convention_pending_v2 months = 4 }
+   if = {
+    limit = { NOT = { has_variable = ffpa_usa_const_works_v2 } }
+    trigger_event = { id = ffpa_usa_flavor.102 popup = yes }
+   }
+   else_if = {
+    limit = { NOT = { has_variable = ffpa_usa_const_titles_v2 } }
+    trigger_event = { id = ffpa_usa_flavor.103 popup = yes }
+   }
+   else_if = {
+    limit = { NOT = { has_variable = ffpa_usa_const_rep_v2 } }
+    trigger_event = { id = ffpa_usa_flavor.104 popup = yes }
+   }
+   else_if = {
+    limit = { NOT = { has_variable = ffpa_usa_const_oversight_v2 } }
+    trigger_event = { id = ffpa_usa_flavor.105 popup = yes }
+   }
+  }
+ }
+}
+
+ffpa_usa_charter_launch_button_v2 = {
+ name = ffpa_usa_charter_launch_button_v2
+ desc = ffpa_usa_charter_launch_button_v2_desc
+ visible = { ffpa_usa_charter_open_v2 = yes is_player = yes }
+ possible = {
+  ffpa_usa_charter_available_v2 = yes
+  # 1.15.3 is_enacting_law takes a law_type. Test the optional law link for any enactment.
+  loyalist_fraction = { value >= 0.30 }
+  radical_fraction = { value < 0.15 }
+  government_legitimacy >= 65
+  is_at_war = no
+  custom_tooltip = {
+   text = ffpa_usa_charter_no_enactment_tt_v2
+   NOT = { exists = currently_enacting_law }
+  }
+ }
+ ai_chance = { value = 0 }
+ effect = {
+  if = {
+   limit = { ffpa_usa_charter_can_launch_v2 = yes }
+   if = {
+    limit = { NOT = { has_variable = ffpa_usa_charter_stage_v2 } }
+    set_variable = { name = ffpa_usa_charter_stage_v2 value = 1 }
+   }
+   ffpa_usa_charter_show_draft_v2 = yes
+  }
+ }
+}

@@ -1,0 +1,61 @@
+# Country scope. The native bar reads this value and never advances it.
+ffpa_usa_settlement_value_v2 = {
+ value = 0
+ if = {
+  limit = { has_variable = ffpa_usa_settlement_progress_v2 }
+  value = var:ffpa_usa_settlement_progress_v2
+ }
+ min = 0
+ max = 100
+}
+
+ffpa_usa_settlement_monthly_gain_v2 = {
+ value = 0
+ if = {
+  limit = { ffpa_usa_settlement_open_v2 = yes ffpa_usa_settlement_stable_v2 = yes }
+  value = 100
+  subtract = ffpa_usa_settlement_value_v2
+  max = 2
+ }
+}
+
+# Count each changed chapter at most once across partial applications and retries.
+ffpa_usa_charter_change_count_v2 = {
+ value = 0
+ if = {
+  limit = {
+   OR = {
+    has_variable = ffpa_usa_charter_changed_governance_principles_v2
+    AND = { has_variable = ffpa_usa_charter_governance_principles_v2 ffpa_usa_charter_governance_principles_matches_v2 = no }
+   }
+  }
+  add = 1
+ }
+ if = {
+  limit = {
+   OR = {
+    has_variable = ffpa_usa_charter_changed_distribution_of_power_v2
+    AND = { has_variable = ffpa_usa_charter_distribution_of_power_v2 ffpa_usa_charter_distribution_of_power_matches_v2 = no }
+   }
+  }
+  add = 1
+ }
+ if = {
+  limit = {
+   OR = {
+    has_variable = ffpa_usa_charter_changed_economic_system_v2
+    AND = { has_variable = ffpa_usa_charter_economic_system_v2 ffpa_usa_charter_economic_system_matches_v2 = no }
+   }
+  }
+  add = 1
+ }
+ if = {
+  limit = {
+   OR = {
+    has_variable = ffpa_usa_charter_changed_basic_law_v2
+    AND = { has_variable = ffpa_usa_charter_basic_law_v2 ffpa_usa_charter_basic_law_matches_v2 = no }
+   }
+  }
+  add = 1
+ }
+}
