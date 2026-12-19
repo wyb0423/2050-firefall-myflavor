@@ -1,0 +1,94 @@
+# Native USA proportions from 02_countries.txt. The canton covers the first
+# seven stripes. Its emblem denotes the form of government, not a state count.
+
+ffpa_usa_flag_federal = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_stripes_13.dds"
+		color1 = "red"
+		color2 = "red"
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.5 0.542 } position = { 0.25 0.271 } }
+	}
+	colored_emblem = {
+		texture = "ce_stars_circle_13.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.46 0.46 } position = { 0.25 0.271 } }
+	}
+}
+
+ffpa_usa_flag_technical = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_stripes_13.dds"
+		color1 = "azure"
+		color2 = "azure"
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.5 0.542 } position = { 0.25 0.271 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_and_gear.dds"
+		color1 = "white"
+		color2 = "white"
+		instance = { scale = { 0.42 0.42 } position = { 0.25 0.271 } }
+	}
+}
+
+ffpa_usa_flag_corporate = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_stripes_13.dds"
+		color1 = "blue"
+		color2 = "blue"
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "blue"
+		color2 = "blue"
+		instance = { scale = { 0.5 0.542 } position = { 0.25 0.271 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_05.dds"
+		color1 = "golden"
+		color2 = "golden"
+		instance = { scale = { 0.39 0.39 } position = { 0.25 0.271 } }
+	}
+}
+
+ffpa_usa_flag_labor = {
+	pattern = "pattern_solid.tga"
+	color1 = "white"
+
+	colored_emblem = {
+		texture = "ce_stripes_13.dds"
+		color1 = "red_dark"
+		color2 = "red_dark"
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = "red_dark"
+		color2 = "red_dark"
+		instance = { scale = { 0.5 0.542 } position = { 0.25 0.271 } }
+	}
+	colored_emblem = {
+		texture = "ce_star_and_gear.dds"
+		color1 = "golden"
+		color2 = "golden"
+		instance = { scale = { 0.42 0.42 } position = { 0.25 0.271 } }
+	}
+}

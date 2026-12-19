@@ -1,0 +1,62 @@
+# Victoria 3 1.15.3, 01_flag_definitions_usa.txt and DNFC z_dnfc_flag_definitions.txt.
+# Replace the USA state count and regime series with four fixed designs.
+# Retain the native canton when the Union leads or is a subject.
+REPLACE_OR_CREATE:USA = {
+	flag_definition = {
+		coa = ffpa_usa_flag_federal
+		subject_canton = sub_USA_canton_star
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = ffpa_usa_flag_federal
+		overlord_canton_scale = { 0.5 0.542 }
+		priority = 1
+	}
+	flag_definition = {
+		coa = ffpa_usa_flag_technical
+		subject_canton = sub_USA_canton_star
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = ffpa_usa_flag_technical
+		overlord_canton_scale = { 0.5 0.542 }
+		priority = 20
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				country_definition = cd:USA
+				OR = {
+					has_law_or_variant = law_type:law_presidential_republic
+					has_law_or_variant = law_type:law_parliamentary_republic
+				}
+				has_law_or_variant = law_type:law_technocracy
+			}
+		}
+	}
+	flag_definition = {
+		coa = ffpa_usa_flag_corporate
+		subject_canton = sub_USA_canton_star
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = ffpa_usa_flag_corporate
+		overlord_canton_scale = { 0.5 0.542 }
+		priority = 30
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				country_definition = cd:USA
+				has_law_or_variant = law_type:law_corporate_state
+			}
+		}
+	}
+	flag_definition = {
+		coa = ffpa_usa_flag_labor
+		subject_canton = sub_USA_canton_star
+		allow_overlord_canton = yes
+		coa_with_overlord_canton = ffpa_usa_flag_labor
+		overlord_canton_scale = { 0.5 0.542 }
+		priority = 30
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				country_definition = cd:USA
+				has_law_or_variant = law_type:law_council_republic
+			}
+		}
+	}
+}

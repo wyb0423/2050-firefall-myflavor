@@ -1,11 +1,16 @@
-# Country scope. Native IG initialization owns the groups; USA only changes
-# names and known ideology sources once. Formation and old-save recovery share
-# this entry point and never touch the political/charter/economic state machines.
+# Country scope. Keep the old hook callable until the North America wrappers
+# switch to v2. Do not replay v1 allocation or repurpose its save markers.
 ffpa_usa_ensure_identity_v1 = {
+	ffpa_usa_ensure_identity_v2 = yes
+}
+
+# Formation and monthly recovery share these independent, one-time passes.
+# Optional IG scopes return to the country before each completion marker.
+ffpa_usa_ensure_identity_v2 = {
 	if = {
 		limit = { country_definition = cd:USA }
 		if = {
-			limit = { NOT = { has_variable = ffpa_usa_flavor_names_v1 } }
+			limit = { NOT = { has_variable = ffpa_usa_identity_names_v2 } }
 			ig:ig_armed_forces ?= { set_interest_group_name = ffpa_ig_usa_federal_forces }
 			ig:ig_industrialists ?= { set_interest_group_name = ffpa_ig_usa_business_consortia }
 			ig:ig_intelligentsia ?= { set_interest_group_name = ffpa_ig_usa_academics }
@@ -14,17 +19,40 @@ ffpa_usa_ensure_identity_v1 = {
 			ig:ig_rural_folk ?= { set_interest_group_name = ffpa_ig_usa_farmers }
 			ig:ig_devout ?= { set_interest_group_name = ffpa_ig_usa_church }
 			ig:ig_trade_unions ?= { set_interest_group_name = ffpa_ig_usa_labor_congress }
-			set_variable = ffpa_usa_flavor_names_v1
+			set_variable = ffpa_usa_identity_names_v2
 		}
+
+		# Global helpers recognize both vanilla and normalized sources. Only
+		# replace known slots, including the variants supplied by on_enable.
 		if = {
-			limit = { NOT = { has_variable = ffpa_usa_flavor_ideologies_v1 } }
+			limit = { NOT = { has_variable = ffpa_usa_identity_ideologies_v2 } }
+			# 1.15.3 uses militarist for the army and patriotic for civic groups.
 			ig:ig_armed_forces ?= {
 				if = {
-					limit = { has_ideology = ideology:ideology_jingoist }
-					remove_ideology = ideology_jingoist
+					limit = {
+						OR = {
+							has_ideology = ideology:ideology_jingoist
+							has_ideology = ideology:ideology_militarist
+							ffpa_global_ig_has_patriotic = yes
+						}
+					}
 					if = {
-						limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_federal_defense } }
-						add_ideology = ideology_ffpa_usa_federal_defense
+						limit = { has_ideology = ideology:ideology_jingoist }
+						remove_ideology = ideology_jingoist
+					}
+					if = {
+						limit = { has_ideology = ideology:ideology_militarist }
+						remove_ideology = ideology_militarist
+					}
+					ffpa_global_ig_remove_patriotic = yes
+					if = {
+						limit = {
+							NOR = {
+								has_ideology = ideology:ideology_ffpa_usa_defense_baseline_v2
+								has_ideology = ideology:ideology_ffpa_usa_defense_joint_v2
+							}
+						}
+						add_ideology = ideology_ffpa_usa_defense_baseline_v2
 					}
 				}
 			}
@@ -42,18 +70,35 @@ ffpa_usa_ensure_identity_v1 = {
 						remove_ideology = ideology_neoliberism
 					}
 					if = {
-						limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_continental_market } }
-						add_ideology = ideology_ffpa_usa_continental_market
+						limit = {
+							NOR = {
+								has_ideology = ideology:ideology_ffpa_usa_commerce_recovery_v2
+								has_ideology = ideology:ideology_ffpa_usa_commerce_modern_v2
+							}
+						}
+						add_ideology = ideology_ffpa_usa_commerce_recovery_v2
 					}
 				}
 			}
 			ig:ig_intelligentsia ?= {
 				if = {
-					limit = { has_ideology = ideology:ideology_republican }
-					remove_ideology = ideology_republican
+					limit = {
+						OR = {
+							has_ideology = ideology:ideology_republican
+							has_ideology = ideology:ideology_constitutionalist
+						}
+					}
 					if = {
-						limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_civic_republicanism } }
-						add_ideology = ideology_ffpa_usa_civic_republicanism
+						limit = { has_ideology = ideology:ideology_republican }
+						remove_ideology = ideology_republican
+					}
+					if = {
+						limit = { has_ideology = ideology:ideology_constitutionalist }
+						remove_ideology = ideology_constitutionalist
+					}
+					if = {
+						limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_constitutional_republic_v2 } }
+						add_ideology = ideology_ffpa_usa_constitutional_republic_v2
 					}
 				}
 				if = {
@@ -72,8 +117,13 @@ ffpa_usa_ensure_identity_v1 = {
 						remove_ideology = ideology_liberal_modern
 					}
 					if = {
-						limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_civic_liberalism } }
-						add_ideology = ideology_ffpa_usa_civic_liberalism
+						limit = {
+							NOR = {
+								has_ideology = ideology:ideology_ffpa_usa_cautious_liberal_v2
+								has_ideology = ideology:ideology_ffpa_usa_modern_civic_liberal_v2
+							}
+						}
+						add_ideology = ideology_ffpa_usa_cautious_liberal_v2
 					}
 				}
 			}
@@ -82,13 +132,306 @@ ffpa_usa_ensure_identity_v1 = {
 					limit = { ffpa_global_ig_has_reactionary = yes }
 					ffpa_global_ig_remove_reactionary = yes
 					if = {
-						limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_local_constitutionalism } }
-						add_ideology = ideology_ffpa_usa_local_constitutionalism
+						limit = {
+							NOR = {
+								has_ideology = ideology:ideology_ffpa_usa_local_autonomy_v2
+								has_ideology = ideology:ideology_ffpa_usa_open_civic_v2
+							}
+						}
+						add_ideology = ideology_ffpa_usa_local_autonomy_v2
+					}
+				}
+				if = {
+					limit = { ffpa_global_ig_has_patriotic = yes }
+					ffpa_global_ig_remove_patriotic = yes
+					if = {
+						limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_civic_order_v2 } }
+						add_ideology = ideology_ffpa_usa_civic_order_v2
 					}
 				}
 			}
-			# Missing/foreign sources are deliberately handled, not overwritten later.
-			set_variable = ffpa_usa_flavor_ideologies_v1
+			ig:ig_landowners ?= {
+				if = {
+					limit = {
+						OR = {
+							ffpa_global_ig_has_paternalistic = yes
+							has_ideology = ideology:ideology_republican_paternalistic
+							ffpa_global_ig_has_hierarchic = yes
+						}
+					}
+					ffpa_global_ig_remove_paternalistic = yes
+					if = {
+						limit = { has_ideology = ideology:ideology_republican_paternalistic }
+						remove_ideology = ideology_republican_paternalistic
+					}
+					ffpa_global_ig_remove_hierarchic = yes
+					if = {
+						limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_states_rights_v2 } }
+						add_ideology = ideology_ffpa_usa_states_rights_v2
+					}
+				}
+			}
+			ig:ig_rural_folk ?= {
+				if = {
+					limit = { ffpa_global_ig_has_isolationist = yes }
+					ffpa_global_ig_remove_isolationist = yes
+					if = {
+						limit = {
+							NOR = {
+								has_ideology = ideology:ideology_ffpa_usa_agrarian_protection_v2
+								has_ideology = ideology:ideology_ffpa_usa_modern_farm_coop_v2
+							}
+						}
+						add_ideology = ideology_ffpa_usa_agrarian_protection_v2
+					}
+				}
+			}
+			ig:ig_devout ?= {
+				if = {
+					limit = { ffpa_global_ig_has_moralist = yes }
+					ffpa_global_ig_remove_moralist = yes
+					if = {
+						limit = {
+							NOR = {
+								has_ideology = ideology:ideology_ffpa_usa_denominational_tradition_v2
+								has_ideology = ideology:ideology_ffpa_usa_civic_charity_v2
+							}
+						}
+						add_ideology = ideology_ffpa_usa_denominational_tradition_v2
+					}
+				}
+			}
+			ig:ig_trade_unions ?= {
+				if = {
+					limit = { ffpa_global_ig_has_proletarian = yes }
+					ffpa_global_ig_remove_proletarian = yes
+					if = {
+						limit = {
+							NOR = {
+								has_ideology = ideology:ideology_ffpa_usa_labor_defensive_v2
+								has_ideology = ideology:ideology_ffpa_usa_labor_modern_v2
+							}
+						}
+						add_ideology = ideology_ffpa_usa_labor_defensive_v2
+					}
+				}
+			}
+			set_variable = ffpa_usa_identity_ideologies_v2
+		}
+
+		# Only change the two approval slots of a recognized national group.
+		# A missing group or an entirely foreign set of sources stays untouched.
+		if = {
+			limit = { NOT = { has_variable = ffpa_usa_identity_traits_v2 } }
+			ig:ig_armed_forces ?= {
+				if = {
+					limit = {
+						OR = {
+							has_ideology = ideology:ideology_ffpa_usa_defense_baseline_v2
+							has_ideology = ideology:ideology_ffpa_usa_defense_joint_v2
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_procurement_drag
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_joint_logistics
+				}
+			}
+			ig:ig_industrialists ?= {
+				if = {
+					limit = {
+						OR = {
+							has_ideology = ideology:ideology_ffpa_usa_commerce_recovery_v2
+							has_ideology = ideology:ideology_ffpa_usa_commerce_modern_v2
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_capital_retreat
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_supply_networks
+				}
+			}
+			ig:ig_intelligentsia ?= {
+				if = {
+					limit = {
+						OR = {
+							has_ideology = ideology:ideology_ffpa_usa_constitutional_republic_v2
+							has_ideology = ideology:ideology_ffpa_usa_cautious_liberal_v2
+							has_ideology = ideology:ideology_ffpa_usa_modern_civic_liberal_v2
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_judicial_gridlock
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_legal_research_hub
+				}
+			}
+			ig:ig_petty_bourgeoisie ?= {
+				if = {
+					limit = {
+						OR = {
+							has_ideology = ideology:ideology_ffpa_usa_local_autonomy_v2
+							has_ideology = ideology:ideology_ffpa_usa_civic_order_v2
+							has_ideology = ideology:ideology_ffpa_usa_open_civic_v2
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_local_tax_resistance
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_municipal_tax_base
+				}
+			}
+			ig:ig_landowners ?= {
+				if = {
+					limit = { has_ideology = ideology:ideology_ffpa_usa_states_rights_v2 }
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_statehouse_obstruction
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_resource_estates
+				}
+			}
+			ig:ig_rural_folk ?= {
+				if = {
+					limit = {
+						OR = {
+							has_ideology = ideology:ideology_ffpa_usa_agrarian_protection_v2
+							has_ideology = ideology:ideology_ffpa_usa_modern_farm_coop_v2
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_rural_protest
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_heartland_harvest
+				}
+			}
+			ig:ig_devout ?= {
+				if = {
+					limit = {
+						OR = {
+							has_ideology = ideology:ideology_ffpa_usa_denominational_tradition_v2
+							has_ideology = ideology:ideology_ffpa_usa_civic_charity_v2
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_moral_boycott
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_community_relief
+				}
+			}
+			ig:ig_trade_unions ?= {
+				if = {
+					limit = {
+						OR = {
+							has_ideology = ideology:ideology_ffpa_usa_labor_defensive_v2
+							has_ideology = ideology:ideology_ffpa_usa_labor_modern_v2
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_interstate_strikes
+					set_ig_trait = ig_trait:ig_trait_ffpa_usa_skilled_bargaining
+				}
+			}
+			set_variable = ffpa_usa_identity_traits_v2
+		}
+	}
+}
+
+# Country scope, called by the relevant event options after initialization.
+# The national baseline itself is the guard. Repeating an option cannot add
+# another copy or convert a foreign ideology that took over the same slot.
+ffpa_usa_evolve_ig_armed_forces_joint_v2 = {
+	if = {
+		limit = { country_definition = cd:USA }
+		ig:ig_armed_forces ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_ffpa_usa_defense_baseline_v2 }
+				remove_ideology = ideology_ffpa_usa_defense_baseline_v2
+				if = {
+					limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_defense_joint_v2 } }
+					add_ideology = ideology_ffpa_usa_defense_joint_v2
+				}
+			}
+		}
+	}
+}
+
+ffpa_usa_evolve_ig_industrialists_modern_v2 = {
+	if = {
+		limit = { country_definition = cd:USA }
+		ig:ig_industrialists ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_ffpa_usa_commerce_recovery_v2 }
+				remove_ideology = ideology_ffpa_usa_commerce_recovery_v2
+				if = {
+					limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_commerce_modern_v2 } }
+					add_ideology = ideology_ffpa_usa_commerce_modern_v2
+				}
+			}
+		}
+	}
+}
+
+ffpa_usa_evolve_ig_intelligentsia_civic_v2 = {
+	if = {
+		limit = { country_definition = cd:USA }
+		ig:ig_intelligentsia ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_ffpa_usa_cautious_liberal_v2 }
+				remove_ideology = ideology_ffpa_usa_cautious_liberal_v2
+				if = {
+					limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_modern_civic_liberal_v2 } }
+					add_ideology = ideology_ffpa_usa_modern_civic_liberal_v2
+				}
+			}
+		}
+	}
+}
+
+ffpa_usa_evolve_ig_petty_bourgeoisie_open_v2 = {
+	if = {
+		limit = { country_definition = cd:USA }
+		ig:ig_petty_bourgeoisie ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_ffpa_usa_local_autonomy_v2 }
+				remove_ideology = ideology_ffpa_usa_local_autonomy_v2
+				if = {
+					limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_open_civic_v2 } }
+					add_ideology = ideology_ffpa_usa_open_civic_v2
+				}
+			}
+		}
+	}
+}
+
+ffpa_usa_evolve_ig_rural_modern_v2 = {
+	if = {
+		limit = { country_definition = cd:USA }
+		ig:ig_rural_folk ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_ffpa_usa_agrarian_protection_v2 }
+				remove_ideology = ideology_ffpa_usa_agrarian_protection_v2
+				if = {
+					limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_modern_farm_coop_v2 } }
+					add_ideology = ideology_ffpa_usa_modern_farm_coop_v2
+				}
+			}
+		}
+	}
+}
+
+ffpa_usa_evolve_ig_devout_civic_v2 = {
+	if = {
+		limit = { country_definition = cd:USA }
+		ig:ig_devout ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_ffpa_usa_denominational_tradition_v2 }
+				remove_ideology = ideology_ffpa_usa_denominational_tradition_v2
+				if = {
+					limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_civic_charity_v2 } }
+					add_ideology = ideology_ffpa_usa_civic_charity_v2
+				}
+			}
+		}
+	}
+}
+
+ffpa_usa_evolve_ig_trade_unions_modern_v2 = {
+	if = {
+		limit = { country_definition = cd:USA }
+		ig:ig_trade_unions ?= {
+			if = {
+				limit = { has_ideology = ideology:ideology_ffpa_usa_labor_defensive_v2 }
+				remove_ideology = ideology_ffpa_usa_labor_defensive_v2
+				if = {
+					limit = { NOT = { has_ideology = ideology:ideology_ffpa_usa_labor_modern_v2 } }
+					add_ideology = ideology_ffpa_usa_labor_modern_v2
+				}
+			}
 		}
 	}
 }

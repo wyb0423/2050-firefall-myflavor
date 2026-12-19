@@ -1,0 +1,92 @@
+# Victoria 3 1.15.3, 00_dynamic_country_names.txt (also supplied by Firefall
+# 1.15 Compatibility) and DNFC dnfc_country_names.txt. Keep the native default
+# and use the governing law for the five alternatives. Firefall's USA_ADJ
+# is a noun in English, so these names share a local adjective.
+REPLACE_OR_CREATE:USA = {
+	dynamic_country_name = {
+		name = dyn_c_united_states
+		adjective = dyn_c_ffpa_usa_adj
+		is_main_tag_only = yes
+		priority = 1
+		trigger = {
+			# The tag can be displayed before a country object exists.
+			OR = {
+				NOT = { exists = scope:actor }
+				scope:actor ?= { country_definition = cd:USA }
+			}
+		}
+	}
+	dynamic_country_name = {
+		name = dyn_c_ffpa_usa_technical
+		adjective = dyn_c_ffpa_usa_adj
+		is_main_tag_only = yes
+		priority = 20
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				country_definition = cd:USA
+				OR = {
+					has_law_or_variant = law_type:law_presidential_republic
+					has_law_or_variant = law_type:law_parliamentary_republic
+				}
+				has_law_or_variant = law_type:law_technocracy
+			}
+		}
+	}
+	dynamic_country_name = {
+		name = dyn_c_ffpa_usa_corporate
+		adjective = dyn_c_ffpa_usa_adj
+		is_main_tag_only = yes
+		priority = 30
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				country_definition = cd:USA
+				has_law_or_variant = law_type:law_corporate_state
+			}
+		}
+	}
+	dynamic_country_name = {
+		name = dyn_c_ffpa_usa_labor
+		adjective = dyn_c_ffpa_usa_adj
+		is_main_tag_only = yes
+		priority = 30
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				country_definition = cd:USA
+				has_law_or_variant = law_type:law_council_republic
+			}
+		}
+	}
+	dynamic_country_name = {
+		name = dyn_c_ffpa_usa_ecclesiastical
+		adjective = dyn_c_ffpa_usa_adj
+		is_main_tag_only = yes
+		priority = 30
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				country_definition = cd:USA
+				has_law_or_variant = law_type:law_theocracy
+			}
+		}
+	}
+	dynamic_country_name = {
+		name = dyn_c_ffpa_usa_kingdom
+		adjective = dyn_c_ffpa_usa_adj
+		is_main_tag_only = yes
+		priority = 40
+		trigger = {
+			exists = scope:actor
+			scope:actor ?= {
+				country_definition = cd:USA
+				OR = {
+					has_law_or_variant = law_type:law_monarchy
+					has_law_or_variant = law_type:law_social_monarchy
+				}
+				NOT = { has_law_or_variant = law_type:law_colonial_administration }
+			}
+		}
+	}
+}

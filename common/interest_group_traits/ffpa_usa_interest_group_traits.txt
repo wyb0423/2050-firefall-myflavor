@@ -1,0 +1,169 @@
+# USA only. set_ig_trait changes the corresponding approval slot at formation.
+# The third slot, approval thresholds and clout scaling remain native.
+
+# ig_armed_forces
+ig_trait_ffpa_usa_joint_logistics = {
+	icon = "gfx/interface/icons/ig_trait_icons/veteran_consultation.dds"
+	min_approval = happy
+
+	modifier = {
+		building_training_rate_mult = 0.10
+		unit_defense_mult = 0.05
+	}
+}
+
+ig_trait_ffpa_usa_procurement_drag = {
+	icon = "gfx/interface/icons/ig_trait_icons/materiel_waste.dds"
+	max_approval = unhappy
+
+	modifier = {
+		country_military_wages_mult = 0.08
+		country_bureaucracy_mult = -0.05
+	}
+}
+
+# ig_industrialists
+ig_trait_ffpa_usa_supply_networks = {
+	icon = "gfx/interface/icons/ig_trait_icons/job_creators.dds"
+	min_approval = happy
+
+	modifier = {
+		country_company_construction_efficiency_bonus_add = 0.08
+		state_capitalists_investment_pool_efficiency_mult = 0.05
+	}
+}
+
+ig_trait_ffpa_usa_capital_retreat = {
+	icon = "gfx/interface/icons/ig_trait_icons/tax_avoidance.dds"
+	max_approval = unhappy
+
+	modifier = {
+		state_capitalists_investment_pool_efficiency_mult = -0.08
+		state_tax_capacity_mult = -0.05
+	}
+}
+
+# ig_intelligentsia
+ig_trait_ffpa_usa_legal_research_hub = {
+	icon = "gfx/interface/icons/ig_trait_icons/avant_garde.dds"
+	min_approval = loyal
+
+	modifier = {
+		country_tech_research_speed_mult = 0.08
+		state_pop_qualifications_mult = 0.05
+	}
+}
+
+ig_trait_ffpa_usa_judicial_gridlock = {
+	icon = "gfx/interface/icons/ig_trait_icons/social_criticism.dds"
+	max_approval = unhappy
+
+	modifier = {
+		country_law_enactment_speed_mult = -0.10
+	}
+}
+
+# ig_petty_bourgeoisie
+ig_trait_ffpa_usa_municipal_tax_base = {
+	icon = "gfx/interface/icons/ig_trait_icons/middle_managers.dds"
+	min_approval = happy
+
+	modifier = {
+		state_tax_capacity_mult = 0.08
+		country_bureaucracy_mult = 0.05
+	}
+}
+
+ig_trait_ffpa_usa_local_tax_resistance = {
+	icon = "gfx/interface/icons/ig_trait_icons/tax_avoidance.dds"
+	max_approval = unhappy
+
+	modifier = {
+		state_tax_capacity_mult = -0.08
+		state_radicals_from_political_movements_mult = 0.05
+	}
+}
+
+# ig_landowners
+ig_trait_ffpa_usa_resource_estates = {
+	icon = "gfx/interface/icons/ig_trait_icons/noblesse_oblige.dds"
+	min_approval = happy
+
+	modifier = {
+		building_group_bg_agriculture_throughput_add = 0.06
+		building_group_bg_mining_throughput_add = 0.06
+	}
+}
+
+ig_trait_ffpa_usa_statehouse_obstruction = {
+	icon = "gfx/interface/icons/ig_trait_icons/noble_privileges.dds"
+	max_approval = unhappy
+
+	modifier = {
+		country_bureaucracy_mult = -0.05
+		country_law_enactment_speed_mult = -0.08
+	}
+}
+
+# ig_rural_folk
+ig_trait_ffpa_usa_heartland_harvest = {
+	icon = "gfx/interface/icons/ig_trait_icons/farmers_markets.dds"
+	min_approval = happy
+
+	modifier = {
+		building_group_bg_agriculture_throughput_add = 0.08
+		building_group_bg_ranching_throughput_add = 0.06
+	}
+}
+
+ig_trait_ffpa_usa_rural_protest = {
+	icon = "gfx/interface/icons/ig_trait_icons/old_ways.dds"
+	max_approval = unhappy
+
+	modifier = {
+		building_group_bg_agriculture_throughput_add = -0.08
+		state_turmoil_effects_mult = 0.08
+	}
+}
+
+# ig_devout
+ig_trait_ffpa_usa_community_relief = {
+	icon = "gfx/interface/icons/ig_trait_icons/family_ties.dds"
+	min_approval = happy
+
+	modifier = {
+		state_turmoil_effects_mult = -0.08
+		state_education_access_add = 0.05
+	}
+}
+
+ig_trait_ffpa_usa_moral_boycott = {
+	icon = "gfx/interface/icons/ig_trait_icons/pious_fiction.dds"
+	max_approval = unhappy
+
+	modifier = {
+		country_authority_add = -50
+		state_radicals_from_political_movements_mult = 0.05
+	}
+}
+
+# ig_trade_unions
+ig_trait_ffpa_usa_skilled_bargaining = {
+	icon = "gfx/interface/icons/ig_trait_icons/industrial_organizers.dds"
+	min_approval = happy
+
+	modifier = {
+		building_group_bg_manufacturing_throughput_add = 0.06
+		state_pop_qualifications_mult = 0.05
+	}
+}
+
+ig_trait_ffpa_usa_interstate_strikes = {
+	icon = "gfx/interface/icons/ig_trait_icons/work_to_rule.dds"
+	max_approval = unhappy
+
+	modifier = {
+		building_group_bg_manufacturing_throughput_add = -0.08
+		state_construction_mult = -0.08
+	}
+}

@@ -1,0 +1,54 @@
+# Additive random names only. The leader is the country in scope.
+# Trade and defense names require the corresponding identity in the panel.
+
+ffpa_usa_pan_american_trade_agreement = {
+	trigger = {
+		country_definition = cd:USA
+		scope:selected_identity = identity:identity_trade_league
+	}
+}
+
+ffpa_usa_common_market_of_the_americas = {
+	trigger = {
+		country_definition = cd:USA
+		scope:selected_identity = identity:identity_trade_league
+	}
+}
+
+ffpa_usa_western_hemisphere_defense = {
+	trigger = {
+		country_definition = cd:USA
+		scope:selected_identity = identity:identity_military_treaty_organization
+	}
+}
+
+ffpa_usa_continental_defense_pact = {
+	trigger = {
+		country_definition = cd:USA
+		scope:selected_identity = identity:identity_military_treaty_organization
+	}
+}
+
+ffpa_usa_atlantic_pacific_alliance = {
+	trigger = {
+		country_definition = cd:USA
+	}
+}
+
+ffpa_usa_interamerican_council = {
+	trigger = {
+		country_definition = cd:USA
+	}
+}
+
+ffpa_usa_north_american_partnership = {
+	trigger = {
+		country_definition = cd:USA
+	}
+}
+
+ffpa_usa_american_reconstruction_compact = {
+	trigger = {
+		country_definition = cd:USA
+	}
+}

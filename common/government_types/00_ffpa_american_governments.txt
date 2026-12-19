@@ -1,5 +1,8 @@
-# USA names use the native government/transfer callbacks, as in TUR/BYZ.
-# Strict tag and explicit exclusions leave special governments to upstream.
+# USA, 1.15.3. Separate legal combinations where native succession or
+# new_leader_on_reform_government differs, even when the display name is shared.
+# Follow 02_presidential_republics through 06_corporate_states. Both American
+# theocracies use dictatorial succession. Colonial administration has monarchy
+# as its parent and must continue to use its own government.
 
 gov_ffpa_usa_federal_government = {
 	transfer_of_power = presidential_elective
@@ -91,60 +94,240 @@ gov_ffpa_usa_congressional_directorate = {
 	on_post_government_type_change = { post_change_to_dictatorial = yes }
 }
 
-gov_ffpa_usa_imperial_government = {
-	transfer_of_power = hereditary
+gov_ffpa_usa_technical_commission = {
+	transfer_of_power = dictatorial
 
-	male_ruler = "RULER_TITLE_EMPEROR"
-	female_ruler = "RULER_TITLE_EMPRESS"
-	male_heir = "RULER_TITLE_PRINCE"
-	female_heir = "RULER_TITLE_PRINCESS"
+	male_ruler = "RULER_TITLE_FFPA_USA_DIRECTOR"
+	female_ruler = "RULER_TITLE_FFPA_USA_DIRECTOR"
 
 	possible = {
 		country_definition = cd:USA
-		has_law_or_variant = law_type:law_monarchy
-		has_law_or_variant = law_type:law_autocracy
+		OR = {
+			has_law_or_variant = law_type:law_presidential_republic
+			has_law_or_variant = law_type:law_parliamentary_republic
+		}
+		has_law_or_variant = law_type:law_technocracy
 		has_gov_regency = no
 		is_domain_alliance_gov = no
 	}
 
-	on_government_type_change = { change_to_hereditary = yes }
-	on_post_government_type_change = { post_change_to_hereditary = yes }
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
 }
 
-gov_ffpa_usa_imperial_cabinet = {
-	transfer_of_power = hereditary
+# Single-party republics both elect a president. Only the parliamentary branch replaces the leader on reform.
+gov_ffpa_usa_single_party_federal = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = no
 
-	male_ruler = "RULER_TITLE_EMPEROR"
-	female_ruler = "RULER_TITLE_EMPRESS"
-	male_heir = "RULER_TITLE_PRINCE"
-	female_heir = "RULER_TITLE_PRINCESS"
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
 
 	possible = {
 		country_definition = cd:USA
-		has_law_or_variant = law_type:law_monarchy
-		country_has_voting_franchise = no
-		NOT = { has_law_or_variant = law_type:law_autocracy }
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_single_party_state
 		has_gov_regency = no
 		is_domain_alliance_gov = no
 	}
 
-	on_government_type_change = { change_to_hereditary = yes }
-	on_post_government_type_change = { post_change_to_hereditary = yes }
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_ffpa_usa_single_party_parliamentary = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_PRESIDENT"
+	female_ruler = "RULER_TITLE_PRESIDENT"
+
+	possible = {
+		country_definition = cd:USA
+		has_law_or_variant = law_type:law_parliamentary_republic
+		has_law_or_variant = law_type:law_single_party_state
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+# Corporate states use their own executive even under technocracy.
+gov_ffpa_usa_corporate_directorate = {
+	transfer_of_power = presidential_elective
+
+	male_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+	female_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+
+	possible = {
+		country_definition = cd:USA
+		has_law_or_variant = law_type:law_corporate_state
+		country_has_voting_franchise = yes
+		NOR = {
+			has_law_or_variant = law_type:law_single_party_state
+			has_law_or_variant = law_type:law_technocracy
+		}
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_ffpa_usa_corporate_directorate_appointed = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+	female_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+
+	possible = {
+		country_definition = cd:USA
+		has_law_or_variant = law_type:law_corporate_state
+		OR = {
+			country_has_voting_franchise = no
+			has_law_or_variant = law_type:law_single_party_state
+			has_law_or_variant = law_type:law_technocracy
+		}
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+# Native councils use three transfers. Anarchist communes follow the parliamentary branch.
+gov_ffpa_usa_council_government = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+	female_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+
+	possible = {
+		country_definition = cd:USA
+		has_law_or_variant = law_type:law_council_republic
+		NOR = {
+			has_law_or_variant = law_type:law_single_party_state
+			has_law_or_variant = law_type:law_technocracy
+		}
+		OR = {
+			country_has_voting_franchise = yes
+			has_law_or_variant = law_type:law_anarchy
+		}
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = { change_to_parliamentary_elective = yes }
+	on_post_government_type_change = { post_change_to_parliamentary_elective = yes }
+}
+
+gov_ffpa_usa_council_executive = {
+	transfer_of_power = presidential_elective
+
+	male_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+	female_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+
+	possible = {
+		country_definition = cd:USA
+		has_law_or_variant = law_type:law_council_republic
+		OR = {
+			has_law_or_variant = law_type:law_single_party_state
+			has_law_or_variant = law_type:law_technocracy
+		}
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = { change_to_presidential_elective = yes }
+	on_post_government_type_change = { post_change_to_presidential_elective = yes }
+}
+
+gov_ffpa_usa_council_directorate = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+	female_ruler = "RULER_TITLE_FFPA_USA_CHAIR"
+
+	possible = {
+		country_definition = cd:USA
+		has_law_or_variant = law_type:law_council_republic
+		country_has_voting_franchise = no
+		NOR = {
+			has_law_or_variant = law_type:law_single_party_state
+			has_law_or_variant = law_type:law_technocracy
+			has_law_or_variant = law_type:law_anarchy
+		}
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
+}
+
+gov_ffpa_usa_ecclesiastical_council = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_FFPA_USA_ELDER"
+	female_ruler = "RULER_TITLE_FFPA_USA_ELDER"
+
+	possible = {
+		country_definition = cd:USA
+		has_law_or_variant = law_type:law_theocracy
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = { change_to_dictatorial = yes }
+	on_post_government_type_change = { post_change_to_dictatorial = yes }
 }
 
 gov_ffpa_usa_constitutional_cabinet = {
 	transfer_of_power = hereditary
 
-	male_ruler = "RULER_TITLE_EMPEROR"
-	female_ruler = "RULER_TITLE_EMPRESS"
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
 	male_heir = "RULER_TITLE_PRINCE"
 	female_heir = "RULER_TITLE_PRINCESS"
 
 	possible = {
 		country_definition = cd:USA
-		has_law_or_variant = law_type:law_monarchy
+		OR = {
+			has_law_or_variant = law_type:law_monarchy
+			has_law_or_variant = law_type:law_social_monarchy
+		}
+		NOT = { has_law_or_variant = law_type:law_colonial_administration }
 		country_has_voting_franchise = yes
-		NOT = { has_law_or_variant = law_type:law_autocracy }
+		has_gov_regency = no
+		is_domain_alliance_gov = no
+	}
+
+	on_government_type_change = { change_to_hereditary = yes }
+	on_post_government_type_change = { post_change_to_hereditary = yes }
+}
+
+# The historical ID covers the non-elective crown. Actual regencies remain with vanilla.
+gov_ffpa_usa_imperial_government = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_KING"
+	female_ruler = "RULER_TITLE_QUEEN"
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		country_definition = cd:USA
+		OR = {
+			has_law_or_variant = law_type:law_monarchy
+			has_law_or_variant = law_type:law_social_monarchy
+		}
+		NOT = { has_law_or_variant = law_type:law_colonial_administration }
+		country_has_voting_franchise = no
 		has_gov_regency = no
 		is_domain_alliance_gov = no
 	}
