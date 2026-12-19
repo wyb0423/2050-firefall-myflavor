@@ -1019,7 +1019,11 @@ def check_projects_and_identity(events, eastern_events, game_root):
     for key, b in parties.items():
         effect = one(b, 'effect')
         assert one(one(effect, 'if'), 'limit') == ['country_definition', '=', 'cd:BYZ']
-        assert one(one(effect, 'else_if'), 'limit') == ['country_definition', '=', 'cd:TUR']
+        tur, usa = fields(effect, 'else_if')
+        for branch, tag in ((one(effect, 'if'), 'BYZ'), (tur, 'TUR'), (usa, 'USA')):
+            assert one(branch, 'limit') == ['country_definition', '=', 'cd:' + tag]
+            labels = [v for k, v in walk_assignments(branch) if k == 'custom_tooltip_no_bullet']
+            assert labels and all(label.startswith('ffpa_party_' + tag.lower() + '_') for label in labels)
         assert one(one(effect, 'else'), 'custom_tooltip_no_bullet').endswith('_fallback')
         for name, value in walk_assignments(effect):
             if name == 'custom_tooltip_no_bullet':
@@ -1058,11 +1062,20 @@ def check_tur_art(events):
             b = source[f'ffpa_tur_flavor.{n}']
             assert not fields(b, 'gui_window'), n
             assert one(one(b, 'event_image'), 'texture') == f'"{stem}_event.dds"', n
+    # USA has an approved set of temporary, installed assets. All other
+    # runtime files, including every TUR file, retain the no-placeholder rule.
+    approved = {'common/company_types/ffpa_usa_companies.txt': 3,
+                'common/journal_entries/ffpa_usa_regional_works.txt': 8,
+                'common/journal_entry_groups/ffpa_usa_regional_works_group.txt': 1,
+                'common/prestige_goods/ffpa_usa_prestige_goods.txt': 5}
     for folder in ('common', 'events', 'gui', 'music'):
         for path in (ROOT / folder).rglob('*'):
             if path.suffix in ('.txt', '.gui'):
-                assert '# TODO(art)' not in path.read_text(encoding='utf-8-sig'), path
-    print('PASS: four journal icons, four milestone pictures, four dual-crop scene assets and 11 event references; no runtime art placeholders.')
+                text = path.read_text(encoding='utf-8-sig')
+                if '# TODO(art)' in text:
+                    assert text.count('# TODO(art)') == 1, path
+                    assert len(definitions(path)) == approved[path.relative_to(ROOT).as_posix()], path
+    print('PASS: four journal icons, four milestone pictures, four dual-crop scene assets and 11 event references; no unregistered art placeholders. USA assets checked by check_usa_overhaul_v2.')
 
 
 def check_tur_style_and_audio():

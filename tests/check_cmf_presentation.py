@@ -407,7 +407,25 @@ def main():
                     native_journals.add(key)
                 else:
                     journal_count+=1;bar_count+=len(bars)
-    assert len(native_journals) == 36 and len(bar_modes) == 42
+    usa = {
+        'na_frontier_foundation': 'na_homebase_progress', 'na_interstate_compact': 'na_readiness',
+        'usa_federal_settlement': 'usa_settlement', 'usa_continental_grid': 'usa_grid',
+        'usa_advanced_industry': 'usa_industry', 'usa_science_frontier': 'usa_science',
+        'usa_continental_union': 'usa_mainland', 'usa_federal_mandate': 'usa_mandate_cycle',
+    }
+    journals = {k:b for path in (ROOT/'common/journal_entries').glob('ffpa*.txt') for k,b in definitions(path).items()}
+    for key, stem in usa.items():
+        journal = 'je_ffpa_' + key + '_v2'
+        bar = 'ffpa_' + stem + '_bar_v2'
+        assert journal in native_journals and one(journals[journal], 'scripted_progress_bar') == bar
+        assert bar_modes[bar] == 'native' and journal in banners
+    assert len(native_journals) == 36 + len(usa) and len(bar_modes) == 42 + len(usa)
+    strain = 'ffpa_usa_mandate_strain_bar_v2'
+    assert strain not in bar_modes
+    for journal, name, slot in [('federal_mandate', strain, '4'), ('science_frontier', 'ffpa_usa_science_phases_v2', '2')]:
+        mounts = fields(journals[f'je_ffpa_usa_{journal}_v2'], 'widget')
+        assert [one(w, 'name').strip('"') for w in mounts if one(w, 'container').strip('"') == 'custom_widget_container_' + slot] == [name]
+    assert 'je_ffpa_usa_charter_v2' in banners
     east = definitions(ROOT/'common/journal_entries/ffpa_eastern_mediterranean_journal_entries.txt')
     assert fields(east['je_ffpa_tur_ottoman_commonwealth'], 'scripted_progress_bar') == [
         'ffpa_tur_commonwealth_consensus_bar_v3', 'ffpa_tur_commonwealth_backlash_bar_v3']
@@ -426,7 +444,7 @@ def main():
                'je_ffpa_tur_directorate_landbridge_v2'}
     assert native_modifiers == pillars | {'je_ffpa_' + j for j in burdens} | {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
                                           'je_ffpa_tur_reconstruction_directorate'}
-    assert len(banners) == 33 and native_modifiers & banners == pillars | {
+    assert len(banners) == 33 + 9 and native_modifiers & banners == pillars | {
         'je_ffpa_tur_ottoman_commonwealth', 'je_ffpa_tur_gate_of_two_continents', 'je_ffpa_byz_restore_new_rome'}
     assert (ROOT / 'gui/ffpa_turkish_route_pillars.gui').read_text().count('datamodel = "[JournalEntry.GetTimedModifiers]"') == 2
     pillar_gui = (ROOT / 'gui/ffpa_turkish_route_pillars.gui').read_text()
@@ -459,6 +477,8 @@ def main():
     expected.update({f'ffpa_tur_flavor.{n}': 'event_window_superevent_modern' for n in (119,129,139)})
     expected['ffpa_tur_flavor.102'] = 'event_window_superevent_modern'
     expected.update({f'ffpa_tur_flavor.{n}': 'event_window_widescreen_classic' for n in (40, 41, 60)})
+    expected.update({f'ffpa_usa_flavor.{n}': 'event_window_superevent_modern' for n in (100, 140)})
+    expected.update({f'ffpa_usa_flavor.{n}': 'event_window_widescreen_classic' for n in (110, 125, 135)})
     actual = {k: one(b, 'gui_window') for path in (ROOT/'events').glob('ffpa*.txt')
               for k,b in definitions(path).items() if fields(b, 'gui_window')}
     assert actual == expected
@@ -474,18 +494,20 @@ def main():
     for file in (ROOT/'common/scripted_progress_bars').glob('ffpa*.txt'):
         for bar,block in definitions(file).items():
             checked_bars.add(bar)
-            for field in (('name','desc') if bar in dormant or bar_modes[bar]=='native' else ('desc','second_desc')):
+            for field in (('name','desc') if bar == strain or bar in dormant or bar_modes[bar]=='native' else ('desc','second_desc')):
                 key=one(block,field).strip('"')
                 assert all(key in loc[lang] for lang in loc),key
             assert fields(block, 'monthly_progress'), bar
             assert '_crisis_bar' not in bar
-            if 'campaign_elapsed_bar' in bar or bar.endswith('_elapsed_bar_v2') or 'dynatoi_pressure' in bar or bar in ('ffpa_usa_gov_risk_bar', 'ffpa_tur_commonwealth_backlash_bar_v3'):
+            if bar == strain or 'campaign_elapsed_bar' in bar or bar.endswith('_elapsed_bar_v2') or 'dynatoi_pressure' in bar or bar in ('ffpa_usa_gov_risk_bar', 'ffpa_tur_commonwealth_backlash_bar_v3'):
                 assert one(block, 'default_bad') == one(block, 'is_inverted') == 'yes'
             if 'pillar_bar' in bar:
                 assert one(block, 'default_green') == 'yes' and one(block, 'max_value') == '100'
             for lang in loc:
                 caption = loc[lang][one(block, 'desc')]
                 assert '#tooltippable' not in caption and '|2]' not in caption, bar
+                if bar in ('ffpa_na_readiness_bar_v2', 'ffpa_usa_industry_bar_v2'):
+                    assert 'GetCurrentBarValue(ScriptedProgressBar.Self)|1]' in caption
                 if 'pillar_bar' in bar:
                     # Pillar faces show the four-state label and its own counter instead of a raw value.
                     assert f"GetCustom('{bar.removesuffix('_pillar_bar_v1')}_solidity_detail')" in caption, bar
@@ -497,7 +519,7 @@ def main():
                         assert '|0]%#!' in caption and caption.count('|D]') == caption.count('@money!') == 2
                     else:
                         assert '#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%]#!' in caption, bar
-    assert checked_bars == set(bar_modes) | dormant, 'Missing progress bar definition'
+    assert checked_bars == set(bar_modes) | dormant | {strain}, 'Missing progress bar definition'
     for key,value in loc['english'].items():
         for ref in re.findall(r"(?:GetCustom|ScriptValue|GetScriptValueDesc)\('([^']+)'\)",value):
             if 'cmf' in key: assert ref in catalogs,ref

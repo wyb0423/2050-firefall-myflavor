@@ -1,0 +1,241 @@
+# Country scope. Only display modifiers still held by this country or its states.
+ffpa_na_state_authority_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_state_authority_v2 } }
+ffpa_na_city_state_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_city_state_v2 } }
+ffpa_na_farm_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_farm_v2 } }
+ffpa_na_resource_town_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_resource_town_v2 } }
+ffpa_na_homebase_expenses_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_homebase_expenses_v2 } }
+ffpa_na_local_training_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_local_training_v2 } } }
+ffpa_na_ui_foundation_effects_v2_visible = { scope = country is_valid = { OR = {
+   has_modifier = ffpa_na_state_authority_v2
+   has_modifier = ffpa_na_city_state_v2
+   has_modifier = ffpa_na_farm_v2
+   has_modifier = ffpa_na_resource_town_v2
+   has_modifier = ffpa_na_homebase_expenses_v2
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_local_training_v2 }
+  } } }
+ffpa_na_readiness_1_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_readiness_1_v2 } }
+ffpa_na_readiness_2_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_readiness_2_v2 } }
+ffpa_na_readiness_3_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_readiness_3_v2 } }
+ffpa_na_standards_expenses_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_standards_expenses_v2 } }
+ffpa_na_mutual_aid_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_mutual_aid_v2 } }
+ffpa_na_local_standards_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_local_standards_v2 } }
+ffpa_na_zone_potomac_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_zone_potomac_v2 } }
+ffpa_na_zone_atlantic_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_atlantic_v2 } } }
+ffpa_na_zone_great_lakes_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_great_lakes_v2 } } }
+ffpa_na_zone_mississippi_south_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_mississippi_south_v2 } } }
+ffpa_na_zone_plains_texas_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_plains_texas_v2 } } }
+ffpa_na_zone_pacific_west_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_pacific_west_v2 } } }
+ffpa_na_homebase_timber_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_timber_v2 } } }
+ffpa_na_homebase_mining_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_mining_v2 } } }
+ffpa_na_homebase_food_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_food_v2 } } }
+ffpa_na_homebase_manufacturing_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_manufacturing_v2 } } }
+ffpa_na_homebase_transport_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_transport_v2 } } }
+ffpa_na_ui_compact_effects_v2_visible = { scope = country is_valid = { OR = {
+   has_modifier = ffpa_na_state_authority_v2
+   has_modifier = ffpa_na_city_state_v2
+   has_modifier = ffpa_na_farm_v2
+   has_modifier = ffpa_na_resource_town_v2
+   has_modifier = ffpa_na_readiness_1_v2
+   has_modifier = ffpa_na_readiness_2_v2
+   has_modifier = ffpa_na_readiness_3_v2
+   has_modifier = ffpa_na_standards_expenses_v2
+   has_modifier = ffpa_na_mutual_aid_v2
+   has_modifier = ffpa_na_local_standards_v2
+   has_modifier = ffpa_na_zone_potomac_v2
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_atlantic_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_great_lakes_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_mississippi_south_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_plains_texas_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_pacific_west_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_timber_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_mining_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_food_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_manufacturing_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_homebase_transport_v2 }
+  } } }
+ffpa_usa_strain_politics_full_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_politics_full_v2 } }
+ffpa_usa_strain_politics_mid_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_politics_mid_v2 } }
+ffpa_usa_strain_politics_light_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_politics_light_v2 } }
+ffpa_usa_strain_politics_half_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_politics_half_v2 } }
+ffpa_usa_capital_expenses_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_capital_expenses_v2 } }
+ffpa_usa_district_rebuilding_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_usa_district_rebuilding_v2 } } }
+ffpa_usa_founding_seat_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_usa_founding_seat_v2 } } }
+ffpa_usa_inland_seat_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_usa_inland_seat_v2 } } }
+ffpa_usa_settlement_national_works_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_settlement_national_works_v2 } }
+ffpa_usa_settlement_joint_grants_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_settlement_joint_grants_v2 } }
+ffpa_usa_settlement_bond_review_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_settlement_bond_review_v2 } }
+ffpa_usa_settlement_occupancy_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_settlement_occupancy_v2 } }
+ffpa_usa_settlement_civic_rolls_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_settlement_civic_rolls_v2 } }
+ffpa_usa_settlement_delegations_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_settlement_delegations_v2 } }
+ffpa_usa_settlement_audit_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_settlement_audit_v2 } }
+ffpa_usa_settlement_emergency_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_settlement_emergency_v2 } }
+ffpa_na_legacy_state_authority_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_legacy_state_authority_v2 } }
+ffpa_na_legacy_city_state_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_legacy_city_state_v2 } }
+ffpa_na_legacy_farm_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_legacy_farm_v2 } }
+ffpa_na_legacy_resource_town_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_na_legacy_resource_town_v2 } }
+ffpa_usa_ui_settlement_effects_v2_visible = { scope = country is_valid = { OR = {
+   has_modifier = ffpa_usa_strain_politics_full_v2
+   has_modifier = ffpa_usa_strain_politics_mid_v2
+   has_modifier = ffpa_usa_strain_politics_light_v2
+   has_modifier = ffpa_usa_strain_politics_half_v2
+   has_modifier = ffpa_usa_capital_expenses_v2
+   any_scope_state = { owner = ROOT has_modifier = ffpa_usa_district_rebuilding_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_usa_founding_seat_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_usa_inland_seat_v2 }
+   has_modifier = ffpa_usa_settlement_national_works_v2
+   has_modifier = ffpa_usa_settlement_joint_grants_v2
+   has_modifier = ffpa_usa_settlement_bond_review_v2
+   has_modifier = ffpa_usa_settlement_occupancy_v2
+   has_modifier = ffpa_usa_settlement_civic_rolls_v2
+   has_modifier = ffpa_usa_settlement_delegations_v2
+   has_modifier = ffpa_usa_settlement_audit_v2
+   has_modifier = ffpa_usa_settlement_emergency_v2
+   has_modifier = ffpa_na_legacy_state_authority_v2
+   has_modifier = ffpa_na_legacy_city_state_v2
+   has_modifier = ffpa_na_legacy_farm_v2
+   has_modifier = ffpa_na_legacy_resource_town_v2
+  } } }
+ffpa_usa_charter_transition_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_charter_transition_v2 } }
+ffpa_usa_charter_realignment_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_charter_realignment_v2 } }
+ffpa_usa_charter_reconstruction_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_charter_reconstruction_v2 } }
+ffpa_usa_ui_charter_effects_v2_visible = { scope = country is_valid = { OR = {
+   has_modifier = ffpa_usa_strain_politics_full_v2
+   has_modifier = ffpa_usa_strain_politics_mid_v2
+   has_modifier = ffpa_usa_strain_politics_light_v2
+   has_modifier = ffpa_usa_strain_politics_half_v2
+   has_modifier = ffpa_usa_charter_transition_v2
+   has_modifier = ffpa_usa_charter_realignment_v2
+   has_modifier = ffpa_usa_charter_reconstruction_v2
+   has_modifier = ffpa_usa_capital_expenses_v2
+  } } }
+ffpa_usa_strain_grid_full_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_grid_full_v2 } }
+ffpa_usa_strain_grid_mid_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_grid_mid_v2 } }
+ffpa_usa_strain_grid_light_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_grid_light_v2 } }
+ffpa_usa_strain_grid_half_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_grid_half_v2 } }
+ffpa_usa_grid_intertie_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_intertie_v2 } }
+ffpa_usa_grid_rail_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_rail_v2 } }
+ffpa_usa_grid_port_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_port_v2 } }
+ffpa_usa_grid_intertie_cost_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_intertie_cost_v2 } }
+ffpa_usa_grid_rail_cost_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_rail_cost_v2 } }
+ffpa_usa_grid_port_cost_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_port_cost_v2 } }
+ffpa_usa_grid_reserve_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_reserve_v2 } }
+ffpa_usa_grid_peak_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_peak_v2 } }
+ffpa_usa_grid_public_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_public_v2 } }
+ffpa_usa_grid_operators_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_grid_operators_v2 } }
+ffpa_usa_grid_effects_v2_visible = { scope = country is_valid = { OR = {
+   has_modifier = ffpa_usa_strain_grid_full_v2
+   has_modifier = ffpa_usa_strain_grid_mid_v2
+   has_modifier = ffpa_usa_strain_grid_light_v2
+   has_modifier = ffpa_usa_strain_grid_half_v2
+   has_modifier = ffpa_usa_grid_intertie_v2
+   has_modifier = ffpa_usa_grid_rail_v2
+   has_modifier = ffpa_usa_grid_port_v2
+   has_modifier = ffpa_usa_grid_intertie_cost_v2
+   has_modifier = ffpa_usa_grid_rail_cost_v2
+   has_modifier = ffpa_usa_grid_port_cost_v2
+   has_modifier = ffpa_usa_grid_reserve_v2
+   has_modifier = ffpa_usa_grid_peak_v2
+   has_modifier = ffpa_usa_grid_public_v2
+   has_modifier = ffpa_usa_grid_operators_v2
+  } } }
+ffpa_usa_industry_standards_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_industry_standards_v2 } }
+ffpa_usa_industry_standards_cost_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_industry_standards_cost_v2 } }
+ffpa_usa_industry_training_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_industry_training_v2 } }
+ffpa_usa_industry_shift_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_industry_shift_v2 } }
+ffpa_usa_industry_automation_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_industry_automation_v2 } }
+ffpa_usa_industry_contract_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_industry_contract_v2 } }
+ffpa_usa_industry_lots_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_industry_lots_v2 } }
+ffpa_usa_industry_effects_v2_visible = { scope = country is_valid = { OR = {
+   has_modifier = ffpa_usa_industry_standards_v2
+   has_modifier = ffpa_usa_industry_standards_cost_v2
+   has_modifier = ffpa_usa_industry_training_v2
+   has_modifier = ffpa_usa_industry_shift_v2
+   has_modifier = ffpa_usa_industry_automation_v2
+   has_modifier = ffpa_usa_industry_contract_v2
+   has_modifier = ffpa_usa_industry_lots_v2
+  } } }
+ffpa_usa_strain_science_full_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_science_full_v2 } }
+ffpa_usa_strain_science_mid_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_science_mid_v2 } }
+ffpa_usa_strain_science_light_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_science_light_v2 } }
+ffpa_usa_strain_science_half_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_strain_science_half_v2 } }
+ffpa_usa_science_grants_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_science_grants_v2 } }
+ffpa_usa_science_grants_cost_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_science_grants_cost_v2 } }
+ffpa_usa_science_fellows_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_science_fellows_v2 } }
+ffpa_usa_science_shared_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_science_shared_v2 } }
+ffpa_usa_science_pilot_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_science_pilot_v2 } }
+ffpa_usa_science_audit_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_science_audit_v2 } }
+ffpa_usa_science_load_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_science_load_v2 } }
+ffpa_usa_science_effects_v2_visible = { scope = country is_valid = { OR = {
+   has_modifier = ffpa_usa_strain_science_full_v2
+   has_modifier = ffpa_usa_strain_science_mid_v2
+   has_modifier = ffpa_usa_strain_science_light_v2
+   has_modifier = ffpa_usa_strain_science_half_v2
+   has_modifier = ffpa_usa_science_grants_v2
+   has_modifier = ffpa_usa_science_grants_cost_v2
+   has_modifier = ffpa_usa_science_fellows_v2
+   has_modifier = ffpa_usa_science_shared_v2
+   has_modifier = ffpa_usa_science_pilot_v2
+   has_modifier = ffpa_usa_science_audit_v2
+   has_modifier = ffpa_usa_science_load_v2
+  } } }
+ffpa_usa_union_integration_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_union_integration_v2 } }
+ffpa_usa_grid_corridor_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_usa_grid_corridor_v2 } } }
+ffpa_usa_grid_branches_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_usa_grid_branches_v2 } } }
+ffpa_usa_industry_network_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_usa_industry_network_v2 } } }
+ffpa_usa_industry_hub_v2_ui_visible = { scope = country is_valid = { any_scope_state = { owner = ROOT has_modifier = ffpa_usa_industry_hub_v2 } } }
+ffpa_usa_ui_union_effects_v2_visible = { scope = country is_valid = { OR = {
+   has_modifier = ffpa_usa_union_integration_v2
+   has_modifier = ffpa_na_zone_potomac_v2
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_atlantic_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_great_lakes_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_mississippi_south_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_plains_texas_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_na_zone_pacific_west_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_usa_grid_corridor_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_usa_grid_branches_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_usa_industry_network_v2 }
+   any_scope_state = { owner = ROOT has_modifier = ffpa_usa_industry_hub_v2 }
+  } } }
+ffpa_usa_mandate_grid_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_grid_v2 } }
+ffpa_usa_mandate_industry_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_industry_v2 } }
+ffpa_usa_mandate_science_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_science_v2 } }
+ffpa_usa_mandate_labor_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_labor_v2 } }
+ffpa_usa_mandate_emergency_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_emergency_v2 } }
+ffpa_usa_mandate_budget_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_budget_v2 } }
+ffpa_usa_mandate_budget_cost_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_budget_cost_v2 } }
+ffpa_usa_mandate_audit_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_audit_v2 } }
+ffpa_usa_mandate_relief_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_relief_v2 } }
+ffpa_usa_mandate_relief_cost_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_relief_cost_v2 } }
+ffpa_usa_mandate_compromise_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_compromise_v2 } }
+ffpa_usa_mandate_appropriations_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_appropriations_v2 } }
+ffpa_usa_mandate_licenses_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_licenses_v2 } }
+ffpa_usa_mandate_subsidies_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_subsidies_v2 } }
+ffpa_usa_mandate_automation_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_automation_v2 } }
+ffpa_usa_mandate_procurement_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_procurement_v2 } }
+ffpa_usa_mandate_extension_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_extension_v2 } }
+ffpa_usa_mandate_confidence_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_confidence_v2 } }
+ffpa_usa_mandate_shutdown_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_shutdown_v2 } }
+ffpa_usa_mandate_caretaker_v2_ui_visible = { scope = country is_valid = { has_modifier = ffpa_usa_mandate_caretaker_v2 } }
+ffpa_usa_ui_mandate_effects_v2_visible = { scope = country is_valid = { OR = {
+   has_modifier = ffpa_usa_mandate_grid_v2
+   has_modifier = ffpa_usa_mandate_industry_v2
+   has_modifier = ffpa_usa_mandate_science_v2
+   has_modifier = ffpa_usa_mandate_labor_v2
+   has_modifier = ffpa_usa_mandate_emergency_v2
+   has_modifier = ffpa_usa_mandate_budget_v2
+   has_modifier = ffpa_usa_mandate_budget_cost_v2
+   has_modifier = ffpa_usa_mandate_audit_v2
+   has_modifier = ffpa_usa_mandate_relief_v2
+   has_modifier = ffpa_usa_mandate_relief_cost_v2
+   has_modifier = ffpa_usa_mandate_compromise_v2
+   has_modifier = ffpa_usa_mandate_appropriations_v2
+   has_modifier = ffpa_usa_mandate_licenses_v2
+   has_modifier = ffpa_usa_mandate_subsidies_v2
+   has_modifier = ffpa_usa_mandate_automation_v2
+   has_modifier = ffpa_usa_mandate_procurement_v2
+   has_modifier = ffpa_usa_mandate_extension_v2
+   has_modifier = ffpa_usa_mandate_confidence_v2
+   has_modifier = ffpa_usa_mandate_shutdown_v2
+   has_modifier = ffpa_usa_mandate_caretaker_v2
+  } } }
+ffpa_usa_mandate_strain_bar_v2_visible = { scope = country is_valid = { ffpa_usa_mandate_strain_value_v2 > 0 } }

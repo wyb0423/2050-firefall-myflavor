@@ -46,13 +46,13 @@
 
 - 按 [最低静态验证](../AGENTS.md#每次修改的最低静态验证) 运行 `tests/check_playset_guardrails.py`，记录上游已超限项目与本包实际使用的槽位。用 `--list-prose` 定位待审短文。
 
-- 用 `tools/generate_cmf_project_widgets.py --check`、`tools/generate_consolidated_modifiers.py --check` 和 `tools/generate_tur_claims.py --check` 核对生成物。按实际依赖顺序向 `tests/check_tur_byz_refinement_v3.py` 传入 `--game-root` 和多项 `--upstream`，CMF 表现层检查另传 `--cmf-root`。按 [东地中海细则](development/eastern-mediterranean.md) 的根目录参数运行 `tests/check_cmf_project_views.py`、`tests/check_cmf_presentation.py`、`tests/check_visible_variable_conditions.py` 和 `tests/validate_localization.py`。改动涉及土耳其、拜占庭或北美时，再跑各模块测试。当前基线有 19 个工程、63 组逐州条件和 59 个同层结果预览，新增内容要同步更新测试样本。
+- 用 `tools/generate_cmf_project_widgets.py --check`、`tools/generate_consolidated_modifiers.py --check` 和 `tools/generate_tur_claims.py --check` 核对生成物。按实际依赖顺序向 `tests/check_tur_byz_refinement_v3.py` 传入 `--game-root` 和多项 `--upstream`，CMF 表现层检查另传 `--cmf-root`。按 [东地中海细则](development/eastern-mediterranean.md) 的根目录参数运行 `tests/check_cmf_project_views.py`、`tests/check_cmf_presentation.py`、`tests/check_visible_variable_conditions.py` 和 `tests/validate_localization.py`。改动涉及土耳其、拜占庭或北美时，再跑各模块测试。东地中海基线有 19 个工程、63 组逐州条件，全仓至少保留 59 个同层结果预览。美国另有 8 个工程、38 州和 148 条设施明细，新增内容要同步更新测试样本。
 - 用本版新局中条目还在进行的存档测试打开、悬停、关闭、切换、跳转和返回。月度结算后核对奖励，保存副本再读档。已完结的档适合检查重复补发，不能代替活动条目的复测。
 - 将静态检查、重启后的操作结果、存档中的持久结果分开记录。新内容若复用同一生成器，复测还要覆盖另一个国家或地区的同类条目。
 
 ## 日志挂载和界面对照
 
-全仓 36 条日志使用原生进度展示，挂载的进度条共 42 条。下表覆盖 33 个自定义修正横幅挂载和 12 个原生持续修正挂载，两类有 6 条日志重合。十条 TUR 前线和七个 BYZ 战区分别共用各自的横幅。
+含停用定义，全仓 44 条日志使用原生进度展示，挂载的进度条共 50 条。美国施政压力单列危机区。下列两表覆盖 42 个自定义修正横幅挂载和 12 个原生持续修正挂载，两类有 6 条日志重合。十条 TUR 前线和七个 BYZ 战区分别共用各自的横幅。
 
 | 日志 | 技术 ID | 横幅组件或原生持续修正 | 第 4 槽危机组件 |
 |---|---|---|---|
@@ -87,11 +87,32 @@
 | 安卡拉的第二次建国 | `je_ffpa_tur_second_foundation_of_ankara` | `ffpa_tur_republic_foundation_convention_active`（原生） | — |
 | 安纳托利亚重建总署 | `je_ffpa_tur_reconstruction_directorate` | `ffpa_tur_directorate_reconstruction_mobilization_active`（原生） | — |
 
+### 北美 v2 专项
+
+上表六项北美 v1 仅供旧定义回归，新局不得激活。下表九项挂在 `je_group_ffpa_north_america`，横幅均占 `custom_widget_container_je_icon`。下表完整 ID 都以 `_v2` 收尾。前两行自动加 `ffpa_na_`，其余加 `ffpa_usa_`。日志还要在最前面加 `je_`。
+
+| 日志 | 横幅 | 原生条 | 预测与边界 |
+|---|---|---|---|
+| `frontier_foundation` | `ui_foundation_effects` | `homebase_progress_bar` | 工程州丢失、改选、未达标暂停，达标 +6，100 封顶 |
+| `interstate_compact` | `ui_compact_effects` | `readiness_bar` | 首府 +0.25，每份合格条约 +0.5，最多三份。核对 25/50/75 档与建国 40/70 档 |
+| `federal_settlement` | `ui_settlement_effects` | `settlement_bar` | 合法性 50 和官僚余额 0 的两侧，月增 2，四会与稳定度分别检查 |
+| `charter` | `ui_charter_effects` | 无 | 单按钮，普通立法中止、保留草案、签署前后冲突、修订计费 |
+| `continental_grid` | `grid_effects` | `grid_bar` | 人口加权覆盖与达标设施同时满足才加 3。验收时重查 owner |
+| `advanced_industry` | `industry_effects` | `industry_bar` | 基数只取一次。拆厂时显示负变动，恢复不覆盖目标 |
+| `science_frontier` | `science_effects` | `science_bar` | 达标 +2，33/66/100 挡位。`container_2` 的 `science_phases` 按实际批复亮起 |
+| `continental_union` | `ui_union_effects` | `mainland_bar` | 0–49，分裂州不计，周检不推进施政。40 区与统一后均可选方针 |
+| `federal_mandate` | `ui_mandate_effects` | `mandate_cycle_bar` | 0–48，签署后每月 +1，24 听证，48 验收。无在途法案或修复时暂停 |
+
+- 九条定义在 `common/scripted_progress_bars/ffpa_usa_v2_progress_bars.txt`。原生条用 `default_green`，由国家数值镜像，月增量为零。预测只读。检查双语 `desc`、`second_desc` 单行，读档首帧与下月没有重复加点。
+- 施政压力 `ffpa_usa_mandate_strain_bar_v2` 只挂 `custom_widget_container_4`，使用 `default_bad` 与反向语义。复用危机区和红条模板，标题无冒号，进度为压力除以 12。零值整区隐藏。依次复测审计抵消、连续风险、健康清零、12 停摆、修复每月减 1 与 48 个月原处罚期限。
+- `je_group_ffpa_usa_regional_works` 另列 `je_ffpa_usa_region_*` 八项。依次检查 `northeast_corridor`、`great_lakes`、`tva_grid`、`gulf_energy`、`heartland_grain`、`pacific_silicon`、`sunbelt_aerospace`、`rocky_minerals`。在 `gui/ffpa_north_american_cmf.gui` 的第 4 槽逐州跳转，缺州、缺建筑或归属变化均不得误发永久州修正。
+- 运行 `tests/check_usa_overhaul_v2.py` 和 `tests/check_cmf_presentation.py`。另按[北美细则](development/north-america.md)检查占位图片、财政支出隔离、按钮门槛和同版连续恢复。
+
 模板尺寸、位置、渐变、危机分割线与红条文字对齐集中在 [共用 GUI](../gui/ffpa_journal_layout.gui)。三个共用 type 为 `ffpa_journal_modifier_banner`、`ffpa_journal_crisis_section`、`ffpa_journal_crisis_bar`。
 
-表中的 18 个横幅 type 和 5 个危机 type 分布在[东地中海 GUI](../gui/ffpa_eastern_mediterranean_cmf.gui)、[三支柱 GUI](../gui/ffpa_turkish_route_pillars.gui) 和[北美 GUI](../gui/ffpa_usa_journal_presentation.gui)。六矢与陆桥占用阶段槽，在对应日志内单独显示原生持续修正。
+两表的 27 个横幅 type 和 6 个危机 type 分布在[东地中海 GUI](../gui/ffpa_eastern_mediterranean_cmf.gui)、[三支柱 GUI](../gui/ffpa_turkish_route_pillars.gui) 和[北美 GUI](../gui/ffpa_usa_journal_presentation.gui)。六矢与陆桥占用阶段槽，在对应日志内单独显示原生持续修正。
 
 - 横幅右侧图标全部隐藏时，渐变底框也要隐藏。检查 120 px 宽度下的换行、健康时第 4 槽留白及读档首帧。
 - 常规条仅名称打开预测悬浮。前置条件行只显示是否满足，金额行和每月合计保留。七个战区显示经过月数，三支柱显示状态和计数。
-- 危机标题保持 `#ffpa_crisis_header`，十条危机行按月展示，核对间距、文字对齐和换行。USA 治理的六项效果提示保持冷却时长高亮。
+- 危机标题保持 `#ffpa_crisis_header`，十一条危机行按月展示，核对间距、文字对齐和换行。旧 USA 治理的六项效果提示保持冷却时长高亮。
 - 修改后同时检查 [共用规则](development/cmf.md)、[生成器](../tools/generate_cmf_project_widgets.py) 和两种语言的实际显示。

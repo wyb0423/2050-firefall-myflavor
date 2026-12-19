@@ -131,9 +131,9 @@ def script_checks():
         results = []
         for key, op, value in entries(block):
             assert op == '=', (key, op)
-            if key in ('AND', 'OR', 'NOT'):
+            if key in ('AND', 'OR', 'NOT', 'NOR'):
                 children = [condition([k, o, v], country, ig) for k, o, v in entries(value)]
-                result = any(children) if key == 'OR' else not all(children) if key == 'NOT' else all(children)
+                result = {'AND': all(children), 'OR': any(children), 'NOT': not all(children), 'NOR': not any(children)}[key]
             elif key == 'ROOT': result = condition(value, country)
             elif key == 'has_ideology': result = value.removeprefix('ideology:') in country['igs'][ig]
             elif key == 'is_interest_group_type': result = ig == value
@@ -168,6 +168,10 @@ def script_checks():
             elif key == 'set_variable':
                 assert isinstance(value, str)
                 country['vars'].add(value); country['writes'] += 1
+            elif key == 'set_ig_trait':
+                assert ig and value.startswith('ig_trait:ig_trait_ffpa_usa_')
+                country.setdefault('traits', {}).setdefault(ig, set()).add(value)
+                country['writes'] += 1
             elif key == 'set_interest_group_name':
                 country.setdefault('names', {})[ig] = value; country['writes'] += 1
             elif key in effects:
@@ -252,13 +256,19 @@ def script_checks():
     saved = deepcopy(state); run(normalize, state); assert state == saved
     print('PASS: actual effect subset: bounded allocation, repeats, missing IGs/sources, national/late-tech precedence and both formation orders.')
 
-    identity = effects['ffpa_usa_ensure_identity_v1']
-    name_marker, ideology_marker = 'ffpa_usa_flavor_names_v1', 'ffpa_usa_flavor_ideologies_v1'
+    identity = effects['ffpa_usa_ensure_identity_v2']
+    name_marker, ideology_marker, trait_marker = (f'ffpa_usa_identity_{k}_v2' for k in ('names','ideologies','traits'))
+    def usa(key):
+        return 'ideology_ffpa_usa_' + key + '_v2'
     expected = {
-        'armed_forces': {'ideology_ffpa_usa_federal_defense', 'ideology_patriotic'},
-        'industrialists': {'ideology_ffpa_usa_continental_market', 'ideology_individualist'},
-        'intelligentsia': {'ideology_ffpa_usa_civic_republicanism', 'ideology_ffpa_usa_civic_liberalism', 'ideology_anti_clerical', 'ideology_anti_slavery'},
-        'petty_bourgeoisie': {'ideology_ffpa_usa_local_constitutionalism', gen.target('patriotic'), 'ideology_meritocratic'},
+        'armed_forces': {usa('defense_baseline')},
+        'industrialists': {usa('commerce_recovery'), 'ideology_individualist'},
+        'intelligentsia': {usa('constitutional_republic'), usa('cautious_liberal'), 'ideology_anti_clerical', 'ideology_anti_slavery'},
+        'petty_bourgeoisie': {usa('local_autonomy'), usa('civic_order'), 'ideology_meritocratic'},
+        'landowners': {usa('states_rights')},
+        'rural_folk': {usa('agrarian_protection')},
+        'devout': {usa('denominational_tradition')},
+        'trade_unions': {usa('labor_defensive')},
     }
     # Old vanilla, globally normalized and late-tech saves converge; unrelated
     # ideology slots and all pre-existing save markers survive the conversion.
@@ -279,10 +289,9 @@ def script_checks():
             if global_first: run(normalize, state)
             run(identity, state); run(normalize, state)
             for group, ideologies in expected.items(): assert state['igs']['ig_' + group] == ideologies, (source, group)
-            baseline = country(); baseline['igs'] = untouched; run(normalize, baseline)
-            for group in ('landowners', 'rural_folk', 'devout', 'trade_unions'):
-                assert state['igs']['ig_' + group] == baseline['igs']['ig_' + group]
-            assert state['vars'] == {'existing_save_marker', name_marker, ideology_marker}
+            assert state['vars'] == {'existing_save_marker', name_marker, ideology_marker, trait_marker}
+            assert state['traits'].keys() == untouched.keys()
+            assert all(len(pair) == 2 for pair in state['traits'].values())
             assert len(state['names']) == 8 and len(set(state['names'].values())) == 8
             saved = deepcopy(state); run(identity, state); run(normalize, state); assert state == saved
             outcomes.append((state['igs'], state['names'], state['vars']))
@@ -291,7 +300,7 @@ def script_checks():
     # Native later technological changes still execute, but a national economic
     # slot is not a default laissez-faire source and must not be overwritten.
     run(effects['ztr_apply_late_progressist_ideologies'], state)
-    assert 'ideology_ffpa_usa_continental_market' in state['igs']['ig_industrialists']
+    assert usa('commerce_recovery') in state['igs']['ig_industrialists']
     assert 'ideology_neoliberism' not in state['igs']['ig_industrialists']
     assert 'ideology_neoliberal_progressist' in state['igs']['ig_industrialists']
     saved = deepcopy(state); run(identity, state); run(normalize, state); assert state == saved
@@ -302,12 +311,13 @@ def script_checks():
     state['tag'] = 'CAN'; run(identity, state); state['tag'] = 'USA'
     run(identity, state); assert state == saved
 
-    for marker in (name_marker, ideology_marker):
+    for marker in (name_marker, ideology_marker, trait_marker):
         state = country(); state['vars'].add(marker)
         state['names'] = {'ig_devout': 'existing_name'}
         before = deepcopy(state); run(identity, state)
         if marker == name_marker: assert state['names'] == before['names']
-        else: assert state['igs'] == before['igs']
+        elif marker == ideology_marker: assert state['igs'] == before['igs']
+        else: assert 'traits' not in state
         assert {name_marker, ideology_marker} <= state['vars']
     for group in country()['igs']:
         state = country(); del state['igs'][group]; run(identity, state)
@@ -318,9 +328,14 @@ def script_checks():
         state = country(); state['igs'] = {g: set(ideologies) for g in state['igs']}
         before = deepcopy(state['igs']); run(identity, state); assert state['igs'] == before
     hooks = definitions(ROOT / 'common/on_actions/ffpa_north_american_on_actions.txt')
-    for wrapper in ('ffpa_na_on_country_formed_v1', 'ffpa_usa_charter_monthly_action_v1'):
-        assert one(one(hooks[wrapper], 'effect'), 'ffpa_usa_ensure_identity_v1') == 'yes'
-    print('PASS: USA known sources, eight names/five ideologies, both hook orders, partial old-save markers, foreign/missing groups, no monthly reset and late-tech coexistence.')
+    assert one(one(one(hooks['ffpa_na_formed_v2'], 'effect'), 'if'), 'ffpa_usa_ensure_identity_v2') == 'yes'
+    pulse = fields(one(hooks['ffpa_na_country_monthly_v2'], 'effect'), 'if')[0]
+    assert one(pulse, 'ffpa_usa_ensure_all_v2') == 'yes'
+    dispatch = definitions(ROOT/'common/scripted_effects/ffpa_usa_v2_dispatch.txt')
+    assert one(one(dispatch['ffpa_usa_ensure_all_v2'], 'if'), 'ffpa_usa_politics_v2_ensure') == 'yes'
+    politics = definitions(ROOT/'common/scripted_effects/ffpa_usa_politics_v2.txt')
+    assert one(one(politics['ffpa_usa_politics_v2_ensure'], 'if'), 'ffpa_usa_ensure_identity_v2') == 'yes'
+    print('PASS: eight USA identities, ten initial ideologies, sixteen traits, both hook orders, partial markers, foreign/missing groups and late-tech coexistence.')
 
 
 def existing_contracts():
@@ -357,7 +372,7 @@ def usa_definition_checks(roots):
             database[category, key.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:')] = parse(body)[2]
     ideologies = definitions(ROOT / 'common/ideologies/ffpa_north_american_ideologies.txt')
     governments = definitions(ROOT / 'common/government_types/00_ffpa_american_governments.txt')
-    assert len(ideologies) == 5 and len(governments) == 7
+    assert len(ideologies) == 22 and len(governments) == 15
     for key, block in ideologies.items():
         assert database['common/ideologies', key] == block
         icon = one(block, 'icon').strip('"')
@@ -421,33 +436,63 @@ def usa_definition_checks(roots):
         active = {'law_' + governance, 'law_' + power}
         matches = [key for key, block in governments.items() if possible(one(block, 'possible'), tag, active, regency, domain)]
         assert len(matches) <= 1, (active, matches)
-        if tag != 'USA' or regency or domain or governance not in ('monarchy', 'presidential_republic', 'parliamentary_republic'):
+        if tag != 'USA' or regency or domain:
             assert not matches, (tag, active, matches)
-        elif governance != 'monarchy' and power in ('technocracy', 'single_party_state'):
-            assert not matches, (active, matches)
         else:
             assert len(matches) == 1, (active, matches)
             reached.update(matches)
             voting = possible(franchise, tag, active)
-            expected = ('imperial_government' if power == 'autocracy' else 'constitutional_cabinet' if voting else 'imperial_cabinet') if governance == 'monarchy' else (
-                ('federal_government' if voting else 'presidential_directorate') if governance == 'presidential_republic' else ('federal_cabinet' if voting else 'congressional_directorate'))
+            special = power in ('technocracy', 'single_party_state')
+            transfer = 'dictatorial'
+            if governance in ('monarchy', 'social_monarchy'):
+                expected = 'constitutional_cabinet' if voting else 'imperial_government'
+                transfer = 'hereditary'
+            elif governance == 'theocracy':
+                expected = 'ecclesiastical_council'
+            elif governance == 'corporate_state':
+                expected = 'corporate_directorate' if voting and not special else 'corporate_directorate_appointed'
+                if voting and not special: transfer = 'presidential_elective'
+            elif governance == 'council_republic':
+                expected = 'council_directorate'
+                if special:
+                    expected, transfer = 'council_executive', 'presidential_elective'
+                elif voting or power == 'anarchy':
+                    expected, transfer = 'council_government', 'parliamentary_elective'
+            elif power == 'technocracy':
+                expected = 'technical_commission'
+            elif power == 'single_party_state':
+                expected = 'single_party_federal' if governance == 'presidential_republic' else 'single_party_parliamentary'
+                transfer = 'presidential_elective'
+            elif governance == 'presidential_republic':
+                expected = 'federal_government' if voting else 'presidential_directorate'
+                if voting: transfer = 'presidential_elective'
+            else:
+                expected = 'federal_cabinet' if voting else 'congressional_directorate'
+                if voting: transfer = 'parliamentary_elective'
             assert matches == ['gov_ffpa_usa_' + expected]
-            transfer = 'hereditary' if governance == 'monarchy' else 'dictatorial' if not voting else 'presidential_elective' if governance == 'presidential_republic' else 'parliamentary_elective'
             block = governments[matches[0]]
             assert one(block, 'transfer_of_power') == transfer
             for callback, effect in (('on_government_type_change', 'change_to_'), ('on_post_government_type_change', 'post_change_to_')):
                 assert one(block, callback) == [effect + transfer, '=', 'yes']
                 assert ('common/scripted_effects', effect + transfer) in database
-            if voting and governance != 'monarchy':
+            if expected in ('federal_government', 'federal_cabinet', 'single_party_federal', 'single_party_parliamentary'):
                 assert one(block, 'new_leader_on_reform_government') == ('yes' if governance == 'parliamentary_republic' else 'no')
     assert reached == governments.keys()
 
     effect = (ROOT / 'common/scripted_effects/ffpa_north_american_identity.txt').read_text()
     # This is the contract permitting the charter check to isolate this call.
-    assert not re.search(r'\b(?:activate_law|add_modifier|trigger_event|add_journal_entry|set_ig_trait|every_\w+)\s*=', effect)
-    assert set(re.findall(r'set_variable\s*=\s*(\w+)', effect)) == {'ffpa_usa_flavor_names_v1', 'ffpa_usa_flavor_ideologies_v1'}
+    assert not re.search(r'\b(?:activate_law|add_modifier|trigger_event|add_journal_entry|every_\w+)\s*=', effect)
+    assert set(re.findall(r'set_variable\s*=\s*(\w+)', effect)) == {f'ffpa_usa_identity_{k}_v2' for k in ('names', 'ideologies', 'traits')}
     names = set(re.findall(r'set_interest_group_name\s*=\s*(\w+)', effect))
     required = names | {k + suffix for k in (*ideologies, *governments) for suffix in ('', '_desc')} | {'RULER_TITLE_FFPA_USA_CHAIR'}
+    traits = set(re.findall(r'set_ig_trait = ig_trait:(\w+)', effect))
+    assert len(traits) == 16
+    required.update(k + suffix for k in traits for suffix in ('', '_desc'))
+    required.update({'RULER_TITLE_FFPA_USA_ELDER', 'RULER_TITLE_FFPA_USA_DIRECTOR'})
+    required.update('dyn_c_ffpa_usa_' + key for key in ('adj','technical','corporate','labor','ecclesiastical','kingdom'))
+    required.update('ffpa_usa_' + key for key in ('pan_american_trade_agreement','common_market_of_the_americas',
+        'western_hemisphere_defense','continental_defense_pact','atlantic_pacific_alliance','interamerican_council',
+        'north_american_partnership','american_reconstruction_compact'))
     for lang in ('english', 'simp_chinese'):
         path = ROOT / f'localization/{lang}/ffpa_north_american_identity_l_{lang}.yml'
         assert path.read_bytes().startswith(b'\xef\xbb\xbf')
@@ -457,7 +502,7 @@ def usa_definition_checks(roots):
         for block in governments.values():
             for field in ('male_ruler', 'female_ruler', 'male_heir', 'female_heir'):
                 for title in fields(block, field): assert re.search(r'^\s*' + title.strip('"') + r':', catalog, re.M), title
-    print('PASS: USA final-stack laws/icons/titles, five definitions, 33 bilingual keys and 1,260 government combinations with native callbacks and special-government fallbacks.')
+    print('PASS: USA final-stack laws/icons/titles, 22 ideologies, 15 variants and 1,260 government combinations with native callbacks and special-government fallbacks.')
 
 
 if __name__ == '__main__':

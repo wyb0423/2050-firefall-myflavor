@@ -403,7 +403,7 @@ ffpa_na_v2_on_country_formed = {
    limit = { OR = { has_variable = ffpa_na_origin_v2 has_variable = ffpa_na_readiness_v2 } }
    ffpa_na_end_predecessor_v2 = yes
   }
-  ffpa_usa_sync_opening_strains_v2 = yes
+  # The formation wrapper (or politics recovery) sets up identity before syncing USA strains.
  }
  else = {
   if = {

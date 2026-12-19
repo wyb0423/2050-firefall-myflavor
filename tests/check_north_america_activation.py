@@ -89,8 +89,14 @@ def main():
         return state
 
     wrapper = 'ffpa_na_predecessor_journals_monthly_v2'
-    assert wrapper in one(actions['on_monthly_pulse_country'], 'on_actions')
-    recover = one(actions[wrapper], 'effect')
+    assert wrapper not in actions
+    assert one(actions['on_monthly_pulse_country'], 'on_actions') == ['ffpa_na_country_monthly_v2']
+    pulse = one(actions['ffpa_na_country_monthly_v2'], 'effect')
+    assert one(one(pulse, 'else'), 'ffpa_na_ensure_all_v2') == 'yes'
+    dispatch = definitions(ROOT/'common/scripted_effects/ffpa_usa_v2_dispatch.txt')
+    assert one(one(dispatch['ffpa_na_ensure_all_v2'], 'if'), 'ffpa_na_v2_ensure_journals') == 'yes'
+    # Exercise the disconnected legacy recovery directly, retaining all old fixtures.
+    recover = effects['ffpa_na_ensure_predecessor_journals_v2']
     for tag in EXPECTED_TAGS:
         state = reset(tag); execute(recover)
         assert country['journals'] == {local, union} and country['variables'][prefix+'target_v1'] is state
@@ -126,9 +132,9 @@ def main():
 
     # Execute the actual formation cleanup branch even when the target reference has already vanished.
     reset('USA'); country['variables'].update({prefix+'months_v1': 5, prefix+'choice_pending_v1': 1, prefix+'complete_v1': 1, prefix+'progress_event_v1': 1})
-    formation = one(actions['ffpa_na_on_country_formed_v1'], 'effect')
-    cleanup = next(v for k, op, v in entries(formation) if isinstance(v, list) and fields(v, prefix+'cleanup_v1'))
-    execute(['if', '=', cleanup])
+    assert 'ffpa_na_on_country_formed_v1' not in actions
+    assert one(one(actions['ffpa_na_formed_v2'], 'effect'), 'ffpa_na_v2_on_country_formed') == 'yes'
+    execute(effects[prefix+'cleanup_v1'])
     assert country['variables'] == {prefix+'complete_v1': 1, prefix+'progress_event_v1': 1}
     # Every NA event dispatch requests a popup, and the old default options still clear pending tickets.
     source = '\n'.join((ROOT/p).read_text() for p in ('common/scripted_effects/ffpa_north_american_effects.txt', 'common/scripted_buttons/ffpa_north_american_buttons.txt'))

@@ -338,9 +338,17 @@ def main():
     assert 'GetPlayer' not in gui and '.Execute(' not in gui
     assert all('add_modifier' not in str(events[f'ffpa_usa_flavor.{n}']) for n in (40,41,43,44))
     actions=definitions(ROOT/'common/on_actions/ffpa_north_american_on_actions.txt')
-    for hook in ['on_country_formed','on_monthly_pulse_country']:
-        assert key('recovery') in one(actions[hook],'on_actions')
-    assert one(actions[key('recovery')],'effect')==[key('ensure'),'=','yes']
+    module = 'ffpa_usa_union_mandate_v2'
+    restore = definitions(ROOT/'common/scripted_effects/ffpa_usa_v2_dispatch.txt')['ffpa_usa_ensure_all_v2']
+    assert one(one(restore, 'if'), module + '_ensure') == 'yes'
+    for hook, wrapper, suffix in [('on_country_formed', 'ffpa_na_formed_v2', '_on_formed'),
+                                  ('on_monthly_pulse_country', 'ffpa_na_country_monthly_v2', '_monthly')]:
+        assert one(actions[hook], 'on_actions') == [wrapper]
+        branch, = (b for b in fields(one(actions[wrapper], 'effect'), 'if') if fields(b, module + suffix))
+        assert one(branch, module + suffix) == 'yes'
+        if suffix == '_monthly':
+            assert branch.index('ffpa_usa_ensure_all_v2') < branch.index(module + suffix)
+    assert 'on_state_owner_change' not in actions and 'on_state_created' not in actions
     print('PASS: actual-script unlocks, grace/crisis/recovery, independent penalties, shared actions, frozen costs, self-correction, rolling SoL cohort, event tickets, bilingual narratives and native assets.')
     print('NOT TESTED: engine accessors, timing/cache refresh, state split/merge, UI/hover rendering, AI, budget entries or save reload.')
 

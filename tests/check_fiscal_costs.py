@@ -20,7 +20,15 @@ def main():
     for file in (ROOT/'common/static_modifiers').glob('*.txt'):
         mods.update({k:v for k,v in definitions(file).items() if k.startswith('ffpa_')})
     fiscal={k:v for k,v in mods.items() if fields(v,'country_expenses_add') or fields(v,'country_tax_income_add')}
-    assert len(fiscal)==42, 'Review fiscal coverage when adding/removing an owned monetary modifier'
+    costs = {
+        'ffpa_' + name + '_v2': [('small', 12)] for name in (
+            'na_homebase_expenses', 'na_standards_expenses', 'usa_grid_intertie_cost',
+            'usa_grid_rail_cost', 'usa_grid_port_cost', 'usa_industry_standards_cost',
+            'usa_science_grants_cost', 'usa_mandate_budget_cost')
+    }
+    costs['ffpa_usa_capital_expenses_v2'] = [('medium', 36), ('small', 24)]
+    costs['ffpa_usa_mandate_relief_cost_v2'] = [('medium', 12)]
+    assert set(costs) <= fiscal.keys() and len(fiscal.keys() - costs.keys()) == 42, 'Review fiscal coverage when adding/removing an owned monetary modifier'
     for key,block in fiscal.items():
         assert [k for k,_,_ in entries(block) if k!='icon']==['country_expenses_add'], (key,'Do not scale nonfinancial effects by a money amount')
         assert one(block,'country_expenses_add')=='1',key
@@ -50,6 +58,11 @@ def main():
                         scale=one(value,'multiplier')
                         assert scale in s.values and not scale.startswith('money_amount_'),(name,scale)
                         calls.append((name,scale))
+                        if name in costs:
+                            term = int(one(value, 'months')) if fields(value, 'months') else 12 * int(one(value, 'years'))
+                            rate = scale.removeprefix('ffpa_fiscal_weekly_').removesuffix('_v1')
+                            assert scale == f'ffpa_fiscal_weekly_{rate}_v1'
+                            costs[name].remove((rate, term))
                         for gdp in (0,52000000,104000000000):
                             s.country['gdp']=gdp
                             amount=s.value(scale,s.country)
@@ -73,6 +86,7 @@ def main():
                         before=dict(s.country['modifiers']);s.country['gdp']*=10
                         assert s.country['modifiers']==before
                         s.tick(base[0]);assert not s.country['modifiers'],name
+    assert not any(costs.values()), costs
     assert seen_pairs==set(pairs)
     fee = 'ffpa_tur_capital_supply_expenses_v2'
     assert {name for name,_ in calls} == set(fiscal) - {fee}, 'An owned fiscal modifier has no checked application'

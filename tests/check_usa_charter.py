@@ -9,7 +9,7 @@ import copy
 import itertools
 from pathlib import Path
 from script_support import ROOT, definitions, entries, fields, one
-from generate_usa_charter_rules import CHOICES, load_laws, render
+from generate_usa_charter_rules import CHOICES, CHOICES_V2, load_laws, render
 
 P='ffpa_usa_charter_'
 
@@ -26,6 +26,7 @@ def main():
     triggers=definitions(ROOT/'common/scripted_triggers/ffpa_north_american_charter.txt')
     triggers.update(definitions(ROOT/'common/scripted_triggers/ffpa_north_american_charter_rules.txt'))
     triggers.update(definitions(ROOT/'common/scripted_triggers/ffpa_north_american_triggers.txt'))
+    triggers.update(definitions(ROOT/'common/scripted_triggers/ffpa_usa_politics_v2.txt'))
     events=definitions(ROOT/'events/ffpa_american_political_events.txt')
     journals=definitions(ROOT/'common/journal_entries/ffpa_north_american_journal_entries.txt')
     actions=definitions(ROOT/'common/on_actions/ffpa_north_american_on_actions.txt')
@@ -71,7 +72,7 @@ def main():
             elif k=='always':result.append(v=='yes')
             else:
                 actual=value(k) if k.startswith('var:') else context[k];want=value(v)
-                result.append({'=':lambda:actual==want,'>':lambda:actual>want,'>=':lambda:actual>=want,'<':lambda:actual<want}[op]())
+                result.append({'=':lambda:actual==want,'?=':lambda:k[4:] in state and actual==want,'>':lambda:actual>want,'>=':lambda:actual>=want,'<':lambda:actual<want}[op]())
         return all(result)
 
     def execute(block):
@@ -143,6 +144,58 @@ def main():
         state[P+'stage_v1']=3
         for group,n in zip(CHOICES,(g,p,e)):state[P+group+'_v1']=n
 
+    # Compare the generated virtual-law tests against the actual law objects after
+    # applying the chosen articles. Article IV changes only its selected group.
+    def lineage(law):
+        yield law
+        while fields(laws[law], 'parent'):
+            law = one(laws[law], 'parent')
+            yield law
+
+    def compatible(final):
+        active = {parent for law in final.values() for parent in lineage(law)}
+        for law in final.values():
+            for field in ('disallowing_laws','unlocking_laws','requires_law_or','requires_law_and'):
+                rows = next((fields(laws[k],field) for k in lineage(law) if fields(laws[k],field)), [])
+                targets = {x for row in rows for x in row}
+                if not targets:
+                    continue
+                if field == 'disallowing_laws':
+                    if targets & active:
+                        return False
+                elif field == 'requires_law_and':
+                    if not targets <= active:
+                        return False
+                elif not targets & active:
+                    return False
+        return True
+
+    reset()
+    rules = triggers[P+'structure_valid_v2']
+    reasons = definitions(ROOT/'common/customizable_localization/ffpa_north_american_charter_rules.txt')
+    assert one(reasons[P+'structure_reason_v2'], 'type') == 'country'
+    explanations = fields(reasons[P+'structure_reason_v2'], 'text')
+    def reason():
+        return next(one(r,'localization_key') for r in explanations if cond(one(r,'trigger')))
+
+    assert not cond(rules) and reason() == P+'structure_incomplete_v2'
+    valid = 0
+    for draft_v2 in itertools.product(range(5), repeat=4):
+        final = current.copy()
+        for (chapter, candidates), index in zip(CHOICES_V2.items(), draft_v2):
+            state[P+chapter+'_v2'] = index
+            if index:
+                chosen = candidates[index-1]
+                if not has(chosen, True):
+                    final[one(laws[chosen],'group')] = chosen
+        expected = compatible(final)
+        assert cond(rules) == expected, (draft_v2,final,reason())
+        label = reason()
+        assert (label == P+'structure_ok_v2') if expected else label.startswith(P+'rule_v2_')
+        valid += expected
+    assert 0 < valid < 625
+    print(f'PASS: 625 v2 charter combinations and first conflict explanations ({valid} compatible in fixture).')
+
     reset();execute(effects[P+'initialize_v1']);assert not queue and expiry[P+'deadline_v1']==60
     draft((2,1,1));assert cond(triggers[P+'can_sign_v1'])
     execute(effects[P+'sign_v1'])
@@ -203,9 +256,20 @@ def main():
     # Returned drafts do not retain submission protection or alter the fixed deadline.
     reset();context['enacting']=True;draft();deadline=expiry[P+'deadline_v1'];execute(fields(events['ffpa_usa_flavor.9'],'option')[1])
     assert state[P+'stage_v1']==0 and P+'hold_v1' not in state and expiry[P+'deadline_v1']==deadline
-    # Real formation/JE effects, with native journal activation represented by its documented immediate callback.
-    formed=one(actions['ffpa_na_on_country_formed_v1'],'effect')
-    monthly=one(actions['ffpa_usa_charter_monthly_action_v1'],'effect')
+    assert 'ffpa_na_on_country_formed_v1' not in actions and 'ffpa_usa_charter_monthly_action_v1' not in actions
+    for phase in ('started', 'ended'):
+        hook = 'on_law_enactment_' + phase
+        wrapper = 'ffpa_usa_law_' + phase + '_v2'
+        assert one(actions[hook], 'on_actions') == [wrapper]
+        assert one(actions[wrapper], 'effect') == [P + 'v2_enactment_' + phase, '=', 'yes']
+    # Exercise the dormant effects in their original order, without reconnecting them.
+    from script_support import parse
+    formed = parse('''if = {
+        limit = { country_definition = cd:USA NOT = { has_variable = ffpa_usa_charter_requested_v1 } }
+        ffpa_usa_charter_initialize_v1 = yes ffpa_usa_charter_open_v1 = yes
+    }
+    ffpa_usa_ensure_journals_v2 = yes''')
+    monthly = parse('ffpa_usa_ensure_journals_v2 = yes ffpa_usa_charter_monthly_v1 = yes')
     political='ffpa_usa_political_'
     expected_journals={'je_ffpa_usa_federal_settlement_v1','je_ffpa_na_union_agenda_v1'}
     for je_first in (False,True):
@@ -232,7 +296,7 @@ def main():
     assert source.count('activate_law =')==8 and 'start_enactment' not in source and 'add_technology' not in source
     assert 'every_country' not in source and 'every_pop' not in source
     print(f'PASS: {cases} joint drafts; structural/variant conflicts, eight-law whitelist, verified settlement, failed/partial activation retries, callback re-entry, stale button, no-op/24-month cost, deferral, expiry and no replay. Generated source rules match.')
-    print('PASS: formation before/after JE initialization, explicit event popups, missing-journal recovery, completed/foreign/revolutionary exclusions and preserved old-save choices.')
+    print('PASS: legacy fixture formation before/after JE initialization, explicit event popups, missing-journal recovery, completed/foreign/revolutionary exclusions and preserved old-save choices.')
     print('NOT TESTED: native activation order/callbacks, law-variant inheritance, events/UI, AI, save reload or Launcher load order.')
 
 

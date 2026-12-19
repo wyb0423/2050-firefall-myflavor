@@ -1,0 +1,27 @@
+# Country scope. Forecast the next step before any settlement or event choice.
+ffpa_usa_cycle_delta_v2 = {
+ value = 0
+ if = { limit = { ffpa_usa_mandate_running_v2 = yes ffpa_usa_mandate_cycle_value_v2 < 48 } add = 1 }
+}
+
+ffpa_usa_strain_delta_v2 = {
+ value = 0
+ if = {
+  limit = { has_variable = ffpa_usa_mandate_repair_v2 }
+  if = { limit = { ffpa_usa_mandate_distress_v2 = no ffpa_usa_mandate_strain_value_v2 > 0 } subtract = 1 }
+ }
+ else_if = {
+  limit = { ffpa_usa_mandate_running_v2 = yes }
+  if = { limit = { ffpa_usa_mandate_distress_v2 = no } subtract = ffpa_usa_mandate_strain_value_v2 }
+  else_if = { limit = { NOT = { has_variable = ffpa_usa_mandate_buffer_v2 } } add = 1 }
+ }
+}
+
+ffpa_usa_mandate_strain_fraction_v2 = { value = ffpa_usa_mandate_strain_value_v2 divide = 12 }
+
+ffpa_usa_science_phase_v2 = {
+ value = 0
+ if = { limit = { has_variable = ffpa_usa_science_stage3_complete_v2 } value = 3 }
+ else_if = { limit = { has_variable = ffpa_usa_science_stage2_complete_v2 } value = 2 }
+ else_if = { limit = { has_variable = ffpa_usa_science_stage1_complete_v2 } value = 1 }
+}

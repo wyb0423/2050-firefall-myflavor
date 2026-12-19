@@ -15,7 +15,9 @@ def main():
             catalog[key] = block
     source = '\n'.join(path.read_text() for path in paths)
     references = set(re.findall(r'(?<![:\w])(ffpa_na_[\w-]+)\s*(?:[<>]=?|=)\s*(?:yes|no|[\d{])', source))
-    assert references <= catalog.keys(), sorted(references - catalog.keys())
+    live = {k for stem in ('ffpa_na_predecessor_v2', 'ffpa_usa_v2_dispatch')
+            for path in (ROOT / 'common').glob('*/' + stem + '.txt') for k in definitions(path)}
+    assert references <= catalog.keys() | live, sorted(references - catalog.keys() - live)
     identity = catalog['ffpa_na_is_predecessor_v1']
     assert one(identity, 'is_revolutionary') == 'no'
     assert set(fields(one(identity, 'OR'), 'country_definition')) == {'cd:' + tag for tag in EXPECTED_TAGS}

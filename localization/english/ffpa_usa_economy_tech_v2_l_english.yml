@@ -179,3 +179,7 @@
  ffpa_usa_flavor.138.d: "Applications are open for #V $company_ffpa_usa_frontier_computing$#!. Founding it still requires an electronics plant, computer assembly plant or data center of at least level #v 5#! in an incorporated mainland state."
  ffpa_usa_flavor.138.f: "An engineer proposed keeping the first servers near the factory. If a prototype fails, its designer can walk the faulty board back to the shop."
  ffpa_usa_flavor.138.1: "Publish the terms and accept applications."
+ ffpa_usa_grid_corridor_v2_desc: "Infrastructure and construction rise by #P 15%#!."
+ ffpa_usa_grid_branches_v2_desc: "Infrastructure and taxation capacity rise by #P 10%#!."
+ ffpa_usa_industry_network_v2_desc: "Manufacturing throughput rises by #P 8%#!."
+ ffpa_usa_industry_hub_v2_desc: "Manufacturing throughput rises by #P 15%#!."

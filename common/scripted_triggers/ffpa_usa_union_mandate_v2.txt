@@ -1,6 +1,7 @@
 # Country scope. Completion keeps the diplomatic choice available even after a territorial loss.
 ffpa_usa_doctrine_ready_v2 = {
  country_definition = cd:USA
+ is_revolutionary = no
  NOT = { has_variable = ffpa_usa_americas_doctrine_v2 }
  OR = { has_variable = ffpa_usa_continental_union_complete_v2 ffpa_usa_mainland_owned_count_v2 >= 40 }
 }
@@ -20,6 +21,7 @@ ffpa_usa_doctrine_reply_v2 = {
 
 ffpa_usa_cooperation_v2 = {
  country_definition = cd:USA
+ is_revolutionary = no
  has_variable = ffpa_usa_americas_doctrine_v2
  var:ffpa_usa_americas_doctrine_v2 ?= 1
 }
@@ -136,6 +138,7 @@ ffpa_usa_offer_signable_v2 = {
 
 ffpa_usa_mandate_eligible_v2 = {
  country_definition = cd:USA
+ is_revolutionary = no
  custom_tooltip = { text = ffpa_usa_mandate_settled_tt_v2 has_variable = ffpa_usa_settlement_complete_v2 }
 }
 

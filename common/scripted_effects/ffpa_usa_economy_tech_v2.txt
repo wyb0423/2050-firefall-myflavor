@@ -312,8 +312,8 @@ ffpa_usa_et_dispatch_v2 = {
  }
 }
 
+# ffpa_usa_ensure_all_v2 runs once before the three monthly effects.
 ffpa_usa_economy_tech_v2_monthly = {
- ffpa_usa_economy_tech_v2_ensure = yes
  if = {
   limit = { ffpa_usa_economy_tech_identity_v2 = yes }
   if = {

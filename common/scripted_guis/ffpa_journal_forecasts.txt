@@ -148,3 +148,41 @@ ffpa_byz_dynatoi_pressure_bar_v1_breakdown = { scope = country effect = {
  if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_delta_17 > 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_17_pos } else_if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_delta_17 < 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_17_neg } else = { custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_delta_17_off }
  if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_monthly_total_pos } else_if = { limit = { ffpa_byz_dynatoi_pressure_bar_v1_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_byz_dynatoi_pressure_bar_v1_monthly_total_off }
 } }
+ffpa_na_homebase_progress_bar_v2_breakdown = { scope = country effect = {
+ custom_tooltip_no_bullet = ffpa_na_homebase_progress_bar_v2_hint
+ if = { limit = { ffpa_na_homebase_progress_bar_v2_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_na_homebase_progress_bar_v2_monthly_total_pos } else_if = { limit = { ffpa_na_homebase_progress_bar_v2_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_na_homebase_progress_bar_v2_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_na_homebase_progress_bar_v2_monthly_total_off }
+} }
+ffpa_na_readiness_bar_v2_breakdown = { scope = country effect = {
+ custom_tooltip_no_bullet = ffpa_na_readiness_bar_v2_hint
+ if = { limit = { ffpa_na_readiness_market_v2 > 0 } custom_tooltip_no_bullet = ffpa_na_readiness_market_v2_pos } else_if = { limit = { ffpa_na_readiness_market_v2 < 0 } custom_tooltip_no_bullet = ffpa_na_readiness_market_v2_neg } else = { custom_tooltip_no_bullet = ffpa_na_readiness_market_v2_off }
+ if = { limit = { ffpa_na_readiness_treaties_v2 > 0 } custom_tooltip_no_bullet = ffpa_na_readiness_treaties_v2_pos } else_if = { limit = { ffpa_na_readiness_treaties_v2 < 0 } custom_tooltip_no_bullet = ffpa_na_readiness_treaties_v2_neg } else = { custom_tooltip_no_bullet = ffpa_na_readiness_treaties_v2_off }
+ if = { limit = { ffpa_na_readiness_bar_v2_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_na_readiness_bar_v2_monthly_total_pos } else_if = { limit = { ffpa_na_readiness_bar_v2_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_na_readiness_bar_v2_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_na_readiness_bar_v2_monthly_total_off }
+} }
+ffpa_usa_settlement_bar_v2_breakdown = { scope = country effect = {
+ custom_tooltip_no_bullet = ffpa_usa_settlement_bar_v2_hint
+ if = { limit = { ffpa_usa_settlement_bar_v2_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_usa_settlement_bar_v2_monthly_total_pos } else_if = { limit = { ffpa_usa_settlement_bar_v2_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_usa_settlement_bar_v2_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_usa_settlement_bar_v2_monthly_total_off }
+} }
+ffpa_usa_grid_bar_v2_breakdown = { scope = country effect = {
+ custom_tooltip_no_bullet = ffpa_usa_grid_bar_v2_hint
+ if = { limit = { ffpa_usa_grid_bar_v2_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_usa_grid_bar_v2_monthly_total_pos } else_if = { limit = { ffpa_usa_grid_bar_v2_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_usa_grid_bar_v2_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_usa_grid_bar_v2_monthly_total_off }
+} }
+ffpa_usa_industry_bar_v2_breakdown = { scope = country effect = {
+ custom_tooltip_no_bullet = ffpa_usa_industry_bar_v2_hint
+ if = { limit = { ffpa_usa_industry_bar_v2_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_usa_industry_bar_v2_monthly_total_pos } else_if = { limit = { ffpa_usa_industry_bar_v2_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_usa_industry_bar_v2_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_usa_industry_bar_v2_monthly_total_off }
+} }
+ffpa_usa_science_bar_v2_breakdown = { scope = country effect = {
+ custom_tooltip_no_bullet = ffpa_usa_science_bar_v2_hint
+ if = { limit = { ffpa_usa_science_bar_v2_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_usa_science_bar_v2_monthly_total_pos } else_if = { limit = { ffpa_usa_science_bar_v2_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_usa_science_bar_v2_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_usa_science_bar_v2_monthly_total_off }
+} }
+ffpa_usa_mainland_bar_v2_breakdown = { scope = country effect = {
+ custom_tooltip_no_bullet = ffpa_usa_mainland_bar_v2_hint
+ if = { limit = { ffpa_usa_mainland_bar_v2_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_usa_mainland_bar_v2_monthly_total_pos } else_if = { limit = { ffpa_usa_mainland_bar_v2_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_usa_mainland_bar_v2_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_usa_mainland_bar_v2_monthly_total_off }
+} }
+ffpa_usa_mandate_cycle_bar_v2_breakdown = { scope = country effect = {
+ custom_tooltip_no_bullet = ffpa_usa_mandate_cycle_bar_v2_hint
+ if = { limit = { ffpa_usa_mandate_cycle_bar_v2_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_usa_mandate_cycle_bar_v2_monthly_total_pos } else_if = { limit = { ffpa_usa_mandate_cycle_bar_v2_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_usa_mandate_cycle_bar_v2_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_usa_mandate_cycle_bar_v2_monthly_total_off }
+} }
+ffpa_usa_mandate_strain_bar_v2_breakdown = { scope = country effect = {
+ custom_tooltip_no_bullet = ffpa_usa_mandate_strain_bar_v2_hint
+ if = { limit = { ffpa_usa_mandate_strain_bar_v2_monthly_total > 0 } custom_tooltip_no_bullet = ffpa_usa_mandate_strain_bar_v2_monthly_total_pos } else_if = { limit = { ffpa_usa_mandate_strain_bar_v2_monthly_total < 0 } custom_tooltip_no_bullet = ffpa_usa_mandate_strain_bar_v2_monthly_total_neg } else = { custom_tooltip_no_bullet = ffpa_usa_mandate_strain_bar_v2_monthly_total_off }
+} }

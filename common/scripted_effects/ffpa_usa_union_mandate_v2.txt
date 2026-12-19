@@ -9,7 +9,7 @@ ffpa_usa_next_ticket_v2 = {
 
 ffpa_usa_refresh_union_v2 = {
  if = {
-  limit = { country_definition = cd:USA }
+  limit = { country_definition = cd:USA is_revolutionary = no }
   if = {
    limit = { NOT = { has_variable = ffpa_usa_continental_union_complete_v2 } }
    if = {
@@ -231,7 +231,7 @@ ffpa_usa_mandate_recover_v2 = {
 # The term in progress is abandoned. Never carry a hearing into a new identity.
 ffpa_usa_union_mandate_v2_suspend = {
  if = {
-  limit = { NOT = { country_definition = cd:USA } has_variable = ffpa_usa_union_mandate_active_v2 }
+  limit = { OR = { NOT = { country_definition = cd:USA } is_revolutionary = yes } has_variable = ffpa_usa_union_mandate_active_v2 }
   remove_variable = ffpa_usa_union_mandate_active_v2
   ffpa_usa_end_act_v2 = yes
   if = { limit = { has_variable = ffpa_usa_doctrine_pending_v2 } remove_variable = ffpa_usa_doctrine_pending_v2 }
@@ -265,7 +265,7 @@ ffpa_usa_union_mandate_v2_suspend = {
 # extension of timed rewards. The penalty's original timer survives a tag change.
 ffpa_usa_union_mandate_v2_ensure = {
  if = {
-  limit = { country_definition = cd:USA }
+  limit = { country_definition = cd:USA is_revolutionary = no }
   if = {
    limit = { NOT = { has_variable = ffpa_usa_union_mandate_active_v2 } }
    set_variable = ffpa_usa_union_mandate_active_v2
@@ -309,8 +309,8 @@ ffpa_usa_union_mandate_v2_on_formed = {
 
 # Gate 2: sole advancing call, once per country month. A duplicate dispatch
 # on the same day is harmless even when the AI immediately signs the new act.
+# ffpa_usa_ensure_all_v2 runs once before the three monthly effects.
 ffpa_usa_union_mandate_v2_monthly = {
- ffpa_usa_union_mandate_v2_ensure = yes
  if = {
   limit = {
    ffpa_usa_mandate_eligible_v2 = yes

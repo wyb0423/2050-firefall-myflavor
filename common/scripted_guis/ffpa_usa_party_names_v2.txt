@@ -1,0 +1,177 @@
+# Victoria 3 1.15.3 and CMF 1.68.2. These first_valid keys precede the generic party names.
+
+ffpa_usa_party_us_democrats_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_conservative
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_us_democrats_original_v2 }
+ }
+}
+
+ffpa_usa_party_silver_legion_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_fascist
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_silver_legion_original_v2 }
+ }
+}
+
+ffpa_usa_party_whig_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_liberal
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_whig_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_republicans_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_liberal
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_republicans_original_v2 }
+ }
+}
+
+ffpa_usa_party_peoples_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_agrarian
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_peoples_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_constitutional_union_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_free_trade
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_constitutional_union_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_progressive_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_radical
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_progressive_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_american_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_fascist
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_american_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_liberal_republican_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_liberal
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_liberal_republican_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_radical_democracy_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_radical
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_radical_democracy_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_socialist_labor_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_social_democrats
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_socialist_labor_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_workingmens_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_communist
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_workingmens_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_democratic_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_conservative
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_democratic_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_socialist_party_of_america_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_social_democrats
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_socialist_party_of_america_original_v2 }
+ }
+}
+
+ffpa_usa_party_know_nothing_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_religious
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_know_nothing_party_original_v2 }
+ }
+}
+
+ffpa_usa_party_radical_liberal_party_v2 = {
+ scope = country
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA }
+   custom_tooltip_no_bullet = ffpa_party_usa_radical
+  }
+  else = { custom_tooltip_no_bullet = ffpa_party_radical_liberal_party_original_v2 }
+ }
+}

@@ -1,0 +1,36 @@
+# Country scope. First pulse and same-version recovery repair state before any tick.
+ffpa_na_ensure_all_v2 = {
+ if = {
+  limit = { ffpa_na_is_predecessor_v2 = yes }
+  ffpa_na_v2_ensure_journals = yes
+ }
+ else_if = {
+  limit = { OR = { has_variable = ffpa_na_origin_v2 has_variable = ffpa_na_readiness_v2 } }
+  ffpa_na_v2_on_country_formed = yes
+ }
+}
+
+ffpa_usa_ensure_all_v2 = {
+ if = {
+  limit = { country_definition = cd:USA is_revolutionary = no }
+  if = {
+   limit = {
+    OR = {
+     NOT = { has_variable = ffpa_usa_inherited_readiness_v2 }
+     has_variable = ffpa_na_origin_v2
+     has_variable = ffpa_na_readiness_v2
+    }
+   }
+   ffpa_na_v2_on_country_formed = yes
+  }
+  ffpa_usa_politics_v2_ensure = yes
+  ffpa_usa_economy_tech_v2_ensure = yes
+  ffpa_usa_union_mandate_v2_ensure = yes
+ }
+}
+
+ffpa_usa_suspend_all_v2 = {
+ ffpa_usa_politics_v2_suspend = yes
+ ffpa_usa_economy_tech_v2_suspend = yes
+ ffpa_usa_union_mandate_v2_suspend = yes
+}

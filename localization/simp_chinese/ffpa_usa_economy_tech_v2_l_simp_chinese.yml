@@ -179,3 +179,7 @@
  ffpa_usa_flavor.138.d: "联邦已开放#V $company_ffpa_usa_frontier_computing$#!的设立申请。正式创办仍需在一个已整合的本土州拥有至少一座达到 #v 5#! 级的电子厂、计算机组装厂或数据中心。"
  ffpa_usa_flavor.138.f: "一位工程师建议把首批服务器留在工厂附近。样机出错时，设计人员可以带着故障板步行回车间。"
  ffpa_usa_flavor.138.1: "公布特许条件，接受申请。"
+ ffpa_usa_grid_corridor_v2_desc: "基础设施和建造力各提高 #P 15%#!。"
+ ffpa_usa_grid_branches_v2_desc: "基础设施和税收能力各提高 #P 10%#!。"
+ ffpa_usa_industry_network_v2_desc: "制造业吞吐量提高 #P 8%#!。"
+ ffpa_usa_industry_hub_v2_desc: "制造业吞吐量提高 #P 15%#!。"

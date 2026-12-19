@@ -54,7 +54,20 @@ def crisis_views():
             assert sim.cond(guard, c) and sim.calc(fraction, c) == min(count/months, 1)
         assert panels.count("GetScriptedGui('" + bar + "_visible')") == 2  # Section and individual row.
         assert f"ScriptValue('{bar}_fraction')" in panels and f'tooltip = {bar}_tt' in panels
-    assert panels.count(' = ffpa_journal_crisis_section {') == 5
+    assert panels.count(' = ffpa_journal_crisis_section {') == 6
+    assert panels.count('ffpa_journal_crisis_bar = {') == 11
+    for stem in ('ffpa_usa_union_mandate_v2', 'ffpa_usa_v2_presentation'):
+        sim.values.update(definitions(ROOT / 'common/script_values' / (stem + '.txt')))
+    gates = definitions(ROOT / 'common/scripted_guis/ffpa_usa_v2_presentation.txt')
+    strain = 'ffpa_usa_mandate_strain_bar_v2'
+    assert f'type {strain} = ffpa_journal_crisis_section' in panels
+    assert f"GetScriptedGui('{strain}_visible')" in panels
+    for count in (None, 0, 1, 6, 12, 13):
+        state = sim.scope()
+        if count is not None:
+            state['variables']['ffpa_usa_mandate_strain_v2'] = count
+        assert sim.cond(one(gates[strain + '_visible'], 'is_valid'), state) == bool(count)
+        assert sim.value('ffpa_usa_mandate_strain_fraction_v2', state) == min(count or 0, 12)/12
 
 
 def main():
@@ -98,7 +111,13 @@ def main():
     dormant = {f'ffpa_tur_commonwealth_{axis}_bar' for axis in ('administration', 'civic', 'stability')}
     mounted = {bar for path in (ROOT / 'common/journal_entries').glob('*.txt')
                for body in definitions(path).values() for bar in fields(body, 'scripted_progress_bar')}
-    assert not dormant & mounted and len(forecasts) == 15
+    from generate_cmf_project_widgets import USA_DELTAS
+    assert not dormant & mounted and len(forecasts) == 15 + 9
+    strain = 'ffpa_usa_mandate_strain_bar_v2'
+    assert strain not in mounted and len(USA_DELTAS) == 9
+    mounted.add(strain)  # separate crisis widget checked in crisis_views()
+    for bar, delta in USA_DELTAS.items():
+        assert one(values[bar + '_monthly_total'], 'value') == delta
     assert all(name.removesuffix('_breakdown') in mounted for name in forecasts)
     for path in (ROOT / 'common/scripted_progress_bars').glob('ffpa*.txt'):
         for bar, block in definitions(path).items():
@@ -131,7 +150,12 @@ def main():
                 filename = f'localization/{lang}/ffpa_journal_forecasts_l_{lang}.yml'
                 catalog = parse_localization(generated[filename].lstrip('\ufeff'), lang)
                 caption = catalog[one(block, 'desc')]
-                assert bar + '_breakdown' in caption and '#tooltippable' not in caption
+                if bar == strain:
+                    assert ':' not in caption and '：' not in caption
+                    assert strain + '_breakdown' in (ROOT/f'localization/{lang}/ffpa_journal_ui_l_{lang}.yml').read_text()
+                else:
+                    assert bar + '_breakdown' in caption
+                assert '#tooltippable' not in caption
                 assert 'JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)' in caption
                 assert 'Country.MakeScope' in catalog[bar + '_breakdown']
                 factors = ([f'{bar}_delta_{i}' for i in range(1, (8 if bar == TUR_CENTER_BAR else 11))]
@@ -207,7 +231,7 @@ def main():
         branch = one(block, 'if')
         assert one(one(branch, 'limit'), 'has_variable') == variable
         assert one(branch, 'value') == 'var:' + variable
-    print('PASS: 19 journals / 63 state requirements; 16 route building rows; 8 safe counters; 10 conditional crisis rows; generated consistency, GUI expressions and read-only scope contracts.')
+    print('PASS: 19 journals / 63 state requirements; 16 route building rows; 8 safe counters; 11 conditional crisis rows; generated consistency, GUI expressions and read-only scope contracts.')
 
 
 if __name__ == '__main__':

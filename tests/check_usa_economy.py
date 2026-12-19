@@ -296,9 +296,17 @@ def main():
         assert all(k in loc for k in mods)
         for button in buttons.values():
             assert one(button,'name') in loc and one(button,'desc') in loc
-    wrapper=P+'economy_recovery_v1'
-    for hook in ('on_country_formed','on_monthly_pulse_country'):assert wrapper in one(actions[hook],'on_actions')
-    assert one(one(actions[wrapper],'effect'),P+'economy_ensure_v1')=='yes'
+    module = 'ffpa_usa_economy_tech_v2'
+    restore = definitions(ROOT/'common/scripted_effects/ffpa_usa_v2_dispatch.txt')['ffpa_usa_ensure_all_v2']
+    assert one(one(restore, 'if'), module + '_ensure') == 'yes'
+    for hook, wrapper, suffix in [('on_country_formed', 'ffpa_na_formed_v2', '_on_formed'),
+                                  ('on_monthly_pulse_country', 'ffpa_na_country_monthly_v2', '_monthly')]:
+        assert one(actions[hook], 'on_actions') == [wrapper]
+        branch, = (b for b in fields(one(actions[wrapper], 'effect'), 'if') if fields(b, module + suffix))
+        assert one(branch, module + suffix) == 'yes'
+        if suffix == '_monthly':
+            assert branch.index('ffpa_usa_ensure_all_v2') < branch.index(module + suffix)
+    assert 'on_state_owner_change' not in actions and 'on_state_created' not in actions
     print('PASS: actual USA economic scripts: population/industry boundaries, fixed targets, continuity, recovery, fiscal snapshots/expiry, company choices, reward scopes, stale events and bilingual coverage.')
     print('NOT TESTED: native company/list scopes, split/merged states, popup and JE ordering, AI, UI, budget display or save reload.')
 

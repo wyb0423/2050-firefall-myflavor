@@ -36,7 +36,7 @@ FFPA Firefall Flavor Pack
   │  ├─ TUR / BYZ 身份与成立链
   │  ├─ 日志、迁移与共同体状态机
   │  └─ 帝国地区建设 ──> 西方整合桥接 ──> 东地中海风味事件
-  ├─ 北美模块：本地工程与近邻统一
+  ├─ 北美模块：大陆前身与州际协约 → 美国三支柱、八区工程、大陆统一与施政
   └─ 未来国家或地区模块（共享相同依赖，内部状态相互隔离）
 ```
 
@@ -120,8 +120,19 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 - 八项 `ideology_ffpa_global_ig_*` 对象是存档 ID；只替换指定集团中的已知通用来源，不重建集团、不改 `on_enable`、人口、领袖、特质或法律效果。月度入口仅访问八个固定映射，无人口、州、建筑遍历。
 - `ffpa_global_ig_has_*` / `add_*` / `remove_*` 是 IG scope 身份接续接口；`ffpa_global_ig_ensure_positions_v1` 为 country scope。国家模块通过明确源映射消费接口，不改写全球定义。已知国家专属理念和后期新自由主义优先；无关国家变体不视为默认来源。
 - TUR/BYZ 继续拥有国家理念转换。新增 `ffpa_tur_global_ig_bridge_v1`、`ffpa_byz_global_ig_bridge_v1`、`ffpa_tur_provincial_compact_global_ig_bridge_v1`、`ffpa_byz_imperial_symphonia_global_ig_bridge_v1` 是一次性接续标记；不得清除原迁移标记、猜测路线、重播事件或重发奖励。
-- USA 国家身份由北美模块拥有；全球 helper 只登记 `ideology_ffpa_usa_continental_market`、`ideology_ffpa_usa_local_constitutionalism` 的国家优先关系，不负责分配或推断 USA 路线。
-- 生成器按原版 → CMF → Tech & Res → Firefall 解析同路径遮蔽、`replace_paths` 和普通/REPLACE 顶层对象；有关 INJECT 必须先合并审查，不得静默忽略。兼容副本只改三类精确理念读写命令，源摘要与逆向等价检查保护其余字段。
+- USA 身份归[北美模块](north-america.md)。全球 helper 保留两个旧专属来源，并按下面的八项优先映射识别新理念，避免月检覆盖美国的开局与演进。名称省略 `ideology_ffpa_usa_` 与 `_v2`。分配与演进由国家脚本负责。
+
+| 全局源 | 美国优先理念 |
+|---|---|
+| `paternalistic`、`hierarchic` | `states_rights` |
+| `laissez_faire` | `commerce_recovery`、`commerce_modern` |
+| `reactionary` | `local_autonomy`、`open_civic` |
+| `patriotic` | `civic_order` |
+| `isolationist` | `agrarian_protection`、`modern_farm_coop` |
+| `moralist` | `denominational_tradition`、`civic_charity` |
+| `proletarian` | `labor_defensive`、`labor_modern` |
+
+- 生成器按原版 → CMF → KAI → Tech & Res → WWR → Firefall → Firefall 兼容包解析同路径遮蔽、`replace_paths` 和普通/REPLACE 顶层对象；有关 INJECT 必须先合并审查，不得静默忽略。兼容副本只改三类精确理念读写命令，源摘要与逆向等价检查保护其余字段。
 - 旗帜模板桶及 `00_code_on_actions.txt` 使用同路径文件遮蔽；原生 `_on_actions.md` 禁止同名入口叠加 effect，不得将其改为额外 effect 块。修正案、决议、日志、政党、游说团体和进度条用显式 REPLACE 覆盖已有对象。其余类别沿用各自的输出格式。所有覆盖均在 JSON 清单登记，不手改生成结果。
 - 原版 IG 初始化留给原生机制，随后补挂；俄语专用 `99_ru_custom_loc.txt` 不在英中支持范围。上游更新后运行生成器 `--check` 和新检查，参数均为 `--game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR --upstream FIREFALL --upstream FIREFALL_COMPAT`；人工复核后才重新生成。另跑本地化、东地中海可达性及 TUR 路线身份回归。检查不证明引擎合并、理念优先级、AI 或读档。
 
@@ -133,6 +144,8 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 | `common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt` | 风味、共同体、地区建设 | 技术 ID 前缀决定内部所有者；整理文件时按定义完整移动，不复制。 |
 | `common/scripted_triggers/ffpa_eastern_mediterranean_triggers.txt` | 风味与地区建设 | 地区模块导出查询 trigger，风味模块消费；禁止反向读取风味内部变量。 |
 | `events/ffpa_eastern_mediterranean_events.txt` | TUR/BYZ 风味与西方整合 | 共享 `ffpa_flavor` namespace；新增 ID 先搜索冲突，不重编号旧事件。 |
+| `common/on_actions/ffpa_north_american_on_actions.txt` | 前身与美国 | 只追加建国、国家月检和立法起止四个包装。恢复与推进分离，原乡和协约只由 JE 月检推进。 |
+| `gui/ffpa_usa_journal_presentation.gui`、`gui/ffpa_north_american_cmf.gui` | 九条主线与八区工程 | 横幅按持有修正显示。清单和月度预测从 `tools/generate_cmf_project_widgets.py` 生成。 |
 | `events/ffpa_turkish_flavor_events.txt` | TUR 三路线、工程与地区治理 | 独占 `ffpa_tur_flavor` namespace；不向未来地区模块开放，也不覆盖上游事件。 |
 | `localization/english/ffpa_l_english.yml` | 东地中海与未来地区模块 | 每组键归明确地区所有；改玩家可见技术对象时同步更新。 |
 | `localization/simp_chinese/ffpa_l_simp_chinese.yml` | 东地中海与未来地区模块 | 与英文保持键集合一致，不得只补一种语言。 |
@@ -155,7 +168,21 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 | 全球理念兼容清单中的对象与文件 | 生成的同键覆盖／四个同路径副本，详见 `docs/global-ig-compatibility.json` | 保持新旧理念在政党、事件、法律条件、后期转换及旗帜模板中的身份连续性；不新增这些内容 | 原版、CMF、Tech & Res、Firefall |
 | `je_greek_nationalism_reason`、`je_greek_nationalism_lobby`、`greece.1.t/d/f/a/b`、`greece.4.t/d1/d2/f/a/b/c`、`greece.5.t/d/f/a/b` | 同名本地化键替换 | 将原版十九世纪希腊叙事改写为核战与大崩溃后新兴希腊国家对旧世界纲领的再解释，并按克制、伟大理想与东罗马路线显示不同结局 | 原版及任何后加载的希腊事件/本地化 Mod |
 | `TUR_ADJ`、`GRE_ADJ` | 同名本地化键替换 | 将 Firefall 英文中误作国名的 `Turkey`、`Greece` 恢复为形容词 `Turkish`、`Greek`；简中同步登记同形词 | 原版、Firefall 及任何后加载的国家本地化 Mod |
-| `party_agrarian`、`party_anarchist`、`party_communist`、`party_conservative`、`party_fascist`、`party_free_trade`、`party_liberal`、`party_military`、`party_radicals`、`party_religious`、`party_christian`、`revolutionary_party_name`、`party_social_democrats` | 同名本地化键替换 | 通过 scripted GUI 为 BYZ 返回专属党名，并为其他国家返回原版通用名称 | 原版及任何后加载的党名/本地化 Mod |
+| `party_agrarian`、`party_anarchist`、`party_communist`、`party_conservative`、`party_fascist`、`party_free_trade`、`party_liberal`、`party_military`、`party_radicals`、`party_religious`、`party_christian`、`revolutionary_party_name`、`party_social_democrats` | 同名本地化键替换 | 按 BYZ、TUR、USA 顺序选择专属党名，其余国家返回原版通用名称 | 原版及任何后加载的党名/本地化 Mod |
+| `party_us_democrats`、`party_silver_legion`、`party_whig_party`、`party_republicans`、`party_peoples_party`、`party_constitutional_union_party`、`party_progressive_party` | 优先党名本地化 | `first_valid` 可先于通用党名命中。由 `common/scripted_guis/ffpa_usa_party_names_v2.txt` 仅对 `cd:USA` 返回现代名称，其他国家按双语原文回退 | 原版、CMF |
+| `party_american_party`、`party_liberal_republican_party`、`party_radical_democracy_party`、`party_socialist_labor_party`、`party_workingmens_party`、`party_democratic_party`、`party_socialist_party_of_america`、`party_know_nothing_party`、`party_radical_liberal_party` | 同上 | 覆盖其他文化或 USFP 条件下可能优先命中的名称，不改 `common/parties/zzzz_ffpa_global_ig_compat.txt` 的政党逻辑 | 原版、CMF |
+
+### 美国公司与名贵商品
+
+`common/company_types/ffpa_usa_companies.txt` 与 `common/prestige_goods/ffpa_usa_prestige_goods.txt` 只新增自有对象。索引从 0 起，以下为本次完整加载集的静态结果。更新上游后先重算同一基础商品的全部定义，已有超槽项不能扩容。
+
+| 公司（省略 `company_ffpa_usa_`） | 特许 | 商品与索引 |
+|---|---|---|
+| `continental_grid` | 电网完成 | `grid_electricity` 2、`continental_transit` 1 |
+| `advanced_mobility` | 制造完成 | 复用 `prestige_good_ford_automobiles` 0、新增 `industrial_robotics` 1 |
+| `frontier_computing` | 科研二期 | `frontier_ai` 0、`microchips` 0 |
+
+五个新键统一加 `prestige_good_ffpa_usa_` 前缀。名品检查 `mp1_content`。三家公司、五件商品、八区日志和工程分组四处暂用现有 DDS，换图时一并更新占位登记与资源检查。
 
 文件名前缀 `00_`、`zzz_`、`zzzz_` 只是加载排序工具，不等于安全覆盖。不得仅通过改文件名解决冲突；必须记录目标顶层键、操作语义和后加载者。
 

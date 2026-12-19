@@ -27,6 +27,7 @@ ffpa_usa_sync_opening_layer_v2 = {
   limit = {
    OR = {
     NOT = { country_definition = cd:USA }
+    is_revolutionary = yes
     has_variable = $COMPLETE$
    }
   }

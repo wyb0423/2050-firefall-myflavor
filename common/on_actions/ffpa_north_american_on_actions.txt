@@ -1,2 +1,71 @@
-# North American formation and monthly recovery hooks are reserved for v2.
-# The retired journals, claim snapshots and state history have no active dispatch.
+# Country scope. Append one wrapper per native hook, never a second effect.
+on_country_formed = { on_actions = { ffpa_na_formed_v2 } }
+on_monthly_pulse_country = { on_actions = { ffpa_na_country_monthly_v2 } }
+on_law_enactment_started = { on_actions = { ffpa_usa_law_started_v2 } }
+on_law_enactment_ended = { on_actions = { ffpa_usa_law_ended_v2 } }
+
+ffpa_na_formed_v2 = {
+ trigger = {
+  OR = {
+   ffpa_na_zone_identity_v2 = yes
+   has_variable = ffpa_na_origin_v2
+   has_variable = ffpa_na_readiness_v2
+   has_variable = ffpa_usa_inherited_readiness_v2
+   has_variable = ffpa_usa_et_active_v2
+   has_variable = ffpa_usa_union_mandate_active_v2
+  }
+ }
+ effect = {
+  ffpa_na_v2_on_country_formed = yes
+  if = {
+   limit = { country_definition = cd:USA is_revolutionary = no }
+   ffpa_usa_ensure_identity_v2 = yes
+   ffpa_usa_sync_opening_strains_v2 = yes
+   ffpa_usa_politics_v2_on_formed = yes
+   ffpa_usa_economy_tech_v2_on_formed = yes
+   ffpa_usa_union_mandate_v2_on_formed = yes
+  }
+  else = { ffpa_usa_suspend_all_v2 = yes }
+ }
+}
+
+ffpa_na_country_monthly_v2 = {
+ trigger = {
+  OR = {
+   ffpa_na_zone_identity_v2 = yes
+   has_variable = ffpa_na_origin_v2
+   has_variable = ffpa_na_readiness_v2
+   has_variable = ffpa_usa_et_active_v2
+   has_variable = ffpa_usa_union_mandate_active_v2
+  }
+ }
+ effect = {
+  if = {
+   limit = { country_definition = cd:USA is_revolutionary = no }
+   ffpa_usa_ensure_all_v2 = yes
+   ffpa_usa_politics_v2_monthly = yes
+   ffpa_usa_economy_tech_v2_monthly = yes
+   ffpa_usa_union_mandate_v2_monthly = yes
+  }
+  else_if = {
+   limit = { OR = { has_variable = ffpa_usa_et_active_v2 has_variable = ffpa_usa_union_mandate_active_v2 } }
+   ffpa_na_v2_on_country_formed = yes
+   ffpa_usa_suspend_all_v2 = yes
+  }
+  else = { ffpa_na_ensure_all_v2 = yes }
+  if = {
+   limit = { ffpa_na_zone_identity_v2 = yes }
+   ffpa_na_v2_monthly_zones = yes
+  }
+ }
+}
+
+ffpa_usa_law_started_v2 = {
+ trigger = { country_definition = cd:USA is_revolutionary = no }
+ effect = { ffpa_usa_charter_v2_enactment_started = yes }
+}
+
+ffpa_usa_law_ended_v2 = {
+ trigger = { country_definition = cd:USA is_revolutionary = no }
+ effect = { ffpa_usa_charter_v2_enactment_ended = yes }
+}

@@ -11,7 +11,7 @@ ffpa_usa_flavor.140 = {
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
- trigger = { country_definition = cd:USA NOT = { has_variable = ffpa_usa_continental_union_complete_v2 } ffpa_usa_owns_all_49_mainland_v2 = yes }
+ trigger = { country_definition = cd:USA is_revolutionary = no NOT = { has_variable = ffpa_usa_continental_union_complete_v2 } ffpa_usa_owns_all_49_mainland_v2 = yes }
  immediate = {
   set_variable = ffpa_usa_continental_union_complete_v2
   ffpa_sync_usa_continental_union_v2 = yes

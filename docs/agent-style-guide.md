@@ -143,9 +143,9 @@
 
 | 窗口 | 当前名单 | 使用标准 |
 |---|---|---|
-| 默认窗（省略字段） | 除既有上游 tabloid 外的其余事件，含常驻治理危机与改革、战后安置、北美政治/经济/前身事件、单战区结算 | 主力窗口 |
-| `event_window_widescreen_classic` | `ffpa_flavor.2`、`.30`–`.33`、`.39`、`.45`、`ffpa_tur_flavor.40/.41/.60`（共 10 个） | 跨省大会或重大战区大捷，上限 11 个 |
-| `event_window_superevent_modern` | `formation.3`、`ffpa_flavor.65`、`ffpa_tur_flavor.102/.119/.129/.139`（共 6 个） | 改写版图的终极里程碑，上限 6 个 |
+| 默认窗（省略字段） | 除既有上游 tabloid 外的其余事件，含常驻治理危机与改革、战后安置、北美除下列五场外的事件、单战区结算 | 主力窗口 |
+| `event_window_widescreen_classic` | `ffpa_flavor.2`、`.30`–`.33`、`.39`、`.45`、`ffpa_tur_flavor.40/.41/.60`、`ffpa_usa_flavor.110/.125/.135`（共 13 个） | 跨省大会、重大战区大捷、美国制宪开议及制造与科研收官，上限 14 个 |
+| `event_window_superevent_modern` | `formation.3`、`ffpa_flavor.65`、`ffpa_tur_flavor.102/.119/.129/.139`、`ffpa_usa_flavor.100/.140`（共 8 个） | 建国或统一等改变版图的里程碑，上限 8 个 |
 | `com_event_window_letter_paper` / `letter_image` / `telegram` | 无 | 已停用，不再新增 |
 
 事件图片：默认窗引用 `ffpa_scene_<id>_event.dds`（1700×1200），宽屏窗引用 `ffpa_scene_<id>_wide.dds`（1920×756）；`_letter` 已停用，不得引用。由 `tests/check_event_picture_sizes.py` 把关。

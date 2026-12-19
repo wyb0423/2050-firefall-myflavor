@@ -8,13 +8,13 @@ je_ffpa_usa_continental_union_v2 = {
  scripted_button = ffpa_usa_treaty_canada_button_v2
  scripted_button = ffpa_usa_treaty_mexico_button_v2
  is_shown_when_inactive = { always = no }
- possible = { country_definition = cd:USA }
+ possible = { country_definition = cd:USA is_revolutionary = no }
  immediate = { ffpa_usa_refresh_union_v2 = yes }
  on_weekly_pulse = { effect = { ffpa_usa_refresh_union_v2 = yes } }
  outcome = {
   conclusion_desc = je_standard_failure_conclusion_desc
   flags = { hidden invalid_outcome }
-  trigger = { NOT = { country_definition = cd:USA } }
+  trigger = { OR = { NOT = { country_definition = cd:USA } is_revolutionary = yes } }
   effect = { ffpa_usa_union_mandate_v2_suspend = yes }
  }
  outcome = {
