@@ -1,0 +1,238 @@
+# Country scope. Completion keeps the diplomatic choice available even after a territorial loss.
+ffpa_usa_doctrine_ready_v2 = {
+ country_definition = cd:USA
+ NOT = { has_variable = ffpa_usa_americas_doctrine_v2 }
+ OR = { has_variable = ffpa_usa_continental_union_complete_v2 ffpa_usa_mainland_owned_count_v2 >= 40 }
+}
+
+ffpa_usa_can_open_doctrine_v2 = {
+ ffpa_usa_doctrine_ready_v2 = yes
+ NOT = { has_variable = ffpa_usa_doctrine_pending_v2 }
+}
+
+ffpa_usa_doctrine_reply_v2 = {
+ ffpa_usa_doctrine_ready_v2 = yes
+ has_variable = ffpa_usa_doctrine_pending_v2
+ has_variable = ffpa_usa_doctrine_serial_v2
+ exists = scope:ffpa_usa_doctrine_ticket
+ var:ffpa_usa_doctrine_serial_v2 = scope:ffpa_usa_doctrine_ticket
+}
+
+ffpa_usa_cooperation_v2 = {
+ country_definition = cd:USA
+ has_variable = ffpa_usa_americas_doctrine_v2
+ var:ffpa_usa_americas_doctrine_v2 ?= 1
+}
+
+# Called in the partner country both before dispatch and when the reply arrives.
+ffpa_usa_treaty_legal_v2 = {
+ is_revolutionary = no
+ NOT = { country_definition = cd:USA }
+ NOT = { has_war_with = $USA$ }
+ NOT = {
+  any_scope_treaty = {
+   binds = $USA$
+   any_scope_article = {
+    OR = { has_type = trade_privilege has_type = foreign_investment_rights has_type = defensive_pact }
+   }
+  }
+ }
+ can_create_treaty = {
+  first_country = $USA$
+  second_country = this
+  is_draft = no
+  binding_period = { years = 10 }
+  articles_to_create = {
+   { article = trade_privilege source_country = $USA$ target_country = this }
+   { article = trade_privilege source_country = this target_country = $USA$ }
+   { article = foreign_investment_rights source_country = $USA$ target_country = this }
+   { article = foreign_investment_rights source_country = this target_country = $USA$ }
+   { article = defensive_pact }
+  }
+ }
+}
+
+# The formed country takes precedence. Only consider its centralized Firefall
+# predecessors while the country does not exist. No worldwide candidate scan.
+ffpa_usa_treaty_candidate_v2 = {
+ exists = c:$TAG$
+ c:$TAG$ ?= { ffpa_usa_treaty_legal_v2 = { USA = root } }
+}
+
+ffpa_usa_can_offer_canada_v2 = {
+ ffpa_usa_cooperation_v2 = yes
+ NOT = { has_variable = ffpa_usa_offer_pending_v2 }
+ NOT = { has_variable = ffpa_usa_canada_cooldown_v2 }
+ OR = {
+  ffpa_usa_treaty_candidate_v2 = { TAG = CAN }
+  AND = {
+   NOT = { exists = c:CAN }
+   OR = {
+    ffpa_usa_treaty_candidate_v2 = { TAG = ZZZSASKATCHEWANCITY }
+    ffpa_usa_treaty_candidate_v2 = { TAG = ZZZQUEBECWOOD }
+    ffpa_usa_treaty_candidate_v2 = { TAG = ZZZALBERTAMINE }
+   }
+  }
+ }
+}
+
+ffpa_usa_can_offer_mexico_v2 = {
+ ffpa_usa_cooperation_v2 = yes
+ NOT = { has_variable = ffpa_usa_offer_pending_v2 }
+ NOT = { has_variable = ffpa_usa_mexico_cooldown_v2 }
+ OR = {
+  ffpa_usa_treaty_candidate_v2 = { TAG = MEX }
+  AND = {
+   NOT = { exists = c:MEX }
+   OR = {
+    ffpa_usa_treaty_candidate_v2 = { TAG = ZZZMEXICOCITY }
+    ffpa_usa_treaty_candidate_v2 = { TAG = ZZZJALISCOMINE }
+    ffpa_usa_treaty_candidate_v2 = { TAG = ZZZSINALOAWOOD }
+    ffpa_usa_treaty_candidate_v2 = { TAG = ZZZOAXACAMINE }
+    ffpa_usa_treaty_candidate_v2 = { TAG = ZZZYUCATANFARM }
+   }
+  }
+ }
+}
+
+# Recipient event. The saved USA must still be the actual offeror on this ticket.
+ffpa_usa_offer_current_v2 = {
+ exists = scope:ffpa_usa_offer_sender
+ exists = scope:ffpa_usa_offer_ticket
+ scope:ffpa_usa_offer_sender ?= {
+  ffpa_usa_cooperation_v2 = yes
+  has_variable = ffpa_usa_offer_pending_v2
+  has_variable = ffpa_usa_offer_serial_v2
+  var:ffpa_usa_offer_serial_v2 = scope:ffpa_usa_offer_ticket
+ }
+}
+
+ffpa_usa_offer_signable_v2 = {
+ ffpa_usa_offer_current_v2 = yes
+ OR = {
+  country_definition = cd:CAN
+  AND = {
+   NOT = { exists = c:CAN }
+   OR = {
+    country_definition = cd:ZZZSASKATCHEWANCITY
+    country_definition = cd:ZZZQUEBECWOOD
+    country_definition = cd:ZZZALBERTAMINE
+   }
+  }
+  country_definition = cd:MEX
+  AND = {
+   NOT = { exists = c:MEX }
+   OR = {
+    country_definition = cd:ZZZMEXICOCITY
+    country_definition = cd:ZZZJALISCOMINE
+    country_definition = cd:ZZZSINALOAWOOD
+    country_definition = cd:ZZZOAXACAMINE
+    country_definition = cd:ZZZYUCATANFARM
+   }
+  }
+ }
+ ffpa_usa_treaty_legal_v2 = { USA = scope:ffpa_usa_offer_sender }
+}
+
+ffpa_usa_mandate_eligible_v2 = {
+ country_definition = cd:USA
+ custom_tooltip = { text = ffpa_usa_mandate_settled_tt_v2 has_variable = ffpa_usa_settlement_complete_v2 }
+}
+
+ffpa_usa_mandate_running_v2 = {
+ ffpa_usa_mandate_eligible_v2 = yes
+ has_variable = ffpa_usa_mandate_act_v2
+ NOT = { has_variable = ffpa_usa_mandate_repair_v2 }
+}
+
+ffpa_usa_mandate_reply_v2 = {
+ ffpa_usa_mandate_eligible_v2 = yes
+ has_variable = ffpa_usa_mandate_pending_v2
+ var:ffpa_usa_mandate_pending_v2 ?= $EVENT$
+ has_variable = ffpa_usa_mandate_serial_v2
+ exists = scope:ffpa_usa_mandate_ticket
+ var:ffpa_usa_mandate_serial_v2 = scope:ffpa_usa_mandate_ticket
+}
+
+# One country-wide check per active month. No population or building scan.
+ffpa_usa_mandate_distress_v2 = {
+ OR = {
+  in_default = yes
+  has_modifier = declared_bankruptcy
+  scaled_debt >= 0.80
+  any_scope_state = { turmoil >= 0.30 percent >= 0.25 }
+ }
+}
+
+ffpa_usa_mandate_sound_credit_v2 = {
+ in_default = no
+ NOT = { has_modifier = declared_bankruptcy }
+ NOT = { has_variable = ffpa_usa_mandate_defaulted_v2 }
+}
+
+# Evaluated once, before clearing the act and its signing baselines.
+ffpa_usa_mandate_met_v2 = {
+ ffpa_usa_mandate_running_v2 = yes
+ OR = {
+  AND = {
+   var:ffpa_usa_mandate_act_v2 ?= 1
+   ffpa_usa_mandate_sound_credit_v2 = yes
+   ffpa_usa_mandate_connected_share_v2 >= 0.85
+  }
+  AND = {
+   var:ffpa_usa_mandate_act_v2 ?= 2
+   scaled_debt < 0.50
+   ffpa_usa_mandate_understaffed_share_v2 < 0.25
+  }
+  AND = {
+   var:ffpa_usa_mandate_act_v2 ?= 3
+   bureaucracy >= 0
+   government_legitimacy >= 55
+   has_variable = ffpa_usa_mandate_literacy_base_v2
+   has_variable = ffpa_usa_mandate_university_base_v2
+   OR = {
+    literacy_rate > var:ffpa_usa_mandate_literacy_base_v2
+    ffpa_usa_mandate_universities_v2 > var:ffpa_usa_mandate_university_base_v2
+   }
+  }
+  AND = {
+   var:ffpa_usa_mandate_act_v2 ?= 4
+   radical_fraction = { value < 0.15 }
+   ffpa_usa_mandate_sound_credit_v2 = yes
+  }
+  AND = {
+   var:ffpa_usa_mandate_act_v2 ?= 5
+   government_legitimacy >= 65
+   radical_fraction = { value < 0.12 }
+   ffpa_usa_mandate_sound_credit_v2 = yes
+  }
+ }
+}
+
+ffpa_usa_mandate_can_budget_v2 = {
+ ffpa_usa_mandate_eligible_v2 = yes
+ ffpa_usa_mandate_running_v2 = yes
+ NOT = { has_variable = ffpa_usa_mandate_budget_cooldown_v2 }
+ NOT = { has_modifier = ffpa_usa_mandate_budget_v2 }
+}
+
+ffpa_usa_mandate_can_audit_v2 = {
+ ffpa_usa_mandate_eligible_v2 = yes
+ OR = { ffpa_usa_mandate_running_v2 = yes has_variable = ffpa_usa_mandate_repair_v2 }
+ NOT = { has_variable = ffpa_usa_mandate_audit_cooldown_v2 }
+ NOT = { has_modifier = ffpa_usa_mandate_audit_v2 }
+}
+
+ffpa_usa_mandate_can_relief_v2 = {
+ ffpa_usa_mandate_eligible_v2 = yes
+ OR = { ffpa_usa_mandate_running_v2 = yes has_variable = ffpa_usa_mandate_repair_v2 }
+ NOT = { has_variable = ffpa_usa_mandate_relief_cooldown_v2 }
+ NOT = { has_modifier = ffpa_usa_mandate_relief_v2 }
+}
+
+ffpa_usa_can_ratify_v2 = {
+ ffpa_usa_mandate_eligible_v2 = yes
+ NOT = { has_variable = ffpa_usa_mandate_repair_v2 }
+ ffpa_usa_mandate_capital_value_v2 >= 1
+ NOT = { has_variable = ffpa_usa_amendment_$CLAUSE$_v2 }
+}

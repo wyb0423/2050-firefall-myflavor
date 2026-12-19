@@ -1,0 +1,252 @@
+ffpa_usa_doctrine_button_v2 = {
+ name = ffpa_usa_doctrine_button_v2
+ desc = ffpa_usa_doctrine_button_desc_v2
+ visible = { country_definition = cd:USA NOT = { has_variable = ffpa_usa_americas_doctrine_v2 } }
+ possible = { custom_tooltip = { text = ffpa_usa_doctrine_ready_tt_v2 ffpa_usa_can_open_doctrine_v2 = yes } }
+ effect = {
+  if = {
+   limit = { ffpa_usa_can_open_doctrine_v2 = yes }
+   hidden_effect = {
+    ffpa_usa_next_ticket_v2 = { KEY = doctrine }
+    set_variable = { name = ffpa_usa_doctrine_pending_v2 months = 6 }
+   }
+   trigger_event = { id = ffpa_usa_flavor.141 popup = yes }
+  }
+ }
+ ai_chance = { value = 100 }
+}
+
+ffpa_usa_treaty_canada_button_v2 = {
+ name = ffpa_usa_treaty_canada_button_v2
+ desc = ffpa_usa_treaty_canada_button_desc_v2
+ visible = { ffpa_usa_cooperation_v2 = yes }
+ possible = { custom_tooltip = { text = ffpa_usa_treaty_ready_tt_v2 ffpa_usa_can_offer_canada_v2 = yes } }
+ effect = {
+  custom_tooltip = ffpa_usa_treaty_terms_tt_v2
+  hidden_effect = {
+   if = {
+    limit = { ffpa_usa_can_offer_canada_v2 = yes }
+    if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = CAN } }
+     ffpa_usa_send_offer_v2 = { SIDE = canada TAG = CAN }
+    }
+    else_if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = ZZZSASKATCHEWANCITY } }
+     ffpa_usa_send_offer_v2 = { SIDE = canada TAG = ZZZSASKATCHEWANCITY }
+    }
+    else_if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = ZZZQUEBECWOOD } }
+     ffpa_usa_send_offer_v2 = { SIDE = canada TAG = ZZZQUEBECWOOD }
+    }
+    else_if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = ZZZALBERTAMINE } }
+     ffpa_usa_send_offer_v2 = { SIDE = canada TAG = ZZZALBERTAMINE }
+    }
+   }
+  }
+ }
+ ai_chance = { value = 10 }
+}
+
+ffpa_usa_treaty_mexico_button_v2 = {
+ name = ffpa_usa_treaty_mexico_button_v2
+ desc = ffpa_usa_treaty_mexico_button_desc_v2
+ visible = { ffpa_usa_cooperation_v2 = yes }
+ possible = { custom_tooltip = { text = ffpa_usa_treaty_ready_tt_v2 ffpa_usa_can_offer_mexico_v2 = yes } }
+ effect = {
+  custom_tooltip = ffpa_usa_treaty_terms_tt_v2
+  hidden_effect = {
+   if = {
+    limit = { ffpa_usa_can_offer_mexico_v2 = yes }
+    if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = MEX } }
+     ffpa_usa_send_offer_v2 = { SIDE = mexico TAG = MEX }
+    }
+    else_if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = ZZZMEXICOCITY } }
+     ffpa_usa_send_offer_v2 = { SIDE = mexico TAG = ZZZMEXICOCITY }
+    }
+    else_if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = ZZZJALISCOMINE } }
+     ffpa_usa_send_offer_v2 = { SIDE = mexico TAG = ZZZJALISCOMINE }
+    }
+    else_if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = ZZZSINALOAWOOD } }
+     ffpa_usa_send_offer_v2 = { SIDE = mexico TAG = ZZZSINALOAWOOD }
+    }
+    else_if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = ZZZOAXACAMINE } }
+     ffpa_usa_send_offer_v2 = { SIDE = mexico TAG = ZZZOAXACAMINE }
+    }
+    else_if = {
+     limit = { ffpa_usa_treaty_candidate_v2 = { TAG = ZZZYUCATANFARM } }
+     ffpa_usa_send_offer_v2 = { SIDE = mexico TAG = ZZZYUCATANFARM }
+    }
+   }
+  }
+ }
+ ai_chance = { value = 10 }
+}
+
+ffpa_usa_mandate_budget_button_v2 = {
+ name = ffpa_usa_mandate_budget_button_v2
+ desc = ffpa_usa_mandate_budget_button_desc_v2
+ visible = { ffpa_usa_mandate_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_mandate_budget_ready_tt_v2 ffpa_usa_mandate_can_budget_v2 = yes }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_mandate_can_budget_v2 = yes }
+   add_modifier = { name = ffpa_usa_mandate_budget_v2 months = 12 }
+   add_modifier = { name = ffpa_usa_mandate_budget_cost_v2 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_mandate_budget_cooldown_v2 months = 24 }
+   }
+  }
+ }
+ ai_chance = {
+  value = 0
+  if = { limit = { government_legitimacy < 65 in_default = no scaled_debt < 0.75 } add = 25 }
+ }
+}
+
+ffpa_usa_mandate_audit_button_v2 = {
+ name = ffpa_usa_mandate_audit_button_v2
+ desc = ffpa_usa_mandate_audit_button_desc_v2
+ visible = { ffpa_usa_mandate_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_mandate_audit_ready_tt_v2 ffpa_usa_mandate_can_audit_v2 = yes }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_mandate_can_audit_v2 = yes }
+   add_modifier = { name = ffpa_usa_mandate_audit_v2 months = 12 }
+   custom_tooltip = ffpa_usa_mandate_audit_effect_tt_v2
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_mandate_audit_cooldown_v2 months = 30 }
+    set_variable = ffpa_usa_mandate_next_buffer_v2
+    ffpa_usa_reduce_strain_v2 = { AMOUNT = 3 }
+   }
+  }
+ }
+ ai_chance = {
+  value = 0
+  if = { limit = { OR = { scaled_debt >= 0.45 ffpa_usa_mandate_strain_value_v2 >= 3 } } add = 25 }
+ }
+}
+
+ffpa_usa_mandate_relief_button_v2 = {
+ name = ffpa_usa_mandate_relief_button_v2
+ desc = ffpa_usa_mandate_relief_button_desc_v2
+ visible = { ffpa_usa_mandate_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_mandate_relief_ready_tt_v2 ffpa_usa_mandate_can_relief_v2 = yes }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_mandate_can_relief_v2 = yes }
+   add_modifier = { name = ffpa_usa_mandate_relief_v2 months = 12 }
+   add_modifier = { name = ffpa_usa_mandate_relief_cost_v2 multiplier = ffpa_fiscal_weekly_medium_v1 months = 12 }
+   add_radicals = { value = -0.02 strata = lower }
+   add_radicals = { value = -0.02 strata = middle }
+   custom_tooltip = ffpa_usa_mandate_relief_effect_tt_v2
+   hidden_effect = {
+    set_variable = { name = ffpa_usa_mandate_relief_cooldown_v2 months = 36 }
+    ffpa_usa_reduce_strain_v2 = { AMOUNT = 6 }
+   }
+  }
+ }
+ ai_chance = {
+  value = 0
+  if = { limit = { OR = { ffpa_usa_mandate_strain_value_v2 >= 6 radical_fraction = { value >= 0.12 } } } add = 25 }
+ }
+}
+
+ffpa_usa_amendment_commerce_button_v2 = {
+ name = ffpa_usa_amendment_commerce_button_v2
+ desc = ffpa_usa_amendment_commerce_button_desc_v2
+ visible = { ffpa_usa_mandate_eligible_v2 = yes NOT = { has_variable = ffpa_usa_amendment_commerce_v2 } }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_ratification_ready_tt_v2 ffpa_usa_can_ratify_v2 = { CLAUSE = commerce } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_can_ratify_v2 = { CLAUSE = commerce } }
+   custom_tooltip = ffpa_usa_amendment_commerce_tt_v2
+   hidden_effect = {
+    change_variable = { name = ffpa_usa_mandate_capital_v2 add = -1 }
+    set_variable = ffpa_usa_amendment_commerce_v2
+    ffpa_sync_usa_amendments_v2 = yes
+    trigger_event = { id = ffpa_usa_flavor.161 popup = yes }
+   }
+  }
+ }
+ ai_chance = { value = 50 }
+}
+
+ffpa_usa_amendment_fiscal_button_v2 = {
+ name = ffpa_usa_amendment_fiscal_button_v2
+ desc = ffpa_usa_amendment_fiscal_button_desc_v2
+ visible = { ffpa_usa_mandate_eligible_v2 = yes NOT = { has_variable = ffpa_usa_amendment_fiscal_v2 } }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_ratification_ready_tt_v2 ffpa_usa_can_ratify_v2 = { CLAUSE = fiscal } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_can_ratify_v2 = { CLAUSE = fiscal } }
+   custom_tooltip = ffpa_usa_amendment_fiscal_tt_v2
+   hidden_effect = {
+    change_variable = { name = ffpa_usa_mandate_capital_v2 add = -1 }
+    set_variable = ffpa_usa_amendment_fiscal_v2
+    ffpa_sync_usa_amendments_v2 = yes
+    trigger_event = { id = ffpa_usa_flavor.162 popup = yes }
+   }
+  }
+ }
+ ai_chance = { value = 50 }
+}
+
+ffpa_usa_amendment_science_button_v2 = {
+ name = ffpa_usa_amendment_science_button_v2
+ desc = ffpa_usa_amendment_science_button_desc_v2
+ visible = { ffpa_usa_mandate_eligible_v2 = yes NOT = { has_variable = ffpa_usa_amendment_science_v2 } }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_ratification_ready_tt_v2 ffpa_usa_can_ratify_v2 = { CLAUSE = science } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_can_ratify_v2 = { CLAUSE = science } }
+   custom_tooltip = ffpa_usa_amendment_science_tt_v2
+   hidden_effect = {
+    change_variable = { name = ffpa_usa_mandate_capital_v2 add = -1 }
+    set_variable = ffpa_usa_amendment_science_v2
+    ffpa_sync_usa_amendments_v2 = yes
+    trigger_event = { id = ffpa_usa_flavor.163 popup = yes }
+   }
+  }
+ }
+ ai_chance = { value = 50 }
+}
+
+ffpa_usa_amendment_rights_button_v2 = {
+ name = ffpa_usa_amendment_rights_button_v2
+ desc = ffpa_usa_amendment_rights_button_desc_v2
+ visible = { ffpa_usa_mandate_eligible_v2 = yes NOT = { has_variable = ffpa_usa_amendment_rights_v2 } }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_ratification_ready_tt_v2 ffpa_usa_can_ratify_v2 = { CLAUSE = rights } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_can_ratify_v2 = { CLAUSE = rights } }
+   custom_tooltip = ffpa_usa_amendment_rights_tt_v2
+   hidden_effect = {
+    change_variable = { name = ffpa_usa_mandate_capital_v2 add = -1 }
+    set_variable = ffpa_usa_amendment_rights_v2
+    ffpa_sync_usa_amendments_v2 = yes
+    trigger_event = { id = ffpa_usa_flavor.164 popup = yes }
+   }
+  }
+ }
+ ai_chance = { value = 50 }
+}

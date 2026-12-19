@@ -1,0 +1,67 @@
+# USA country scope throughout. Keep the diplomatic desk accessible after reunification.
+je_ffpa_usa_continental_union_v2 = {
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+ group = je_group_ffpa_north_america
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_union_effects_v2" container = "custom_widget_container_je_icon" }
+ scripted_progress_bar = ffpa_usa_mainland_bar_v2
+ scripted_button = ffpa_usa_doctrine_button_v2
+ scripted_button = ffpa_usa_treaty_canada_button_v2
+ scripted_button = ffpa_usa_treaty_mexico_button_v2
+ is_shown_when_inactive = { always = no }
+ possible = { country_definition = cd:USA }
+ immediate = { ffpa_usa_refresh_union_v2 = yes }
+ on_weekly_pulse = { effect = { ffpa_usa_refresh_union_v2 = yes } }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { country_definition = cd:USA } }
+  effect = { ffpa_usa_union_mandate_v2_suspend = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = { always = no }
+ }
+ progressbar = no
+ weight = 130
+ should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+# Gate 2 owns the single monthly country pulse. The red strip has its own
+# container so the cycle bar remains the only native row above that container.
+je_ffpa_usa_federal_mandate_v2 = {
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ group = je_group_ffpa_north_america
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_mandate_effects_v2" container = "custom_widget_container_je_icon" }
+ scripted_progress_bar = ffpa_usa_mandate_cycle_bar_v2
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_mandate_strain_bar_v2" container = "custom_widget_container_4" }
+ status_desc = { first_valid = { triggered_desc = { desc = je_ffpa_usa_federal_mandate_v2_status } } }
+ scripted_button = ffpa_usa_mandate_budget_button_v2
+ scripted_button = ffpa_usa_mandate_audit_button_v2
+ scripted_button = ffpa_usa_mandate_relief_button_v2
+ scripted_button = ffpa_usa_amendment_commerce_button_v2
+ scripted_button = ffpa_usa_amendment_fiscal_button_v2
+ scripted_button = ffpa_usa_amendment_science_button_v2
+ scripted_button = ffpa_usa_amendment_rights_button_v2
+ is_shown_when_inactive = { always = no }
+ possible = { ffpa_usa_mandate_eligible_v2 = yes }
+ immediate = { ffpa_usa_mandate_initialize_v2 = yes }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { NOT = { ffpa_usa_mandate_eligible_v2 = yes } }
+  effect = { ffpa_usa_union_mandate_v2_suspend = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = { always = no }
+ }
+ progressbar = no
+ weight = 120
+ should_be_pinned_by_default_uninvolved_or_context = yes
+}

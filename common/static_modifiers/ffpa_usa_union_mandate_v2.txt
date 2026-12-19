@@ -1,0 +1,125 @@
+ffpa_usa_union_integration_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds
+ state_incorporation_speed_mult = 0.15
+}
+
+ffpa_usa_mandate_grid_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_rail_corridor.dds
+ building_group_bg_infrastructure_construction_efficiency_add = 0.12
+ building_group_bg_power_throughput_add = 0.06
+}
+
+ffpa_usa_mandate_industry_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+ state_tax_capacity_mult = 0.08
+ state_capitalists_investment_pool_efficiency_mult = 0.08
+}
+
+ffpa_usa_mandate_science_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_village_school.dds
+ country_tech_research_speed_mult = 0.10
+ building_training_rate_mult = 0.10
+}
+
+ffpa_usa_mandate_labor_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_state_lines.dds
+ state_turmoil_effects_mult = -0.12
+ state_education_access_add = 0.05
+}
+
+ffpa_usa_mandate_emergency_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds
+ state_construction_mult = 0.15
+ country_authority_add = 150
+ country_law_enactment_speed_mult = 0.15
+}
+
+ffpa_usa_mandate_budget_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds
+ country_legitimacy_base_add = 5
+ state_turmoil_effects_mult = -0.10
+}
+
+ffpa_usa_mandate_budget_cost_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_treasury_census.dds
+ country_expenses_add = 1
+}
+
+ffpa_usa_mandate_audit_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_survey.dds
+ state_construction_mult = -0.05
+ country_loan_interest_rate_mult = -0.10
+ country_legitimacy_base_add = 3
+}
+
+ffpa_usa_mandate_relief_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_lifeline.dds
+ state_turmoil_effects_mult = -0.15
+}
+
+ffpa_usa_mandate_relief_cost_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_bread.dds
+ country_expenses_add = 1
+}
+
+ffpa_usa_mandate_compromise_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_public_polity.dds
+ country_legitimacy_base_add = 5
+ country_bureaucracy_mult = 0.05
+}
+
+ffpa_usa_mandate_appropriations_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_waterworks.dds
+ state_construction_mult = 0.08
+ country_legitimacy_base_add = -5
+}
+
+ffpa_usa_mandate_licenses_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_trade_corridor.dds
+ building_group_bg_manufacturing_throughput_add = 0.08
+ country_legitimacy_base_add = -5
+}
+
+ffpa_usa_mandate_subsidies_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_urban_axis.dds
+ building_group_bg_power_throughput_add = 0.10
+ country_legitimacy_base_add = -5
+}
+
+ffpa_usa_mandate_automation_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds
+ building_group_bg_manufacturing_throughput_add = 0.10
+ state_turmoil_effects_mult = 0.10
+}
+
+ffpa_usa_mandate_procurement_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_naval_arsenal.dds
+ country_tech_research_speed_mult = 0.08
+ country_bureaucracy_mult = -0.06
+}
+
+ffpa_usa_mandate_extension_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds
+ country_authority_add = 100
+ country_legitimacy_base_add = -8
+}
+
+ffpa_usa_mandate_confidence_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+ country_legitimacy_base_add = 4
+ country_bureaucracy_mult = 0.06
+}
+
+ffpa_usa_mandate_shutdown_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_polity_fracture.dds
+ country_law_enactment_speed_mult = -0.20
+ country_bureaucracy_mult = -0.12
+ state_construction_mult = -0.12
+ building_group_bg_manufacturing_throughput_add = -0.12
+}
+
+ffpa_usa_mandate_caretaker_v2 = {
+ icon = gfx/interface/icons/ffpa_icons/ffpa_icon_registers.dds
+ country_bureaucracy_mult = 0.06
+ country_authority_add = -50
+}

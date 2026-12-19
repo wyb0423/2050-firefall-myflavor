@@ -1,0 +1,696 @@
+namespace = ffpa_usa_flavor
+
+ffpa_usa_flavor.140 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.140.t
+ desc = ffpa_usa_flavor.140.desc
+ flavor = ffpa_usa_flavor.140.flavor
+ gui_window = event_window_superevent_modern
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { country_definition = cd:USA NOT = { has_variable = ffpa_usa_continental_union_complete_v2 } ffpa_usa_owns_all_49_mainland_v2 = yes }
+ immediate = {
+  set_variable = ffpa_usa_continental_union_complete_v2
+  ffpa_sync_usa_continental_union_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.140.a
+  default_option = yes
+  custom_tooltip = ffpa_usa_union_complete_tt_v2
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.141 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.141.t
+ desc = ffpa_usa_flavor.141.desc
+ flavor = ffpa_usa_flavor.141.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_doctrine_ready_v2 = yes has_variable = ffpa_usa_doctrine_pending_v2 has_variable = ffpa_usa_doctrine_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_doctrine_ticket value = var:ffpa_usa_doctrine_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.141.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_doctrine_reply_v2 = yes }
+   custom_tooltip = ffpa_usa_cooperation_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_doctrine_pending_v2
+    set_variable = { name = ffpa_usa_americas_doctrine_v2 value = 1 }
+    if = {
+     limit = {
+      has_dlc_feature = power_bloc_features
+      is_subject = no
+      is_in_power_bloc = no
+      is_power_bloc_leader = no
+     }
+     create_power_bloc = {
+      name = ffpa_usa_new_americas_compact_v2
+      map_color = { 48 81 123 }
+      identity = identity_trade_league
+      principle = principle_internal_trade_2
+     }
+    }
+    ffpa_sync_usa_continental_union_v2 = yes
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.141.b
+  if = {
+   limit = { ffpa_usa_doctrine_reply_v2 = yes }
+   custom_tooltip = ffpa_usa_restraint_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_doctrine_pending_v2
+    set_variable = { name = ffpa_usa_americas_doctrine_v2 value = 2 }
+    ffpa_usa_evolve_ig_armed_forces_joint_v2 = yes
+    ffpa_sync_usa_continental_union_v2 = yes
+   }
+  }
+  ai_chance = { factor = 8 }
+ }
+}
+
+ffpa_usa_flavor.142 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.142.t
+ desc = ffpa_usa_flavor.142.desc
+ flavor = ffpa_usa_flavor.142.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_offer_current_v2 = yes }
+ option = {
+  name = ffpa_usa_flavor.142.a
+  trigger = { ffpa_usa_offer_signable_v2 = yes }
+  if = {
+   limit = { ffpa_usa_offer_signable_v2 = yes }
+   create_treaty = {
+    first_country = scope:ffpa_usa_offer_sender
+    second_country = root
+    is_draft = no
+    binding_period = { years = 10 }
+    articles_to_create = {
+     { article = trade_privilege source_country = scope:ffpa_usa_offer_sender target_country = root }
+     { article = trade_privilege source_country = root target_country = scope:ffpa_usa_offer_sender }
+     { article = foreign_investment_rights source_country = scope:ffpa_usa_offer_sender target_country = root }
+     { article = foreign_investment_rights source_country = root target_country = scope:ffpa_usa_offer_sender }
+     { article = defensive_pact }
+    }
+   }
+   hidden_effect = { ffpa_usa_offer_receipt_v2 = { EVENT = 143 } }
+  }
+  else_if = {
+   limit = { ffpa_usa_offer_current_v2 = yes }
+   hidden_effect = { ffpa_usa_offer_receipt_v2 = { EVENT = 144 } }
+  }
+  ai_chance = {
+   factor = 5
+   modifier = { factor = 3 scope:ffpa_usa_offer_sender ?= { relations:root >= 50 } }
+  }
+ }
+ option = {
+  name = ffpa_usa_flavor.142.b
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_offer_current_v2 = yes }
+   hidden_effect = { ffpa_usa_offer_receipt_v2 = { EVENT = 144 } }
+  }
+  ai_chance = { factor = 5 }
+ }
+}
+
+ffpa_usa_flavor.143 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.143.t
+ desc = ffpa_usa_flavor.143.desc
+ flavor = ffpa_usa_flavor.143.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_cooperation_v2 = yes }
+ option = { name = ffpa_usa_flavor.143.a default_option = yes ai_chance = { factor = 1 } }
+}
+
+ffpa_usa_flavor.144 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.144.t
+ desc = ffpa_usa_flavor.144.desc
+ flavor = ffpa_usa_flavor.144.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_cooperation_v2 = yes }
+ option = { name = ffpa_usa_flavor.144.a default_option = yes ai_chance = { factor = 1 } }
+}
+
+ffpa_usa_flavor.150 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.150.t
+ desc = ffpa_usa_flavor.150.desc
+ flavor = ffpa_usa_flavor.150.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 150 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.150.a
+  default_option = yes
+  if = {
+   limit = {
+    ffpa_usa_mandate_reply_v2 = { EVENT = 150 }
+    NOT = { has_variable = ffpa_usa_mandate_act_v2 }
+    NOT = { has_variable = ffpa_usa_mandate_repair_v2 }
+   }
+   custom_tooltip = ffpa_usa_mandate_grid_status_v2
+   hidden_effect = {
+    ffpa_usa_mandate_sign_v2 = { ACT = 1 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_grid_v2 months = 48 }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.150.b
+  if = {
+   limit = {
+    ffpa_usa_mandate_reply_v2 = { EVENT = 150 }
+    NOT = { has_variable = ffpa_usa_mandate_act_v2 }
+    NOT = { has_variable = ffpa_usa_mandate_repair_v2 }
+   }
+   custom_tooltip = ffpa_usa_mandate_industry_status_v2
+   hidden_effect = {
+    ffpa_usa_mandate_sign_v2 = { ACT = 2 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_industry_v2 months = 48 }
+  }
+  ai_chance = { factor = 8 }
+ }
+ option = {
+  name = ffpa_usa_flavor.150.c
+  if = {
+   limit = {
+    ffpa_usa_mandate_reply_v2 = { EVENT = 150 }
+    NOT = { has_variable = ffpa_usa_mandate_act_v2 }
+    NOT = { has_variable = ffpa_usa_mandate_repair_v2 }
+   }
+   custom_tooltip = ffpa_usa_mandate_science_status_v2
+   hidden_effect = {
+    ffpa_usa_mandate_sign_v2 = { ACT = 3 }
+    set_variable = { name = ffpa_usa_mandate_literacy_base_v2 value = root.literacy_rate }
+    set_variable = { name = ffpa_usa_mandate_university_base_v2 value = ffpa_usa_mandate_universities_v2 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_science_v2 months = 48 }
+  }
+  ai_chance = { factor = 8 }
+ }
+ option = {
+  name = ffpa_usa_flavor.150.d
+  if = {
+   limit = {
+    ffpa_usa_mandate_reply_v2 = { EVENT = 150 }
+    NOT = { has_variable = ffpa_usa_mandate_act_v2 }
+    NOT = { has_variable = ffpa_usa_mandate_repair_v2 }
+   }
+   custom_tooltip = ffpa_usa_mandate_labor_status_v2
+   hidden_effect = {
+    ffpa_usa_mandate_sign_v2 = { ACT = 4 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_labor_v2 months = 48 }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.150.e
+  if = {
+   limit = {
+    ffpa_usa_mandate_reply_v2 = { EVENT = 150 }
+    NOT = { has_variable = ffpa_usa_mandate_act_v2 }
+    NOT = { has_variable = ffpa_usa_mandate_repair_v2 }
+   }
+   custom_tooltip = ffpa_usa_mandate_emergency_status_v2
+   hidden_effect = {
+    ffpa_usa_mandate_sign_v2 = { ACT = 5 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_emergency_v2 months = 48 }
+  }
+  ai_chance = { factor = 3 }
+ }
+}
+
+ffpa_usa_flavor.151 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.151.t
+ desc = ffpa_usa_flavor.151.desc
+ flavor = ffpa_usa_flavor.151.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 151 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.151.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 151 } ffpa_usa_mandate_running_v2 = yes }
+   custom_tooltip = ffpa_usa_mandate_compromise_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_reduce_strain_v2 = { AMOUNT = 3 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_compromise_v2 months = 24 }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.151.b
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 151 } ffpa_usa_mandate_running_v2 = yes }
+   hidden_effect = { remove_variable = ffpa_usa_mandate_pending_v2 }
+   add_modifier = { name = ffpa_usa_mandate_appropriations_v2 months = 24 }
+  }
+  ai_chance = { factor = 6 }
+ }
+}
+
+ffpa_usa_flavor.152 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.152.t
+ desc = ffpa_usa_flavor.152.desc
+ flavor = ffpa_usa_flavor.152.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 152 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.152.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 152 } ffpa_usa_mandate_running_v2 = yes }
+   custom_tooltip = ffpa_usa_mandate_compromise_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_reduce_strain_v2 = { AMOUNT = 3 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_compromise_v2 months = 24 }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.152.b
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 152 } ffpa_usa_mandate_running_v2 = yes }
+   hidden_effect = { remove_variable = ffpa_usa_mandate_pending_v2 }
+   add_modifier = { name = ffpa_usa_mandate_licenses_v2 months = 24 }
+  }
+  ai_chance = { factor = 6 }
+ }
+}
+
+ffpa_usa_flavor.153 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.153.t
+ desc = ffpa_usa_flavor.153.desc
+ flavor = ffpa_usa_flavor.153.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 153 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.153.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 153 } ffpa_usa_mandate_running_v2 = yes }
+   custom_tooltip = ffpa_usa_mandate_compromise_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_reduce_strain_v2 = { AMOUNT = 3 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_compromise_v2 months = 24 }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.153.b
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 153 } ffpa_usa_mandate_running_v2 = yes }
+   hidden_effect = { remove_variable = ffpa_usa_mandate_pending_v2 }
+   add_modifier = { name = ffpa_usa_mandate_subsidies_v2 months = 24 }
+  }
+  ai_chance = { factor = 6 }
+ }
+}
+
+ffpa_usa_flavor.154 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.154.t
+ desc = ffpa_usa_flavor.154.desc
+ flavor = ffpa_usa_flavor.154.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 154 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.154.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 154 } ffpa_usa_mandate_running_v2 = yes }
+   custom_tooltip = ffpa_usa_mandate_compromise_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_reduce_strain_v2 = { AMOUNT = 3 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_compromise_v2 months = 24 }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.154.b
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 154 } ffpa_usa_mandate_running_v2 = yes }
+   hidden_effect = { remove_variable = ffpa_usa_mandate_pending_v2 }
+   add_modifier = { name = ffpa_usa_mandate_automation_v2 months = 24 }
+  }
+  ai_chance = { factor = 6 }
+ }
+}
+
+ffpa_usa_flavor.155 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.155.t
+ desc = ffpa_usa_flavor.155.desc
+ flavor = ffpa_usa_flavor.155.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 155 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.155.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 155 } ffpa_usa_mandate_running_v2 = yes }
+   custom_tooltip = ffpa_usa_mandate_compromise_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_reduce_strain_v2 = { AMOUNT = 3 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_compromise_v2 months = 24 }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.155.b
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 155 } ffpa_usa_mandate_running_v2 = yes }
+   hidden_effect = { remove_variable = ffpa_usa_mandate_pending_v2 }
+   add_modifier = { name = ffpa_usa_mandate_procurement_v2 months = 24 }
+  }
+  ai_chance = { factor = 6 }
+ }
+}
+
+ffpa_usa_flavor.156 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.156.t
+ desc = ffpa_usa_flavor.156.desc
+ flavor = ffpa_usa_flavor.156.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 156 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.156.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 156 } ffpa_usa_mandate_running_v2 = yes }
+   custom_tooltip = ffpa_usa_mandate_compromise_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_reduce_strain_v2 = { AMOUNT = 3 }
+   }
+   add_modifier = { name = ffpa_usa_mandate_compromise_v2 months = 24 }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.156.b
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 156 } ffpa_usa_mandate_running_v2 = yes }
+   hidden_effect = { remove_variable = ffpa_usa_mandate_pending_v2 }
+   add_modifier = { name = ffpa_usa_mandate_extension_v2 months = 24 }
+  }
+  ai_chance = { factor = 6 }
+ }
+}
+
+ffpa_usa_flavor.160 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.160.t
+ desc = ffpa_usa_flavor.160.desc
+ flavor = ffpa_usa_flavor.160.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 160 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.160.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 160 } }
+   custom_tooltip = ffpa_usa_mandate_success_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_mandate_issue_v2 = { EVENT = 150 }
+   }
+  }
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.161 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.161.t
+ desc = ffpa_usa_flavor.161.desc
+ flavor = ffpa_usa_flavor.161.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_amendment_commerce_v2 }
+ option = {
+  name = ffpa_usa_flavor.161.a
+  default_option = yes
+  custom_tooltip = ffpa_usa_amendment_commerce_tt_v2
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.162 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.162.t
+ desc = ffpa_usa_flavor.162.desc
+ flavor = ffpa_usa_flavor.162.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_amendment_fiscal_v2 }
+ option = {
+  name = ffpa_usa_flavor.162.a
+  default_option = yes
+  custom_tooltip = ffpa_usa_amendment_fiscal_tt_v2
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.163 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.163.t
+ desc = ffpa_usa_flavor.163.desc
+ flavor = ffpa_usa_flavor.163.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_amendment_science_v2 }
+ option = {
+  name = ffpa_usa_flavor.163.a
+  default_option = yes
+  custom_tooltip = ffpa_usa_amendment_science_tt_v2
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.164 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.164.t
+ desc = ffpa_usa_flavor.164.desc
+ flavor = ffpa_usa_flavor.164.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_amendment_rights_v2 }
+ option = {
+  name = ffpa_usa_flavor.164.a
+  default_option = yes
+  custom_tooltip = ffpa_usa_amendment_rights_tt_v2
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.165 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.165.t
+ desc = ffpa_usa_flavor.165.desc
+ flavor = ffpa_usa_flavor.165.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 165 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.165.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 165 } }
+   custom_tooltip = ffpa_usa_mandate_failure_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_mandate_issue_v2 = { EVENT = 166 }
+   }
+  }
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_usa_flavor.166 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.166.t
+ desc = ffpa_usa_flavor.166.desc
+ flavor = ffpa_usa_flavor.166.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 166 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.166.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 166 } has_variable = ffpa_usa_mandate_repair_v2 }
+   hidden_effect = { remove_variable = ffpa_usa_mandate_pending_v2 }
+   add_modifier = { name = ffpa_usa_mandate_caretaker_v2 months = 12 }
+  }
+  ai_chance = { factor = 8 }
+ }
+ option = {
+  name = ffpa_usa_flavor.166.b
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 166 } has_variable = ffpa_usa_mandate_repair_v2 }
+   custom_tooltip = ffpa_usa_mandate_recovery_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_reduce_strain_v2 = { AMOUNT = 4 }
+   }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.167 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.167.t
+ desc = ffpa_usa_flavor.167.desc
+ flavor = ffpa_usa_flavor.167.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 167 has_variable = ffpa_usa_mandate_serial_v2 }
+ immediate = {
+  save_scope_value_as = { name = ffpa_usa_mandate_ticket value = var:ffpa_usa_mandate_serial_v2 }
+ }
+ option = {
+  name = ffpa_usa_flavor.167.a
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_mandate_reply_v2 = { EVENT = 167 } }
+   custom_tooltip = ffpa_usa_mandate_restart_tt_v2
+   hidden_effect = {
+    remove_variable = ffpa_usa_mandate_pending_v2
+    ffpa_usa_mandate_issue_v2 = { EVENT = 150 }
+   }
+  }
+  ai_chance = { factor = 1 }
+ }
+}
