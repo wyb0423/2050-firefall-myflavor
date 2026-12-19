@@ -1,0 +1,1149 @@
+# USA country context. Losing full control pauses the project until possible holds again.
+# Each any_scope_state checks one owned state. Building checks and level sums stay inside
+# that state. On completion every_scope_state awards only the listed states, once.
+# Tech & Res includes telecom in power and gas/water in mining. They do not qualify here.
+# TODO(art): use existing North American journal icons until regional artwork ships.
+
+je_ffpa_usa_region_northeast_corridor = {
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+	group = je_group_ffpa_usa_regional_works
+	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_northeast_corridor_cmf_project" container = "custom_widget_container_4" }
+	should_be_pinned_by_default_uninvolved_or_context = no
+	weight = 90
+	can_deactivate = yes
+
+	is_shown_when_inactive = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		NOT = { has_variable = ffpa_usa_region_northeast_corridor_complete_v2 }
+	}
+	possible = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		hidden_trigger = { NOT = { has_variable = ffpa_usa_region_northeast_corridor_complete_v2 } }
+		owns_entire_state_region = STATE_NEW_YORK
+		owns_entire_state_region = STATE_PENNSYLVANIA
+		owns_entire_state_region = STATE_MASSACHUSETTS
+		owns_entire_state_region = STATE_NEW_JERSEY
+		owns_entire_state_region = STATE_CONNECTICUT
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:USA } }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_NEW_YORK
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 5 }
+				any_scope_building = { is_building_type = building_port level >= 5 }
+				any_scope_building = { is_building_type = building_government_administration level >= 5 }
+			}
+			any_scope_state = {
+				state_region = s:STATE_PENNSYLVANIA
+				market_access >= 0.85
+				turmoil < 0.20
+				custom_tooltip = {
+					text = ffpa_usa_reg_transport_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_railway
+							is_building_type = building_port
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_MASSACHUSETTS
+				market_access >= 0.85
+				turmoil < 0.20
+				custom_tooltip = {
+					text = ffpa_usa_reg_transport_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_railway
+							is_building_type = building_port
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_NEW_JERSEY
+				market_access >= 0.85
+				turmoil < 0.20
+				custom_tooltip = {
+					text = ffpa_usa_reg_transport_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_railway
+							is_building_type = building_port
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_CONNECTICUT
+				market_access >= 0.85
+				turmoil < 0.20
+				custom_tooltip = {
+					text = ffpa_usa_reg_transport_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_railway
+							is_building_type = building_port
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = ffpa_usa_region_northeast_corridor_complete_v2
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = ffpa_usa_reg_northeast_corridor }
+					OR = {
+						state_region = s:STATE_NEW_YORK
+						state_region = s:STATE_PENNSYLVANIA
+						state_region = s:STATE_MASSACHUSETTS
+						state_region = s:STATE_NEW_JERSEY
+						state_region = s:STATE_CONNECTICUT
+					}
+				}
+				add_modifier = ffpa_usa_reg_northeast_corridor
+			}
+		}
+	}
+}
+
+je_ffpa_usa_region_great_lakes = {
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+	group = je_group_ffpa_usa_regional_works
+	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_great_lakes_cmf_project" container = "custom_widget_container_4" }
+	should_be_pinned_by_default_uninvolved_or_context = no
+	weight = 89
+	can_deactivate = yes
+
+	is_shown_when_inactive = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		NOT = { has_variable = ffpa_usa_region_great_lakes_complete_v2 }
+	}
+	possible = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		hidden_trigger = { NOT = { has_variable = ffpa_usa_region_great_lakes_complete_v2 } }
+		owns_entire_state_region = STATE_MICHIGAN
+		owns_entire_state_region = STATE_OHIO
+		owns_entire_state_region = STATE_ILLINOIS
+		owns_entire_state_region = STATE_WISCONSIN
+		owns_entire_state_region = STATE_INDIANA
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:USA } }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_MICHIGAN
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 4 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_mobility_tt
+					any_scope_building = {
+						level >= 5
+						OR = {
+							is_building_type = building_automotive_industry
+							is_building_type = building_robotics_industry
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_OHIO
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 4 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_metals_tt
+					any_scope_building = {
+						level >= 5
+						OR = {
+							is_building_type = building_steel_mill
+							is_building_type = building_alloys_plant
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_ILLINOIS
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_industry_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_light_industry
+							is_building_group = bg_heavy_industry
+							is_building_group = bg_military_industry
+							is_building_group = bg_ship_construction
+							is_building_group = bg_power
+						}
+						NOR = {
+							is_building_type = building_telecommunications_industry
+							is_building_type = building_modern_state_baseline
+							is_building_type = building_office
+							is_building_type = building_software_industry
+							is_building_type = building_interactive_media_industry
+							is_building_type = building_datacenter_industry
+							is_building_type = building_ecommerce_logistics
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_WISCONSIN
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_industry_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_light_industry
+							is_building_group = bg_heavy_industry
+							is_building_group = bg_military_industry
+							is_building_group = bg_ship_construction
+							is_building_group = bg_power
+						}
+						NOR = {
+							is_building_type = building_telecommunications_industry
+							is_building_type = building_modern_state_baseline
+							is_building_type = building_office
+							is_building_type = building_software_industry
+							is_building_type = building_interactive_media_industry
+							is_building_type = building_datacenter_industry
+							is_building_type = building_ecommerce_logistics
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_INDIANA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_industry_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_light_industry
+							is_building_group = bg_heavy_industry
+							is_building_group = bg_military_industry
+							is_building_group = bg_ship_construction
+							is_building_group = bg_power
+						}
+						NOR = {
+							is_building_type = building_telecommunications_industry
+							is_building_type = building_modern_state_baseline
+							is_building_type = building_office
+							is_building_type = building_software_industry
+							is_building_type = building_interactive_media_industry
+							is_building_type = building_datacenter_industry
+							is_building_type = building_ecommerce_logistics
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = ffpa_usa_region_great_lakes_complete_v2
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = ffpa_usa_reg_great_lakes }
+					OR = {
+						state_region = s:STATE_MICHIGAN
+						state_region = s:STATE_OHIO
+						state_region = s:STATE_ILLINOIS
+						state_region = s:STATE_WISCONSIN
+						state_region = s:STATE_INDIANA
+					}
+				}
+				add_modifier = ffpa_usa_reg_great_lakes
+			}
+		}
+	}
+}
+
+je_ffpa_usa_region_tva_grid = {
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+	group = je_group_ffpa_usa_regional_works
+	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_tva_grid_cmf_project" container = "custom_widget_container_4" }
+	should_be_pinned_by_default_uninvolved_or_context = no
+	weight = 88
+	can_deactivate = yes
+
+	is_shown_when_inactive = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		NOT = { has_variable = ffpa_usa_region_tva_grid_complete_v2 }
+	}
+	possible = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		hidden_trigger = { NOT = { has_variable = ffpa_usa_region_tva_grid_complete_v2 } }
+		owns_entire_state_region = STATE_TENNESSEE
+		owns_entire_state_region = STATE_KENTUCKY
+		owns_entire_state_region = STATE_WEST_VIRGINIA
+		owns_entire_state_region = STATE_NORTH_CAROLINA
+		owns_entire_state_region = STATE_ALABAMA
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:USA } }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_TENNESSEE
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 3 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_power_total_tt
+					6 <= {
+						value = 0
+						every_scope_building = {
+							limit = {
+								OR = {
+									is_building_type = building_power_plant
+									is_building_type = building_hydroelectric_power_plant
+									is_building_type = building_power_grid_station
+									is_building_type = building_geothermal_power_plant
+									is_building_type = building_renewable_energy_power_plant
+									is_building_type = building_fusion_power_plant
+								}
+							}
+							add = this.level
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_KENTUCKY
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_power_coal_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_power
+							is_building_type = building_coal_mine
+						}
+						NOT = { is_building_type = building_telecommunications_industry }
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_WEST_VIRGINIA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_power_coal_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_power
+							is_building_type = building_coal_mine
+						}
+						NOT = { is_building_type = building_telecommunications_industry }
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_NORTH_CAROLINA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_power_coal_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_power
+							is_building_type = building_coal_mine
+						}
+						NOT = { is_building_type = building_telecommunications_industry }
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_ALABAMA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_power_coal_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_power
+							is_building_type = building_coal_mine
+						}
+						NOT = { is_building_type = building_telecommunications_industry }
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = ffpa_usa_region_tva_grid_complete_v2
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = ffpa_usa_reg_tva_grid }
+					OR = {
+						state_region = s:STATE_TENNESSEE
+						state_region = s:STATE_KENTUCKY
+						state_region = s:STATE_WEST_VIRGINIA
+						state_region = s:STATE_NORTH_CAROLINA
+						state_region = s:STATE_ALABAMA
+					}
+				}
+				add_modifier = ffpa_usa_reg_tva_grid
+			}
+		}
+	}
+}
+
+je_ffpa_usa_region_gulf_energy = {
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+	group = je_group_ffpa_usa_regional_works
+	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_gulf_energy_cmf_project" container = "custom_widget_container_4" }
+	should_be_pinned_by_default_uninvolved_or_context = no
+	weight = 87
+	can_deactivate = yes
+
+	is_shown_when_inactive = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		NOT = { has_variable = ffpa_usa_region_gulf_energy_complete_v2 }
+	}
+	possible = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		hidden_trigger = { NOT = { has_variable = ffpa_usa_region_gulf_energy_complete_v2 } }
+		owns_entire_state_region = STATE_TEXAS
+		owns_entire_state_region = STATE_LOUISIANA
+		owns_entire_state_region = STATE_MISSISSIPPI
+		owns_entire_state_region = STATE_ARKANSAS
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:USA } }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_TEXAS
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 4 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_oil_tt
+					any_scope_building = {
+						level >= 5
+						OR = {
+							is_building_type = building_oil_rig
+							is_building_type = building_chemical_plant
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_LOUISIANA
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_port level >= 4 }
+				any_scope_building = { is_building_type = building_railway level >= 3 }
+			}
+			any_scope_state = {
+				state_region = s:STATE_MISSISSIPPI
+				market_access >= 0.85
+				turmoil < 0.20
+				custom_tooltip = {
+					text = ffpa_usa_reg_transport_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_railway
+							is_building_type = building_port
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_ARKANSAS
+				market_access >= 0.85
+				turmoil < 0.20
+				custom_tooltip = {
+					text = ffpa_usa_reg_transport_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_railway
+							is_building_type = building_port
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = ffpa_usa_region_gulf_energy_complete_v2
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = ffpa_usa_reg_gulf_energy }
+					OR = {
+						state_region = s:STATE_TEXAS
+						state_region = s:STATE_LOUISIANA
+						state_region = s:STATE_MISSISSIPPI
+						state_region = s:STATE_ARKANSAS
+					}
+				}
+				add_modifier = ffpa_usa_reg_gulf_energy
+			}
+		}
+	}
+}
+
+je_ffpa_usa_region_heartland_grain = {
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_state_lines.dds"
+	group = je_group_ffpa_usa_regional_works
+	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_heartland_grain_cmf_project" container = "custom_widget_container_4" }
+	should_be_pinned_by_default_uninvolved_or_context = no
+	weight = 86
+	can_deactivate = yes
+
+	is_shown_when_inactive = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		NOT = { has_variable = ffpa_usa_region_heartland_grain_complete_v2 }
+	}
+	possible = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		hidden_trigger = { NOT = { has_variable = ffpa_usa_region_heartland_grain_complete_v2 } }
+		owns_entire_state_region = STATE_IOWA
+		owns_entire_state_region = STATE_KANSAS
+		owns_entire_state_region = STATE_NEBRASKA
+		owns_entire_state_region = STATE_MINNESOTA
+		owns_entire_state_region = STATE_MISSOURI
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:USA } }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_IOWA
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 3 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_food_5_tt
+					any_scope_building = {
+						level >= 5
+						OR = {
+							is_building_group = bg_staple_crops
+							is_building_type = building_livestock_ranch
+							is_building_type = building_food_industry
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_KANSAS
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 3 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_food_4_tt
+					any_scope_building = {
+						level >= 4
+						OR = {
+							is_building_group = bg_staple_crops
+							is_building_type = building_livestock_ranch
+							is_building_type = building_food_industry
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_NEBRASKA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_food_2_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_staple_crops
+							is_building_type = building_livestock_ranch
+							is_building_type = building_food_industry
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_MINNESOTA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_food_2_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_staple_crops
+							is_building_type = building_livestock_ranch
+							is_building_type = building_food_industry
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_MISSOURI
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_food_2_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_staple_crops
+							is_building_type = building_livestock_ranch
+							is_building_type = building_food_industry
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = ffpa_usa_region_heartland_grain_complete_v2
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = ffpa_usa_reg_heartland_grain }
+					OR = {
+						state_region = s:STATE_IOWA
+						state_region = s:STATE_KANSAS
+						state_region = s:STATE_NEBRASKA
+						state_region = s:STATE_MINNESOTA
+						state_region = s:STATE_MISSOURI
+					}
+				}
+				add_modifier = ffpa_usa_reg_heartland_grain
+			}
+		}
+	}
+}
+
+je_ffpa_usa_region_pacific_silicon = {
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+	group = je_group_ffpa_usa_regional_works
+	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_pacific_silicon_cmf_project" container = "custom_widget_container_4" }
+	should_be_pinned_by_default_uninvolved_or_context = no
+	weight = 85
+	can_deactivate = yes
+
+	is_shown_when_inactive = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		NOT = { has_variable = ffpa_usa_region_pacific_silicon_complete_v2 }
+	}
+	possible = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		hidden_trigger = { NOT = { has_variable = ffpa_usa_region_pacific_silicon_complete_v2 } }
+		owns_entire_state_region = STATE_CALIFORNIA
+		owns_entire_state_region = STATE_WASHINGTON
+		owns_entire_state_region = STATE_OREGON
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:USA } }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_CALIFORNIA
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_university level >= 5 }
+				any_scope_building = { is_building_type = building_port level >= 4 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_computing_tt
+					any_scope_building = {
+						level >= 5
+						OR = {
+							is_building_type = building_electronics_industry
+							is_building_type = building_computer_assembly_plant
+							is_building_type = building_software_industry
+							is_building_type = building_datacenter_industry
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_WASHINGTON
+				market_access >= 0.85
+				turmoil < 0.20
+				custom_tooltip = {
+					text = ffpa_usa_reg_transport_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_railway
+							is_building_type = building_port
+						}
+					}
+				}
+				custom_tooltip = {
+					text = ffpa_usa_reg_campus_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_university
+							is_building_type = building_electronics_industry
+							is_building_type = building_computer_assembly_plant
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_OREGON
+				market_access >= 0.85
+				turmoil < 0.20
+				custom_tooltip = {
+					text = ffpa_usa_reg_transport_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_railway
+							is_building_type = building_port
+						}
+					}
+				}
+				custom_tooltip = {
+					text = ffpa_usa_reg_campus_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_type = building_university
+							is_building_type = building_electronics_industry
+							is_building_type = building_computer_assembly_plant
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = ffpa_usa_region_pacific_silicon_complete_v2
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = ffpa_usa_reg_pacific_silicon }
+					OR = {
+						state_region = s:STATE_CALIFORNIA
+						state_region = s:STATE_WASHINGTON
+						state_region = s:STATE_OREGON
+					}
+				}
+				add_modifier = ffpa_usa_reg_pacific_silicon
+			}
+		}
+	}
+}
+
+je_ffpa_usa_region_sunbelt_aerospace = {
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+	group = je_group_ffpa_usa_regional_works
+	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_sunbelt_aerospace_cmf_project" container = "custom_widget_container_4" }
+	should_be_pinned_by_default_uninvolved_or_context = no
+	weight = 84
+	can_deactivate = yes
+
+	is_shown_when_inactive = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		NOT = { has_variable = ffpa_usa_region_sunbelt_aerospace_complete_v2 }
+	}
+	possible = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		hidden_trigger = { NOT = { has_variable = ffpa_usa_region_sunbelt_aerospace_complete_v2 } }
+		owns_entire_state_region = STATE_GEORGIA
+		owns_entire_state_region = STATE_FLORIDA
+		owns_entire_state_region = STATE_SOUTH_CAROLINA
+		owns_entire_state_region = STATE_ARIZONA
+		owns_entire_state_region = STATE_NEW_MEXICO
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:USA } }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_GEORGIA
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 4 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_precision_tt
+					any_scope_building = {
+						level >= 4
+						OR = {
+							is_building_type = building_alloys_plant
+							is_building_type = building_electronics_industry
+							is_building_type = building_processors_foundry
+							is_building_type = building_robotics_industry
+							is_building_type = building_aircraft_industry
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_FLORIDA
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_port level >= 4 }
+				any_scope_building = { is_building_type = building_university level >= 3 }
+			}
+			any_scope_state = {
+				state_region = s:STATE_SOUTH_CAROLINA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_industry_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_light_industry
+							is_building_group = bg_heavy_industry
+							is_building_group = bg_military_industry
+							is_building_group = bg_ship_construction
+							is_building_group = bg_power
+						}
+						NOR = {
+							is_building_type = building_telecommunications_industry
+							is_building_type = building_modern_state_baseline
+							is_building_type = building_office
+							is_building_type = building_software_industry
+							is_building_type = building_interactive_media_industry
+							is_building_type = building_datacenter_industry
+							is_building_type = building_ecommerce_logistics
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_ARIZONA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_industry_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_light_industry
+							is_building_group = bg_heavy_industry
+							is_building_group = bg_military_industry
+							is_building_group = bg_ship_construction
+							is_building_group = bg_power
+						}
+						NOR = {
+							is_building_type = building_telecommunications_industry
+							is_building_type = building_modern_state_baseline
+							is_building_type = building_office
+							is_building_type = building_software_industry
+							is_building_type = building_interactive_media_industry
+							is_building_type = building_datacenter_industry
+							is_building_type = building_ecommerce_logistics
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_NEW_MEXICO
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_industry_tt
+					any_scope_building = {
+						level >= 2
+						OR = {
+							is_building_group = bg_light_industry
+							is_building_group = bg_heavy_industry
+							is_building_group = bg_military_industry
+							is_building_group = bg_ship_construction
+							is_building_group = bg_power
+						}
+						NOR = {
+							is_building_type = building_telecommunications_industry
+							is_building_type = building_modern_state_baseline
+							is_building_type = building_office
+							is_building_type = building_software_industry
+							is_building_type = building_interactive_media_industry
+							is_building_type = building_datacenter_industry
+							is_building_type = building_ecommerce_logistics
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = ffpa_usa_region_sunbelt_aerospace_complete_v2
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = ffpa_usa_reg_sunbelt_aerospace }
+					OR = {
+						state_region = s:STATE_GEORGIA
+						state_region = s:STATE_FLORIDA
+						state_region = s:STATE_SOUTH_CAROLINA
+						state_region = s:STATE_ARIZONA
+						state_region = s:STATE_NEW_MEXICO
+					}
+				}
+				add_modifier = ffpa_usa_reg_sunbelt_aerospace
+			}
+		}
+	}
+}
+
+je_ffpa_usa_region_rocky_minerals = {
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+	group = je_group_ffpa_usa_regional_works
+	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_rocky_minerals_cmf_project" container = "custom_widget_container_4" }
+	should_be_pinned_by_default_uninvolved_or_context = no
+	weight = 83
+	can_deactivate = yes
+
+	is_shown_when_inactive = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		NOT = { has_variable = ffpa_usa_region_rocky_minerals_complete_v2 }
+	}
+	possible = {
+		country_definition = cd:USA
+		ffpa_usa_regional_works_unlocked_v2 = yes
+		hidden_trigger = { NOT = { has_variable = ffpa_usa_region_rocky_minerals_complete_v2 } }
+		owns_entire_state_region = STATE_COLORADO
+		owns_entire_state_region = STATE_UTAH
+		owns_entire_state_region = STATE_WYOMING
+		owns_entire_state_region = STATE_MONTANA
+		owns_entire_state_region = STATE_NEVADA
+		owns_entire_state_region = STATE_IDAHO
+	}
+
+	outcome = {
+		conclusion_desc = je_standard_failure_conclusion_desc
+		flags = { hidden invalid_outcome }
+		trigger = { NOT = { country_definition = cd:USA } }
+	}
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				state_region = s:STATE_COLORADO
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 4 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_mines_5_tt
+					5 <= {
+						value = 0
+						every_scope_building = {
+							limit = {
+								is_building_group = bg_mining
+								NOR = {
+									is_building_type = building_natural_gas_rig
+									is_building_type = building_water_plant
+								}
+							}
+							add = this.level
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_UTAH
+				market_access >= 0.90
+				turmoil < 0.15
+				any_scope_building = { is_building_type = building_railway level >= 3 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_mines_4_tt
+					4 <= {
+						value = 0
+						every_scope_building = {
+							limit = {
+								is_building_group = bg_mining
+								NOR = {
+									is_building_type = building_natural_gas_rig
+									is_building_type = building_water_plant
+								}
+							}
+							add = this.level
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_WYOMING
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_mines_2_tt
+					any_scope_building = {
+						level >= 2
+						is_building_group = bg_mining
+						NOR = {
+							is_building_type = building_natural_gas_rig
+							is_building_type = building_water_plant
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_MONTANA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_mines_2_tt
+					any_scope_building = {
+						level >= 2
+						is_building_group = bg_mining
+						NOR = {
+							is_building_type = building_natural_gas_rig
+							is_building_type = building_water_plant
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_NEVADA
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_mines_2_tt
+					any_scope_building = {
+						level >= 2
+						is_building_group = bg_mining
+						NOR = {
+							is_building_type = building_natural_gas_rig
+							is_building_type = building_water_plant
+						}
+					}
+				}
+			}
+			any_scope_state = {
+				state_region = s:STATE_IDAHO
+				market_access >= 0.85
+				turmoil < 0.20
+				any_scope_building = { is_building_type = building_railway level >= 2 }
+				custom_tooltip = {
+					text = ffpa_usa_reg_mines_2_tt
+					any_scope_building = {
+						level >= 2
+						is_building_group = bg_mining
+						NOR = {
+							is_building_type = building_natural_gas_rig
+							is_building_type = building_water_plant
+						}
+					}
+				}
+			}
+		}
+		effect = {
+			set_variable = ffpa_usa_region_rocky_minerals_complete_v2
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = ffpa_usa_reg_rocky_minerals }
+					OR = {
+						state_region = s:STATE_COLORADO
+						state_region = s:STATE_UTAH
+						state_region = s:STATE_WYOMING
+						state_region = s:STATE_MONTANA
+						state_region = s:STATE_NEVADA
+						state_region = s:STATE_IDAHO
+					}
+				}
+				add_modifier = ffpa_usa_reg_rocky_minerals
+			}
+		}
+	}
+}
