@@ -1,0 +1,13 @@
+﻿l_english:
+ company_ffpa_usa_continental_grid: "Continental Grid & Transit Authority"
+ company_ffpa_usa_continental_grid_desc: "#lore When a substation goes offline, the dispatchers can reroute a freight train or draw power from another state. The authority keeps both sets of schedules in the same control room.#!"
+ company_ffpa_usa_advanced_mobility: "Continental Mobility & Robotics"
+ company_ffpa_usa_advanced_mobility_desc: "#lore A change to an engine mount used to hold up an entire assembly line. The consortium now sends the same drawings to the alloy works, the engine plant and the engineers who program the welding arms.#!"
+ company_ffpa_usa_frontier_computing: "Frontier Computing & Microsystems"
+ company_ffpa_usa_frontier_computing_desc: "#lore The company tests each batch of chips on its own servers. When a training run stalls, the engineers can trace a fault back to a single board on the assembly floor.#!"
+ ffpa_usa_company_mainland_tt: "The state is in the contiguous United States"
+ prestige_good_ffpa_usa_grid_electricity: "Continental Grid Power"
+ prestige_good_ffpa_usa_continental_transit: "Continental Express Transit"
+ prestige_good_ffpa_usa_industrial_robotics: "Precision Industrial Robotics"
+ prestige_good_ffpa_usa_frontier_ai: "Frontier AI Systems"
+ prestige_good_ffpa_usa_microchips: "Continental Microelectronics"
