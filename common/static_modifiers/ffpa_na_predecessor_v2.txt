@@ -1,0 +1,179 @@
+ffpa_na_state_authority_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ state_tax_capacity_mult = 0.10
+ building_training_rate_mult = 0.10
+ country_bureaucracy_mult = -0.05
+ state_turmoil_effects_mult = 0.08
+}
+
+ffpa_na_city_state_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+ state_pop_qualifications_mult = 0.12
+ building_group_bg_manufacturing_throughput_add = 0.06
+ state_infrastructure_mult = -0.08
+ country_military_wages_mult = 0.08
+}
+
+ffpa_na_farm_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+ building_group_bg_agriculture_throughput_add = 0.10
+ state_birth_rate_mult = 0.05
+ state_construction_mult = -0.08
+ country_production_tech_research_speed_mult = -0.05
+}
+
+ffpa_na_resource_town_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_mining_throughput_add = 0.10
+ building_group_bg_logging_throughput_add = 0.10
+ state_tax_capacity_mult = -0.10
+ country_bureaucracy_mult = -0.06
+}
+
+ffpa_na_legacy_state_authority_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ country_bureaucracy_mult = 0.05
+ country_authority_add = 50
+}
+
+ffpa_na_legacy_city_state_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+ building_group_bg_manufacturing_throughput_add = 0.05
+ state_pop_qualifications_mult = 0.05
+}
+
+ffpa_na_legacy_farm_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+ building_group_bg_agriculture_throughput_add = 0.06
+ state_standard_of_living_add = 0.3
+}
+
+ffpa_na_legacy_resource_town_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_mining_throughput_add = 0.06
+ building_group_bg_logging_throughput_add = 0.06
+ state_construction_mult = 0.05
+}
+
+ffpa_na_homebase_timber_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_logging_throughput_add = 0.10
+ building_furniture_manufactory_throughput_add = 0.10
+ building_paper_mill_throughput_add = 0.10
+}
+
+ffpa_na_homebase_mining_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_mining_throughput_add = 0.10
+ building_steel_mill_throughput_add = 0.10
+}
+
+ffpa_na_homebase_food_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_agriculture_throughput_add = 0.10
+ building_group_bg_ranching_throughput_add = 0.10
+ building_food_industry_throughput_add = 0.10
+}
+
+ffpa_na_homebase_manufacturing_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_manufacturing_throughput_add = 0.10
+}
+
+ffpa_na_homebase_transport_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ state_infrastructure_mult = 0.12
+}
+
+ffpa_na_homebase_expenses_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+ country_expenses_add = 1
+}
+
+ffpa_na_standards_expenses_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+ country_expenses_add = 1
+}
+
+ffpa_na_local_training_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+ state_pop_qualifications_mult = 0.10
+}
+
+ffpa_na_local_standards_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ state_construction_mult = 0.08
+}
+
+ffpa_na_mutual_aid_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_infrastructure_throughput_add = 0.10
+ state_construction_mult = 0.08
+}
+
+ffpa_na_zone_potomac_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+ country_prestige_mult = 0.05
+ country_society_tech_research_speed_mult = 0.05
+}
+
+ffpa_na_zone_atlantic_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ building_port_throughput_add = 0.15
+ state_infrastructure_mult = 0.15
+ state_tax_capacity_mult = 0.10
+}
+
+ffpa_na_zone_great_lakes_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_manufacturing_throughput_add = 0.12
+ state_construction_mult = 0.12
+}
+
+ffpa_na_zone_mississippi_south_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+ building_group_bg_agriculture_throughput_add = 0.12
+ building_group_bg_ranching_throughput_add = 0.12
+ state_infrastructure_mult = 0.12
+ state_incorporation_speed_mult = 0.25
+}
+
+ffpa_na_zone_plains_texas_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_explosion_positive.dds
+ building_group_bg_agriculture_throughput_add = 0.12
+ building_group_bg_ranching_throughput_add = 0.12
+ building_group_bg_oil_extraction_throughput_add = 0.12
+ building_natural_gas_rig_throughput_add = 0.12
+ state_construction_mult = 0.10
+}
+
+ffpa_na_zone_pacific_west_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+ building_group_bg_mining_throughput_add = 0.12
+ building_port_throughput_add = 0.12
+ state_migration_pull_mult = 0.15
+}
+
+ffpa_na_readiness_1_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+ state_migration_pull_mult = 0.10
+ country_prestige_mult = 0.05
+ country_influence_mult = 0.10
+ state_incorporation_speed_mult = 0.10
+}
+
+ffpa_na_readiness_2_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+ state_migration_pull_mult = 0.15
+ country_prestige_mult = 0.10
+ country_influence_mult = 0.15
+ state_incorporation_speed_mult = 0.15
+}
+
+ffpa_na_readiness_3_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+ state_migration_pull_mult = 0.20
+ country_prestige_mult = 0.15
+ country_influence_mult = 0.20
+ state_incorporation_speed_mult = 0.20
+}

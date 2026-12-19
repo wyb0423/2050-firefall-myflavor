@@ -1,0 +1,94 @@
+# State -> owner for the route, then state -> buildings for completed levels.
+ffpa_na_homebase_levels_v2 = {
+ value = 0
+ if = {
+  limit = { owner = { var:ffpa_na_homebase_route_v2 ?= 1 } }
+  every_scope_building = {
+   limit = { ffpa_na_homebase_timber_building_v2 = yes level > 0 occupancy >= 0.60 }
+   add = this.level
+  }
+ }
+ else_if = {
+  limit = { owner = { var:ffpa_na_homebase_route_v2 ?= 2 } }
+  every_scope_building = {
+   limit = { ffpa_na_homebase_mining_building_v2 = yes level > 0 occupancy >= 0.60 }
+   add = this.level
+  }
+ }
+ else_if = {
+  limit = { owner = { var:ffpa_na_homebase_route_v2 ?= 3 } }
+  every_scope_building = {
+   limit = { ffpa_na_homebase_food_building_v2 = yes level > 0 occupancy >= 0.60 }
+   add = this.level
+  }
+ }
+ else_if = {
+  limit = { owner = { var:ffpa_na_homebase_route_v2 ?= 4 } }
+  every_scope_building = {
+   limit = { ffpa_na_homebase_manufacturing_building_v2 = yes level > 0 occupancy >= 0.60 }
+   add = this.level
+  }
+ }
+ else_if = {
+  limit = { owner = { var:ffpa_na_homebase_route_v2 ?= 5 } }
+  every_scope_building = {
+   limit = { ffpa_na_homebase_transport_building_v2 = yes level > 0 occupancy >= 0.60 }
+   add = this.level
+  }
+ }
+}
+
+# Country scope. JE bars and forecasts read these same values.
+ffpa_na_homebase_progress_value_v2 = {
+ value = 0
+ if = {
+  limit = { has_variable = ffpa_na_homebase_progress_v2 }
+  value = var:ffpa_na_homebase_progress_v2
+ }
+ min = 0
+ max = 100
+}
+
+ffpa_na_homebase_monthly_value_v2 = {
+ value = 0
+ if = {
+  limit = { ffpa_na_homebase_ready_v2 = yes NOT = { has_variable = ffpa_na_homebase_choosing_v2 } }
+  add = 6
+  max = { value = 100 subtract = ffpa_na_homebase_progress_value_v2 }
+ }
+}
+
+# Country -> treaty -> article -> other signatory. Count an agreement once,
+# regardless of the number of qualifying incoming rights it contains.
+ffpa_na_readiness_treaties_v2 = {
+ value = 0
+ every_scope_treaty = {
+  limit = {
+   any_scope_article = {
+    OR = { has_type = trade_privilege has_type = foreign_investment_rights has_type = transit_rights }
+    target_country = root
+    source_country ?= { ffpa_na_is_predecessor_v2 = yes NOT = { this = root } }
+   }
+  }
+  add = 0.5
+ }
+ max = 1.5
+}
+
+ffpa_na_readiness_market_v2 = {
+ value = 0
+ if = {
+  limit = { capital ?= { ffpa_usa_is_mainland_state_v2 = yes market_access >= 0.80 } }
+  add = 0.25
+ }
+}
+
+ffpa_na_readiness_monthly_value_v2 = {
+ value = 0
+ if = {
+  limit = { ffpa_na_is_predecessor_v2 = yes ffpa_na_readiness_value_v2 < 100 }
+  add = ffpa_na_readiness_market_v2
+  add = ffpa_na_readiness_treaties_v2
+  max = { value = 100 subtract = ffpa_na_readiness_value_v2 }
+ }
+}

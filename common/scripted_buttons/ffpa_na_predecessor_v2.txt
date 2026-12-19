@@ -1,0 +1,69 @@
+ffpa_na_choose_homebase_button_v2 = {
+ name = ffpa_na_choose_homebase_button_v2
+ desc = ffpa_na_choose_homebase_button_v2_desc
+ visible = { ffpa_na_homebase_eligible_v2 = yes }
+ possible = { ffpa_na_can_choose_homebase_v2 = yes }
+ ai_chance = { value = 25 if = { limit = { has_variable = ffpa_na_homebase_route_v2 } value = 0 } }
+ effect = {
+  if = {
+   limit = { ffpa_na_can_choose_homebase_v2 = yes }
+   ffpa_na_next_serial_v2 = { KEY = ffpa_na_homebase_serial_v2 }
+   set_variable = { name = ffpa_na_homebase_choosing_v2 months = 4 }
+   trigger_event = { id = ffpa_na_flavor.100 popup = yes }
+  }
+ }
+}
+
+ffpa_na_support_homebase_button_v2 = {
+ name = ffpa_na_support_homebase_button_v2
+ desc = ffpa_na_support_homebase_button_v2_desc
+ visible = { ffpa_na_homebase_eligible_v2 = yes has_variable = ffpa_na_homebase_route_v2 }
+ possible = { ffpa_na_can_support_homebase_v2 = yes }
+ ai_chance = { value = 10 }
+ effect = {
+  if = {
+   limit = { ffpa_na_can_support_homebase_v2 = yes }
+   add_modifier = { name = ffpa_na_homebase_expenses_v2 months = 12 multiplier = ffpa_fiscal_weekly_small_v1 }
+   set_variable = { name = ffpa_na_homebase_cooldown_v2 months = 18 }
+   custom_tooltip = ffpa_na_homebase_support_tt
+   hidden_effect = { ffpa_na_advance_homebase_v2 = { AMOUNT = 20 } }
+  }
+ }
+}
+
+ffpa_na_propose_compact_button_v2 = {
+ name = ffpa_na_propose_compact_button_v2
+ desc = ffpa_na_propose_compact_button_v2_desc
+ visible = { ffpa_na_is_predecessor_v2 = yes }
+ possible = { ffpa_na_can_propose_compact_v2 = yes }
+ ai_chance = { value = 12 }
+ effect = {
+  if = {
+   limit = { ffpa_na_can_propose_compact_v2 = yes }
+   ffpa_na_next_serial_v2 = { KEY = ffpa_na_trade_serial_v2 }
+   set_variable = { name = ffpa_na_trade_cooldown_v2 months = 24 }
+   set_variable = { name = ffpa_na_trade_pending_v2 months = 8 }
+   trigger_event = { id = ffpa_na_flavor.120 popup = yes }
+  }
+ }
+}
+
+ffpa_na_coordinate_standards_button_v2 = {
+ name = ffpa_na_coordinate_standards_button_v2
+ desc = ffpa_na_coordinate_standards_button_v2_desc
+ visible = { ffpa_na_is_predecessor_v2 = yes }
+ possible = { ffpa_na_can_coordinate_standards_v2 = yes }
+ ai_chance = { value = 8 }
+ effect = {
+  if = {
+   limit = { ffpa_na_can_coordinate_standards_v2 = yes }
+   ffpa_na_next_serial_v2 = { KEY = ffpa_na_standards_serial_v2 }
+   set_variable = { name = ffpa_na_standards_cooldown_v2 months = 24 }
+   set_variable = { name = ffpa_na_standards_pending_v2 months = 4 }
+   add_modifier = { name = ffpa_na_standards_expenses_v2 months = 12 multiplier = ffpa_fiscal_weekly_small_v1 }
+   custom_tooltip = ffpa_na_standards_grant_tt
+   hidden_effect = { ffpa_na_grant_readiness_v2 = { AMOUNT = 15 } }
+   trigger_event = { id = ffpa_na_flavor.123 popup = yes }
+  }
+ }
+}

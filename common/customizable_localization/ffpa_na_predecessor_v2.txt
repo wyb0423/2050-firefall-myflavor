@@ -1,0 +1,23 @@
+# Only resolve the stored state while it still belongs to the project.
+ffpa_na_homebase_location_v2 = {
+ type = country
+ text = { trigger = { ffpa_na_homebase_valid_v2 = yes } localization_key = ffpa_na_homebase_location_name_v2 }
+ text = { trigger = { always = yes } localization_key = ffpa_na_homebase_no_location_v2 }
+}
+
+ffpa_na_homebase_focus_v2 = {
+ type = country
+ text = { trigger = { var:ffpa_na_homebase_route_v2 ?= 1 } localization_key = ffpa_na_homebase_timber_focus_v2 }
+ text = { trigger = { var:ffpa_na_homebase_route_v2 ?= 2 } localization_key = ffpa_na_homebase_mining_focus_v2 }
+ text = { trigger = { var:ffpa_na_homebase_route_v2 ?= 3 } localization_key = ffpa_na_homebase_food_focus_v2 }
+ text = { trigger = { var:ffpa_na_homebase_route_v2 ?= 4 } localization_key = ffpa_na_homebase_manufacturing_focus_v2 }
+ text = { trigger = { var:ffpa_na_homebase_route_v2 ?= 5 } localization_key = ffpa_na_homebase_transport_focus_v2 }
+ text = { trigger = { always = yes } localization_key = ffpa_na_homebase_unselected_v2 }
+}
+
+ffpa_na_inheritance_band_v2 = {
+ type = country
+ text = { trigger = { ffpa_na_readiness_value_v2 >= 70 } localization_key = ffpa_na_inheritance_light_v2 }
+ text = { trigger = { ffpa_na_readiness_value_v2 >= 40 } localization_key = ffpa_na_inheritance_mid_v2 }
+ text = { trigger = { always = yes } localization_key = ffpa_na_inheritance_full_v2 }
+}
