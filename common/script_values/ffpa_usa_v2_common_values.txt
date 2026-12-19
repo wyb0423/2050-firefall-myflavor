@@ -1,0 +1,75 @@
+# Country scope. Count complete regions, never individual split-state instances.
+ffpa_usa_mainland_owned_count_v2 = {
+ value = 0
+ if = { limit = { owns_entire_state_region = STATE_ALABAMA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_ARIZONA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_ARKANSAS } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_CALIFORNIA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_COLORADO } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_CONNECTICUT } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_DELAWARE } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_DISTRICT_OF_COLUMBIA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_FLORIDA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_GEORGIA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_IDAHO } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_ILLINOIS } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_INDIANA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_IOWA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_KANSAS } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_KENTUCKY } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_LOUISIANA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_MAINE } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_MARYLAND } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_MASSACHUSETTS } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_MICHIGAN } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_MINNESOTA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_MISSISSIPPI } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_MISSOURI } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_MONTANA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_NEBRASKA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_NEVADA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_NEW_HAMPSHIRE } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_NEW_JERSEY } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_NEW_MEXICO } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_NEW_YORK } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_NORTH_CAROLINA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_NORTH_DAKOTA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_OHIO } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_OKLAHOMA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_OREGON } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_PENNSYLVANIA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_RHODE_ISLAND } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_SOUTH_CAROLINA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_SOUTH_DAKOTA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_TENNESSEE } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_TEXAS } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_UTAH } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_VERMONT } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_VIRGINIA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_WASHINGTON } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_WEST_VIRGINIA } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_WISCONSIN } add = 1 }
+ if = { limit = { owns_entire_state_region = STATE_WYOMING } add = 1 }
+}
+
+# The founding callback reads the live value before retiring the compact.
+ffpa_na_readiness_value_v2 = {
+ value = 0
+ if = {
+  limit = { has_variable = ffpa_na_readiness_v2 }
+  value = var:ffpa_na_readiness_v2
+ }
+ min = 0
+ max = 100
+}
+
+# A missing snapshot means full strains. Never fall back to a live compact.
+ffpa_usa_inherited_readiness_value_v2 = {
+ value = 0
+ if = {
+  limit = { has_variable = ffpa_usa_inherited_readiness_v2 }
+  value = var:ffpa_usa_inherited_readiness_v2
+ }
+ min = 0
+ max = 100
+}

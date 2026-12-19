@@ -1,0 +1,255 @@
+# Country scope unless noted. Only the fifteen continental founders qualify.
+ffpa_na_is_predecessor_v2 = {
+ is_revolutionary = no
+ OR = {
+  country_definition = cd:ZZZGEORGIA
+  country_definition = cd:ZZZCONNECTICUT
+  country_definition = cd:ZZZILLINOISCITY
+  country_definition = cd:ZZZFLORIDACITY
+  country_definition = cd:ZZZDELAWARECITY
+  country_definition = cd:ZZZIOWAFARM
+  country_definition = cd:ZZZNEWMEXICOFARM
+  country_definition = cd:ZZZNEWYORKFARM
+  country_definition = cd:ZZZIDAHOWOOD
+  country_definition = cd:ZZZILLINOISWOOD
+  country_definition = cd:ZZZNEWHAMPSHIREWOOD
+  country_definition = cd:ZZZOREGONMINE
+  country_definition = cd:ZZZSOUTHCAROLINAMINE
+  country_definition = cd:ZZZWISCONSINMINE
+  country_definition = cd:ZZZWYOMINGMINE
+ }
+}
+
+ffpa_na_origin_state_authority_v2 = {
+ is_revolutionary = no
+ OR = {
+  country_definition = cd:ZZZGEORGIA
+  country_definition = cd:ZZZCONNECTICUT
+ }
+}
+
+ffpa_na_origin_city_state_v2 = {
+ is_revolutionary = no
+ OR = {
+  country_definition = cd:ZZZILLINOISCITY
+  country_definition = cd:ZZZFLORIDACITY
+  country_definition = cd:ZZZDELAWARECITY
+ }
+}
+
+ffpa_na_origin_farm_v2 = {
+ is_revolutionary = no
+ OR = {
+  country_definition = cd:ZZZIOWAFARM
+  country_definition = cd:ZZZNEWMEXICOFARM
+  country_definition = cd:ZZZNEWYORKFARM
+ }
+}
+
+ffpa_na_origin_resource_town_v2 = {
+ is_revolutionary = no
+ OR = {
+  country_definition = cd:ZZZIDAHOWOOD
+  country_definition = cd:ZZZILLINOISWOOD
+  country_definition = cd:ZZZNEWHAMPSHIREWOOD
+  country_definition = cd:ZZZOREGONMINE
+  country_definition = cd:ZZZSOUTHCAROLINAMINE
+  country_definition = cd:ZZZWISCONSINMINE
+  country_definition = cd:ZZZWYOMINGMINE
+ }
+}
+
+# State scope. Firefall's USA formation list minus Puerto Rico, including DC.
+# A split state can host a project but counts toward union only once fully owned.
+ffpa_usa_is_mainland_state_v2 = {
+ OR = {
+  state_region = s:STATE_ALABAMA
+  state_region = s:STATE_ARIZONA
+  state_region = s:STATE_ARKANSAS
+  state_region = s:STATE_CALIFORNIA
+  state_region = s:STATE_COLORADO
+  state_region = s:STATE_CONNECTICUT
+  state_region = s:STATE_DELAWARE
+  state_region = s:STATE_DISTRICT_OF_COLUMBIA
+  state_region = s:STATE_FLORIDA
+  state_region = s:STATE_GEORGIA
+  state_region = s:STATE_IDAHO
+  state_region = s:STATE_ILLINOIS
+  state_region = s:STATE_INDIANA
+  state_region = s:STATE_IOWA
+  state_region = s:STATE_KANSAS
+  state_region = s:STATE_KENTUCKY
+  state_region = s:STATE_LOUISIANA
+  state_region = s:STATE_MAINE
+  state_region = s:STATE_MARYLAND
+  state_region = s:STATE_MASSACHUSETTS
+  state_region = s:STATE_MICHIGAN
+  state_region = s:STATE_MINNESOTA
+  state_region = s:STATE_MISSISSIPPI
+  state_region = s:STATE_MISSOURI
+  state_region = s:STATE_MONTANA
+  state_region = s:STATE_NEBRASKA
+  state_region = s:STATE_NEVADA
+  state_region = s:STATE_NEW_HAMPSHIRE
+  state_region = s:STATE_NEW_JERSEY
+  state_region = s:STATE_NEW_MEXICO
+  state_region = s:STATE_NEW_YORK
+  state_region = s:STATE_NORTH_CAROLINA
+  state_region = s:STATE_NORTH_DAKOTA
+  state_region = s:STATE_OHIO
+  state_region = s:STATE_OKLAHOMA
+  state_region = s:STATE_OREGON
+  state_region = s:STATE_PENNSYLVANIA
+  state_region = s:STATE_RHODE_ISLAND
+  state_region = s:STATE_SOUTH_CAROLINA
+  state_region = s:STATE_SOUTH_DAKOTA
+  state_region = s:STATE_TENNESSEE
+  state_region = s:STATE_TEXAS
+  state_region = s:STATE_UTAH
+  state_region = s:STATE_VERMONT
+  state_region = s:STATE_VIRGINIA
+  state_region = s:STATE_WASHINGTON
+  state_region = s:STATE_WEST_VIRGINIA
+  state_region = s:STATE_WISCONSIN
+  state_region = s:STATE_WYOMING
+ }
+}
+
+# Country scope. Keep these regions aligned with ffpa_usa_mainland_owned_count_v2.
+ffpa_usa_owns_all_49_mainland_v2 = {
+ owns_entire_state_region = STATE_ALABAMA
+ owns_entire_state_region = STATE_ARIZONA
+ owns_entire_state_region = STATE_ARKANSAS
+ owns_entire_state_region = STATE_CALIFORNIA
+ owns_entire_state_region = STATE_COLORADO
+ owns_entire_state_region = STATE_CONNECTICUT
+ owns_entire_state_region = STATE_DELAWARE
+ owns_entire_state_region = STATE_DISTRICT_OF_COLUMBIA
+ owns_entire_state_region = STATE_FLORIDA
+ owns_entire_state_region = STATE_GEORGIA
+ owns_entire_state_region = STATE_IDAHO
+ owns_entire_state_region = STATE_ILLINOIS
+ owns_entire_state_region = STATE_INDIANA
+ owns_entire_state_region = STATE_IOWA
+ owns_entire_state_region = STATE_KANSAS
+ owns_entire_state_region = STATE_KENTUCKY
+ owns_entire_state_region = STATE_LOUISIANA
+ owns_entire_state_region = STATE_MAINE
+ owns_entire_state_region = STATE_MARYLAND
+ owns_entire_state_region = STATE_MASSACHUSETTS
+ owns_entire_state_region = STATE_MICHIGAN
+ owns_entire_state_region = STATE_MINNESOTA
+ owns_entire_state_region = STATE_MISSISSIPPI
+ owns_entire_state_region = STATE_MISSOURI
+ owns_entire_state_region = STATE_MONTANA
+ owns_entire_state_region = STATE_NEBRASKA
+ owns_entire_state_region = STATE_NEVADA
+ owns_entire_state_region = STATE_NEW_HAMPSHIRE
+ owns_entire_state_region = STATE_NEW_JERSEY
+ owns_entire_state_region = STATE_NEW_MEXICO
+ owns_entire_state_region = STATE_NEW_YORK
+ owns_entire_state_region = STATE_NORTH_CAROLINA
+ owns_entire_state_region = STATE_NORTH_DAKOTA
+ owns_entire_state_region = STATE_OHIO
+ owns_entire_state_region = STATE_OKLAHOMA
+ owns_entire_state_region = STATE_OREGON
+ owns_entire_state_region = STATE_PENNSYLVANIA
+ owns_entire_state_region = STATE_RHODE_ISLAND
+ owns_entire_state_region = STATE_SOUTH_CAROLINA
+ owns_entire_state_region = STATE_SOUTH_DAKOTA
+ owns_entire_state_region = STATE_TENNESSEE
+ owns_entire_state_region = STATE_TEXAS
+ owns_entire_state_region = STATE_UTAH
+ owns_entire_state_region = STATE_VERMONT
+ owns_entire_state_region = STATE_VIRGINIA
+ owns_entire_state_region = STATE_WASHINGTON
+ owns_entire_state_region = STATE_WEST_VIRGINIA
+ owns_entire_state_region = STATE_WISCONSIN
+ owns_entire_state_region = STATE_WYOMING
+}
+
+# Milestones can be reached on either side of formation. Callers gate identity.
+ffpa_na_owns_zone_potomac_v2 = {
+ owns_entire_state_region = STATE_DISTRICT_OF_COLUMBIA
+ owns_entire_state_region = STATE_MARYLAND
+ owns_entire_state_region = STATE_VIRGINIA
+}
+
+ffpa_na_owns_zone_atlantic_v2 = {
+ owns_entire_state_region = STATE_NEW_YORK
+ owns_entire_state_region = STATE_MASSACHUSETTS
+ owns_entire_state_region = STATE_NEW_JERSEY
+ owns_entire_state_region = STATE_PENNSYLVANIA
+ owns_entire_state_region = STATE_CONNECTICUT
+ owns_entire_state_region = STATE_DELAWARE
+}
+
+ffpa_na_owns_zone_great_lakes_v2 = {
+ owns_entire_state_region = STATE_ILLINOIS
+ owns_entire_state_region = STATE_MICHIGAN
+ owns_entire_state_region = STATE_OHIO
+ owns_entire_state_region = STATE_INDIANA
+ owns_entire_state_region = STATE_WISCONSIN
+}
+
+ffpa_na_owns_zone_mississippi_south_v2 = {
+ owns_entire_state_region = STATE_GEORGIA
+ owns_entire_state_region = STATE_LOUISIANA
+ owns_entire_state_region = STATE_ALABAMA
+ owns_entire_state_region = STATE_MISSISSIPPI
+ owns_entire_state_region = STATE_TENNESSEE
+}
+
+ffpa_na_owns_zone_plains_texas_v2 = {
+ owns_entire_state_region = STATE_TEXAS
+ owns_entire_state_region = STATE_OKLAHOMA
+ owns_entire_state_region = STATE_KANSAS
+ owns_entire_state_region = STATE_NEBRASKA
+ owns_entire_state_region = STATE_IOWA
+ owns_entire_state_region = STATE_MISSOURI
+}
+
+ffpa_na_owns_zone_pacific_west_v2 = {
+ owns_entire_state_region = STATE_CALIFORNIA
+ owns_entire_state_region = STATE_OREGON
+ owns_entire_state_region = STATE_WASHINGTON
+ owns_entire_state_region = STATE_COLORADO
+ owns_entire_state_region = STATE_UTAH
+ owns_entire_state_region = STATE_NEVADA
+}
+
+# Charter eligibility only. Companies check their local facilities separately.
+ffpa_usa_grid_charter_v2 = {
+ country_definition = cd:USA
+ custom_tooltip = {
+  text = ffpa_usa_grid_charter_v2_tt
+  has_variable = ffpa_usa_grid_complete_v2
+ }
+}
+
+ffpa_usa_mobility_charter_v2 = {
+ country_definition = cd:USA
+ custom_tooltip = {
+  text = ffpa_usa_mobility_charter_v2_tt
+  has_variable = ffpa_usa_industry_complete_v2
+ }
+}
+
+ffpa_usa_computing_charter_v2 = {
+ country_definition = cd:USA
+ custom_tooltip = {
+  text = ffpa_usa_computing_charter_v2_tt
+  has_variable = ffpa_usa_science_stage2_complete_v2
+ }
+}
+
+ffpa_usa_regional_works_unlocked_v2 = {
+ country_definition = cd:USA
+ custom_tooltip = {
+  text = ffpa_usa_regional_works_unlocked_v2_tt
+  OR = {
+   has_variable = ffpa_usa_settlement_complete_v2
+   has_variable = ffpa_usa_grid_complete_v2
+  }
+ }
+}
