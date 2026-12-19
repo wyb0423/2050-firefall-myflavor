@@ -1,0 +1,15 @@
+# The company exists only in the event context. Recheck membership and operating assets on hover.
+ffpa_usa_industry_bid_text_v2 = {
+ type = country
+ text = { trigger = { ffpa_usa_industry_bid_valid_v2 = yes } localization_key = ffpa_usa_industry_bid_named_v2 }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_industry_bid_absent_v2 }
+}
+
+# The current research requirement is useful even when a button is on cooldown.
+ffpa_usa_science_next_v2 = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_science_stage3_complete_v2 } localization_key = ffpa_usa_science_settled_tt_v2 }
+ text = { trigger = { has_variable = ffpa_usa_science_stage2_complete_v2 } localization_key = ffpa_usa_science_stage3_tt_v2 }
+ text = { trigger = { has_variable = ffpa_usa_science_stage1_complete_v2 } localization_key = ffpa_usa_science_stage2_tt_v2 }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_science_stage1_tt_v2 }
+}

@@ -1,0 +1,152 @@
+# Separate weekly appropriations. Each multiplier applies only to its own expense.
+ffpa_usa_grid_intertie_cost_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+ country_expenses_add = 1
+}
+
+ffpa_usa_grid_rail_cost_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+ country_expenses_add = 1
+}
+
+ffpa_usa_grid_port_cost_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+ country_expenses_add = 1
+}
+
+ffpa_usa_industry_standards_cost_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+ country_expenses_add = 1
+}
+
+ffpa_usa_science_grants_cost_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+ country_expenses_add = 1
+}
+
+# Timed country effects. Independent projects can overlap without refreshing each other.
+ffpa_usa_grid_intertie_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+ country_bureaucracy_mult = -0.05
+ building_group_bg_power_throughput_add = 0.10
+}
+
+ffpa_usa_grid_rail_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ country_bureaucracy_mult = -0.05
+ building_railway_throughput_add = 0.10
+}
+
+ffpa_usa_grid_port_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+ country_bureaucracy_mult = -0.05
+ building_port_throughput_add = 0.10
+}
+
+ffpa_usa_industry_standards_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_heavy_industry_construction_efficiency_add = 0.15
+}
+
+ffpa_usa_industry_training_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+ state_pop_qualifications_mult = 0.12
+ building_group_bg_manufacturing_throughput_add = 0.06
+ country_bureaucracy_mult = -0.03
+}
+
+ffpa_usa_science_grants_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+ country_weekly_innovation_add = 5
+}
+
+ffpa_usa_science_fellows_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ state_pop_qualifications_mult = 0.12
+ country_bureaucracy_mult = -0.03
+}
+
+ffpa_usa_grid_reserve_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+ state_turmoil_effects_mult = -0.08
+}
+
+ffpa_usa_grid_peak_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+ building_group_bg_manufacturing_throughput_add = 0.05
+}
+
+ffpa_usa_grid_public_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ building_group_bg_infrastructure_construction_efficiency_add = 0.10
+}
+
+ffpa_usa_grid_operators_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+ building_group_bg_power_throughput_add = 0.08
+}
+
+ffpa_usa_industry_shift_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+ state_turmoil_effects_mult = -0.10
+}
+
+ffpa_usa_industry_automation_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+ building_robotics_industry_throughput_add = 0.10
+ building_automotive_industry_throughput_add = 0.10
+}
+
+ffpa_usa_industry_contract_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ country_company_throughput_bonus_add = 0.06
+}
+
+ffpa_usa_industry_lots_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+ building_group_bg_manufacturing_throughput_add = 0.04
+}
+
+ffpa_usa_science_shared_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+ country_tech_research_speed_mult = 0.04
+}
+
+ffpa_usa_science_pilot_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_electronics_industry_throughput_add = 0.10
+}
+
+ffpa_usa_science_audit_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+ state_turmoil_effects_mult = -0.08
+}
+
+ffpa_usa_science_load_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+ building_datacenter_industry_throughput_add = 0.08
+ building_software_industry_throughput_add = 0.08
+}
+
+# Permanent state specializations, awarded once from frozen lists.
+ffpa_usa_grid_corridor_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ state_infrastructure_mult = 0.15
+ state_construction_mult = 0.15
+}
+
+ffpa_usa_grid_branches_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ state_infrastructure_mult = 0.10
+ state_tax_capacity_mult = 0.10
+}
+
+ffpa_usa_industry_network_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_manufacturing_throughput_add = 0.08
+}
+
+ffpa_usa_industry_hub_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_manufacturing_throughput_add = 0.15
+}

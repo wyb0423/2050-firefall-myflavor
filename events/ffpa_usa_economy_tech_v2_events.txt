@@ -1,0 +1,481 @@
+namespace = ffpa_usa_flavor
+
+# Standard decisions retain the serial saved when the window opened. Charter notices are one-shot,
+# informational windows. Only the parent decision changes eligibility or awards a modifier.
+ffpa_usa_flavor.120 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.120.t
+ desc = ffpa_usa_flavor.120.d
+ flavor = ffpa_usa_flavor.120.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 120 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.120.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 120 } }
+   set_variable = { name = ffpa_usa_grid_tariff_v2 value = 1 }
+   add_modifier = { name = ffpa_usa_grid_reserve_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.120.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 120 } }
+   set_variable = { name = ffpa_usa_grid_tariff_v2 value = 2 }
+   add_modifier = { name = ffpa_usa_grid_peak_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.121 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.121.t
+ desc = ffpa_usa_flavor.121.d
+ flavor = ffpa_usa_flavor.121.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 121 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.121.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 121 } }
+   set_variable = { name = ffpa_usa_grid_operator_v2 value = 1 }
+   add_modifier = { name = ffpa_usa_grid_public_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.121.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 121 } }
+   set_variable = { name = ffpa_usa_grid_operator_v2 value = 2 }
+   add_modifier = { name = ffpa_usa_grid_operators_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.122 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.122.t
+ desc = ffpa_usa_flavor.122.d
+ flavor = ffpa_usa_flavor.122.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 122 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.122.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 122 } }
+   custom_tooltip = ffpa_usa_flavor.122.1.tt
+   hidden_effect = { ffpa_usa_grid_settle_v2 = { CHOICE = 1 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.122.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 122 } }
+   custom_tooltip = ffpa_usa_flavor.122.2.tt
+   hidden_effect = { ffpa_usa_grid_settle_v2 = { CHOICE = 2 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.123 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.123.t
+ desc = ffpa_usa_flavor.123.d
+ flavor = ffpa_usa_flavor.123.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 123 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.123.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 123 } }
+   set_variable = { name = ffpa_usa_industry_wages_v2 value = 1 }
+   add_modifier = { name = ffpa_usa_industry_shift_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.123.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 123 } }
+   set_variable = { name = ffpa_usa_industry_wages_v2 value = 2 }
+   add_modifier = { name = ffpa_usa_industry_automation_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.124 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.124.t
+ desc = ffpa_usa_flavor.124.d
+ flavor = ffpa_usa_flavor.124.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 124 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+  # Country -> an operating domestic company, retained only for this bid.
+  random_company = {
+   limit = { ffpa_usa_industry_supplier_v2 = yes }
+   save_scope_as = ffpa_usa_industry_bidder_v2
+  }
+ }
+ option = {
+  name = ffpa_usa_flavor.124.1
+  trigger = { ffpa_usa_industry_bid_valid_v2 = yes }
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 124 } }
+   # If the bidder disappeared between preview and execution, release the ticket without a contract.
+   if = {
+    limit = { ffpa_usa_industry_bid_valid_v2 = yes }
+    set_variable = { name = ffpa_usa_industry_contract_choice_v2 value = 1 }
+    add_modifier = { name = ffpa_usa_industry_contract_v2 months = 36 }
+   }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.124.2
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 124 } }
+   set_variable = { name = ffpa_usa_industry_contract_choice_v2 value = 2 }
+   add_modifier = { name = ffpa_usa_industry_lots_v2 months = 36 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.125 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.125.t
+ desc = ffpa_usa_flavor.125.d
+ flavor = ffpa_usa_flavor.125.f
+ gui_window = event_window_widescreen_classic
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_wide.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 125 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.125.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 125 } }
+   custom_tooltip = ffpa_usa_flavor.125.1.tt
+   hidden_effect = { ffpa_usa_industry_settle_v2 = { CHOICE = 1 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.125.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 125 } }
+   custom_tooltip = ffpa_usa_flavor.125.2.tt
+   hidden_effect = { ffpa_usa_industry_settle_v2 = { CHOICE = 2 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.128 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.128.t
+ desc = ffpa_usa_flavor.128.d
+ flavor = ffpa_usa_flavor.128.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_usa_economy_tech_identity_v2 = yes
+  ffpa_usa_grid_charter_v2 = yes
+  NOT = { has_variable = ffpa_usa_grid_notice_fired_v2 }
+ }
+ immediate = { set_variable = ffpa_usa_grid_notice_fired_v2 }
+ option = {
+  name = ffpa_usa_flavor.128.1
+  default_option = yes
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.129 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.129.t
+ desc = ffpa_usa_flavor.129.d
+ flavor = ffpa_usa_flavor.129.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_usa_economy_tech_identity_v2 = yes
+  ffpa_usa_mobility_charter_v2 = yes
+  NOT = { has_variable = ffpa_usa_mobility_notice_fired_v2 }
+ }
+ immediate = { set_variable = ffpa_usa_mobility_notice_fired_v2 }
+ option = {
+  name = ffpa_usa_flavor.129.1
+  default_option = yes
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.130 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.130.t
+ desc = ffpa_usa_flavor.130.d
+ flavor = ffpa_usa_flavor.130.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 130 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.130.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 130 } }
+   custom_tooltip = ffpa_usa_flavor.130.1.tt
+   hidden_effect = { ffpa_usa_science_stage1_settle_v2 = { CHOICE = 1 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.130.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 130 } }
+   custom_tooltip = ffpa_usa_flavor.130.2.tt
+   hidden_effect = { ffpa_usa_science_stage1_settle_v2 = { CHOICE = 2 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.131 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.131.t
+ desc = ffpa_usa_flavor.131.d
+ flavor = ffpa_usa_flavor.131.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 131 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.131.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 131 } }
+   custom_tooltip = ffpa_usa_flavor.131.1.tt
+   hidden_effect = { ffpa_usa_science_stage2_settle_v2 = { CHOICE = 1 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.131.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 131 } }
+   custom_tooltip = ffpa_usa_flavor.131.2.tt
+   hidden_effect = { ffpa_usa_science_stage2_settle_v2 = { CHOICE = 2 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.132 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.132.t
+ desc = ffpa_usa_flavor.132.d
+ flavor = ffpa_usa_flavor.132.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 132 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.132.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 132 } }
+   set_variable = { name = ffpa_usa_science_lab_access_v2 value = 1 }
+   add_modifier = { name = ffpa_usa_science_shared_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.132.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 132 } }
+   set_variable = { name = ffpa_usa_science_lab_access_v2 value = 2 }
+   add_modifier = { name = ffpa_usa_science_pilot_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.133 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.133.t
+ desc = ffpa_usa_flavor.133.d
+ flavor = ffpa_usa_flavor.133.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 133 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.133.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 133 } }
+   set_variable = { name = ffpa_usa_science_shifts_v2 value = 1 }
+   add_modifier = { name = ffpa_usa_science_audit_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.133.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 133 } }
+   set_variable = { name = ffpa_usa_science_shifts_v2 value = 2 }
+   add_modifier = { name = ffpa_usa_science_load_v2 months = 24 }
+   ffpa_usa_et_close_v2 = yes
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.135 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.135.t
+ desc = ffpa_usa_flavor.135.d
+ flavor = ffpa_usa_flavor.135.f
+ gui_window = event_window_widescreen_classic
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_wide.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 135 } }
+ immediate = {
+  ffpa_usa_et_open_v2 = yes
+ }
+ option = {
+  name = ffpa_usa_flavor.135.1
+  default_option = yes
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 135 } }
+   custom_tooltip = ffpa_usa_flavor.135.1.tt
+   hidden_effect = { ffpa_usa_science_stage3_settle_v2 = { CHOICE = 1 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+ option = {
+  name = ffpa_usa_flavor.135.2
+  if = {
+   limit = { ffpa_usa_et_valid_reply_v2 = { EVENT = 135 } }
+   custom_tooltip = ffpa_usa_flavor.135.2.tt
+   hidden_effect = { ffpa_usa_science_stage3_settle_v2 = { CHOICE = 2 } }
+  }
+  ai_chance = { factor = 10 }
+ }
+}
+
+ffpa_usa_flavor.138 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_usa_flavor.138.t
+ desc = ffpa_usa_flavor.138.d
+ flavor = ffpa_usa_flavor.138.f
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_usa_economy_tech_identity_v2 = yes
+  ffpa_usa_computing_charter_v2 = yes
+  NOT = { has_variable = ffpa_usa_computing_notice_fired_v2 }
+ }
+ immediate = { set_variable = ffpa_usa_computing_notice_fired_v2 }
+ option = {
+  name = ffpa_usa_flavor.138.1
+  default_option = yes
+  ai_chance = { factor = 10 }
+ }
+}

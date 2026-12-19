@@ -1,0 +1,463 @@
+# Country scope, including on formation. Gate 2 must freeze readiness and set up identity first.
+# No native JE pulse: only ffpa_usa_economy_tech_v2_monthly advances the simulation.
+ffpa_usa_grid_sync_bar_v2 = {
+ # Country -> optional active JE. The authoritative value belongs to the country.
+ je:je_ffpa_usa_continental_grid_v2 ?= {
+  set_bar_progress = { name = ffpa_usa_grid_bar_v2 value = root.ffpa_usa_grid_progress_value_v2 }
+ }
+}
+
+ffpa_usa_grid_initialize_v2 = {
+ if = {
+  limit = { ffpa_usa_grid_eligible_v2 = yes }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_grid_progress_v2 } }
+   set_variable = { name = ffpa_usa_grid_progress_v2 value = 0 }
+  }
+  ffpa_usa_grid_sync_bar_v2 = yes
+ }
+}
+
+ffpa_usa_industry_sync_bar_v2 = {
+ # Country -> optional active JE. The authoritative value belongs to the country.
+ je:je_ffpa_usa_advanced_industry_v2 ?= {
+  set_bar_progress = { name = ffpa_usa_industry_bar_v2 value = root.ffpa_usa_industry_progress_value_v2 }
+ }
+}
+
+ffpa_usa_industry_initialize_v2 = {
+ if = {
+  limit = { ffpa_usa_industry_eligible_v2 = yes }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_industry_baseline_v2 } }
+   set_variable = { name = ffpa_usa_industry_baseline_v2 value = ffpa_usa_industry_levels_v2 }
+  }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_industry_target_v2 } }
+   set_variable = { name = ffpa_usa_industry_target_v2 value = ffpa_usa_industry_goal_v2 }
+  }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_industry_progress_v2 } }
+   set_variable = { name = ffpa_usa_industry_progress_v2 value = 0 }
+  }
+  ffpa_usa_industry_sync_bar_v2 = yes
+ }
+}
+
+ffpa_usa_science_sync_bar_v2 = {
+ # Country -> optional active JE. The authoritative value belongs to the country.
+ je:je_ffpa_usa_science_frontier_v2 ?= {
+  set_bar_progress = { name = ffpa_usa_science_bar_v2 value = root.ffpa_usa_science_progress_value_v2 }
+ }
+}
+
+ffpa_usa_science_initialize_v2 = {
+ if = {
+  limit = { ffpa_usa_science_eligible_v2 = yes }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_science_progress_v2 } }
+   set_variable = { name = ffpa_usa_science_progress_v2 value = 0 }
+  }
+  ffpa_usa_science_sync_bar_v2 = yes
+ }
+}
+
+# Clearing a ticket never changes completed milestones, accepted states or cooldowns.
+ffpa_usa_et_close_v2 = {
+ if = { limit = { has_variable = ffpa_usa_et_pending_v2 } remove_variable = ffpa_usa_et_pending_v2 }
+ if = { limit = { has_variable = ffpa_usa_et_open_v2 } remove_variable = ffpa_usa_et_open_v2 }
+}
+
+ffpa_usa_et_drop_timed_v2 = {
+ if = { limit = { has_modifier = $ID$ } remove_modifier = $ID$ }
+}
+
+ffpa_usa_economy_tech_v2_suspend = {
+ if = {
+  limit = { has_variable = ffpa_usa_et_active_v2 NOT = { ffpa_usa_economy_tech_identity_v2 = yes } }
+  remove_variable = ffpa_usa_et_active_v2
+  ffpa_usa_et_close_v2 = yes
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_intertie_cost_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_rail_cost_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_port_cost_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_industry_standards_cost_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_science_grants_cost_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_intertie_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_rail_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_port_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_industry_standards_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_industry_training_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_science_grants_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_science_fellows_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_reserve_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_peak_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_public_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_grid_operators_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_industry_shift_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_industry_automation_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_industry_contract_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_industry_lots_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_science_shared_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_science_pilot_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_science_audit_v2 }
+  ffpa_usa_et_drop_timed_v2 = { ID = ffpa_usa_science_load_v2 }
+  ffpa_usa_sync_opening_strains_v2 = yes
+ }
+}
+
+ffpa_usa_economy_tech_v2_ensure = {
+ if = {
+  limit = { ffpa_usa_economy_tech_identity_v2 = yes }
+  if = { limit = { NOT = { has_variable = ffpa_usa_et_active_v2 } } set_variable = ffpa_usa_et_active_v2 }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_et_serial_v2 } }
+   set_variable = { name = ffpa_usa_et_serial_v2 value = 0 }
+  }
+  if = {
+   limit = { ffpa_usa_grid_eligible_v2 = yes }
+   ffpa_usa_grid_initialize_v2 = yes
+   if = {
+    limit = {
+     NOT = { has_journal_entry = je_ffpa_usa_continental_grid_v2 }
+     NOT = { has_inactive_journal_entry = je_ffpa_usa_continental_grid_v2 }
+    }
+    add_journal_entry = { type = je_ffpa_usa_continental_grid_v2 }
+   }
+  }
+  if = {
+   limit = { ffpa_usa_industry_eligible_v2 = yes }
+   ffpa_usa_industry_initialize_v2 = yes
+   if = {
+    limit = {
+     NOT = { has_journal_entry = je_ffpa_usa_advanced_industry_v2 }
+     NOT = { has_inactive_journal_entry = je_ffpa_usa_advanced_industry_v2 }
+    }
+    add_journal_entry = { type = je_ffpa_usa_advanced_industry_v2 }
+   }
+  }
+  if = {
+   limit = { ffpa_usa_science_eligible_v2 = yes }
+   ffpa_usa_science_initialize_v2 = yes
+   if = {
+    limit = {
+     NOT = { has_journal_entry = je_ffpa_usa_science_frontier_v2 }
+     NOT = { has_inactive_journal_entry = je_ffpa_usa_science_frontier_v2 }
+    }
+    add_journal_entry = { type = je_ffpa_usa_science_frontier_v2 }
+   }
+  }
+  ffpa_sync_usa_economy_policy_v2 = yes
+  ffpa_sync_usa_science_frontier_v2 = yes
+  ffpa_usa_sync_opening_strains_v2 = yes
+ }
+ else = { ffpa_usa_economy_tech_v2_suspend = yes }
+}
+
+ffpa_usa_economy_tech_v2_on_formed = { ffpa_usa_economy_tech_v2_ensure = yes }
+
+# Capture actual state instances exactly once. Country -> state -> owner, then back to country.
+# A later conquest is never added to either list, even if a vote stays open for months.
+ffpa_usa_grid_accept_v2 = {
+ set_variable = ffpa_usa_grid_ready_v2
+ every_scope_state = {
+  limit = { ffpa_usa_grid_state_v2 = yes }
+  owner = { add_to_variable_list = { name = ffpa_usa_grid_states_v2 target = prev } }
+ }
+ ordered_scope_state = {
+  limit = { ffpa_usa_grid_state_v2 = yes }
+  order_by = state_population
+  min = 0
+  max = 4
+  check_range_bounds = no
+  owner = { add_to_variable_list = { name = ffpa_usa_grid_hubs_v2 target = prev } }
+ }
+}
+
+ffpa_usa_industry_accept_v2 = {
+ set_variable = ffpa_usa_industry_ready_v2
+ every_scope_state = {
+  limit = { ffpa_usa_industry_state_v2 = yes }
+  owner = { add_to_variable_list = { name = ffpa_usa_industry_states_v2 target = prev } }
+ }
+ ordered_scope_state = {
+  limit = { ffpa_usa_industry_state_v2 = yes }
+  order_by = ffpa_usa_industry_state_levels_v2
+  min = 0
+  max = 3
+  check_range_bounds = no
+  owner = { add_to_variable_list = { name = ffpa_usa_industry_hubs_v2 target = prev } }
+ }
+}
+
+ffpa_usa_grid_advance_v2 = {
+ change_variable = { name = ffpa_usa_grid_progress_v2 add = $AMOUNT$ }
+ clamp_variable = { name = ffpa_usa_grid_progress_v2 min = 0 max = 100 }
+ if = {
+  limit = { ffpa_usa_grid_progress_value_v2 >= 50 NOT = { has_variable = ffpa_usa_grid_half_v2 } }
+  set_variable = ffpa_usa_grid_half_v2
+  ffpa_usa_sync_opening_strains_v2 = yes
+ }
+ if = {
+  limit = {
+   ffpa_usa_grid_progress_value_v2 >= 100
+   NOT = { has_variable = ffpa_usa_grid_ready_v2 }
+   any_scope_state = { ffpa_usa_grid_state_v2 = yes }
+  }
+  ffpa_usa_grid_accept_v2 = yes
+ }
+ ffpa_usa_grid_sync_bar_v2 = yes
+}
+
+ffpa_usa_science_advance_v2 = {
+ change_variable = { name = ffpa_usa_science_progress_v2 add = $AMOUNT$ }
+ if = {
+  limit = { ffpa_usa_science_progress_value_v2 > ffpa_usa_science_ceiling_v2 }
+  set_variable = { name = ffpa_usa_science_progress_v2 value = ffpa_usa_science_ceiling_v2 }
+ }
+ ffpa_usa_science_sync_bar_v2 = yes
+}
+
+# Every decision goes through a single ticket. A lost identity voids the ticket,
+# not the right to decide. On return only an unanswered decision can be offered again.
+ffpa_usa_et_ask_v2 = {
+ change_variable = { name = ffpa_usa_et_serial_v2 add = 1 }
+ set_variable = { name = ffpa_usa_et_pending_v2 value = $EVENT$ }
+ trigger_event = { id = ffpa_usa_flavor.$EVENT$ popup = yes }
+}
+
+ffpa_usa_et_open_v2 = {
+ set_variable = ffpa_usa_et_open_v2
+ save_scope_value_as = { name = ffpa_usa_et_ticket_v2 value = var:ffpa_usa_et_serial_v2 }
+}
+
+ffpa_usa_et_dispatch_v2 = {
+ if = {
+  limit = {
+   ffpa_usa_economy_tech_identity_v2 = yes
+   NOT = { has_variable = ffpa_usa_et_pending_v2 }
+   NOT = { has_variable = ffpa_usa_et_open_v2 }
+  }
+  # Queue intermediate decisions in order, even when several projects are funded together.
+  if = {
+   limit = { ffpa_usa_grid_eligible_v2 = yes ffpa_usa_grid_progress_value_v2 >= 30 NOT = { has_variable = ffpa_usa_grid_tariff_v2 } }
+   ffpa_usa_et_ask_v2 = { EVENT = 120 }
+  }
+  else_if = {
+   limit = { ffpa_usa_grid_eligible_v2 = yes ffpa_usa_grid_progress_value_v2 >= 65 NOT = { has_variable = ffpa_usa_grid_operator_v2 } }
+   ffpa_usa_et_ask_v2 = { EVENT = 121 }
+  }
+  else_if = {
+   limit = { ffpa_usa_grid_eligible_v2 = yes has_variable = ffpa_usa_grid_ready_v2 }
+   ffpa_usa_et_ask_v2 = { EVENT = 122 }
+  }
+  else_if = {
+   limit = { ffpa_usa_industry_eligible_v2 = yes ffpa_usa_industry_progress_value_v2 >= 35 NOT = { has_variable = ffpa_usa_industry_wages_v2 } }
+   ffpa_usa_et_ask_v2 = { EVENT = 123 }
+  }
+  else_if = {
+   limit = {
+    ffpa_usa_industry_eligible_v2 = yes
+    ffpa_usa_industry_progress_value_v2 >= 65
+    NOT = { has_variable = ffpa_usa_industry_contract_choice_v2 }
+    any_company = { ffpa_usa_industry_supplier_v2 = yes }
+   }
+   ffpa_usa_et_ask_v2 = { EVENT = 124 }
+  }
+  else_if = {
+   limit = { ffpa_usa_industry_eligible_v2 = yes has_variable = ffpa_usa_industry_ready_v2 }
+   ffpa_usa_et_ask_v2 = { EVENT = 125 }
+  }
+  else_if = {
+   limit = {
+    ffpa_usa_science_progress_value_v2 >= 33
+    NOT = { has_variable = ffpa_usa_science_stage1_complete_v2 }
+    ffpa_usa_science_stage1_ready_v2 = yes
+   }
+   ffpa_usa_et_ask_v2 = { EVENT = 130 }
+  }
+  else_if = {
+   limit = {
+    has_variable = ffpa_usa_science_stage1_complete_v2
+    NOT = { has_variable = ffpa_usa_science_stage2_complete_v2 }
+    ffpa_usa_science_progress_value_v2 >= 50
+    NOT = { has_variable = ffpa_usa_science_lab_access_v2 }
+   }
+   ffpa_usa_et_ask_v2 = { EVENT = 132 }
+  }
+  else_if = {
+   limit = {
+    ffpa_usa_science_progress_value_v2 >= 66
+    NOT = { has_variable = ffpa_usa_science_stage2_complete_v2 }
+    ffpa_usa_science_stage2_ready_v2 = yes
+   }
+   ffpa_usa_et_ask_v2 = { EVENT = 131 }
+  }
+  else_if = {
+   limit = {
+    has_variable = ffpa_usa_science_stage2_complete_v2
+    NOT = { has_variable = ffpa_usa_science_stage3_complete_v2 }
+    ffpa_usa_science_progress_value_v2 >= 83
+    NOT = { has_variable = ffpa_usa_science_shifts_v2 }
+   }
+   ffpa_usa_et_ask_v2 = { EVENT = 133 }
+  }
+  else_if = {
+   limit = {
+    ffpa_usa_science_progress_value_v2 >= 100
+    NOT = { has_variable = ffpa_usa_science_stage3_complete_v2 }
+    ffpa_usa_science_stage3_ready_v2 = yes
+   }
+   ffpa_usa_et_ask_v2 = { EVENT = 135 }
+  }
+ }
+}
+
+ffpa_usa_economy_tech_v2_monthly = {
+ ffpa_usa_economy_tech_v2_ensure = yes
+ if = {
+  limit = { ffpa_usa_economy_tech_identity_v2 = yes }
+  if = {
+   limit = { ffpa_usa_grid_eligible_v2 = yes NOT = { has_variable = ffpa_usa_grid_ready_v2 } }
+   ffpa_usa_grid_advance_v2 = { AMOUNT = ffpa_usa_grid_monthly_delta_v2 }
+  }
+  if = {
+   limit = { ffpa_usa_industry_eligible_v2 = yes NOT = { has_variable = ffpa_usa_industry_ready_v2 } }
+   set_variable = { name = ffpa_usa_industry_progress_v2 value = ffpa_usa_industry_ratio_v2 }
+   if = {
+    limit = { ffpa_usa_industry_progress_value_v2 >= 100 }
+    ffpa_usa_industry_accept_v2 = yes
+   }
+   ffpa_usa_industry_sync_bar_v2 = yes
+  }
+  if = {
+   limit = { ffpa_usa_science_eligible_v2 = yes }
+   ffpa_usa_science_advance_v2 = { AMOUNT = ffpa_usa_science_monthly_delta_v2 }
+  }
+  ffpa_usa_et_dispatch_v2 = yes
+ }
+}
+
+# Only event options call settlement. Recovery only reconciles the shared national slots.
+ffpa_usa_grid_settle_v2 = {
+ if = {
+  limit = {
+   ffpa_usa_et_valid_reply_v2 = { EVENT = 122 }
+   ffpa_usa_grid_eligible_v2 = yes
+   has_variable = ffpa_usa_grid_ready_v2
+  }
+  set_variable = { name = ffpa_usa_grid_choice_v2 value = $CHOICE$ }
+  # Country -> accepted state instances still owned by this country -> country.
+  if = {
+   limit = { var:ffpa_usa_grid_choice_v2 ?= 1 }
+   every_in_list = {
+    variable = ffpa_usa_grid_hubs_v2
+    limit = { owner = root NOT = { has_modifier = ffpa_usa_grid_corridor_v2 } }
+    add_modifier = { name = ffpa_usa_grid_corridor_v2 }
+   }
+  }
+  else = {
+   every_in_list = {
+    variable = ffpa_usa_grid_states_v2
+    limit = { owner = root NOT = { has_modifier = ffpa_usa_grid_branches_v2 } }
+    add_modifier = { name = ffpa_usa_grid_branches_v2 }
+   }
+  }
+  clear_variable_list = ffpa_usa_grid_hubs_v2
+  clear_variable_list = ffpa_usa_grid_states_v2
+  remove_variable = ffpa_usa_grid_ready_v2
+  set_variable = ffpa_usa_grid_complete_v2
+  ffpa_usa_et_close_v2 = yes
+  ffpa_usa_evolve_ig_rural_modern_v2 = yes
+  # Also mount industry now, freezing its starting levels before the next monthly tick.
+  ffpa_usa_economy_tech_v2_ensure = yes
+  trigger_event = { id = ffpa_usa_flavor.128 popup = yes }
+ }
+}
+
+ffpa_usa_industry_settle_v2 = {
+ if = {
+  limit = {
+   ffpa_usa_et_valid_reply_v2 = { EVENT = 125 }
+   ffpa_usa_industry_eligible_v2 = yes
+   has_variable = ffpa_usa_industry_ready_v2
+  }
+  set_variable = { name = ffpa_usa_industry_policy_v2 value = $CHOICE$ }
+  # Country -> accepted state instances still owned by this country -> country.
+  if = {
+   limit = { var:ffpa_usa_industry_policy_v2 ?= 1 }
+   every_in_list = {
+    variable = ffpa_usa_industry_states_v2
+    limit = { owner = root NOT = { has_modifier = ffpa_usa_industry_network_v2 } }
+    add_modifier = { name = ffpa_usa_industry_network_v2 }
+   }
+  }
+  else = {
+   every_in_list = {
+    variable = ffpa_usa_industry_hubs_v2
+    limit = { owner = root NOT = { has_modifier = ffpa_usa_industry_hub_v2 } }
+    add_modifier = { name = ffpa_usa_industry_hub_v2 }
+   }
+  }
+  clear_variable_list = ffpa_usa_industry_hubs_v2
+  clear_variable_list = ffpa_usa_industry_states_v2
+  remove_variable = ffpa_usa_industry_ready_v2
+  set_variable = ffpa_usa_industry_complete_v2
+  ffpa_usa_et_close_v2 = yes
+  ffpa_usa_evolve_ig_industrialists_modern_v2 = yes
+  ffpa_sync_usa_economy_policy_v2 = yes
+  trigger_event = { id = ffpa_usa_flavor.129 popup = yes }
+ }
+}
+
+ffpa_usa_science_stage1_settle_v2 = {
+ if = {
+  limit = {
+   ffpa_usa_et_valid_reply_v2 = { EVENT = 130 }
+   ffpa_usa_science_progress_value_v2 >= 33
+   NOT = { has_variable = ffpa_usa_science_stage1_complete_v2 }
+  }
+  set_variable = { name = ffpa_usa_science_stage1_choice_v2 value = $CHOICE$ }
+  set_variable = ffpa_usa_science_stage1_complete_v2
+  ffpa_usa_et_close_v2 = yes
+  ffpa_sync_usa_science_frontier_v2 = yes
+  ffpa_usa_sync_opening_strains_v2 = yes
+  if = {
+   limit = { var:ffpa_usa_science_stage1_choice_v2 ?= 1 }
+   ffpa_usa_evolve_ig_devout_civic_v2 = yes
+  }
+ }
+}
+
+ffpa_usa_science_stage2_settle_v2 = {
+ if = {
+  limit = {
+   ffpa_usa_et_valid_reply_v2 = { EVENT = 131 }
+   ffpa_usa_science_progress_value_v2 >= 66
+   has_variable = ffpa_usa_science_stage1_complete_v2
+   NOT = { has_variable = ffpa_usa_science_stage2_complete_v2 }
+  }
+  set_variable = { name = ffpa_usa_science_stage2_choice_v2 value = $CHOICE$ }
+  set_variable = ffpa_usa_science_stage2_complete_v2
+  ffpa_usa_et_close_v2 = yes
+  ffpa_sync_usa_science_frontier_v2 = yes
+  ffpa_usa_sync_opening_strains_v2 = yes
+  trigger_event = { id = ffpa_usa_flavor.138 popup = yes }
+ }
+}
+
+ffpa_usa_science_stage3_settle_v2 = {
+ if = {
+  limit = {
+   ffpa_usa_et_valid_reply_v2 = { EVENT = 135 }
+   ffpa_usa_science_progress_value_v2 >= 100
+   has_variable = ffpa_usa_science_stage2_complete_v2
+   NOT = { has_variable = ffpa_usa_science_stage3_complete_v2 }
+  }
+  set_variable = { name = ffpa_usa_science_stage3_choice_v2 value = $CHOICE$ }
+  set_variable = ffpa_usa_science_stage3_complete_v2
+  ffpa_usa_et_close_v2 = yes
+  ffpa_sync_usa_science_frontier_v2 = yes
+  ffpa_usa_sync_opening_strains_v2 = yes
+  ffpa_usa_evolve_ig_trade_unions_modern_v2 = yes
+ }
+}

@@ -1,0 +1,156 @@
+# Native cooldown displays the timer. The matching country lock survives a journal remount.
+ffpa_usa_grid_intertie_button_v2 = {
+ name = ffpa_usa_grid_intertie_button_v2
+ desc = ffpa_usa_grid_intertie_button_v2_desc
+ cooldown = { months = 24 }
+ visible = { ffpa_usa_grid_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_grid_action_tt_v2 ffpa_usa_grid_can_build_v2 = { LOCK = ffpa_usa_grid_intertie_cooldown_v2 } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_grid_can_build_v2 = { LOCK = ffpa_usa_grid_intertie_cooldown_v2 } }
+   set_variable = { name = ffpa_usa_grid_intertie_cooldown_v2 months = 24 }
+   custom_tooltip = ffpa_usa_et_funding_tt_v2
+   hidden_effect = {
+    add_modifier = { name = ffpa_usa_grid_intertie_cost_v2 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+   }
+   add_modifier = { name = ffpa_usa_grid_intertie_v2 months = 12 }
+   custom_tooltip = ffpa_usa_grid_project_advance_tt_v2
+   hidden_effect = { ffpa_usa_grid_advance_v2 = { AMOUNT = 18 } }
+  }
+ }
+ ai_chance = { value = 0 if = { limit = { in_default = no scaled_debt < 0.4 } add = 10 } }
+}
+
+ffpa_usa_grid_rail_button_v2 = {
+ name = ffpa_usa_grid_rail_button_v2
+ desc = ffpa_usa_grid_rail_button_v2_desc
+ cooldown = { months = 24 }
+ visible = { ffpa_usa_grid_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_grid_action_tt_v2 ffpa_usa_grid_can_build_v2 = { LOCK = ffpa_usa_grid_rail_cooldown_v2 } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_grid_can_build_v2 = { LOCK = ffpa_usa_grid_rail_cooldown_v2 } }
+   set_variable = { name = ffpa_usa_grid_rail_cooldown_v2 months = 24 }
+   custom_tooltip = ffpa_usa_et_funding_tt_v2
+   hidden_effect = {
+    add_modifier = { name = ffpa_usa_grid_rail_cost_v2 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+   }
+   add_modifier = { name = ffpa_usa_grid_rail_v2 months = 12 }
+   custom_tooltip = ffpa_usa_grid_project_advance_tt_v2
+   hidden_effect = { ffpa_usa_grid_advance_v2 = { AMOUNT = 18 } }
+  }
+ }
+ ai_chance = { value = 0 if = { limit = { in_default = no scaled_debt < 0.4 } add = 10 } }
+}
+
+ffpa_usa_grid_port_button_v2 = {
+ name = ffpa_usa_grid_port_button_v2
+ desc = ffpa_usa_grid_port_button_v2_desc
+ cooldown = { months = 24 }
+ visible = { ffpa_usa_grid_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_grid_action_tt_v2 ffpa_usa_grid_can_build_v2 = { LOCK = ffpa_usa_grid_port_cooldown_v2 } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_grid_can_build_v2 = { LOCK = ffpa_usa_grid_port_cooldown_v2 } }
+   set_variable = { name = ffpa_usa_grid_port_cooldown_v2 months = 24 }
+   custom_tooltip = ffpa_usa_et_funding_tt_v2
+   hidden_effect = {
+    add_modifier = { name = ffpa_usa_grid_port_cost_v2 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+   }
+   add_modifier = { name = ffpa_usa_grid_port_v2 months = 12 }
+   custom_tooltip = ffpa_usa_grid_project_advance_tt_v2
+   hidden_effect = { ffpa_usa_grid_advance_v2 = { AMOUNT = 18 } }
+  }
+ }
+ ai_chance = { value = 0 if = { limit = { in_default = no scaled_debt < 0.4 } add = 10 } }
+}
+
+ffpa_usa_industry_standards_button_v2 = {
+ name = ffpa_usa_industry_standards_button_v2
+ desc = ffpa_usa_industry_standards_button_v2_desc
+ cooldown = { months = 24 }
+ visible = { ffpa_usa_industry_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_industry_action_tt_v2 ffpa_usa_industry_can_invest_v2 = { LOCK = ffpa_usa_industry_standards_cooldown_v2 } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_industry_can_invest_v2 = { LOCK = ffpa_usa_industry_standards_cooldown_v2 } }
+   set_variable = { name = ffpa_usa_industry_standards_cooldown_v2 months = 24 }
+   custom_tooltip = ffpa_usa_et_funding_tt_v2
+   hidden_effect = {
+    add_modifier = { name = ffpa_usa_industry_standards_cost_v2 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+   }
+   add_modifier = { name = ffpa_usa_industry_standards_v2 months = 12 }
+  }
+ }
+ ai_chance = { value = 0 if = { limit = { in_default = no scaled_debt < 0.4 } add = 10 } }
+}
+
+ffpa_usa_industry_training_button_v2 = {
+ name = ffpa_usa_industry_training_button_v2
+ desc = ffpa_usa_industry_training_button_v2_desc
+ cooldown = { months = 24 }
+ visible = { ffpa_usa_industry_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_industry_action_tt_v2 ffpa_usa_industry_can_invest_v2 = { LOCK = ffpa_usa_industry_training_cooldown_v2 } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_industry_can_invest_v2 = { LOCK = ffpa_usa_industry_training_cooldown_v2 } }
+   set_variable = { name = ffpa_usa_industry_training_cooldown_v2 months = 24 }
+   add_modifier = { name = ffpa_usa_industry_training_v2 months = 12 }
+  }
+ }
+ ai_chance = { value = 0 if = { limit = { in_default = no scaled_debt < 0.4 } add = 10 } }
+}
+
+ffpa_usa_science_grants_button_v2 = {
+ name = ffpa_usa_science_grants_button_v2
+ desc = ffpa_usa_science_grants_button_v2_desc
+ cooldown = { months = 24 }
+ visible = { ffpa_usa_science_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_science_action_tt_v2 ffpa_usa_science_can_fund_v2 = { LOCK = ffpa_usa_science_grants_cooldown_v2 } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_science_can_fund_v2 = { LOCK = ffpa_usa_science_grants_cooldown_v2 } }
+   set_variable = { name = ffpa_usa_science_grants_cooldown_v2 months = 24 }
+   custom_tooltip = ffpa_usa_et_funding_tt_v2
+   hidden_effect = {
+    add_modifier = { name = ffpa_usa_science_grants_cost_v2 multiplier = ffpa_fiscal_weekly_small_v1 months = 12 }
+   }
+   add_modifier = { name = ffpa_usa_science_grants_v2 months = 12 }
+   custom_tooltip = ffpa_usa_grants_advance_tt_v2
+   hidden_effect = { ffpa_usa_science_advance_v2 = { AMOUNT = 6 } }
+  }
+ }
+ ai_chance = { value = 0 if = { limit = { in_default = no scaled_debt < 0.4 } add = 10 } }
+}
+
+ffpa_usa_science_fellows_button_v2 = {
+ name = ffpa_usa_science_fellows_button_v2
+ desc = ffpa_usa_science_fellows_button_v2_desc
+ cooldown = { months = 30 }
+ visible = { ffpa_usa_science_eligible_v2 = yes }
+ possible = {
+  custom_tooltip = { text = ffpa_usa_science_action_tt_v2 ffpa_usa_science_can_fund_v2 = { LOCK = ffpa_usa_science_fellows_cooldown_v2 } }
+ }
+ effect = {
+  if = {
+   limit = { ffpa_usa_science_can_fund_v2 = { LOCK = ffpa_usa_science_fellows_cooldown_v2 } }
+   set_variable = { name = ffpa_usa_science_fellows_cooldown_v2 months = 30 }
+   add_modifier = { name = ffpa_usa_science_fellows_v2 months = 12 }
+   custom_tooltip = ffpa_usa_fellows_advance_tt_v2
+   hidden_effect = { ffpa_usa_science_advance_v2 = { AMOUNT = 8 } }
+  }
+ }
+ ai_chance = { value = 0 if = { limit = { in_default = no scaled_debt < 0.4 } add = 10 } }
+}
