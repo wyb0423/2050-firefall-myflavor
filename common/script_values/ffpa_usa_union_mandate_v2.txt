@@ -1,0 +1,80 @@
+# Country readers for the two journal bars and the separate strain strip.
+ffpa_usa_mandate_cycle_value_v2 = {
+ value = 0
+ if = {
+  limit = { has_variable = ffpa_usa_mandate_cycle_v2 }
+  value = var:ffpa_usa_mandate_cycle_v2
+ }
+ min = 0
+ max = 48
+}
+
+ffpa_usa_mandate_strain_value_v2 = {
+ value = 0
+ if = {
+  limit = { has_variable = ffpa_usa_mandate_strain_v2 }
+  value = var:ffpa_usa_mandate_strain_v2
+ }
+ min = 0
+ max = 12
+}
+
+ffpa_usa_mandate_capital_value_v2 = {
+ value = 0
+ if = {
+  limit = { has_variable = ffpa_usa_mandate_capital_v2 }
+  value = var:ffpa_usa_mandate_capital_v2
+ }
+ min = 0
+}
+
+# Settlement only. Country -> owned mainland states. Compare population totals
+# without dividing by zero or persisting any state history.
+ffpa_usa_mandate_mainland_people_v2 = {
+ value = 0
+ every_scope_state = { limit = { ffpa_usa_is_mainland_state_v2 = yes } add = state_population }
+}
+
+ffpa_usa_mandate_connected_share_v2 = {
+ value = 0
+ if = {
+  limit = { ffpa_usa_mandate_mainland_people_v2 > 0 }
+  every_scope_state = {
+   limit = { ffpa_usa_is_mainland_state_v2 = yes market_access >= 0.90 }
+   add = state_population
+  }
+  divide = ffpa_usa_mandate_mainland_people_v2
+ }
+}
+
+# Country -> states -> completed domestic manufacturing levels. Empty industry
+# cannot pass. Count a factory below 65% staffing against its full built capacity.
+ffpa_usa_mandate_factory_levels_v2 = {
+ value = 0
+ every_scope_state = {
+  every_scope_building = { limit = { is_building_group = bg_manufacturing level > 0 } add = this.level }
+ }
+}
+
+ffpa_usa_mandate_understaffed_share_v2 = {
+ value = 1
+ if = {
+  limit = { ffpa_usa_mandate_factory_levels_v2 > 0 }
+  value = 0
+  every_scope_state = {
+   every_scope_building = {
+    limit = { is_building_group = bg_manufacturing level > 0 occupancy < 0.65 }
+    add = this.level
+   }
+  }
+  divide = ffpa_usa_mandate_factory_levels_v2
+ }
+}
+
+# Sample university capacity only on signing and assessment of the science act.
+ffpa_usa_mandate_universities_v2 = {
+ value = 0
+ every_scope_state = {
+  every_scope_building = { limit = { is_building_type = building_university level > 0 } add = this.level }
+ }
+}

@@ -1,0 +1,329 @@
+# All entries start in country scope. Serial counters survive a change of tag.
+ffpa_usa_next_ticket_v2 = {
+ if = {
+  limit = { NOT = { has_variable = ffpa_usa_$KEY$_serial_v2 } }
+  set_variable = { name = ffpa_usa_$KEY$_serial_v2 value = 0 }
+ }
+ change_variable = { name = ffpa_usa_$KEY$_serial_v2 add = 1 }
+}
+
+ffpa_usa_refresh_union_v2 = {
+ if = {
+  limit = { country_definition = cd:USA }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_continental_union_complete_v2 } }
+   if = {
+    limit = { ffpa_usa_owns_all_49_mainland_v2 = yes }
+    if = { limit = { has_modifier = ffpa_usa_union_integration_v2 } remove_modifier = ffpa_usa_union_integration_v2 }
+    trigger_event = { id = ffpa_usa_flavor.140 popup = yes }
+   }
+   else_if = {
+    limit = { NOT = { has_modifier = ffpa_usa_union_integration_v2 } }
+    add_modifier = { name = ffpa_usa_union_integration_v2 }
+   }
+  }
+  else_if = {
+   limit = { has_modifier = ffpa_usa_union_integration_v2 }
+   remove_modifier = ffpa_usa_union_integration_v2
+  }
+  je:je_ffpa_usa_continental_union_v2 ?= {
+   set_bar_progress = { name = ffpa_usa_mainland_bar_v2 value = root.ffpa_usa_mainland_owned_count_v2 }
+  }
+ }
+}
+
+# USA -> chosen neighbor. The pending flag expires if the addressee disappears.
+ffpa_usa_send_offer_v2 = {
+ save_scope_as = ffpa_usa_offer_sender
+ ffpa_usa_next_ticket_v2 = { KEY = offer }
+ save_scope_value_as = { name = ffpa_usa_offer_ticket value = var:ffpa_usa_offer_serial_v2 }
+ set_variable = { name = ffpa_usa_offer_pending_v2 months = 6 }
+ set_variable = { name = ffpa_usa_$SIDE$_cooldown_v2 months = 24 }
+ c:$TAG$ = { trigger_event = { id = ffpa_usa_flavor.142 popup = yes } }
+}
+
+# Recipient -> sender. Close this offer before delivering either receipt.
+ffpa_usa_offer_receipt_v2 = {
+ save_scope_as = ffpa_usa_offer_partner
+ scope:ffpa_usa_offer_sender = {
+  remove_variable = ffpa_usa_offer_pending_v2
+  trigger_event = { id = ffpa_usa_flavor.$EVENT$ popup = yes }
+ }
+}
+
+ffpa_usa_mandate_sync_bar_v2 = {
+ je:je_ffpa_usa_federal_mandate_v2 ?= {
+  set_bar_progress = { name = ffpa_usa_mandate_cycle_bar_v2 value = root.ffpa_usa_mandate_cycle_value_v2 }
+ }
+}
+
+# Only initialize counters. Missing choices, votes and snapshots stay absent.
+ffpa_usa_mandate_initialize_v2 = {
+ if = {
+  limit = { ffpa_usa_mandate_eligible_v2 = yes }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_mandate_cycle_v2 } }
+   set_variable = { name = ffpa_usa_mandate_cycle_v2 value = 0 }
+  }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_mandate_strain_v2 } }
+   set_variable = { name = ffpa_usa_mandate_strain_v2 value = 0 }
+  }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_mandate_capital_v2 } }
+   set_variable = { name = ffpa_usa_mandate_capital_v2 value = 0 }
+  }
+  ffpa_usa_mandate_sync_bar_v2 = yes
+ }
+}
+
+# One event in flight per mandate. Issuing another ticket invalidates any
+# unanswered hearing. An expired invitation cannot settle a later term.
+ffpa_usa_mandate_issue_v2 = {
+ ffpa_usa_next_ticket_v2 = { KEY = mandate }
+ set_variable = { name = ffpa_usa_mandate_pending_v2 value = $EVENT$ months = 6 }
+ trigger_event = { id = ffpa_usa_flavor.$EVENT$ popup = yes }
+}
+
+ffpa_usa_mandate_sign_v2 = {
+ remove_variable = ffpa_usa_mandate_pending_v2
+ set_variable = { name = ffpa_usa_mandate_act_v2 value = $ACT$ }
+ set_variable = { name = ffpa_usa_mandate_cycle_v2 value = 0 }
+ set_variable = { name = ffpa_usa_mandate_strain_v2 value = 0 }
+ if = {
+  limit = { OR = { in_default = yes has_modifier = declared_bankruptcy } }
+  set_variable = ffpa_usa_mandate_defaulted_v2
+ }
+ if = {
+  limit = { has_variable = ffpa_usa_mandate_next_buffer_v2 }
+  remove_variable = ffpa_usa_mandate_next_buffer_v2
+  set_variable = ffpa_usa_mandate_buffer_v2
+ }
+ ffpa_usa_mandate_sync_bar_v2 = yes
+}
+
+ffpa_usa_reduce_strain_v2 = {
+ if = {
+  limit = { has_variable = ffpa_usa_mandate_strain_v2 }
+  change_variable = { name = ffpa_usa_mandate_strain_v2 add = -$AMOUNT$ }
+  clamp_variable = { name = ffpa_usa_mandate_strain_v2 min = 0 max = 12 }
+ }
+}
+
+ffpa_usa_mandate_hearing_v2 = {
+ if = {
+  limit = { var:ffpa_usa_mandate_act_v2 ?= 5 }
+  ffpa_usa_mandate_issue_v2 = { EVENT = 156 }
+ }
+ else_if = {
+  limit = { var:ffpa_usa_mandate_act_v2 ?= 1 }
+  random_list = {
+   60 = { ffpa_usa_mandate_issue_v2 = { EVENT = 153 } }
+   40 = { ffpa_usa_mandate_issue_v2 = { EVENT = 151 } }
+  }
+ }
+ else_if = {
+  limit = { var:ffpa_usa_mandate_act_v2 ?= 2 }
+  random_list = {
+   60 = { ffpa_usa_mandate_issue_v2 = { EVENT = 152 } }
+   40 = { ffpa_usa_mandate_issue_v2 = { EVENT = 155 } }
+  }
+ }
+ else_if = {
+  limit = { var:ffpa_usa_mandate_act_v2 ?= 3 }
+  random_list = {
+   60 = { ffpa_usa_mandate_issue_v2 = { EVENT = 155 } }
+   40 = { ffpa_usa_mandate_issue_v2 = { EVENT = 154 } }
+  }
+ }
+ else = {
+  random_list = {
+   60 = { ffpa_usa_mandate_issue_v2 = { EVENT = 154 } }
+   40 = { ffpa_usa_mandate_issue_v2 = { EVENT = 151 } }
+  }
+ }
+}
+
+# Remove only effects that actually exist. Native expiry may precede the pulse.
+ffpa_usa_end_act_v2 = {
+ if = { limit = { has_modifier = ffpa_usa_mandate_grid_v2 } remove_modifier = ffpa_usa_mandate_grid_v2 }
+ if = { limit = { has_modifier = ffpa_usa_mandate_industry_v2 } remove_modifier = ffpa_usa_mandate_industry_v2 }
+ if = { limit = { has_modifier = ffpa_usa_mandate_science_v2 } remove_modifier = ffpa_usa_mandate_science_v2 }
+ if = { limit = { has_modifier = ffpa_usa_mandate_labor_v2 } remove_modifier = ffpa_usa_mandate_labor_v2 }
+ if = { limit = { has_modifier = ffpa_usa_mandate_emergency_v2 } remove_modifier = ffpa_usa_mandate_emergency_v2 }
+ if = { limit = { has_variable = ffpa_usa_mandate_act_v2 } remove_variable = ffpa_usa_mandate_act_v2 }
+ if = { limit = { has_variable = ffpa_usa_mandate_pending_v2 } remove_variable = ffpa_usa_mandate_pending_v2 }
+ if = { limit = { has_variable = ffpa_usa_mandate_literacy_base_v2 } remove_variable = ffpa_usa_mandate_literacy_base_v2 }
+ if = { limit = { has_variable = ffpa_usa_mandate_university_base_v2 } remove_variable = ffpa_usa_mandate_university_base_v2 }
+ if = { limit = { has_variable = ffpa_usa_mandate_defaulted_v2 } remove_variable = ffpa_usa_mandate_defaulted_v2 }
+ if = { limit = { has_variable = ffpa_usa_mandate_buffer_v2 } remove_variable = ffpa_usa_mandate_buffer_v2 }
+}
+
+# The result is booked before the notification. Reading it twice pays nothing.
+ffpa_usa_mandate_success_v2 = {
+ ffpa_usa_end_act_v2 = yes
+ set_variable = { name = ffpa_usa_mandate_strain_v2 value = 0 }
+ change_variable = { name = ffpa_usa_mandate_capital_v2 add = 1 }
+ if = { limit = { has_modifier = ffpa_usa_mandate_confidence_v2 } remove_modifier = ffpa_usa_mandate_confidence_v2 }
+ add_modifier = { name = ffpa_usa_mandate_confidence_v2 months = 48 }
+ ffpa_usa_mandate_issue_v2 = { EVENT = 160 }
+}
+
+ffpa_usa_mandate_fail_v2 = {
+ ffpa_usa_end_act_v2 = yes
+ set_variable = ffpa_usa_mandate_repair_v2
+ set_variable = { name = ffpa_usa_mandate_strain_v2 value = 12 }
+ if = { limit = { has_modifier = ffpa_usa_mandate_confidence_v2 } remove_modifier = ffpa_usa_mandate_confidence_v2 }
+ if = { limit = { has_modifier = ffpa_usa_mandate_shutdown_v2 } remove_modifier = ffpa_usa_mandate_shutdown_v2 }
+ add_modifier = { name = ffpa_usa_mandate_shutdown_v2 months = 48 }
+ set_variable = { name = ffpa_usa_mandate_penalty_term_v2 months = 48 }
+ ffpa_usa_mandate_issue_v2 = { EVENT = 165 }
+}
+
+# Monthly crisis test. Twelve consecutive bad months interrupt the term.
+# An audit protects the first adverse reading of the next term only.
+ffpa_usa_mandate_advance_v2 = {
+ change_variable = { name = ffpa_usa_mandate_cycle_v2 add = 1 }
+ if = {
+  limit = { OR = { in_default = yes has_modifier = declared_bankruptcy } }
+  set_variable = ffpa_usa_mandate_defaulted_v2
+ }
+ if = {
+  limit = { ffpa_usa_mandate_distress_v2 = yes }
+  if = {
+   limit = { has_variable = ffpa_usa_mandate_buffer_v2 }
+   remove_variable = ffpa_usa_mandate_buffer_v2
+  }
+  else = { change_variable = { name = ffpa_usa_mandate_strain_v2 add = 1 } }
+ }
+ else = { set_variable = { name = ffpa_usa_mandate_strain_v2 value = 0 } }
+
+ if = {
+  limit = { ffpa_usa_mandate_strain_value_v2 >= 12 }
+  ffpa_usa_mandate_fail_v2 = yes
+ }
+ else_if = {
+  limit = { ffpa_usa_mandate_cycle_value_v2 >= 48 }
+  if = { limit = { ffpa_usa_mandate_met_v2 = yes } ffpa_usa_mandate_success_v2 = yes }
+  else = { ffpa_usa_mandate_fail_v2 = yes }
+ }
+ else_if = {
+  limit = { var:ffpa_usa_mandate_cycle_v2 ?= 24 }
+  ffpa_usa_mandate_hearing_v2 = yes
+ }
+}
+
+# Recovery reopens legislation, without shortening or renewing the sanction.
+ffpa_usa_mandate_recover_v2 = {
+ if = {
+  limit = { ffpa_usa_mandate_distress_v2 = no }
+  ffpa_usa_reduce_strain_v2 = { AMOUNT = 1 }
+  if = {
+   limit = { ffpa_usa_mandate_strain_value_v2 = 0 }
+   remove_variable = ffpa_usa_mandate_repair_v2
+   set_variable = { name = ffpa_usa_mandate_cycle_v2 value = 0 }
+   ffpa_usa_mandate_issue_v2 = { EVENT = 167 }
+  }
+ }
+}
+
+# Leave USA. Keep earned flags, capital, cooldown dates and any open repair.
+# The term in progress is abandoned. Never carry a hearing into a new identity.
+ffpa_usa_union_mandate_v2_suspend = {
+ if = {
+  limit = { NOT = { country_definition = cd:USA } has_variable = ffpa_usa_union_mandate_active_v2 }
+  remove_variable = ffpa_usa_union_mandate_active_v2
+  ffpa_usa_end_act_v2 = yes
+  if = { limit = { has_variable = ffpa_usa_doctrine_pending_v2 } remove_variable = ffpa_usa_doctrine_pending_v2 }
+  if = { limit = { has_variable = ffpa_usa_offer_pending_v2 } remove_variable = ffpa_usa_offer_pending_v2 }
+  if = { limit = { has_variable = ffpa_usa_mandate_next_buffer_v2 } remove_variable = ffpa_usa_mandate_next_buffer_v2 }
+  if = { limit = { has_variable = ffpa_usa_mandate_cycle_v2 } remove_variable = ffpa_usa_mandate_cycle_v2 }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_mandate_repair_v2 } has_variable = ffpa_usa_mandate_strain_v2 }
+   remove_variable = ffpa_usa_mandate_strain_v2
+  }
+  if = { limit = { has_modifier = ffpa_usa_union_integration_v2 } remove_modifier = ffpa_usa_union_integration_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_budget_v2 } remove_modifier = ffpa_usa_mandate_budget_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_budget_cost_v2 } remove_modifier = ffpa_usa_mandate_budget_cost_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_audit_v2 } remove_modifier = ffpa_usa_mandate_audit_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_relief_v2 } remove_modifier = ffpa_usa_mandate_relief_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_relief_cost_v2 } remove_modifier = ffpa_usa_mandate_relief_cost_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_compromise_v2 } remove_modifier = ffpa_usa_mandate_compromise_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_appropriations_v2 } remove_modifier = ffpa_usa_mandate_appropriations_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_licenses_v2 } remove_modifier = ffpa_usa_mandate_licenses_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_subsidies_v2 } remove_modifier = ffpa_usa_mandate_subsidies_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_automation_v2 } remove_modifier = ffpa_usa_mandate_automation_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_procurement_v2 } remove_modifier = ffpa_usa_mandate_procurement_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_extension_v2 } remove_modifier = ffpa_usa_mandate_extension_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_confidence_v2 } remove_modifier = ffpa_usa_mandate_confidence_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_shutdown_v2 } remove_modifier = ffpa_usa_mandate_shutdown_v2 }
+  if = { limit = { has_modifier = ffpa_usa_mandate_caretaker_v2 } remove_modifier = ffpa_usa_mandate_caretaker_v2 }
+ }
+}
+
+# Gate 2: formation and reload. No monthly advancement, fresh appropriation or
+# extension of timed rewards. The penalty's original timer survives a tag change.
+ffpa_usa_union_mandate_v2_ensure = {
+ if = {
+  limit = { country_definition = cd:USA }
+  if = {
+   limit = { NOT = { has_variable = ffpa_usa_union_mandate_active_v2 } }
+   set_variable = ffpa_usa_union_mandate_active_v2
+  }
+  if = {
+   limit = {
+    NOT = { has_journal_entry = je_ffpa_usa_continental_union_v2 }
+    NOT = { has_inactive_journal_entry = je_ffpa_usa_continental_union_v2 }
+   }
+   add_journal_entry = { type = je_ffpa_usa_continental_union_v2 }
+  }
+  ffpa_usa_refresh_union_v2 = yes
+  ffpa_sync_usa_continental_union_v2 = yes
+  ffpa_sync_usa_amendments_v2 = yes
+  if = {
+   limit = { ffpa_usa_mandate_eligible_v2 = yes }
+   if = {
+    limit = {
+     NOT = { has_journal_entry = je_ffpa_usa_federal_mandate_v2 }
+     NOT = { has_inactive_journal_entry = je_ffpa_usa_federal_mandate_v2 }
+    }
+    add_journal_entry = { type = je_ffpa_usa_federal_mandate_v2 }
+   }
+   ffpa_usa_mandate_initialize_v2 = yes
+   if = {
+    limit = { has_variable = ffpa_usa_mandate_penalty_term_v2 NOT = { has_modifier = ffpa_usa_mandate_shutdown_v2 } }
+    add_modifier = { name = ffpa_usa_mandate_shutdown_v2 }
+   }
+   else_if = {
+    limit = { NOT = { has_variable = ffpa_usa_mandate_penalty_term_v2 } has_modifier = ffpa_usa_mandate_shutdown_v2 }
+    remove_modifier = ffpa_usa_mandate_shutdown_v2
+   }
+  }
+ }
+ else = { ffpa_usa_union_mandate_v2_suspend = yes }
+}
+
+ffpa_usa_union_mandate_v2_on_formed = {
+ ffpa_usa_union_mandate_v2_ensure = yes
+}
+
+# Gate 2: sole advancing call, once per country month. A duplicate dispatch
+# on the same day is harmless even when the AI immediately signs the new act.
+ffpa_usa_union_mandate_v2_monthly = {
+ ffpa_usa_union_mandate_v2_ensure = yes
+ if = {
+  limit = {
+   ffpa_usa_mandate_eligible_v2 = yes
+   has_journal_entry = je_ffpa_usa_federal_mandate_v2
+   NOT = { has_variable = ffpa_usa_mandate_pulsed_v2 }
+  }
+  set_variable = { name = ffpa_usa_mandate_pulsed_v2 days = 1 }
+  if = { limit = { has_variable = ffpa_usa_mandate_repair_v2 } ffpa_usa_mandate_recover_v2 = yes }
+  else_if = { limit = { ffpa_usa_mandate_running_v2 = yes } ffpa_usa_mandate_advance_v2 = yes }
+  else_if = {
+   limit = { NOT = { has_variable = ffpa_usa_mandate_pending_v2 } }
+   ffpa_usa_mandate_issue_v2 = { EVENT = 150 }
+  }
+  ffpa_usa_mandate_sync_bar_v2 = yes
+ }
+}
