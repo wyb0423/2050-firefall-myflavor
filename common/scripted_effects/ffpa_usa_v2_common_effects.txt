@@ -1,0 +1,94 @@
+# Country scope. Awards come from compact actions, not monthly recovery.
+# Example: ffpa_na_add_readiness_v2 = { AMOUNT = 12 }
+ffpa_na_add_readiness_v2 = {
+ if = {
+  limit = { ffpa_na_is_predecessor_v2 = yes }
+  if = {
+   limit = { NOT = { has_variable = ffpa_na_readiness_v2 } }
+   set_variable = { name = ffpa_na_readiness_v2 value = 0 }
+  }
+  change_variable = { name = ffpa_na_readiness_v2 add = $AMOUNT$ }
+  clamp_variable = { name = ffpa_na_readiness_v2 min = 0 max = 100 }
+ }
+}
+
+# Check the actual country modifiers, not a cached tier. A repeated sync must
+# leave the current modifier in place and repair any stale tiers alongside it.
+ffpa_usa_drop_strain_v2 = {
+ if = { limit = { has_modifier = $ID$ } remove_modifier = $ID$ }
+}
+
+ffpa_usa_keep_strain_v2 = {
+ if = { limit = { NOT = { has_modifier = $ID$ } } add_modifier = $ID$ }
+}
+
+ffpa_usa_sync_opening_layer_v2 = {
+ if = {
+  limit = {
+   OR = {
+    NOT = { country_definition = cd:USA }
+    has_variable = $COMPLETE$
+   }
+  }
+  ffpa_usa_drop_strain_v2 = { ID = $FULL$ }
+  ffpa_usa_drop_strain_v2 = { ID = $MID$ }
+  ffpa_usa_drop_strain_v2 = { ID = $LIGHT$ }
+  ffpa_usa_drop_strain_v2 = { ID = $HALF$ }
+ }
+ else_if = {
+  limit = { has_variable = $HALVED$ }
+  ffpa_usa_drop_strain_v2 = { ID = $FULL$ }
+  ffpa_usa_drop_strain_v2 = { ID = $MID$ }
+  ffpa_usa_drop_strain_v2 = { ID = $LIGHT$ }
+  ffpa_usa_keep_strain_v2 = { ID = $HALF$ }
+ }
+ else_if = {
+  limit = { ffpa_usa_inherited_readiness_value_v2 >= 70 }
+  ffpa_usa_drop_strain_v2 = { ID = $FULL$ }
+  ffpa_usa_drop_strain_v2 = { ID = $MID$ }
+  ffpa_usa_drop_strain_v2 = { ID = $HALF$ }
+  ffpa_usa_keep_strain_v2 = { ID = $LIGHT$ }
+ }
+ else_if = {
+  limit = { ffpa_usa_inherited_readiness_value_v2 >= 40 }
+  ffpa_usa_drop_strain_v2 = { ID = $FULL$ }
+  ffpa_usa_drop_strain_v2 = { ID = $LIGHT$ }
+  ffpa_usa_drop_strain_v2 = { ID = $HALF$ }
+  ffpa_usa_keep_strain_v2 = { ID = $MID$ }
+ }
+ else = {
+  ffpa_usa_drop_strain_v2 = { ID = $MID$ }
+  ffpa_usa_drop_strain_v2 = { ID = $LIGHT$ }
+  ffpa_usa_drop_strain_v2 = { ID = $HALF$ }
+  ffpa_usa_keep_strain_v2 = { ID = $FULL$ }
+ }
+}
+
+# Call after freezing readiness on formation, on progress, recovery and tag exit.
+# Milestones are presence flags. Science relief is complete at the lab stage.
+ffpa_usa_sync_opening_strains_v2 = {
+ ffpa_usa_sync_opening_layer_v2 = {
+  HALVED = ffpa_usa_settlement_half_v2
+  COMPLETE = ffpa_usa_settlement_complete_v2
+  FULL = ffpa_usa_strain_politics_full_v2
+  MID = ffpa_usa_strain_politics_mid_v2
+  LIGHT = ffpa_usa_strain_politics_light_v2
+  HALF = ffpa_usa_strain_politics_half_v2
+ }
+ ffpa_usa_sync_opening_layer_v2 = {
+  HALVED = ffpa_usa_grid_half_v2
+  COMPLETE = ffpa_usa_grid_complete_v2
+  FULL = ffpa_usa_strain_grid_full_v2
+  MID = ffpa_usa_strain_grid_mid_v2
+  LIGHT = ffpa_usa_strain_grid_light_v2
+  HALF = ffpa_usa_strain_grid_half_v2
+ }
+ ffpa_usa_sync_opening_layer_v2 = {
+  HALVED = ffpa_usa_science_stage1_complete_v2
+  COMPLETE = ffpa_usa_science_stage2_complete_v2
+  FULL = ffpa_usa_strain_science_full_v2
+  MID = ffpa_usa_strain_science_mid_v2
+  LIGHT = ffpa_usa_strain_science_light_v2
+  HALF = ffpa_usa_strain_science_half_v2
+ }
+}
