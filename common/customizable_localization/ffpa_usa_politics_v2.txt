@@ -1,0 +1,62 @@
+ffpa_usa_opening_report_v2 = {
+ type = country
+ text = { trigger = { ffpa_usa_inherited_readiness_value_v2 >= 70 } localization_key = ffpa_usa_opening_light_v2 }
+ text = { trigger = { ffpa_usa_inherited_readiness_value_v2 >= 40 } localization_key = ffpa_usa_opening_mid_v2 }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_opening_full_v2 }
+}
+
+ffpa_usa_charter_governance_principles_name_v2 = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_charter_governance_principles_v2 var:ffpa_usa_charter_governance_principles_v2 ?= 1 } localization_key = ffpa_usa_flavor.110.a }
+ text = { trigger = { has_variable = ffpa_usa_charter_governance_principles_v2 var:ffpa_usa_charter_governance_principles_v2 ?= 2 } localization_key = ffpa_usa_flavor.110.b }
+ text = { trigger = { has_variable = ffpa_usa_charter_governance_principles_v2 var:ffpa_usa_charter_governance_principles_v2 ?= 3 } localization_key = ffpa_usa_flavor.110.c }
+ text = { trigger = { has_variable = ffpa_usa_charter_governance_principles_v2 var:ffpa_usa_charter_governance_principles_v2 ?= 4 } localization_key = ffpa_usa_flavor.110.d }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_charter_keep_v2 }
+}
+
+ffpa_usa_charter_distribution_of_power_name_v2 = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_charter_distribution_of_power_v2 var:ffpa_usa_charter_distribution_of_power_v2 ?= 1 } localization_key = ffpa_usa_flavor.111.a }
+ text = { trigger = { has_variable = ffpa_usa_charter_distribution_of_power_v2 var:ffpa_usa_charter_distribution_of_power_v2 ?= 2 } localization_key = ffpa_usa_flavor.111.b }
+ text = { trigger = { has_variable = ffpa_usa_charter_distribution_of_power_v2 var:ffpa_usa_charter_distribution_of_power_v2 ?= 3 } localization_key = ffpa_usa_flavor.111.c }
+ text = { trigger = { has_variable = ffpa_usa_charter_distribution_of_power_v2 var:ffpa_usa_charter_distribution_of_power_v2 ?= 4 } localization_key = ffpa_usa_flavor.111.d }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_charter_keep_v2 }
+}
+
+ffpa_usa_charter_economic_system_name_v2 = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_charter_economic_system_v2 var:ffpa_usa_charter_economic_system_v2 ?= 1 } localization_key = ffpa_usa_flavor.112.a }
+ text = { trigger = { has_variable = ffpa_usa_charter_economic_system_v2 var:ffpa_usa_charter_economic_system_v2 ?= 2 } localization_key = ffpa_usa_flavor.112.b }
+ text = { trigger = { has_variable = ffpa_usa_charter_economic_system_v2 var:ffpa_usa_charter_economic_system_v2 ?= 3 } localization_key = ffpa_usa_flavor.112.c }
+ text = { trigger = { has_variable = ffpa_usa_charter_economic_system_v2 var:ffpa_usa_charter_economic_system_v2 ?= 4 } localization_key = ffpa_usa_flavor.112.d }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_charter_keep_v2 }
+}
+
+ffpa_usa_charter_basic_law_name_v2 = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_charter_basic_law_v2 var:ffpa_usa_charter_basic_law_v2 ?= 1 } localization_key = ffpa_usa_flavor.113.a }
+ text = { trigger = { has_variable = ffpa_usa_charter_basic_law_v2 var:ffpa_usa_charter_basic_law_v2 ?= 2 } localization_key = ffpa_usa_flavor.113.b }
+ text = { trigger = { has_variable = ffpa_usa_charter_basic_law_v2 var:ffpa_usa_charter_basic_law_v2 ?= 3 } localization_key = ffpa_usa_flavor.113.c }
+ text = { trigger = { has_variable = ffpa_usa_charter_basic_law_v2 var:ffpa_usa_charter_basic_law_v2 ?= 4 } localization_key = ffpa_usa_flavor.113.d }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_charter_keep_v2 }
+}
+
+ffpa_usa_charter_review_v2 = {
+ type = country
+ text = { trigger = { has_variable = ffpa_usa_charter_retry_v2 } localization_key = ffpa_usa_charter_retry_tt_v2 }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_charter_cost_tt_v2 }
+}
+
+ffpa_usa_charter_cost_v2 = {
+ type = country
+ text = { trigger = { ffpa_usa_charter_mandate_v2 = no } localization_key = ffpa_usa_charter_interrupted_tt_v2 }
+ text = { trigger = { ffpa_usa_charter_callbacks_safe_v2 = no } localization_key = ffpa_usa_charter_subjects_tt_v2 }
+ text = {
+  trigger = { ffpa_usa_charter_drafted_v2 = yes ffpa_usa_charter_structure_valid_v2 = no }
+  localization_key = ffpa_usa_charter_conflict_tt_v2
+ }
+ text = { trigger = { ffpa_usa_charter_change_count_v2 >= 3 } localization_key = ffpa_usa_charter_deep_tt_v2 }
+ text = { trigger = { ffpa_usa_charter_change_count_v2 = 2 } localization_key = ffpa_usa_charter_medium_tt_v2 }
+ text = { trigger = { ffpa_usa_charter_change_count_v2 = 1 } localization_key = ffpa_usa_charter_light_tt_v2 }
+ text = { trigger = { always = yes } localization_key = ffpa_usa_charter_unchanged_tt_v2 }
+}

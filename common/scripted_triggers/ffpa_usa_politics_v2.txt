@@ -1,0 +1,208 @@
+# Country scope except for the inland state filter.
+ffpa_usa_politics_country_v2 = {
+ country_definition = cd:USA
+ is_revolutionary = no
+}
+
+ffpa_usa_capital_eligible_v2 = {
+ ffpa_usa_politics_country_v2 = yes
+ owns_entire_state_region = STATE_DISTRICT_OF_COLUMBIA
+ NOT = { has_variable = ffpa_usa_capital_decided_v2 }
+ NOT = { has_variable = ffpa_usa_capital_choice_v2 }
+}
+
+ffpa_usa_capital_can_schedule_v2 = {
+ ffpa_usa_capital_eligible_v2 = yes
+ NOT = { has_variable = ffpa_usa_capital_scheduled_v2 }
+ NOT = { has_variable = ffpa_usa_capital_fired_v2 }
+}
+
+ffpa_usa_capital_ticket_valid_v2 = {
+ has_variable = ffpa_usa_capital_fired_v2
+ has_variable = ffpa_usa_capital_serial_v2
+ exists = scope:ffpa_usa_capital_ticket_v2
+ var:ffpa_usa_capital_serial_v2 = scope:ffpa_usa_capital_ticket_v2
+}
+
+ffpa_usa_capital_can_decide_v2 = {
+ ffpa_usa_capital_eligible_v2 = yes
+ ffpa_usa_capital_ticket_valid_v2 = yes
+}
+
+# Owned state -> owner for full-region ownership. Split regions never qualify.
+ffpa_usa_inland_seat_state_v2 = {
+ OR = {
+  AND = { state_region = s:STATE_ILLINOIS owner = { owns_entire_state_region = STATE_ILLINOIS } }
+  AND = { state_region = s:STATE_OHIO owner = { owns_entire_state_region = STATE_OHIO } }
+  AND = { state_region = s:STATE_MISSOURI owner = { owns_entire_state_region = STATE_MISSOURI } }
+  AND = { state_region = s:STATE_KENTUCKY owner = { owns_entire_state_region = STATE_KENTUCKY } }
+ }
+}
+
+ffpa_usa_settlement_open_v2 = {
+ ffpa_usa_politics_country_v2 = yes
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_settlement_complete_v2 } }
+}
+
+ffpa_usa_settlement_can_convene_v2 = {
+ ffpa_usa_settlement_open_v2 = yes
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_const_oversight_v2 } }
+ custom_tooltip = { text = ffpa_usa_convention_free_tt_v2 NOT = { has_variable = ffpa_usa_convention_pending_v2 } }
+}
+
+ffpa_usa_convention_waiting_v2 = {
+ ffpa_usa_settlement_open_v2 = yes
+ has_variable = ffpa_usa_convention_pending_v2
+ has_variable = ffpa_usa_convention_serial_v2
+ NOT = { has_variable = $ARTICLE$ }
+}
+
+ffpa_usa_convention_valid_v2 = {
+ ffpa_usa_convention_waiting_v2 = { ARTICLE = $ARTICLE$ }
+ exists = scope:ffpa_usa_convention_ticket_v2
+ var:ffpa_usa_convention_serial_v2 = scope:ffpa_usa_convention_ticket_v2
+}
+
+ffpa_usa_settlement_stable_v2 = {
+ government_legitimacy >= 50
+ bureaucracy >= 0
+}
+
+ffpa_usa_settlement_ready_v2 = {
+ ffpa_usa_settlement_open_v2 = yes
+ custom_tooltip = {
+  text = ffpa_usa_conventions_done_tt_v2
+  has_variable = ffpa_usa_const_works_v2
+  has_variable = ffpa_usa_const_titles_v2
+  has_variable = ffpa_usa_const_rep_v2
+  has_variable = ffpa_usa_const_oversight_v2
+ }
+ custom_tooltip = { text = ffpa_usa_settlement_full_tt_v2 ffpa_usa_settlement_value_v2 >= 100 }
+ ffpa_usa_settlement_stable_v2 = yes
+}
+
+ffpa_usa_charter_open_v2 = {
+ ffpa_usa_politics_country_v2 = yes
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_charter_signed_v2 } }
+}
+
+ffpa_usa_charter_available_v2 = {
+ ffpa_usa_charter_open_v2 = yes
+ is_player = yes
+ hidden_trigger = { NOT = { has_variable = ffpa_usa_charter_signing_v2 } }
+ custom_tooltip = { text = ffpa_usa_charter_free_tt_v2 NOT = { has_variable = ffpa_usa_charter_pending_v2 } }
+}
+
+# Recheck on execution, including the instant the player signs.
+ffpa_usa_charter_mandate_v2 = {
+ loyalist_fraction = { value >= 0.30 }
+ radical_fraction = { value < 0.15 }
+ government_legitimacy >= 65
+ is_at_war = no
+ custom_tooltip = {
+  text = ffpa_usa_charter_no_enactment_tt_v2
+  NOT = { exists = currently_enacting_law }
+ }
+}
+
+ffpa_usa_charter_can_launch_v2 = {
+ ffpa_usa_charter_available_v2 = yes
+ ffpa_usa_charter_mandate_v2 = yes
+}
+
+ffpa_usa_charter_waiting_v2 = {
+ ffpa_usa_charter_open_v2 = yes
+ is_player = yes
+ has_variable = ffpa_usa_charter_pending_v2
+ has_variable = ffpa_usa_charter_serial_v2
+ var:ffpa_usa_charter_stage_v2 ?= $STAGE$
+ NOT = { has_variable = ffpa_usa_charter_signing_v2 }
+ NOT = { has_variable = ffpa_usa_charter_paused_v2 }
+}
+
+ffpa_usa_charter_ticket_valid_v2 = {
+ ffpa_usa_charter_waiting_v2 = { STAGE = $STAGE$ }
+ exists = scope:ffpa_usa_charter_ticket_v2
+ var:ffpa_usa_charter_serial_v2 = scope:ffpa_usa_charter_ticket_v2
+}
+
+# Zero records an explicit vote to retain existing law. Missing means no vote.
+ffpa_usa_charter_drafted_v2 = {
+ has_variable = ffpa_usa_charter_governance_principles_v2
+ has_variable = ffpa_usa_charter_distribution_of_power_v2
+ has_variable = ffpa_usa_charter_economic_system_v2
+ has_variable = ffpa_usa_charter_basic_law_v2
+}
+
+ffpa_usa_charter_governance_principles_matches_v2 = {
+ has_variable = ffpa_usa_charter_governance_principles_v2
+ OR = {
+  var:ffpa_usa_charter_governance_principles_v2 ?= 0
+  AND = { var:ffpa_usa_charter_governance_principles_v2 ?= 1 has_law_or_variant = law_type:law_presidential_republic }
+  AND = { var:ffpa_usa_charter_governance_principles_v2 ?= 2 has_law_or_variant = law_type:law_parliamentary_republic }
+  AND = { var:ffpa_usa_charter_governance_principles_v2 ?= 3 has_law_or_variant = law_type:law_council_republic }
+  AND = { var:ffpa_usa_charter_governance_principles_v2 ?= 4 has_law_or_variant = law_type:law_corporate_state }
+ }
+}
+
+ffpa_usa_charter_distribution_of_power_matches_v2 = {
+ has_variable = ffpa_usa_charter_distribution_of_power_v2
+ OR = {
+  var:ffpa_usa_charter_distribution_of_power_v2 ?= 0
+  AND = { var:ffpa_usa_charter_distribution_of_power_v2 ?= 1 has_law_or_variant = law_type:law_universal_suffrage }
+  AND = { var:ffpa_usa_charter_distribution_of_power_v2 ?= 2 has_law_or_variant = law_type:law_census_voting }
+  AND = { var:ffpa_usa_charter_distribution_of_power_v2 ?= 3 has_law_or_variant = law_type:law_technocracy }
+  AND = { var:ffpa_usa_charter_distribution_of_power_v2 ?= 4 has_law_or_variant = law_type:law_single_party_state }
+ }
+}
+
+ffpa_usa_charter_economic_system_matches_v2 = {
+ has_variable = ffpa_usa_charter_economic_system_v2
+ OR = {
+  var:ffpa_usa_charter_economic_system_v2 ?= 0
+  AND = { var:ffpa_usa_charter_economic_system_v2 ?= 1 has_law_or_variant = law_type:law_interventionism }
+  AND = { var:ffpa_usa_charter_economic_system_v2 ?= 2 has_law_or_variant = law_type:law_laissez_faire }
+  AND = { var:ffpa_usa_charter_economic_system_v2 ?= 3 has_law_or_variant = law_type:law_command_economy }
+  AND = { var:ffpa_usa_charter_economic_system_v2 ?= 4 has_law_or_variant = law_type:law_cooperative_ownership }
+ }
+}
+
+ffpa_usa_charter_basic_law_matches_v2 = {
+ has_variable = ffpa_usa_charter_basic_law_v2
+ OR = {
+  var:ffpa_usa_charter_basic_law_v2 ?= 0
+  AND = { var:ffpa_usa_charter_basic_law_v2 ?= 1 has_law_or_variant = law_type:law_multicultural }
+  AND = { var:ffpa_usa_charter_basic_law_v2 ?= 2 has_law_or_variant = law_type:law_cultural_exclusion }
+  AND = { var:ffpa_usa_charter_basic_law_v2 ?= 3 has_law_or_variant = law_type:law_public_universities }
+  AND = { var:ffpa_usa_charter_basic_law_v2 ?= 4 has_law_or_variant = law_type:law_modern_national_electric_system }
+ }
+}
+
+ffpa_usa_charter_laws_match_v2 = {
+ ffpa_usa_charter_governance_principles_matches_v2 = yes
+ ffpa_usa_charter_distribution_of_power_matches_v2 = yes
+ ffpa_usa_charter_economic_system_matches_v2 = yes
+ ffpa_usa_charter_basic_law_matches_v2 = yes
+}
+
+# Native republic transitions can convert crown lands or dissolve chartered companies.
+ffpa_usa_charter_callbacks_safe_v2 = {
+ trigger_if = {
+  limit = { ffpa_usa_charter_governance_principles_matches_v2 = no }
+  custom_tooltip = {
+   text = ffpa_usa_charter_subjects_tt_v2
+   NOT = { any_subject_or_below = { is_subject_type = subject_type_crown_land is_direct_subject_of = ROOT } }
+   OR = { is_subject = yes NOT = { has_government_type = gov_chartered_company } }
+  }
+ }
+}
+
+ffpa_usa_charter_can_sign_v2 = {
+ hidden_trigger = {
+  ffpa_usa_charter_ticket_valid_v2 = { STAGE = 5 }
+  ffpa_usa_charter_drafted_v2 = yes
+ }
+ ffpa_usa_charter_mandate_v2 = yes
+ custom_tooltip = { text = ffpa_usa_charter_compatible_tt_v2 ffpa_usa_charter_structure_valid_v2 = yes }
+ ffpa_usa_charter_callbacks_safe_v2 = yes
+}

@@ -1,0 +1,51 @@
+# Country scope. Gate 2 supplies the native bar, both banners and the monthly pulse.
+je_ffpa_usa_federal_settlement_v2 = {
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ group = je_group_ffpa_north_america
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_settlement_effects_v2" container = "custom_widget_container_je_icon" }
+ scripted_progress_bar = ffpa_usa_settlement_bar_v2
+ scripted_button = ffpa_usa_settlement_convene_button_v2
+ is_shown_when_inactive = { ffpa_usa_settlement_open_v2 = yes }
+ possible = { ffpa_usa_settlement_open_v2 = yes }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { ffpa_usa_politics_country_v2 = no }
+  effect = { ffpa_usa_politics_v2_suspend = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = { ffpa_usa_settlement_ready_v2 = yes }
+  effect = { trigger_event = { id = ffpa_usa_flavor.106 popup = yes } }
+  event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_usa_federal_settlement_v2_completion_preview } } }
+ }
+ weight = 100
+ should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_ffpa_usa_charter_v2 = {
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ group = je_group_ffpa_north_america
+ widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_charter_effects_v2" container = "custom_widget_container_je_icon" }
+ scripted_button = ffpa_usa_charter_launch_button_v2
+ is_shown_when_inactive = { ffpa_usa_charter_open_v2 = yes }
+ possible = { ffpa_usa_charter_open_v2 = yes }
+ outcome = {
+  conclusion_desc = je_standard_failure_conclusion_desc
+  flags = { hidden invalid_outcome }
+  trigger = { ffpa_usa_politics_country_v2 = no }
+  effect = { ffpa_usa_politics_v2_suspend = yes }
+ }
+ outcome = {
+  header = je_standard_completion_header
+  effect_header = je_standard_on_completion_header
+  color = "gold_positive"
+  conclusion_desc = je_standard_completion_conclusion_desc
+  trigger = { custom_tooltip = { text = ffpa_usa_charter_signed_tt_v2 has_variable = ffpa_usa_charter_signed_v2 } }
+  event_outcome_desc = { first_valid = { triggered_desc = { desc = je_ffpa_usa_charter_v2_completion_preview } } }
+ }
+ weight = 80
+}
