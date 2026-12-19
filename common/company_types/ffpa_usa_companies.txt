@@ -1,0 +1,118 @@
+# TODO(art): Replace the temporary FFPA badges with the three US company badges.
+# Country -> owned mainland state -> a single qualifying building, then back to country.
+company_ffpa_usa_continental_grid = {
+	icon = "gfx/interface/icons/company_icons/ffpa_company_eurasian_corridor.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_railways.dds"
+	flavored_company = yes
+	building_types = {
+		building_power_plant
+		building_power_grid_station
+		building_hydroelectric_power_plant
+		building_geothermal_power_plant
+		building_railway
+	}
+	# These extensions supply global_electricity. Local electricity comes from the core plants and grid stations.
+	extension_building_types = { building_renewable_energy_power_plant building_fusion_power_plant }
+	possible_prestige_goods = { prestige_good_ffpa_usa_grid_electricity prestige_good_ffpa_usa_continental_transit }
+	potential = { country_definition = cd:USA }
+	attainable = { ffpa_usa_grid_charter_v2 = yes }
+	possible = {
+		any_scope_state = {
+			is_incorporated = yes
+			custom_tooltip = { text = ffpa_usa_company_mainland_tt ffpa_usa_is_mainland_state_v2 = yes }
+			any_scope_building = {
+				OR = {
+					is_building_type = building_power_plant
+					is_building_type = building_power_grid_station
+					is_building_type = building_hydroelectric_power_plant
+					is_building_type = building_geothermal_power_plant
+					is_building_type = building_renewable_energy_power_plant
+					is_building_type = building_fusion_power_plant
+					is_building_type = building_railway
+				}
+				level >= 5
+			}
+		}
+	}
+	prosperity_modifier = {
+		building_group_bg_power_throughput_add = 0.10
+		state_infrastructure_mult = 0.10
+		building_group_bg_infrastructure_construction_efficiency_add = 0.15
+	}
+	ai_will_do = { country_definition = cd:USA }
+	ai_weight = { value = 4 }
+}
+
+company_ffpa_usa_advanced_mobility = {
+	icon = "gfx/interface/icons/company_icons/ffpa_company_sumer_eti.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+	flavored_company = yes
+	building_types = {
+		building_automotive_industry
+		building_robotics_industry
+		building_motor_industry
+		building_alloys_plant
+	}
+	extension_building_types = { building_steel_mill building_electronics_industry }
+	# Automobiles already exceed the engine's three slots upstream. Reuse Ford at index 0.
+	possible_prestige_goods = { prestige_good_ford_automobiles prestige_good_ffpa_usa_industrial_robotics }
+	potential = { country_definition = cd:USA }
+	attainable = { ffpa_usa_mobility_charter_v2 = yes }
+	possible = {
+		any_scope_state = {
+			is_incorporated = yes
+			custom_tooltip = { text = ffpa_usa_company_mainland_tt ffpa_usa_is_mainland_state_v2 = yes }
+			any_scope_building = {
+				OR = {
+					is_building_type = building_automotive_industry
+					is_building_type = building_robotics_industry
+				}
+				level >= 5
+			}
+		}
+	}
+	prosperity_modifier = {
+		building_group_bg_manufacturing_throughput_add = 0.08
+		state_construction_mult = 0.08
+		country_company_throughput_bonus_add = 0.05
+	}
+	ai_will_do = { country_definition = cd:USA }
+	ai_weight = { value = 4 }
+}
+
+company_ffpa_usa_frontier_computing = {
+	icon = "gfx/interface/icons/company_icons/ffpa_company_sumer_eti.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+	flavored_company = yes
+	building_types = {
+		building_computer_assembly_plant
+		building_datacenter_industry
+		building_software_industry
+		building_electronics_industry
+	}
+	extension_building_types = { building_telecommunications_industry }
+	possible_prestige_goods = { prestige_good_ffpa_usa_frontier_ai prestige_good_ffpa_usa_microchips }
+	potential = { country_definition = cd:USA }
+	attainable = { ffpa_usa_computing_charter_v2 = yes }
+	possible = {
+		any_scope_state = {
+			is_incorporated = yes
+			custom_tooltip = { text = ffpa_usa_company_mainland_tt ffpa_usa_is_mainland_state_v2 = yes }
+			any_scope_building = {
+				OR = {
+					is_building_type = building_electronics_industry
+					is_building_type = building_computer_assembly_plant
+					is_building_type = building_datacenter_industry
+				}
+				level >= 5
+			}
+		}
+	}
+	prosperity_modifier = {
+		country_production_tech_research_speed_mult = 0.10
+		state_pop_qualifications_mult = 0.08
+		country_company_construction_efficiency_bonus_add = 0.08
+	}
+	ai_will_do = { country_definition = cd:USA }
+	ai_weight = { value = 4 }
+}
