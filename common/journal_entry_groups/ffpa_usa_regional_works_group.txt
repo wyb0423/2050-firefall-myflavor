@@ -1,0 +1,7 @@
+je_group_ffpa_usa_regional_works = {
+	context = country
+	updates_strategic_region_stances = yes
+	# TODO(art): reuse the existing North American banner until the regional artwork ships.
+	illustration = "gfx/interface/illustrations/journal/ffpa_je_group_illu_na_continent_union.dds"
+	themed = yes
+}

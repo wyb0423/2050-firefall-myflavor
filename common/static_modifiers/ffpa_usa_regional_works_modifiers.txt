@@ -1,0 +1,60 @@
+# Permanent state rewards. Ports inherit infrastructure and heavy industry inherits
+# manufacturing, so each branch gets the group bonus only once.
+
+ffpa_usa_reg_northeast_corridor = {
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds
+	building_group_bg_infrastructure_throughput_add = 0.12
+	state_tax_capacity_mult = 0.10
+	state_pop_qualifications_mult = 0.08
+}
+
+ffpa_usa_reg_great_lakes = {
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	building_group_bg_manufacturing_throughput_add = 0.10
+	state_construction_mult = 0.10
+}
+
+ffpa_usa_reg_tva_grid = {
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	building_group_bg_power_throughput_add = 0.15
+	state_infrastructure_mult = 0.12
+	state_construction_mult = 0.08
+}
+
+ffpa_usa_reg_gulf_energy = {
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds
+	building_group_bg_oil_extraction_throughput_add = 0.12
+	building_chemical_plant_throughput_add = 0.12
+	building_group_bg_infrastructure_throughput_add = 0.10
+}
+
+ffpa_usa_reg_heartland_grain = {
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_state_lines.dds
+	building_group_bg_agriculture_throughput_add = 0.12
+	building_group_bg_ranching_throughput_add = 0.12
+	building_food_industry_throughput_add = 0.12
+	state_standard_of_living_add = 0.5
+}
+
+ffpa_usa_reg_pacific_silicon = {
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds
+	building_electronics_industry_throughput_add = 0.12
+	building_computer_assembly_plant_throughput_add = 0.12
+	building_software_industry_throughput_add = 0.12
+	building_datacenter_industry_throughput_add = 0.12
+	state_pop_qualifications_mult = 0.10
+	state_education_access_add = 0.05
+}
+
+ffpa_usa_reg_sunbelt_aerospace = {
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	building_group_bg_manufacturing_throughput_add = 0.08
+	state_construction_mult = 0.10
+	state_pop_qualifications_mult = 0.06
+}
+
+ffpa_usa_reg_rocky_minerals = {
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds
+	building_group_bg_mining_throughput_add = 0.15
+	state_infrastructure_mult = 0.15
+}
