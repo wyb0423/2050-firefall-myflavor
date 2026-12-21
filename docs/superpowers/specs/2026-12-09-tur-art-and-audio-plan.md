@@ -25,7 +25,7 @@
 
 ## 2. 新增美术资产需求规格
 
-横幅、场景和里程碑沿用地区色板。日志图标按 2026-12-21 修订的[通用美术规范](2026-12-03-ffpa-custom-art-assets-spec.md#4-b-类图标52-个)制作。原有 TUR 公司与商品继续按 §6.1 验收。
+横幅、场景和里程碑执行通用规范 §2.1。地区色板用于局部材料，光线按现场天气与工作照明区分。日志图标按 2026-12-21 修订的[通用美术规范](2026-12-03-ffpa-custom-art-assets-spec.md#4-b-类图标52-个)制作。原有 TUR 公司与商品继续按 §6.1 验收。
 
 ### 2.1 技术规格总表（按 V3 `1.15` 本地原版资产核对）
 
@@ -61,7 +61,7 @@
 | `ffpa_milestone_tur_formation` | `ffpa_tur_flavor.102`《安纳托利亚的再统一》 | 晨曦中的安纳托利亚高原古城与新立铁路栈桥，人群远景仰望泛化红白双色旗帜升起 |
 | `ffpa_milestone_tur_republic_peace` | `ffpa_tur_flavor.119`《安卡拉和平秩序》 | 晴朗日光下宏伟的安卡拉石砌现代议会广场与各国代表车队，远处高原连绵 |
 | `ffpa_milestone_tur_directorate_bridge` | `ffpa_tur_flavor.129`《欧亚动脉合龙》 | 跨越海峡的巨型公铁两用悬索桥与灯火通明的集装箱码头、高压电网绵延向远方山脉 |
-| `ffpa_milestone_tur_porte_sovereign` | `ffpa_tur_flavor.139`《两海与两陆之主》 | 暮色金色余晖下的海峡穹顶宫城与万帆/现代货轮云集的海面，气势恢宏庄严 |
+| `ffpa_milestone_tur_porte_sovereign` | `ffpa_tur_flavor.139`《两海与两陆之主》 | 海峡宫城下，现代渡轮、引航艇与岸电设施位于可见左半幅，傍晚以冷海面衬局部暖窗 |
 
 #### P2：新增日志图标与关键场景图（8 件，已定稿）
 
