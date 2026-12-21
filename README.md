@@ -161,7 +161,7 @@ AI 专用战略仅增加登记目标的州价值与归还／征服评分；不�
 
 ## 场景与公司背景
 
-[美术规范](docs/superpowers/specs/2026-12-03-ffpa-custom-art-assets-spec.md)列出日志、事件、里程碑和三套公司背景的画面与尺寸。普通窗和宽屏各有裁切，两个东罗马里程碑用独立插画。公司背景由五家本地公司引用，保留原版共用素材。用 `python3 tests/check_event_picture_sizes.py` 检查贴图、格式与引用。有同级 `../ffpa-art-src/` 母图时，用 `python3 tools/ffpa_png_to_dds.py --check` 比对全部成品。
+[美术规范](docs/superpowers/specs/2026-12-03-ffpa-custom-art-assets-spec.md)列出日志、事件、里程碑和三套公司背景的画面与尺寸。普通窗与宽屏分别裁切。仅供普通窗的新场景在 `tools/ffpa_art_crops.json` 中设 `"wide": false`。两个东罗马里程碑用独立插画。公司背景由五家本地公司引用，保留原版共用素材。用 `python3 tests/check_event_picture_sizes.py` 检查贴图、格式与引用，用 `python3 tests/check_event_scene_bindings.py` 核对普通窗专用图与事件的对应关系。有同级 `../ffpa-art-src/` 母图时，用 `python3 tools/ffpa_png_to_dds.py --check` 比对全部成品。
 
 ## 未来扩展约定
 

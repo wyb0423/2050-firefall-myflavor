@@ -234,7 +234,7 @@ ffpa_na_flavor.111 = {
  title = ffpa_na_flavor.111.t
  desc = ffpa_na_flavor.111.desc
  flavor = ffpa_na_flavor.111.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_atlantic_port_radio_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -379,7 +379,7 @@ ffpa_na_flavor.114 = {
  title = ffpa_na_flavor.114.t
  desc = ffpa_na_flavor.114.desc
  flavor = ffpa_na_flavor.114.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_plains_mobile_service_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3

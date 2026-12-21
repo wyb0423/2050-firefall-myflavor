@@ -11,6 +11,7 @@ Run: python3 tools/ffpa_png_to_dds.py [--src DIR] [--out DIR] [--preview DIR]
 - DDS files carry a full mip chain that Pillow does not generate on its own:
   every level is resampled from level 0, encoded separately and concatenated.
 - Per-scene crop boxes live in tools/ffpa_art_crops.json (asset spec §5.1).
+  Set "wide": false for a scene used exclusively in the default event window.
 - --check regenerates everything in memory and fails if any output is missing,
   different or stale. Nothing is written in that mode.
 
@@ -198,23 +199,24 @@ def load_crops(path, scene_ids):
         if 'skip' in e:
             crops[sid] = {'skip': str(e['skip'])}
             continue
-        wide, event = e.get('wide', {}), e.get('event', {})
-        for name, part in (('wide', wide), ('event', event)):
+        crops[sid] = {}
+        for name, size, min_w, max_w in (('wide', WIDE, WIDE_MIN_W, SCENE_W),
+                                         ('event', EVENT, EVENT_MIN_W, EVENT_MAX_W)):
+            part = e.get(name, {})
+            if name == 'wide' and part is False:
+                continue
+            if not isinstance(part, dict):
+                problems.append(f'{sid}.{name}: expected a crop box')
+                continue
             if set(part) - {'x', 'y', 'w'}:
                 problems.append(f'{sid}.{name}: only x, y, w are allowed')
-        w = int(wide.get('w', SCENE_W))
-        h = round(w * WIDE[1] / WIDE[0])
-        x = int(wide.get('x', (SCENE_W - w) // 2))
-        y = int(wide.get('y', (SCENE_H - h) // 2))
-        if not (WIDE_MIN_W <= w <= SCENE_W and 0 <= x <= SCENE_W - w and 0 <= y <= SCENE_H - h):
-            problems.append(f'{sid}.wide: box {x},{y} {w}x{h} outside limits (w {WIDE_MIN_W}-{SCENE_W})')
-        ew = int(event.get('w', EVENT_MAX_W))
-        eh = round(ew * EVENT[1] / EVENT[0])
-        ex = int(event.get('x', (SCENE_W - ew) // 2))
-        ey = int(event.get('y', (SCENE_H - eh) // 2))
-        if not (EVENT_MIN_W <= ew <= EVENT_MAX_W and 0 <= ex <= SCENE_W - ew and 0 <= ey <= SCENE_H - eh):
-            problems.append(f'{sid}.event: box {ex},{ey} {ew}x{eh} outside limits (w {EVENT_MIN_W}-{EVENT_MAX_W})')
-        crops[sid] = {'wide': (x, y, w, h), 'event': (ex, ey, ew, eh)}
+            w = int(part.get('w', max_w))
+            h = round(w * size[1] / size[0])
+            x = int(part.get('x', (SCENE_W - w) // 2))
+            y = int(part.get('y', (SCENE_H - h) // 2))
+            if not (min_w <= w <= max_w and 0 <= x <= SCENE_W - w and 0 <= y <= SCENE_H - h):
+                problems.append(f'{sid}.{name}: box {x},{y} {w}x{h} outside limits (w {min_w}-{max_w})')
+            crops[sid][name] = (x, y, w, h)
     return crops, problems
 
 
@@ -279,10 +281,11 @@ def crop_cell(master, c):
         if 'skip' in c:
             d.rectangle([0, 0, tw - 1, th - 1], fill=(0, 0, 0, 160))
             return
-        x, y, w, h = c['wide']
-        px = x + w * (1 - WIDE_PANEL)
-        d.rectangle(rect((px, y, x + w - px, h)), fill=(200, 40, 40, 90))
-        d.rectangle(rect(c['wide']), outline=(230, 190, 90, 255), width=2)
+        if 'wide' in c:
+            x, y, w, h = c['wide']
+            px = x + w * (1 - WIDE_PANEL)
+            d.rectangle(rect((px, y, x + w - px, h)), fill=(200, 40, 40, 90))
+            d.rectangle(rect(c['wide']), outline=(230, 190, 90, 255), width=2)
         d.rectangle(rect(c['event']), outline=(120, 220, 120, 255), width=2)
     return overlay(master.resize((tw, th), Image.LANCZOS), draw)
 
@@ -325,11 +328,11 @@ def build(found, crops):
             previews['scene_crops'].append((f'{sid}  SKIP', crop_cell(master, c)))
             print(f'  skip {f.stem}: {c["skip"]}')
             continue
-        x, y, w, h = c['wide']
-        ex, ey, ew, eh = c['event']
-        previews['scene_crops'].append((f'{sid}  wide {x},{y} {w}x{h}  event {ex},{ey} {ew}x{eh}',
-                                        crop_cell(master, c)))
+        label = '  '.join(f'{kind} {x},{y} {w}x{h}' for kind, (x, y, w, h) in c.items())
+        previews['scene_crops'].append((f'{sid}  {label}', crop_cell(master, c)))
         for suffix, size, cell, key in (('wide', WIDE, wide_cell, 'scenes_wide'), ('event', EVENT, event_cell, 'scenes_event')):
+            if suffix not in c:
+                continue
             base = resample(crop(master, c[suffix]), size)
             data = encode(base, 'DXT5')
             outputs[f'gfx/event_pictures/ffpa/ffpa_scene_{sid}_{suffix}.dds'] = data
