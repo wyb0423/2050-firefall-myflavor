@@ -111,11 +111,19 @@ def main(argv=None):
             problems.append(f'{src}: {ref} does not exist')
         if ref.startswith(PICS + '/') and name.startswith('ffpa_scene_') and not SCENE.match(name):
             problems.append(f'{src}: {ref} is not a _wide or _event scene picture')
+    # These assets have explicit paths in events and prestige goods definitions.
+    # Include the reverse check so a stale export cannot slip back into the mod.
+    referenced = {ref for ref, _ in refs}
+    for folder, pattern in ((PICS, 'ffpa_scene_*.dds'), ASSETS['prestige']):
+        for picture in sorted((root / folder).glob(pattern)):
+            rel = picture.relative_to(root).as_posix()
+            if rel not in referenced:
+                problems.append(f'{rel}: no runtime reference')
     for p in problems:
         print('FAIL:', p)
     if problems:
         return 1
-    n_refs = len({r for r, _ in refs})
+    n_refs = len(referenced)
     print('PASS: ' + ', '.join(f'{n} {kind} ({SIZES[kind][0]}x{SIZES[kind][1]})'
                                 for kind, n in counts.items())
           + f', {len(backgrounds)} company backgrounds with correct formats and full mip chains; {n_refs} referenced FFPA assets exist.')

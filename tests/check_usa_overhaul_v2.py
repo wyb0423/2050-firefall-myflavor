@@ -298,17 +298,21 @@ def check_region_and_event_pictures():
 
     expect(100, 'milestone_usa_second_union', 'event_window_superevent_modern')
     expect(140, 'milestone_usa_continental_restored', 'event_window_superevent_modern')
+    crops = json.loads((ROOT / 'tools/ffpa_art_crops.json').read_text(encoding='utf-8'))['scenes']
+    wide_events = {125, 135}
     for name, numbers in {
         'potomac_rebuild': [101],
         'power_grid': [120, 121, 128, 153],
         'robotics_floor': [123, 124, 125, 129, 154],
         'science_lab': [131, 132, 135, 138],
     }.items():
-        # Both exports are part of the art set even when only the default window uses a scene.
-        for suffix in ('event', 'wide'):
-            assert (pictures / f'ffpa_scene_usa_{name}_{suffix}.dds').is_file()
+        stem = f'ffpa_scene_usa_{name}'
+        needs_wide = not wide_events.isdisjoint(numbers)
+        assert (pictures / f'{stem}_event.dds').is_file(), name
+        assert (crops[stem].get('wide') is not False) == needs_wide, name
+        assert (pictures / f'{stem}_wide.dds').is_file() == needs_wide, name
         for number in numbers:
-            if number in (125, 135):
+            if number in wide_events:
                 expect(number, f'scene_usa_{name}_wide', 'event_window_widescreen_classic')
             else:
                 expect(number, f'scene_usa_{name}_event')

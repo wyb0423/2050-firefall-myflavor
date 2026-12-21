@@ -11,7 +11,8 @@ Run: python3 tools/ffpa_png_to_dds.py [--src DIR] [--out DIR] [--preview DIR]
 - DDS files carry a full mip chain that Pillow does not generate on its own:
   every level is resampled from level 0, encoded separately and concatenated.
 - Per-scene crop boxes live in tools/ffpa_art_crops.json (asset spec §5.1).
-  Set "wide": false for a scene used exclusively in the default event window.
+  Set "wide" or "event" to false to disable that export. The source_only
+  list excludes retired masters that may still be present in older archives.
 - --check regenerates everything in memory and fails if any output is missing,
   different or stale. Nothing is written in that mode.
 
@@ -153,7 +154,7 @@ def decode(data, fallback):
 
 # ------------------------------------------------------------- sources/crops
 
-def scan(src, kinds):
+def scan(src, kinds, source_only):
     found, problems = {}, []
     for kind in kinds:
         spec, folder = KINDS[kind], src / kind
@@ -162,7 +163,7 @@ def scan(src, kinds):
             problems.append(f'missing folder {folder}')
             continue
         for f in sorted(folder.iterdir()):
-            if f.name.startswith('.') or f.is_dir():
+            if f.name.startswith('.') or f.is_dir() or f.relative_to(src).as_posix() in source_only:
                 continue
             suffix = spec.get('suffix', '')
             if (f.suffix != '.png' or not f.stem.startswith(spec['prefix'])
@@ -186,10 +187,8 @@ def scan(src, kinds):
     return found, problems
 
 
-def load_crops(path, scene_ids):
-    cfg = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-    entries = cfg.get('scenes', {})
-    problems = [f'{path.name}: unknown scene {k}' for k in sorted(set(entries) - set(scene_ids))]
+def load_crops(entries, scene_ids):
+    problems = [f'{CROPS.name}: unknown scene {k}' for k in sorted(set(entries) - set(scene_ids))]
     crops = {}
     for sid in scene_ids:
         e = entries.get(sid, {})
@@ -203,7 +202,7 @@ def load_crops(path, scene_ids):
         for name, size, min_w, max_w in (('wide', WIDE, WIDE_MIN_W, SCENE_W),
                                          ('event', EVENT, EVENT_MIN_W, EVENT_MAX_W)):
             part = e.get(name, {})
-            if name == 'wide' and part is False:
+            if part is False:
                 continue
             if not isinstance(part, dict):
                 problems.append(f'{sid}.{name}: expected a crop box')
@@ -217,6 +216,8 @@ def load_crops(path, scene_ids):
             if not (min_w <= w <= max_w and 0 <= x <= SCENE_W - w and 0 <= y <= SCENE_H - h):
                 problems.append(f'{sid}.{name}: box {x},{y} {w}x{h} outside limits (w {min_w}-{max_w})')
             crops[sid][name] = (x, y, w, h)
+        if not crops[sid]:
+            problems.append(f'{sid}: enable at least one window or use skip')
     return crops, problems
 
 
@@ -286,7 +287,8 @@ def crop_cell(master, c):
             px = x + w * (1 - WIDE_PANEL)
             d.rectangle(rect((px, y, x + w - px, h)), fill=(200, 40, 40, 90))
             d.rectangle(rect(c['wide']), outline=(230, 190, 90, 255), width=2)
-        d.rectangle(rect(c['event']), outline=(120, 220, 120, 255), width=2)
+        if 'event' in c:
+            d.rectangle(rect(c['event']), outline=(120, 220, 120, 255), width=2)
     return overlay(master.resize((tw, th), Image.LANCZOS), draw)
 
 
@@ -392,10 +394,11 @@ def main(argv=None):
     unknown = [k for k in kinds if k not in KINDS]
     if unknown:
         ap.error(f'unknown kinds {unknown}')
-    found, problems = scan(args.src, kinds)
+    config = json.loads(CROPS.read_text(encoding='utf-8'))
+    found, problems = scan(args.src, kinds, set(config.get('source_only', [])))
     # Crop boxes only apply to scenes; checking them on a banners/icons-only run
     # would flag every configured scene as unknown.
-    crops, crop_problems = (load_crops(CROPS, [f.stem for f in found['scenes']])
+    crops, crop_problems = (load_crops(config.get('scenes', {}), [f.stem for f in found['scenes']])
                             if 'scenes' in kinds else ({}, []))
     problems += crop_problems
     if problems:

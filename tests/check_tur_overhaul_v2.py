@@ -1,5 +1,6 @@
 """Read-only T1–T8 backend source and script-subset regression."""
 import argparse
+import json
 from itertools import product
 from pathlib import Path
 
@@ -1150,6 +1151,7 @@ def check_tur_art(events):
         assert one(b, 'gui_window') == 'event_window_superevent_modern'
         assert one(one(b, 'event_image'), 'texture') == f'"{path}"' and (ROOT / path).is_file()
     gov_events = definitions(ROOT / 'events/ffpa_turkish_permanent_governance_events.txt')
+    crops = json.loads((ROOT / 'tools/ffpa_art_crops.json').read_text(encoding='utf-8'))['scenes']
     for ids, image, source in [
         ((115, 117, 118), 'ankara_summit', events),
         ((161, 178), 'caucasus_pipeline', events),
@@ -1157,7 +1159,8 @@ def check_tur_art(events):
         ((140, 141, 142, 143), 'center_provinces_hall', gov_events),
     ]:
         stem = f'gfx/event_pictures/ffpa/ffpa_scene_{image}'
-        assert (ROOT / (stem + '_wide.dds')).is_file()
+        assert crops[f'ffpa_scene_{image}']['wide'] is False, image
+        assert not (ROOT / (stem + '_wide.dds')).exists(), image
         assert (ROOT / (stem + '_event.dds')).is_file()
         for n in ids:
             b = source[f'ffpa_tur_flavor.{n}']
@@ -1176,7 +1179,7 @@ def check_tur_art(events):
                 if '# TODO(art)' in text:
                     assert text.count('# TODO(art)') == 1, path
                     assert len(definitions(path)) == approved[path.relative_to(ROOT).as_posix()], path
-    print('PASS: four journal icons, four milestone pictures, four dual-crop scene assets and 11 event references; no unregistered art placeholders. USA assets checked by check_usa_overhaul_v2.')
+    print('PASS: four journal icons, four milestone pictures, four standard-window scenes without spare wide exports and 11 event references; no unregistered art placeholders. USA assets checked by check_usa_overhaul_v2.')
 
 
 def check_tur_style_and_audio():
