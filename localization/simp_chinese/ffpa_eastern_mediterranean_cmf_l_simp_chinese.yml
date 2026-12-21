@@ -242,7 +242,7 @@
  ffpa_tur_porte_charter_cmf_current_heading:0 "#ffpa_section_header 制宪会议进行期间 · 全国生效#!"
  ffpa_tur_porte_charter_deliberations_v1_cmf_current_text:0 "#ffpa_gold_header $ffpa_tur_porte_charter_deliberations_v1$#!\n@legitimacy_icon![concept_legitimacy] #p +3#! · 知识分子支持度 #p +1#! · @bur![concept_bureaucracy] #n −5%#!\n#ffpa_sub_note 本修正随《高门宪章》日志结束自动移除。#!"
  ffpa_tur_porte_charter_cmf_heading:0 "#ffpa_section_header 宪章定稿方案 · 终局永久三选一#!"
- ffpa_tur_porte_charter_cmf_body: "#ffpa_gold_header $ffpa_tur_porte_central_charter_v2$#!\n行政力 +14%，征税能力 +12%，权威力 +150，整合速度 +12%，地主支持度 −2。\n\n#ffpa_gold_header $ffpa_tur_porte_vilayet_commonwealth_v2$#!\n合法性 +8，动乱影响 −15%，二等公民中效忠派增长 +15%，移民吸引力 +12%，权威力 −75，地主和虔信者支持度各 +2。\n\n#ffpa_gold_header $ffpa_tur_porte_palace_bureaucracy_v2$#!\n权威力 +300，国家元首提供的合法性 +12，陆军防御和训练率各 +10%，影响力 +10%，知识分子支持度 −2。"
+ ffpa_tur_porte_charter_cmf_body: "#ffpa_gold_header $ffpa_tur_porte_central_charter_v2$#!\n行政力 +14%，征税能力 +12%，权威力 +150，整合速度 +12%，地主支持度 −2。\n$ffpa_tur_porte_central_charter_funding_v3_tt$\n\n#ffpa_gold_header $ffpa_tur_porte_vilayet_commonwealth_v2$#!\n合法性 +8，动乱影响 −15%，二等公民中效忠派增长 +15%，移民吸引力 +12%，权威力 −75，地主和虔信者支持度各 +2。\n\n#ffpa_gold_header $ffpa_tur_porte_palace_bureaucracy_v2$#!\n权威力 +300，国家元首提供的合法性 +12，陆军防御和训练率各 +10%，影响力 +10%，知识分子支持度 −2。"
  ffpa_tur_rebuild_anatolia_cmf_heading:0 "#ffpa_section_header 建国路线抉择 · 完成时按现行政体开放#!"
  ffpa_tur_rebuild_anatolia_cmf_body: "三条路线均可选择。高门同时开启制宪会议和共同体建设。安卡拉与总署各自召开三场会议。高门或安卡拉的首次会议可能改变政体。"
  ffpa_tur_commonwealth_cmf_heading:0 "#ffpa_section_header 帝国公民协议 · 完成后全国永久生效#!"

@@ -825,7 +825,11 @@ ffpa_tur_flavor.63 = {
 				add_modifier = { name = ffpa_tur_front_rumelia_central_state_v3 years = 10 }
 			}
 			add_modifier = { name = ffpa_tur_front_rumelia_staff_v3 years = 5 }
-			add_modifier = { name = ffpa_tur_front_rumelia_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			add_modifier = { name = ffpa_tur_front_rumelia_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_porte_direct_front_weekly_v3 }
+			if = {
+				limit = { ffpa_tur_porte_direct_front_cost_factor_v3 < 1 }
+				custom_tooltip = ffpa_tur_porte_direct_front_cost_v3_tt
+			}
 			if = {
 				limit = { NOT = { has_variable = ffpa_tur_center_reform_complete_v2 } }
 				custom_tooltip = ffpa_tur_front_balance_plus_7_v3_tt
@@ -948,7 +952,11 @@ ffpa_tur_flavor.64 = {
 				limit = { has_variable = ffpa_tur_aegean_cyprus_postwar_target_v2 }
 				add_modifier = { name = ffpa_tur_front_aegean_cyprus_central_state_v3 years = 10 }
 			}
-			add_modifier = { name = ffpa_tur_front_aegean_cyprus_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			add_modifier = { name = ffpa_tur_front_aegean_cyprus_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_porte_direct_front_weekly_v3 }
+			if = {
+				limit = { ffpa_tur_porte_direct_front_cost_factor_v3 < 1 }
+				custom_tooltip = ffpa_tur_porte_direct_front_cost_v3_tt
+			}
 			ffpa_tur_front_homeland_v3 = { REGION = STATE_ATTICA }
 			ffpa_tur_front_homeland_v3 = { REGION = STATE_CYPRUS }
 			if = {
@@ -1226,7 +1234,11 @@ ffpa_tur_flavor.66 = {
 				}
 			}
 			add_modifier = { name = ffpa_tur_front_mesopotamia_staff_v3 years = 5 }
-			add_modifier = { name = ffpa_tur_front_mesopotamia_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			add_modifier = { name = ffpa_tur_front_mesopotamia_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_porte_direct_front_weekly_v3 }
+			if = {
+				limit = { ffpa_tur_porte_direct_front_cost_factor_v3 < 1 }
+				custom_tooltip = ffpa_tur_porte_direct_front_cost_v3_tt
+			}
 			ffpa_tur_front_homeland_v3 = { REGION = STATE_BAGHDAD }
 			ffpa_tur_front_homeland_v3 = { REGION = STATE_MOSUL }
 			if = {
@@ -1478,7 +1490,11 @@ ffpa_tur_flavor.68 = {
 				limit = { has_variable = ffpa_tur_ifriqiya_postwar_target_v2 }
 				add_modifier = { name = ffpa_tur_front_ifriqiya_central_state_v3 years = 10 }
 			}
-			add_modifier = { name = ffpa_tur_front_ifriqiya_postwar_expenses_v2 years = 5 multiplier = ffpa_fiscal_weekly_small_v1 }
+			add_modifier = { name = ffpa_tur_front_ifriqiya_postwar_expenses_v2 years = 5 multiplier = ffpa_tur_porte_direct_front_weekly_v3 }
+			if = {
+				limit = { ffpa_tur_porte_direct_front_cost_factor_v3 < 1 }
+				custom_tooltip = ffpa_tur_porte_direct_front_cost_v3_tt
+			}
 			ffpa_tur_front_homeland_v3 = { REGION = STATE_TUNISIA }
 			ffpa_tur_front_homeland_v3 = { REGION = STATE_TRIPOLI }
 			if = {

@@ -245,6 +245,104 @@ def check_frontiers(events, roots):
 
 
 
+def check_front_funding(events):
+    """Exercise the current single-window options independently of the dormant three-tier costs."""
+    direct = {63, 64, 66, 68}
+    paid = {61: 'a', 63: 'a', 64: 'a', 66: 'a', 68: 'a', 161: 'a', 162: 'b'}
+    routes = {61: (2,), 63: (1, 3), 64: (1,), 66: (1, 3), 68: (1,), 161: (3,), 162: (1,)}
+    governor = 'ffpa_tur_porte_provincial_councils_choice_v1'
+    charter = 'ffpa_tur_porte_charter_choice_v1'
+    tooltip = 'ffpa_tur_porte_direct_front_cost_v3_tt'
+    factor = 'ffpa_tur_porte_direct_front_cost_factor_v3'
+    s = country()
+    for tag, route in [('GRE', 1), ('TUR', None), ('TUR', 2), ('TUR', 3)]:
+        c = s.country = s.scope(country_definition='cd:' + tag)
+        c['variables'].update({governor: 1, charter: 1})
+        if route is not None:
+            c['variables']['ffpa_tur_state_project_v1'] = route
+        assert s.value(factor, c) == 1
+    seen = set()
+    # The fixture has no state instances. Keep country cleanup and the normal result guard.
+    for slug in FRONTS:
+        cleanup = f'ffpa_cleanup_tur_front_{slug}_predecessor_tracking_v1'
+        s.effects[cleanup] = without(s.effects[cleanup], 'every_state_region')
+    for number, slug in zip((*range(61, 69), 161, 162), FRONTS):
+        event = events[f'ffpa_tur_flavor.{number}']
+        prefix = 'ffpa_tur_front_' + slug
+        bill = prefix + '_postwar_expenses_v2'
+        pending = prefix + '_result_pending_v2'
+        for option in fields(event, 'option'):
+            name = one(option, 'name')
+            charges = [v for k, v in walk_assignments(option) if k == 'add_modifier' and
+                       isinstance(v, list) and one(v, 'name').endswith('_postwar_expenses_v2')]
+            if name != f'ffpa_tur_flavor.{number}.{paid.get(number)}':
+                assert not charges and tooltip not in str(option), name
+                continue
+            charge, = charges
+            seen.add(number)
+            assert one(charge, 'name') == bill and one(charge, 'years') == '5'
+            scale = one(charge, 'multiplier')
+            hints = [one(b, 'limit') for b in fields(one(option, 'if'), 'if')
+                     if tooltip in fields(b, 'custom_tooltip')]
+            for route in routes[number]:
+                for gov, law, weekly in [(1, 1, 1500), (1, 2, 2000), (2, 1, 1875), (3, 3, 2500),
+                                         (None, None, 2500), (None, 1, 1875), (1, None, 2000)]:
+                    s.now = 0
+                    c = s.country = s.scope(country_definition='cd:TUR', gdp=52000000, states=[])
+                    v = c['variables']
+                    v.update(ffpa_tur_state_project_v1=route, ffpa_tur_center_reform_complete_v2=1)
+                    v[pending] = 1
+                    if gov is not None:
+                        v[governor] = gov
+                    if law is not None:
+                        v[charter] = law
+                    expected = weekly if route == 1 and number in direct else 2500
+                    # The event country alone sets both GDP and the two policy multipliers.
+                    other = s.scope(country_definition='cd:TUR', gdp=1)
+                    other['variables'].update({governor: 1, charter: 1, 'ffpa_tur_state_project_v1': 1})
+                    for current in (c, s.scope(), other):
+                        assert abs(s.value(scale, current) - expected) < 1e-8, (name, route, gov, law)
+                    if number in direct:
+                        assert abs(s.value(factor, c) * 2500 - expected) < 1e-8
+                    assert len(hints) == int(number in direct)
+                    assert any(s.cond(h) for h in hints) == (expected < 2500)
+                    s.run(option)
+                    expense = c['modifiers'][bill]
+                    assert pending not in v and expense[0] == 60 and abs(expense[1] - expected) < 1e-8
+                    if number in (63, 66):
+                        assert c['modifiers'][prefix + '_staff_v3'] == (60, 1)
+                    if number == 162:
+                        assert ('ffpa_tur_vilayet_autonomy_bonus_v2' in c['modifiers']) == (law == 2)
+                    # A stale window cannot reprice the running five-year expense.
+                    c['gdp'] *= 2
+                    s.tick(59)
+                    s.run(option)
+                    assert c['modifiers'][bill] == expense
+                    s.tick()
+                    assert bill not in c['modifiers']
+    assert seen == set(paid)
+    from validate_localization import parse as parse_loc
+    for lang in ('english', 'simp_chinese'):
+        loc = {}
+        for stem in (STEM, 'ffpa_turkish_route_pillars', 'ffpa_eastern_mediterranean_cmf'):
+            file = ROOT / 'localization' / lang / f'{stem}_l_{lang}.yml'
+            loc.update(parse_loc(file.read_text(encoding='utf-8-sig'), lang))
+        assert f"ROOT.GetCountry.MakeScope.ScriptValue('{factor}')|%0" in loc[tooltip]
+        for number, policy, key, rates in [(11, governor, 'direct_vali', ('20%',)),
+                                           (13, charter, 'central_charter', ('25%', '40%'))]:
+            option = fields(events[f'ffpa_tur_flavor.{number}'], 'option')[0]
+            writes = [v for k, v in walk_assignments(option) if k == 'set_variable' and
+                      isinstance(v, list) and fields(v, 'name') == [policy]]
+            assert len(writes) == 1 and one(writes[0], 'value') == '1'
+            preview = f'ffpa_tur_porte_{key}_change_v3_tt'
+            funding = f'ffpa_tur_porte_{key}_funding_v3_tt'
+            assert ('custom_tooltip', preview) in walk_assignments(option)
+            assert f'${funding}$' in loc[preview] and all(r in loc[funding] for r in rates)
+            assert '$ffpa_tur_porte_direct_fronts_v3$' in loc[funding]
+        assert '$ffpa_tur_porte_central_charter_funding_v3_tt$' in loc['ffpa_tur_porte_charter_cmf_body']
+    print('PASS: ten front settlements, four Porte discounts, shared routes, local funds and five-year expiry.')
+
+
 def walk_assignments(block):
     """Include native treaty's anonymous article lists."""
     if block and isinstance(block[0], list):
@@ -1158,6 +1256,7 @@ def main():
     eastern_events = definitions(ROOT / 'events/ffpa_eastern_mediterranean_events.txt')
     check_precursors(eastern_events, events)
     check_constitutions(events)
+    check_front_funding(events)
     check_frontiers(events, [p for p in (args.game_root, args.firefall_root) if p])
     print('PASS: five mutually exclusive precursors, formation protection, free route choice, 9 capstone migrations, 16 administration acceleration cases, substantive debate options, ten frontiers, 160 deadline cases, 1,024 slot combinations, regional prerequisites and 30 GDP-scaled settlement costs.')
     check_route_pillars(events, args.game_root, args.firefall_root)

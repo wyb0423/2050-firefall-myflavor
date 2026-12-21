@@ -33,6 +33,7 @@ def main():
         assert [k for k,_,_ in entries(block) if k!='icon']==['country_expenses_add'], (key,'Do not scale nonfinancial effects by a money amount')
         assert one(block,'country_expenses_add')=='1',key
     s=Script()
+    s.triggers.update(definitions(ROOT/'common/scripted_triggers/ffpa_turkish_flavor_triggers.txt'))
     for file in (ROOT/'common/script_values').glob('*.txt'):s.values.update(definitions(file))
     assert one(s.values['ffpa_usa_economy_weekly_grant_v1'],'value')=='root.gdp'
     for action in ('conference','credit_line','relief'):

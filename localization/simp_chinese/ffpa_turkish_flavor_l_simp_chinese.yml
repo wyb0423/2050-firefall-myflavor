@@ -740,6 +740,7 @@
  ffpa_tur_front_balance_plus_5_v3_tt: "$ffpa_tur_register_balance_bar_v1$ #v +5#!（范围 0 至 100）。"
  ffpa_tur_front_balance_minus_3_v3_tt: "$ffpa_tur_register_balance_bar_v1$ #v -3#!（范围 0 至 100）。"
  ffpa_tur_front_balance_minus_4_v3_tt: "$ffpa_tur_register_balance_bar_v1$ #v -4#!（范围 0 至 100）。"
+ ffpa_tur_porte_direct_front_cost_v3_tt: "这项拨款为期 #v 5年#!。依照高门现行制度，国库按原额的 #v [ROOT.GetCountry.MakeScope.ScriptValue('ffpa_tur_porte_direct_front_cost_factor_v3')|%0]#! 计付。"
  ffpa_tur_front_balance_plus_7_v3_tt: "$ffpa_tur_register_balance_bar_v1$ #v +7#!（范围 0 至 100）。"
  ffpa_tur_front_balance_minus_5_v3_tt: "$ffpa_tur_register_balance_bar_v1$ #v -5#!（范围 0 至 100）。"
  ffpa_tur_front_balance_plus_6_v3_tt: "$ffpa_tur_register_balance_bar_v1$ #v +6#!（范围 0 至 100）。"
