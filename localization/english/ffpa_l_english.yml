@@ -620,7 +620,7 @@
  # Byzantine restoration campaigns
  je_group_ffpa_byzantine_restoration: "Imperial Restoration"
  ffpa_byz_convene_restoration_council: "Convene the Campaign Council"
- ffpa_byz_convene_restoration_council_desc: "The State Council and General Staff select the next theater. Up to #v two campaigns#! can run at once. The 10–15 year term begins upon authorization.\n\nThe Balkans open the way to Italy. Anatolia leads to the East, Egypt and Africa in sequence. Italy and Africa together open Spania."
+ ffpa_byz_convene_restoration_council_desc: "The State Council and General Staff select the next theater. Up to #v two campaigns#! can run at once. The 10–15 year term begins upon authorization.\n\nThe Balkans open the way to Italy. Anatolia leads to the East, Egypt and Africa in sequence. Italy and Africa together open Spania.\n\n$ffpa_byz_restoration_settlement_end_tt$"
  ffpa_byz_restoration_campaign_slot_available_tt: "Fewer than #v 2#! restoration campaigns are currently active"
 
  je_ffpa_byz_restore_balkans: "Restore the Danube and the Balkans"
@@ -697,7 +697,7 @@
  ffpa_byz_spania_restored_v1_desc: "#lore Raising the double-headed eagle beside the Pillars of Hercules completes a restoration spanning the entire Mediterranean world.#!"
 
  ffpa_flavor.39.t: "The Campaign Council in Constantinople"
- ffpa_flavor.39.d: "Military and provincial delegates meet in Constantinople to plan the next campaign. Founding claims cover the Balkans and Anatolia. The five outer theaters require #V separate mandates#! for temporary claims. Only two campaigns may run at once."
+ ffpa_flavor.39.d: "Military and provincial delegates meet in Constantinople to plan the next campaign. Founding claims cover the Balkans and Anatolia. The five outer theaters require #V separate mandates#! for temporary claims. Only two campaigns may run at once.\n\n$ffpa_byz_restoration_settlement_end_tt$"
  ffpa_flavor.39.f: "The General Staff pinned its transport schedule beside the map. Two fronts needed the same ferries, and one route had to reserve space for grain bound for the capital. Treasury delegates asked that the terms of each mandate be entered in the minutes.\n\nIf [ROOT.GetCountry.GetName] withdraws a mandate, only outstanding temporary claims granted for that campaign will lapse."
  ffpa_byz_restoration_council_balkans_option: "Authorize the Balkan campaign."
  ffpa_byz_restoration_council_anatolia_option: "Authorize the Anatolian campaign."
@@ -737,7 +737,8 @@
  ffpa_flavor.46.d.named: "With the last districts transferred from [ROOT.GetCountry.MakeScope.Var('ffpa_byz_spania_completion_predecessor_v1').GetCountry.GetName] to [ROOT.GetCountry.GetName], the expeditionary force in #O Spania#! requests a parade in the capital. Envoys from both shores of the strait would discuss shipping first."
  ffpa_flavor.46.f: "The last dispatch from Cartagena retraced the expedition’s route to Constantinople. The duty room laid out the replies from the relay stations in order of longitude. The westernmost station was already using Atlantic tide tables."
  ffpa_byz_restoration_success_settlement_option: "Convene a peace conference to ease tensions abroad."
- ffpa_byz_restoration_success_settlement_tt: "The settlement lasts #v 5 years#!. If Military Households and the Dynatoi is active, Dynatoi Pressure changes by #p −8#! on selection."
+ ffpa_byz_restoration_settlement_end_tt: "Authorizing a new campaign of reconquest ends the Imperial Settlement."
+ ffpa_byz_restoration_success_settlement_tt: "The settlement lasts up to #v 5 years#!. $ffpa_byz_restoration_settlement_end_tt$\nIf Military Households and the Dynatoi is active, choosing a settlement reduces Dynatoi Pressure by #p 8#!."
  ffpa_byz_restoration_success_triumph_option: "Hold a triumph in Constantinople."
  ffpa_byz_restoration_postwar_event_t: "Postwar Administration of the Provinces"
  ffpa_byz_restoration_postwar_event_d: "The districts acquired in this campaign need property registration, tax collection and municipal services. Central grants and staff can speed up #V state incorporation#!. Higher funding limits new [concept_radical] agitation from political movements. It does not remove existing radicals."
@@ -790,7 +791,7 @@
  ffpa_byz_restoration_withdrawal_v2: "Frontier Withdrawal"
  ffpa_byz_restoration_withdrawal_v2_desc: "#lore The advance has halted. Officers are pressing the government to explain why it ended the campaign early.#!"
  ffpa_byz_restoration_settlement_v2: "Imperial Settlement"
- ffpa_byz_restoration_settlement_v2_desc: "#lore Constantinople has invited foreign delegates to negotiate a settlement. Tensions ease abroad, and commanders find it harder to turn their victories into political influence.#!"
+ ffpa_byz_restoration_settlement_v2_desc: "#lore Constantinople has invited foreign delegates to negotiate a settlement. Tensions ease abroad, and commanders find it harder to turn their victories into political influence.#!\n\n$ffpa_byz_restoration_settlement_end_tt$"
  ffpa_byz_restoration_triumph_v2: "Imperial Triumph"
  ffpa_byz_restoration_triumph_v2_desc: "#lore The victory parade in the capital lifts morale and gives senior commanders and regional military interests more influence in government.#!"
  ffpa_byz_restoration_senate_opposition_v2: "Senatorial Opposition"

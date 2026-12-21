@@ -2623,6 +2623,18 @@ ffpa_byz_release_campaign_region_v2 = {
 	}
 }
 
+# Country scope. Only a new mandate or a triumph ends a settlement early.
+ffpa_byz_end_restoration_settlement = {
+	if = {
+		limit = { has_modifier = ffpa_byz_restoration_settlement_v1 }
+		remove_modifier = ffpa_byz_restoration_settlement_v1
+	}
+	if = {
+		limit = { has_modifier = ffpa_byz_restoration_settlement_v2 }
+		remove_modifier = ffpa_byz_restoration_settlement_v2
+	}
+}
+
 ffpa_byz_change_campaign_pressure_v2 = {
 	if = {
 		limit = { country_definition = cd:BYZ has_journal_entry = je_ffpa_byz_military_households_v1 has_variable = ffpa_byz_dynatoi_pressure_v1 }

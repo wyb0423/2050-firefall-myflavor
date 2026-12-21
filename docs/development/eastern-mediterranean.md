@@ -195,6 +195,7 @@
 - Firefall 开局尚无 TUR/GRE/BYZ country 对象时，其他国家不得获得其政府类型、决议、JE、事件、迁移变量或国家集团候选名称；对应 tag 形成后这些内容只对正确 country definition 开放。
 - GRE 自有《爱琴海的十字路口》（`je_ffpa_gre_hellenic_destiny_v1`）现代希腊与新罗马雄心双路线互斥且不锁君主制，原版 `je_greek_nationalism` 与 `greece.5` 人口撤离不再生效；BYZ 成立保留已有宣称，`formation.3` 只授予巴尔干与安纳托利亚核心宣称；TUR 不被替换。
 - BYZ《新罗马再加冕》不重复验收 10/12 领土，三条政体路线（`ffpa_byz_polity_route_v2`）互斥且均开启《罗马人的共同体》；共同体三轴支持各自加速因子，完成奖励不重复。
+- 七个战区在会议选项复核通过后，以及七场战报选择凯旋时，调用 `ffpa_byz_end_restoration_settlement` 移除本国持有的新旧和议。保留选择时已结算的权门压力。不得在召集会议、普通开战、日志补挂或月结时清除和议。
 - BYZ 外围五大战区仅在御前会议开线时授予并清理未取得的自有临时宣称；月度计时在战争或承诺外交博弈中延缓到期，和平期主动撤回按钮施加 3 年较轻惩罚与冷却；七战区差异化州/国家永久奖励、5 年和议/凯旋选择与全七战区超事件 `ffpa_flavor.65` 分别可达。
 - 运行 `python3 tests/check_byz_overhaul_v2.py`（附带 `--game-root` / `--upstream` 时核验安装库 modifier 类型、军事科技与军工建筑）。
 - TUR 三条建国路线在新局分别可达且互斥，同版读回保持原选择。

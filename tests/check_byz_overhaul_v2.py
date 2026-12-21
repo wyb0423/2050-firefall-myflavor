@@ -741,6 +741,74 @@ def postwar_dispatches(events):
         assert len(texts) == len(REGIONS), lang
 
 
+def settlement_expiry(events):
+    council = events['ffpa_flavor.39']
+    options = {one(o, 'name'): o for o in fields(council, 'option')}
+    cancel = options['ffpa_byz_restoration_council_cancel_option']
+    decision = read('decisions', EAST + '_decisions')['ffpa_byz_convene_restoration_council']
+    from validate_localization import parse as parse_loc
+    for lang in ('english', 'simp_chinese'):
+        file = ROOT / 'localization' / lang / f'ffpa_l_{lang}.yml'
+        loc = parse_loc(file.read_text(encoding='utf-8-sig'), lang)
+        for key in ('ffpa_byz_convene_restoration_council_desc', 'ffpa_flavor.39.d',
+                    'ffpa_byz_restoration_success_settlement_tt', 'ffpa_byz_restoration_settlement_v2_desc'):
+            assert '$ffpa_byz_restoration_settlement_end_tt$' in loc[key], (lang, key)
+    assert not fields(council, 'immediate') and not fields(council, 'after')
+    legacy, current = ('ffpa_byz_restoration_settlement_v' + v for v in ('1', '2'))
+    triumph = 'ffpa_byz_restoration_triumph_v2'
+    pressure = 'ffpa_byz_dynatoi_pressure_v1'
+    for idx, region in enumerate(REGIONS):
+        s = JournalCountry()
+        c = s.country
+        c['journals'].add('je_ffpa_byz_military_households_v1')
+        c['variables'].update({ROUTE: 2, pressure: 50})
+        availability = s.triggers[f'ffpa_byz_{region}_restoration_campaign_available']
+        c['variables'].update(dict.fromkeys(fields(availability, 'has_variable'), 1))
+        authorize = options[f'ffpa_byz_restoration_council_{region}_option']
+        target = 'je_ffpa_byz_restore_' + region
+        others = ['je_ffpa_byz_restore_' + r for r in REGIONS if r != region]
+        settle, celebrate = fields(events[f'ffpa_flavor.{40 + idx}'], 'option')
+        c['modifiers'][triumph] = (30, 1)
+        s.run(settle)
+        assert c['modifiers'][current] == (60, 1) and triumph not in c['modifiers']
+        assert s.bars['ffpa_byz_dynatoi_pressure_bar_v1'] == c['variables'][pressure] == 42
+        assert s.cond(one(decision, 'possible'))
+        before = deepcopy(c)
+        s.run(one(decision, 'when_taken'))
+        assert s.events == ['ffpa_flavor.39'] and c == before
+        assert s.cond(one(council, 'trigger')) and s.cond(one(authorize, 'trigger'))
+        # Recheck the selection after the council opens, including a stale or full council.
+        for mode in ('first', 'second', 'cancel', 'war', 'full', 'cooldown', 'already_active'):
+            for held in [(), (legacy,), (current,), (legacy, current)]:
+                s.country = case = deepcopy(c)
+                mods = case['modifiers']
+                del mods[current]
+                mods.update({key: (20, 1) for key in held})
+                if mode == 'war':
+                    case['is_at_war'] = 'yes'
+                if mode == 'cooldown':
+                    case['variables'][f'ffpa_byz_{region}_restoration_retry_cooldown_v1'] = 1
+                if mode == 'already_active':
+                    case['journals'].add(target)
+                if mode in ('second', 'full'):
+                    case['journals'].update(others[:1 if mode == 'second' else 2])
+                before = deepcopy(case)
+                s.run(cancel if mode == 'cancel' else authorize)
+                if mode in ('first', 'second'):
+                    assert case['journals'] == before['journals'] | {target}
+                    assert not {legacy, current}.intersection(mods), (region, mode, held)
+                    assert case['variables'][pressure] == 42
+                else:
+                    assert case == before, (region, mode, held)
+        s.country = c
+        c['modifiers'][legacy] = (12, 1)
+        s.run(celebrate)
+        assert not {legacy, current}.intersection(c['modifiers'])
+        assert c['modifiers'][triumph] == (60, 1) and c['variables'][pressure] == 54
+        assert c['modifiers']['ffpa_byz_restoration_senate_opposition_v2'] == (36, 1)
+    print('PASS: 196 council selections, seven settlements and triumphs, pressure and Senate opposition.')
+
+
 def campaigns(events):
     journals = read('journal_entries', 'ffpa_byzantine_restoration_campaigns')
     buttons = read('scripted_buttons', 'ffpa_byzantine_restoration_buttons')
@@ -1149,6 +1217,7 @@ if __name__ == '__main__':
     commonwealth()
     political_radicalism()
     commonwealth_breakdowns()
+    settlement_expiry(events)
     campaigns(events)
     postwar_dispatches(events)
     western_rewards(events)
