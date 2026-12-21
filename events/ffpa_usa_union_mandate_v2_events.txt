@@ -7,7 +7,7 @@ ffpa_usa_flavor.140 = {
  desc = ffpa_usa_flavor.140.desc
  flavor = ffpa_usa_flavor.140.flavor
  gui_window = event_window_superevent_modern
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_milestone_usa_continental_restored.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -344,7 +344,7 @@ ffpa_usa_flavor.153 = {
  title = ffpa_usa_flavor.153.t
  desc = ffpa_usa_flavor.153.desc
  flavor = ffpa_usa_flavor.153.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_usa_power_grid_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -383,7 +383,7 @@ ffpa_usa_flavor.154 = {
  title = ffpa_usa_flavor.154.t
  desc = ffpa_usa_flavor.154.desc
  flavor = ffpa_usa_flavor.154.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_usa_robotics_floor_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3

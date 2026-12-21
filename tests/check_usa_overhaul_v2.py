@@ -280,8 +280,42 @@ def check_theme_icons():
             expect_art(variant, prefix + art)
 
 
+def check_region_and_event_pictures():
+    group = read('journal_entry_groups', 'ffpa_usa_regional_works_group')['je_group_ffpa_usa_regional_works']
+    banner = 'gfx/interface/illustrations/journal/ffpa_je_group_illu_usa_regional_works.dds'
+    assert one(group, 'illustration').strip('"') == banner and (ROOT / banner).is_file()
+    pictures = ROOT / 'gfx/event_pictures/ffpa'
+
+    def expect(number, stem, window=None):
+        block = EVENTS[f'ffpa_usa_flavor.{number}']
+        assert fields(block, 'gui_window') == ([window] if window else []), number
+        image = one(block, 'event_image')
+        actual = one(image, 'texture').strip('"')
+        expected = pictures / f'ffpa_{stem}.dds'
+        assert not fields(image, 'video') and ROOT / actual == expected and expected.is_file(), (number, actual)
+
+    expect(100, 'milestone_usa_second_union', 'event_window_superevent_modern')
+    expect(140, 'milestone_usa_continental_restored', 'event_window_superevent_modern')
+    for name, numbers in {
+        'potomac_rebuild': [101],
+        'power_grid': [120, 121, 128, 153],
+        'robotics_floor': [123, 124, 125, 129, 154],
+        'science_lab': [131, 132, 135, 138],
+    }.items():
+        # Both exports are part of the art set even when only the default window uses a scene.
+        for suffix in ('event', 'wide'):
+            assert (pictures / f'ffpa_scene_usa_{name}_{suffix}.dds').is_file()
+        for number in numbers:
+            if number in (125, 135):
+                expect(number, f'scene_usa_{name}_wide', 'event_window_widescreen_classic')
+            else:
+                expect(number, f'scene_usa_{name}_event')
+    print('PASS: regional banner and 16 US event pictures matched to their windows, including two milestones.')
+
+
 def presentation(roots):
     check_theme_icons()
+    check_region_and_event_pictures()
     gui = (ROOT/'gui/ffpa_usa_journal_presentation.gui').read_text()
     guards = read('scripted_guis','ffpa_usa_v2_presentation')
     banners = [one(w,'name').strip('"') for b in JOURNALS.values() for w in fields(b,'widget')

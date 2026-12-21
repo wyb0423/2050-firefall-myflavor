@@ -10,19 +10,20 @@ import struct
 import sys
 from pathlib import Path
 
-SIZES = {'wide': (1920, 756), 'event': (1700, 1200), 'milestone': (1280, 800),
+SIZES = {'banner': (1108, 200), 'wide': (1920, 756), 'event': (1700, 1200), 'milestone': (1280, 800),
          'icon': (150, 150), 'company': (256, 256), 'prestige': (256, 256)}
 PICS = 'gfx/event_pictures/ffpa'
 ICONS = 'gfx/interface/icons'
 SCENE = re.compile(r'^ffpa_scene_([a-z0-9_]+)_(wide|event)[.]dds$')
 ASSETS = {
+    'banner': ('gfx/interface/illustrations/journal', 'ffpa_je_group_illu_*.dds'),
     'milestone': (PICS, 'ffpa_milestone_*.dds'),
     'icon': (f'{ICONS}/ffpa_icons', '*.dds'),
     'company': (f'{ICONS}/company_icons', 'ffpa_company_*.dds'),
     'prestige': (f'{ICONS}/goods_icons/prestige_goods', 'ffpa_*_prestige.dds'),
 }
 REF = re.compile(
-    r'(?:gfx/event_pictures/ffpa/|gfx/interface/icons/(?:ffpa_icons/|'
+    r'(?:gfx/interface/illustrations/journal/ffpa_je_group_illu_|gfx/event_pictures/ffpa/|gfx/interface/icons/(?:ffpa_icons/|'
     r'company_icons/ffpa_|goods_icons/prestige_goods/ffpa_))[A-Za-z0-9_.-]+[.]dds')
 SCAN = ('events', 'gui', 'common')
 
@@ -41,7 +42,7 @@ def check_file(path, kind, root, problems):
     want_w, want_h = SIZES[kind]
     if (w, h) != (want_w, want_h):
         problems.append(f'{rel}: {w}x{h}, expected {want_w}x{want_h}')
-    dxt5 = kind in ('wide', 'event', 'milestone')
+    dxt5 = kind in ('banner', 'wide', 'event', 'milestone')
     pf = struct.unpack_from('<II4sIIIII', head, 76)
     expected_pf = ((32, 4, b'DXT5', 0, 0, 0, 0, 0) if dxt5 else
                    (32, 0x41, bytes(4), 32, 0xFF0000, 0xFF00, 0xFF, 0xFF000000))

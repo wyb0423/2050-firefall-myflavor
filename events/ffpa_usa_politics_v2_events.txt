@@ -7,7 +7,7 @@ ffpa_usa_flavor.100 = {
  desc = ffpa_usa_flavor.100.desc
  flavor = ffpa_usa_flavor.100.flavor
  gui_window = event_window_superevent_modern
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_milestone_usa_second_union.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -35,7 +35,7 @@ ffpa_usa_flavor.101 = {
  title = ffpa_usa_flavor.101.t
  desc = ffpa_usa_flavor.101.desc
  flavor = ffpa_usa_flavor.101.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_usa_potomac_rebuild_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_state_lines.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
