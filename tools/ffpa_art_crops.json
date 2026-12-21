@@ -22,7 +22,7 @@
     "ffpa_scene_port_and_trade": { "wide": { "y": 262 }, "event": { "x": 0 } },
     "ffpa_scene_public_address": { "wide": { "y": 145 }, "event": { "x": 32 } },
     "ffpa_scene_railway_construction": { "wide": { "x": 360, "w": 2200 }, "event": { "x": 328 } },
-    "ffpa_scene_roman_assembly": { "wide": { "y": 23 }, "event": { "x": 60 } },
+    "ffpa_scene_roman_assembly": { "wide": { "x": 360, "y": 286, "w": 2200 }, "event": { "x": 302 } },
     "ffpa_scene_straits_passage": { "wide": { "y": 151 }, "event": { "x": 0 } },
     "ffpa_scene_veterans_homestead": { "wide": { "x": 360, "w": 2200 } },
     "ffpa_scene_waterworks": { "event": { "x": 168 } },
