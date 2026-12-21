@@ -1,6 +1,7 @@
 {
   "_doc": "逐张场景图的裁切框，坐标是 2560×1440 母图上的像素。wide 写 {x, y, w}，高度按 1920:756 自动算，w 取 2200–2560；默认取全宽中间带。仅用于普通事件窗的新图设 wide 为 false，不导出宽屏版。宽屏窗口右侧约 31% 被文字面板盖住：裁切框向右移，主体在屏幕上就向左移。event 写 {x, y, w}，高度按 1700:1200 自动算，w 取 1700–2040；默认 2040×1440、全高、水平居中，用于原版默认事件窗。skip 表示不转换。规格见资产文档 §5.1，转换脚本是 tools/ffpa_png_to_dds.py。",
   "scenes": {
+    "ffpa_scene_emergency_dispatch": {"wide": false, "event": {"x": 46, "y": 12, "w": 2010}},
     "ffpa_scene_interstate_broadcast": {"wide": false, "event": {"x": 246}},
     "ffpa_scene_joint_rescue_training": {"wide": false, "event": {"x": 258, "y": 70, "w": 1940}},
     "ffpa_scene_plains_mobile_service": {"wide": false, "event": {"x": 328, "y": 64, "w": 1904}},

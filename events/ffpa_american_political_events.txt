@@ -164,7 +164,7 @@ ffpa_usa_flavor.5 = {
  title = ffpa_usa_flavor.5.t
  desc = ffpa_usa_flavor.5.d
  flavor = ffpa_usa_flavor.5.f
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_emergency_dispatch_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
