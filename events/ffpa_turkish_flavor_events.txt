@@ -1055,7 +1055,7 @@ ffpa_tur_flavor.65 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.65.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_levant_checkpoint_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -1337,7 +1337,7 @@ ffpa_tur_flavor.67 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.67.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_nile_granary_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3

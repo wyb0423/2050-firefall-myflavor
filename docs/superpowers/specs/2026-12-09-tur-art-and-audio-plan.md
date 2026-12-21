@@ -73,7 +73,7 @@
 - **事件场景图（C+，4 件）**：
   - `ffpa_scene_ankara_summit`（安卡拉多边峰会：外交圆桌与高窗透光；`ffpa_tur_flavor.115/.117/.118`）
   - `ffpa_scene_caucasus_pipeline`（高加索能源走廊：雪峰峡谷、油气管道与铁路；`ffpa_tur_flavor.161/.178`）
-  - `ffpa_scene_red_sea_port`（汉志与红海港埠：赭红海岸与防波堤港口；`ffpa_tur_flavor.162/.179`）
+  - `ffpa_scene_red_sea_port`（汉志与红海港埠：赭红海岸、敞开的港口入口与连续深水航道，船体、码头和堤头按同一尺度绘制；`ffpa_tur_flavor.162/.179`）
   - `ffpa_scene_center_provinces_hall`（中枢与行省议事：中央长案与各地行省代表地图；`ffpa_tur_flavor.140–143`；行政大典 .145 保留档案专图）
 
 ---

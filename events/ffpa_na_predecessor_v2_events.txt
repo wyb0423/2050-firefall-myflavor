@@ -331,7 +331,7 @@ ffpa_na_flavor.113 = {
  title = ffpa_na_flavor.113.t
  desc = ffpa_na_flavor.113.desc
  flavor = ffpa_na_flavor.113.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_mississippi_ferry_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
