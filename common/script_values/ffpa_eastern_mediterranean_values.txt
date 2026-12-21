@@ -17,7 +17,7 @@ ffpa_byz_commonwealth_civic_rate_v2 = {
 ffpa_byz_commonwealth_stability_rate_v2 = {
 	value = 1
 	if = {
-		limit = { OR = { AND = { government_legitimacy >= 75 var:ffpa_byz_polity_route_v2 = 1 } AND = { is_at_war = no NOT = { any_political_movement = { political_movement_radicalism >= 65 } } } } }
+		limit = { OR = { AND = { government_legitimacy >= 75 var:ffpa_byz_polity_route_v2 = 1 } AND = { is_at_war = no ffpa_eastern_movements_below_65_pct = yes } } }
 		add = 0.5
 	}
 }
@@ -56,7 +56,7 @@ ffpa_tur_commonwealth_administration_rate_v2 = { value = 1 if = { limit = { OR =
 
 ffpa_tur_commonwealth_civic_rate_v2 = { value = 1 if = { limit = { OR = { has_law_or_variant = law_type:law_multicultural calc_true_if = { amount >= 4 OR = { cultural_acceptance_base = { target = cu:greek value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:bulgarian value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:serb value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:romanian value >= acceptance_status_3 } } OR = { cultural_acceptance_base = { target = cu:albanian value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:bosniak value >= acceptance_status_3 } } cultural_acceptance_base = { target = cu:armenian value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:kurdish value >= acceptance_status_3 } OR = { cultural_acceptance_base = { target = cu:arab value >= acceptance_status_3 } cultural_acceptance_base = { target = cu:egyptian value >= acceptance_status_3 } } }  } } add = 0.5 } }
 
-ffpa_tur_commonwealth_stability_rate_v2 = { value = 1 if = { limit = { is_at_war = no NOT = { any_political_movement = { political_movement_radicalism >= 65 } } any_scope_state = { count >= 6 ffpa_is_tur_commonwealth_core_state = yes turmoil < 0.10 } } add = 0.5 } }
+ffpa_tur_commonwealth_stability_rate_v2 = { value = 1 if = { limit = { is_at_war = no ffpa_eastern_movements_below_65_pct = yes any_scope_state = { count >= 6 ffpa_is_tur_commonwealth_core_state = yes turmoil < 0.10 } } add = 0.5 } }
 
 ffpa_tur_front_western_pact_postwar_cost_1_v2 = { value = ffpa_fiscal_weekly_small_v1 if = { limit = { has_variable = ffpa_tur_front_western_pact_settlement_choice_v2 var:ffpa_tur_front_western_pact_settlement_choice_v2 = 1 var:ffpa_tur_porte_provincial_councils_choice_v1 ?= 1 } multiply = 0.8 } if = { limit = { has_variable = ffpa_tur_front_western_pact_settlement_choice_v2 var:ffpa_tur_front_western_pact_settlement_choice_v2 = 1 var:ffpa_tur_porte_charter_choice_v1 ?= 1 } multiply = 0.75 } }
 

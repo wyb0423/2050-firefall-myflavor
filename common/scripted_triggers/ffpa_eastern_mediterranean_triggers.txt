@@ -6,6 +6,11 @@ ffpa_has_no_insurrectionary_movement = {
 	}
 }
 
+# Country scope. Radicalism is a fraction. The active TUR backlash rule has its own threshold.
+ffpa_eastern_movements_below_65_pct = {
+	NOT = { any_political_movement = { political_movement_radicalism >= 0.65 } }
+}
+
 ffpa_tur_ottoman_commonwealth_month_conditions = {
 	country_definition = cd:TUR
 	country_has_monarchy_law = yes

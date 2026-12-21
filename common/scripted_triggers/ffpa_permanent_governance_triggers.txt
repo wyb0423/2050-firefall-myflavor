@@ -136,11 +136,7 @@ ffpa_byz_public_recognition_condition_count_v1 = {
 			is_not_in_civil_war = yes
 			ffpa_has_no_insurrectionary_movement = yes
 		}
-		NOT = {
-			any_political_movement = {
-				political_movement_radicalism >= 65
-			}
-		}
+		ffpa_byz_public_recognition_healthy_v1_factor_3 = yes
 		ffpa_byz_public_recognition_healthy_v1_factor_4 = yes
 	}
 }
@@ -163,11 +159,7 @@ ffpa_byz_public_recognition_all_bad_v1 = {
 				is_not_in_civil_war = yes
 				ffpa_has_no_insurrectionary_movement = yes
 			}
-			NOT = {
-				any_political_movement = {
-					political_movement_radicalism >= 65
-				}
-			}
+			ffpa_byz_public_recognition_healthy_v1_factor_3 = yes
 			ffpa_byz_public_recognition_healthy_v1_factor_4 = yes
 		}
 	}
@@ -254,7 +246,7 @@ ffpa_byz_public_welfare_healthy_v1_factor_4 = { var:ffpa_byz_public_famine_state
 # Shared condition factors for the CMF hover display.
 ffpa_byz_public_recognition_healthy_v1_factor_1 = { is_not_in_civil_war = yes }
 ffpa_byz_public_recognition_healthy_v1_factor_2 = { ffpa_has_no_insurrectionary_movement = yes }
-ffpa_byz_public_recognition_healthy_v1_factor_3 = { NOT = { any_political_movement = { political_movement_radicalism >= 65 } } }
+ffpa_byz_public_recognition_healthy_v1_factor_3 = { ffpa_eastern_movements_below_65_pct = yes }
 ffpa_byz_public_recognition_healthy_v1_factor_4 = { var:ffpa_byz_public_turmoil_states_v1 <= { value = var:ffpa_byz_public_incorporated_states_v1 multiply = 0.15 if = { limit = { has_variable = ffpa_byz_renovatio_imperii_complete_v1 } multiply = 2 } if = { limit = { ffpa_byz_polity_route_v2_display = 3 is_at_war = yes } multiply = 0.67 } } }
 
 ffpa_byz_military_households_ready_v2 = {

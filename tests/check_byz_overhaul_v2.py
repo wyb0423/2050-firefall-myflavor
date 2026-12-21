@@ -525,6 +525,16 @@ def journal_recovery(events):
         assert s.country['journals'] == {households} and not s.events
 
 
+def axis_month(pulse, base):
+    base_condition = base + '_conditions'
+    branch = next(v for v in fields(pulse, 'if') if base_condition in one(v, 'limit'))
+    steps = list(entries(pulse))
+    i = steps.index(('if', '=', branch))
+    run = [item for step in steps[i:i+3] for item in step]
+    assert [step[0] for step in steps[i:i+3]] == ['if', 'else', 'clamp_variable']
+    return run
+
+
 def commonwealth():
     journal = read('journal_entries', EAST+'_journal_entries')['je_ffpa_byz_rhomaic_commonwealth_v2']
     pulse = one(one(journal, 'on_monthly_pulse'), 'effect')
@@ -539,11 +549,7 @@ def commonwealth():
         s.country['government_legitimacy'] = 75
         assert s.value(rate, s.country) == 1.5
         base_condition = base + '_conditions'
-        branch = next(v for v in fields(pulse, 'if') if base_condition in one(v, 'limit'))
-        steps = list(entries(pulse))
-        i = steps.index(('if', '=', branch))
-        run = [item for step in steps[i:i+3] for item in step]
-        assert [step[0] for step in steps[i:i+3]] == ['if', 'else', 'clamp_variable']
+        run = axis_month(pulse, base)
         s.country['variables'][base+'_v2'] = 0
         s.triggers[base_condition] = ['always', '=', 'yes']
         for _ in range(39):
@@ -554,6 +560,89 @@ def commonwealth():
         s.triggers[base_condition] = ['always', '=', 'no']
         s.run(run)
         assert s.country['variables'][base+'_v2'] == 59
+
+
+def political_radicalism():
+    """Use real movement scopes for both journals, including their monthly forecasts."""
+    s = Country()
+    s.values.update(read('script_values', GOV + '_values'))
+    s.values.update(read('script_values', 'ffpa_journal_forecasts'))
+    s.effects.update(read('scripted_effects', GOV + '_effects'))
+    c = s.country
+    v = c['variables']
+    base = 'ffpa_byz_commonwealth_stability'
+    journal = read('journal_entries', EAST + '_journal_entries')[COMMONWEALTH]
+    step = axis_month(one(one(journal, 'on_monthly_pulse'), 'effect'), base)
+    core = fields(one(s.triggers['ffpa_is_byz_commonwealth_core_state'], 'OR'), 'state_region')
+    c['states'] = [s.scope(state_region=region, turmoil=0.10) for region in core[:7]]
+    for levels, calm in [((), True), ((0.649,), True), ((0.65,), False), ((0.651,), False),
+                         ((0.2, 0.7), False), ((1.0,), False)]:
+        for route, legitimacy in [(1, 74), (1, 75), (2, 75), (3, 75)]:
+            c.update(is_at_war='no', government_legitimacy=legitimacy,
+                     movements=[s.scope(political_movement_radicalism=r, is_insurrectionary='no')
+                                for r in levels])
+            v[ROUTE] = route
+            v[base + '_v2'] = 0
+            expected = 1.5 if calm or (route == 1 and legitimacy >= 75) else 1
+            assert s.value(base + '_bar_monthly_total', c) == expected, (levels, route, legitimacy)
+            s.run(step)
+            assert v[base + '_v2'] == expected
+    for war, insurrection in [('yes', 'no'), ('no', 'yes')]:
+        c.update(is_at_war=war, movements=[s.scope(political_movement_radicalism=0.7,
+                                                  is_insurrectionary=insurrection)])
+        v[ROUTE] = 1
+        v[base + '_v2'] = 10
+        assert s.value(base + '_bar_monthly_total', c) == -1
+        s.run(step)
+        assert v[base + '_v2'] == 9
+
+    pillar = 'ffpa_byz_public_recognition'
+    forecast = one(read('scripted_progress_bars', GOV + '_progress_bars')[pillar + '_pillar_bar_v1'],
+                   'monthly_progress')
+    state, decay, repair = (pillar + suffix + '_v1' for suffix in ('_state', '_deterioration', '_repair_months'))
+    v.update(ffpa_byz_polity_route_v2=2, ffpa_byz_public_incorporated_states_v1=10)
+    c.update(is_at_war='no', is_not_in_civil_war='yes')
+
+    def month():
+        predicted = s.value(pillar + '_solidity', c) + s.calc(forecast, c)
+        s.run('ffpa_monthly_byz_public_recognition_pillar_v1')
+        assert abs(predicted - s.value(pillar + '_solidity', c)) < 1e-8
+
+    for radicalism, insurrection, turmoil in product((0.649, 0.65, 0.70), ('no', 'yes'), (1, 2)):
+        c['movements'] = [s.scope(political_movement_radicalism=radicalism, is_insurrectionary=insurrection)]
+        v['ffpa_byz_public_turmoil_states_v1'] = turmoil
+        v[state] = v[decay] = v[repair] = 0
+        failures = sum((radicalism >= 0.65, insurrection == 'yes', turmoil == 2))
+        assert s.cond(s.triggers[pillar + '_healthy_v1_factor_3']) == (radicalism < 0.65)
+        for m in range(1, 13):
+            month()
+            points = max(0, failures - 1) * m
+            assert v[state] == (2 if points >= 12 else int(failures > 0))
+            assert v[decay] == (0 if points >= 12 else points)
+    # Protection takes priority even with all three failures. An unprotected repair needs six calm months.
+    v[pillar + '_protection_v1'] = 1
+    month()
+    assert v[state] == v[decay] == 0
+    del v[pillar + '_protection_v1']
+    v['ffpa_byz_public_turmoil_states_v1'] = 0
+    c['movements'] = [s.scope(political_movement_radicalism=0.65, is_insurrectionary='no')]
+    v[state], v[repair] = 3, 5
+    month()
+    assert (v[state], v[repair]) == (3, 0)
+    c['movements'] = []
+    for m in range(1, 7):
+        month()
+        assert (v[state], v[repair]) == ((3, m) if m < 6 else (0, 0))
+    # The dormant Turkish axis still reads 65%. The active, type-specific check starts at 50%.
+    tur = Country('TUR')
+    core = fields(one(tur.triggers['ffpa_is_tur_commonwealth_core_state'], 'OR'), 'state_region')
+    tur.country.update(is_at_war='no', states=[tur.scope(state_region=r, turmoil=0.05) for r in core[:6]])
+    for level, speed, backlash in [(0.499, 1.5, False), (0.50, 1.5, True), (0.65, 1, True)]:
+        tur.country['movements'] = [tur.scope(political_movement_radicalism=level,
+                                              is_political_movement_type='movement_reactionary')]
+        assert tur.value('ffpa_tur_commonwealth_stability_rate_v2', tur.country) == speed
+        assert tur.cond(tur.triggers['ffpa_tur_cw_radical_movement_v3']) == backlash
+    print('PASS: movement radicalism, stability acceleration, recognition decay, protection and repair.')
 
 
 def commonwealth_breakdowns():
@@ -567,6 +656,11 @@ def commonwealth_breakdowns():
         catalogs[lang] = {}
         for stem in ('ffpa_eastern_mediterranean_cmf', 'ffpa_journal_forecasts'):
             catalogs[lang].update(parse_loc((folder / f'{stem}_l_{lang}.yml').read_text(encoding='utf-8-sig'), lang))
+        for key in ('ffpa_byz_commonwealth_stability_accelerate_peace',
+                    'ffpa_byz_commonwealth_stability_bar_cmf_tooltip',
+                    'ffpa_byz_public_recognition_healthy_v1_factor_3_status_yes',
+                    'ffpa_byz_public_recognition_healthy_v1_factor_3_status_no'):
+            assert '65%' in catalogs[lang][key], (lang, key)
     for axis, route, first, second in (
         ('administration', 2, 'senate', 'capacity'),
         ('civic', 2, 'senate', 'multicultural'),
@@ -599,7 +693,7 @@ def commonwealth_breakdowns():
                 s.country.update(government_legitimacy=75 if primary or secondary else 50,
                                  bureaucracy=250 if secondary else 249, is_at_war='no',
                                  has_law_or_variant={'law_type:law_multicultural'} if secondary else set(),
-                                 movements=[s.scope(political_movement_radicalism=64 if secondary else 65)])
+                                 movements=[s.scope(political_movement_radicalism=0.64 if secondary else 0.65)])
                 rate = s.value(base + '_rate_v2', s.country)
                 assert rate == (1.5 if primary or secondary else 1)
                 active = {}
@@ -1053,6 +1147,7 @@ if __name__ == '__main__':
     consolidation(journals[NEW_ROME])
     paid_buttons(journals)
     commonwealth()
+    political_radicalism()
     commonwealth_breakdowns()
     campaigns(events)
     postwar_dispatches(events)
