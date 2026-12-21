@@ -32,7 +32,7 @@
     "ffpa_scene_ankara_summit": { "wide": { "y": 106 }, "event": { "x": 40 } },
     "ffpa_scene_caucasus_pipeline": { "event": { "x": 0 } },
     "ffpa_scene_red_sea_port": { "wide": { "y": 128 }, "event": { "x": 0 } },
-    "ffpa_scene_center_provinces_hall": { "wide": { "y": 85 }, "event": { "x": 104 } },
+    "ffpa_scene_center_provinces_hall": { "wide": { "y": 85 }, "event": { "x": 494 } },
     "ffpa_scene_usa_potomac_rebuild": { "wide": { "y": 132 }, "event": { "x": 0 } },
     "ffpa_scene_usa_power_grid": { "wide": { "y": 84 }, "event": { "x": 100 } },
     "ffpa_scene_usa_robotics_floor": { "wide": { "y": 86 }, "event": { "x": 0 } },

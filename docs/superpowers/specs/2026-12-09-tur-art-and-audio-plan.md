@@ -61,7 +61,7 @@
 | `ffpa_milestone_tur_formation` | `ffpa_tur_flavor.102`《安纳托利亚的再统一》 | 晨曦中的安纳托利亚高原古城与新立铁路栈桥，人群远景仰望泛化红白双色旗帜升起 |
 | `ffpa_milestone_tur_republic_peace` | `ffpa_tur_flavor.119`《安卡拉和平秩序》 | 晴朗日光下宏伟的安卡拉石砌现代议会广场与各国代表车队，远处高原连绵 |
 | `ffpa_milestone_tur_directorate_bridge` | `ffpa_tur_flavor.129`《欧亚动脉合龙》 | 跨越海峡的巨型公铁两用悬索桥与灯火通明的集装箱码头、高压电网绵延向远方山脉 |
-| `ffpa_milestone_tur_porte_sovereign` | `ffpa_tur_flavor.139`《两海与两陆之主》 | 海峡宫城下的客运岸线，现代渡轮位于可见左半幅。以引航艇、码头和建筑校准比例，傍晚以冷海面衬局部暖窗。岸边不设货场与近景人物 |
+| `ffpa_milestone_tur_porte_sovereign` | `ffpa_tur_flavor.139`《两海与两陆之主》 | 庆典后的接待廊，礼宾人员向行省代表交付一册装订的《高门宪章》。侧看交接，双方的脸、手与册子均在左侧 57% 内。以门廊纵深和远处的海峡承接正文，不使用可读文字。 |
 
 #### P2：新增日志图标与关键场景图（8 件，已定稿）
 
@@ -74,7 +74,7 @@
   - `ffpa_scene_ankara_summit`（安卡拉多边峰会：外交圆桌与高窗透光；`ffpa_tur_flavor.115/.117/.118`）
   - `ffpa_scene_caucasus_pipeline`（高加索能源走廊：雪峰峡谷、油气管道与铁路；`ffpa_tur_flavor.161/.178`）
   - `ffpa_scene_red_sea_port`（汉志与红海港埠：赭红海岸、敞开的港口入口与连续深水航道，船体、码头和堤头按同一尺度绘制；`ffpa_tur_flavor.162/.179`）
-  - `ffpa_scene_center_provinces_hall`（中枢与行省议事：中央长案与各地行省代表地图；`ffpa_tur_flavor.140–143`；行政大典 .145 保留档案专图）
+  - `ffpa_scene_center_provinces_hall`（中枢与行省议事。从楼梯平台俯看省政厅。沿对角线布置受理柜台与档案柜，地方代表等候核验卷宗，队列与靠窗长凳之间留出通道。用于 `ffpa_tur_flavor.140–143` 与 `ffpa_tur_flavor.186`，行政大典 .145 保留档案专图）
 
 ---
 
