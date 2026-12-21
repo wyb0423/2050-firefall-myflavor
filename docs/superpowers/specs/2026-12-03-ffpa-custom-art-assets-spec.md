@@ -188,11 +188,13 @@
 
 ### 4.3 土耳其与美国补充图标
 
+美国八区日志与各自完工州修正共用专图。区域总图用于跨州工程拨款事件。重启科技前沿用晶圆，微电子商品用带散热盖的处理器正面，两者须在小尺寸下可区分。
+
 | 资源名 | 题材 | 画面要点 |
 |---|---|---|
 | `ffpa_icon_usa_science_frontier` | 重启科技前沿 | 蓝紫晶圆与绿色封装芯片 |
 | `ffpa_icon_usa_interstate_compact` | 州际协作 | 相扣的两段蓝绿桥梁伸缩缝 |
-| `ffpa_icon_usa_mandate_cycle` | 联邦四年施政周期 | 翻页台历与四枚季度索引片 |
+| `ffpa_icon_usa_mandate_cycle` | 联邦四年施政周期 | 翻页台历与四色年度索引片 |
 | `ffpa_icon_usa_amendment_seal` | 宪法修正案 | 宪法修订文件与桌面压印机 |
 | `ffpa_icon_usa_regional_works` | 北美区域建设 | 区域工程折叠图与测绘分规 |
 | `ffpa_icon_usa_region_northeast_corridor` | 东北走廊与大西洋港群 | 海蓝集装箱岸桥与吊具 |
@@ -206,7 +208,7 @@
 | `ffpa_icon_eurasian_bridge` | 欧亚大陆陆桥 | 钢桁架桥跨与并行输油管 |
 | `ffpa_icon_anatolian_precursor` | 破碎高原 | 高原断谷上的修复石桥 |
 | `ffpa_icon_ankara_pact` | 两海安全协约 | 海峡双岸刻纹的防护盾与一枝橄榄叶 |
-| `ffpa_icon_six_arrows_reform` | 六矢纲领 | 六支向上汇聚的红色金属箭矢 |
+| `ffpa_icon_six_arrows_reform` | 六矢纲领 | 从底部扇形展开的六支红色金属箭矢 |
 
 ---
 
@@ -300,7 +302,7 @@ E 类沿用 §4.1 的材质与年代要求，单独规定构图与尺寸。用�
 | `ffpa_usa_continental_transit_prestige` | 大陆干线快运 | 红银涂装的电力货运机车车头 |
 | `ffpa_usa_industrial_robotics_prestige` | 精密工业机器人 | 橙色六轴工业机械臂与夹具 |
 | `ffpa_usa_frontier_ai_prestige` | 联邦人工智能系统 | 深色机架式算力服务器与散热格栅 |
-| `ffpa_usa_microchips_prestige` | 大陆精密微电子元件 | 带微型触点的精密封装芯片，突出引脚面 |
+| `ffpa_usa_microchips_prestige` | 大陆精密微电子元件 | 处理器正面，银色金属散热盖、绿色基板与侧面定位缺口 |
 
 ## 7. 打样
 

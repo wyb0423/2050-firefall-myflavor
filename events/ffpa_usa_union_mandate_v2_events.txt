@@ -168,7 +168,7 @@ ffpa_usa_flavor.150 = {
  desc = ffpa_usa_flavor.150.desc
  flavor = ffpa_usa_flavor.150.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_mandate_cycle.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 150 has_variable = ffpa_usa_mandate_serial_v2 }
@@ -501,7 +501,7 @@ ffpa_usa_flavor.160 = {
  desc = ffpa_usa_flavor.160.desc
  flavor = ffpa_usa_flavor.160.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_mandate_cycle.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 160 has_variable = ffpa_usa_mandate_serial_v2 }
@@ -530,7 +530,7 @@ ffpa_usa_flavor.161 = {
  desc = ffpa_usa_flavor.161.desc
  flavor = ffpa_usa_flavor.161.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_amendment_commerce_v2 }
@@ -549,7 +549,7 @@ ffpa_usa_flavor.162 = {
  desc = ffpa_usa_flavor.162.desc
  flavor = ffpa_usa_flavor.162.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_amendment_fiscal_v2 }
@@ -568,7 +568,7 @@ ffpa_usa_flavor.163 = {
  desc = ffpa_usa_flavor.163.desc
  flavor = ffpa_usa_flavor.163.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_amendment_science_v2 }
@@ -587,7 +587,7 @@ ffpa_usa_flavor.164 = {
  desc = ffpa_usa_flavor.164.desc
  flavor = ffpa_usa_flavor.164.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_amendment_rights_v2 }
@@ -606,7 +606,7 @@ ffpa_usa_flavor.165 = {
  desc = ffpa_usa_flavor.165.desc
  flavor = ffpa_usa_flavor.165.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_mandate_cycle.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 165 has_variable = ffpa_usa_mandate_serial_v2 }
@@ -635,7 +635,7 @@ ffpa_usa_flavor.166 = {
  desc = ffpa_usa_flavor.166.desc
  flavor = ffpa_usa_flavor.166.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_mandate_cycle.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 166 has_variable = ffpa_usa_mandate_serial_v2 }
@@ -673,7 +673,7 @@ ffpa_usa_flavor.167 = {
  desc = ffpa_usa_flavor.167.desc
  flavor = ffpa_usa_flavor.167.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_mandate_cycle.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_mandate_eligible_v2 = yes has_variable = ffpa_usa_mandate_pending_v2 var:ffpa_usa_mandate_pending_v2 ?= 167 has_variable = ffpa_usa_mandate_serial_v2 }

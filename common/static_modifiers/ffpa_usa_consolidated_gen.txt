@@ -202,13 +202,13 @@ ffpa_usa_cons_economy_policy_12_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_10_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	state_education_access_add = 0.06
 	state_pop_qualifications_mult = 0.08
 }
 
 ffpa_usa_cons_science_frontier_110_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	country_military_tech_research_speed_mult = 0.04
 	country_production_tech_research_speed_mult = 0.04
 	country_tech_research_speed_mult = 0.06
@@ -217,7 +217,7 @@ ffpa_usa_cons_science_frontier_110_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_111_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	country_military_tech_research_speed_mult = 0.04
 	country_production_tech_research_speed_mult = 0.04
 	country_tech_research_speed_mult = 0.11
@@ -227,7 +227,7 @@ ffpa_usa_cons_science_frontier_111_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_112_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	country_military_tech_research_speed_mult = 0.04
 	country_production_tech_research_speed_mult = 0.04
 	country_tech_research_speed_mult = 0.1
@@ -237,7 +237,7 @@ ffpa_usa_cons_science_frontier_112_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_120_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	building_computer_assembly_plant_throughput_add = 0.06
 	building_electronics_industry_throughput_add = 0.06
 	country_company_construction_efficiency_bonus_add = 0.08
@@ -246,7 +246,7 @@ ffpa_usa_cons_science_frontier_120_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_121_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	building_computer_assembly_plant_throughput_add = 0.06
 	building_electronics_industry_throughput_add = 0.06
 	country_company_construction_efficiency_bonus_add = 0.08
@@ -257,7 +257,7 @@ ffpa_usa_cons_science_frontier_121_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_122_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	building_computer_assembly_plant_throughput_add = 0.06
 	building_electronics_industry_throughput_add = 0.06
 	country_company_construction_efficiency_bonus_add = 0.08
@@ -268,13 +268,13 @@ ffpa_usa_cons_science_frontier_122_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_20_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	country_tech_research_speed_mult = 0.05
 	country_weekly_innovation_max_add = 8
 }
 
 ffpa_usa_cons_science_frontier_210_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	country_military_tech_research_speed_mult = 0.04
 	country_production_tech_research_speed_mult = 0.04
 	country_tech_research_speed_mult = 0.11
@@ -282,7 +282,7 @@ ffpa_usa_cons_science_frontier_210_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_211_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	country_military_tech_research_speed_mult = 0.04
 	country_production_tech_research_speed_mult = 0.04
 	country_tech_research_speed_mult = 0.16
@@ -290,7 +290,7 @@ ffpa_usa_cons_science_frontier_211_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_212_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	country_military_tech_research_speed_mult = 0.04
 	country_production_tech_research_speed_mult = 0.04
 	country_tech_research_speed_mult = 0.15
@@ -299,7 +299,7 @@ ffpa_usa_cons_science_frontier_212_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_220_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	building_computer_assembly_plant_throughput_add = 0.06
 	building_electronics_industry_throughput_add = 0.06
 	country_company_construction_efficiency_bonus_add = 0.08
@@ -308,7 +308,7 @@ ffpa_usa_cons_science_frontier_220_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_221_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	building_computer_assembly_plant_throughput_add = 0.06
 	building_electronics_industry_throughput_add = 0.06
 	country_company_construction_efficiency_bonus_add = 0.08
@@ -317,7 +317,7 @@ ffpa_usa_cons_science_frontier_221_v2 = {
 }
 
 ffpa_usa_cons_science_frontier_222_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds
 	building_computer_assembly_plant_throughput_add = 0.06
 	building_electronics_industry_throughput_add = 0.06
 	country_company_construction_efficiency_bonus_add = 0.08
@@ -327,21 +327,21 @@ ffpa_usa_cons_science_frontier_222_v2 = {
 }
 
 ffpa_usa_cons_amendments_4_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	country_tech_research_speed_mult = 0.05
 	country_weekly_innovation_max_add = 6
 	state_pop_qualifications_mult = 0.05
 }
 
 ffpa_usa_cons_amendments_8_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	country_law_enactment_speed_mult = 0.08
 	country_legitimacy_base_add = 3
 	state_turmoil_effects_mult = -0.1
 }
 
 ffpa_usa_cons_amendments_12_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	country_law_enactment_speed_mult = 0.08
 	country_legitimacy_base_add = 3
 	country_tech_research_speed_mult = 0.05
@@ -351,13 +351,13 @@ ffpa_usa_cons_amendments_12_v2 = {
 }
 
 ffpa_usa_cons_amendments_1_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	building_group_bg_infrastructure_throughput_add = 0.06
 	state_tax_capacity_mult = 0.06
 }
 
 ffpa_usa_cons_amendments_5_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	building_group_bg_infrastructure_throughput_add = 0.06
 	country_tech_research_speed_mult = 0.05
 	country_weekly_innovation_max_add = 6
@@ -366,7 +366,7 @@ ffpa_usa_cons_amendments_5_v2 = {
 }
 
 ffpa_usa_cons_amendments_9_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	building_group_bg_infrastructure_throughput_add = 0.06
 	country_law_enactment_speed_mult = 0.08
 	country_legitimacy_base_add = 3
@@ -375,7 +375,7 @@ ffpa_usa_cons_amendments_9_v2 = {
 }
 
 ffpa_usa_cons_amendments_13_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	building_group_bg_infrastructure_throughput_add = 0.06
 	country_law_enactment_speed_mult = 0.08
 	country_legitimacy_base_add = 3
@@ -387,14 +387,14 @@ ffpa_usa_cons_amendments_13_v2 = {
 }
 
 ffpa_usa_cons_amendments_2_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	country_loan_interest_rate_mult = -0.15
 	country_minting_mult = 0.05
 	state_capitalists_investment_pool_efficiency_mult = 0.06
 }
 
 ffpa_usa_cons_amendments_6_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	country_loan_interest_rate_mult = -0.15
 	country_minting_mult = 0.05
 	country_tech_research_speed_mult = 0.05
@@ -404,7 +404,7 @@ ffpa_usa_cons_amendments_6_v2 = {
 }
 
 ffpa_usa_cons_amendments_10_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	country_law_enactment_speed_mult = 0.08
 	country_legitimacy_base_add = 3
 	country_loan_interest_rate_mult = -0.15
@@ -414,7 +414,7 @@ ffpa_usa_cons_amendments_10_v2 = {
 }
 
 ffpa_usa_cons_amendments_14_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	country_law_enactment_speed_mult = 0.08
 	country_legitimacy_base_add = 3
 	country_loan_interest_rate_mult = -0.15
@@ -427,7 +427,7 @@ ffpa_usa_cons_amendments_14_v2 = {
 }
 
 ffpa_usa_cons_amendments_3_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	building_group_bg_infrastructure_throughput_add = 0.06
 	country_loan_interest_rate_mult = -0.15
 	country_minting_mult = 0.05
@@ -436,7 +436,7 @@ ffpa_usa_cons_amendments_3_v2 = {
 }
 
 ffpa_usa_cons_amendments_7_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	building_group_bg_infrastructure_throughput_add = 0.06
 	country_loan_interest_rate_mult = -0.15
 	country_minting_mult = 0.05
@@ -448,7 +448,7 @@ ffpa_usa_cons_amendments_7_v2 = {
 }
 
 ffpa_usa_cons_amendments_11_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	building_group_bg_infrastructure_throughput_add = 0.06
 	country_law_enactment_speed_mult = 0.08
 	country_legitimacy_base_add = 3
@@ -460,7 +460,7 @@ ffpa_usa_cons_amendments_11_v2 = {
 }
 
 ffpa_usa_cons_amendments_15_v2 = {
-	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds
+	icon = gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds
 	building_group_bg_infrastructure_throughput_add = 0.06
 	country_law_enactment_speed_mult = 0.08
 	country_legitimacy_base_add = 3

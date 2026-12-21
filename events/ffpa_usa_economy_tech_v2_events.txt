@@ -9,7 +9,7 @@ ffpa_usa_flavor.120 = {
  desc = ffpa_usa_flavor.120.d
  flavor = ffpa_usa_flavor.120.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_interstate_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 120 } }
@@ -46,7 +46,7 @@ ffpa_usa_flavor.121 = {
  desc = ffpa_usa_flavor.121.d
  flavor = ffpa_usa_flavor.121.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_interstate_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 121 } }
@@ -83,7 +83,7 @@ ffpa_usa_flavor.122 = {
  desc = ffpa_usa_flavor.122.d
  flavor = ffpa_usa_flavor.122.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_interstate_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 122 } }
@@ -238,7 +238,7 @@ ffpa_usa_flavor.128 = {
  desc = ffpa_usa_flavor.128.d
  flavor = ffpa_usa_flavor.128.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_interstate_compact.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = {
@@ -284,7 +284,7 @@ ffpa_usa_flavor.130 = {
  desc = ffpa_usa_flavor.130.d
  flavor = ffpa_usa_flavor.130.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 130 } }
@@ -319,7 +319,7 @@ ffpa_usa_flavor.131 = {
  desc = ffpa_usa_flavor.131.d
  flavor = ffpa_usa_flavor.131.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 131 } }
@@ -354,7 +354,7 @@ ffpa_usa_flavor.132 = {
  desc = ffpa_usa_flavor.132.d
  flavor = ffpa_usa_flavor.132.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 132 } }
@@ -391,7 +391,7 @@ ffpa_usa_flavor.133 = {
  desc = ffpa_usa_flavor.133.d
  flavor = ffpa_usa_flavor.133.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 133 } }
@@ -429,7 +429,7 @@ ffpa_usa_flavor.135 = {
  flavor = ffpa_usa_flavor.135.f
  gui_window = event_window_widescreen_classic
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_wide.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = { ffpa_usa_et_can_open_v2 = { EVENT = 135 } }
@@ -464,7 +464,7 @@ ffpa_usa_flavor.138 = {
  desc = ffpa_usa_flavor.138.d
  flavor = ffpa_usa_flavor.138.f
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = {

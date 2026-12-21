@@ -100,7 +100,7 @@ GROUPS = {
              ), sequential=True),
     ),
     "science_frontier": (
-        Slot("science_frontier", "industrial_scale",
+        Slot("science_frontier", "usa_science_frontier",
              ("Scientific Research and Training", "科学前沿与人才体系"),
              ("Universities are training a new generation of engineers to maintain equipment and design its successors.",
               "大学里，新一代工程师正在学习维护现有设备，也开始着手设计下一代机型。"),
@@ -119,7 +119,7 @@ GROUPS = {
              ), sequential=True),
     ),
     "amendments": (
-        Slot("amendments", "federal_promise",
+        Slot("amendments", "usa_amendment_seal",
              ("Amendments to the Federal Constitution", "联邦宪法修正案汇编"),
              ("Ratified amendments remain in force when a four-year federal program ends.",
               "四年施政期满后，已经批准的宪法修正案继续生效。"),

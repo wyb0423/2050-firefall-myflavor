@@ -1,7 +1,7 @@
 # Gate 2 owns the shared widgets, bar definitions and single country monthly callback.
 # Explicit mount only. The country state survives invalidation and restoration.
 je_ffpa_usa_continental_grid_v2 = {
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_interstate_compact.dds"
  group = je_group_ffpa_north_america
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_grid_effects_v2" container = "custom_widget_container_je_icon" }
  scripted_progress_bar = ffpa_usa_grid_bar_v2
@@ -72,7 +72,7 @@ je_ffpa_usa_advanced_industry_v2 = {
 }
 
 je_ffpa_usa_science_frontier_v2 = {
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds"
  group = je_group_ffpa_north_america
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_science_effects_v2" container = "custom_widget_container_je_icon" }
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_science_phases_v2" container = "custom_widget_container_2" }

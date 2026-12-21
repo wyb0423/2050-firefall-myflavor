@@ -1,35 +1,34 @@
-# TODO(art): Replace the base goods textures with dedicated prestige icons.
 prestige_good_ffpa_usa_grid_electricity = {
 	possible = { has_dlc_feature = mp1_content }
 	base_good = electricity
 	prestige_bonus = 0.1
-	texture = "gfx/interface/icons/goods_icons/electricity.dds"
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/ffpa_usa_grid_electricity_prestige.dds"
 }
 
 prestige_good_ffpa_usa_continental_transit = {
 	possible = { has_dlc_feature = mp1_content }
 	base_good = transportation
 	prestige_bonus = 0.1
-	texture = "gfx/interface/icons/goods_icons/transportation.dds"
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/ffpa_usa_continental_transit_prestige.dds"
 }
 
 prestige_good_ffpa_usa_industrial_robotics = {
 	possible = { has_dlc_feature = mp1_content }
 	base_good = robotics
 	prestige_bonus = 0.1
-	texture = "gfx/interface/icons/goods_icons/robotics.dds"
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/ffpa_usa_industrial_robotics_prestige.dds"
 }
 
 prestige_good_ffpa_usa_frontier_ai = {
 	possible = { has_dlc_feature = mp1_content }
 	base_good = ai_systems
 	prestige_bonus = 0.1
-	texture = "gfx/interface/icons/goods_icons/ai_systems.dds"
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/ffpa_usa_frontier_ai_prestige.dds"
 }
 
 prestige_good_ffpa_usa_microchips = {
 	possible = { has_dlc_feature = mp1_content }
 	base_good = electroniccomponents
 	prestige_bonus = 0.1
-	texture = "gfx/interface/icons/goods_icons/electroniccomponents.dds"
+	texture = "gfx/interface/icons/goods_icons/prestige_goods/ffpa_usa_microchips_prestige.dds"
 }

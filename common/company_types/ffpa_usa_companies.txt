@@ -1,7 +1,6 @@
-# TODO(art): Replace the temporary FFPA badges with the three US company badges.
 # Country -> owned mainland state -> a single qualifying building, then back to country.
 company_ffpa_usa_continental_grid = {
-	icon = "gfx/interface/icons/company_icons/ffpa_company_eurasian_corridor.dds"
+	icon = "gfx/interface/icons/company_icons/ffpa_company_usa_grid.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_railways.dds"
 	flavored_company = yes
 	building_types = {
@@ -44,7 +43,7 @@ company_ffpa_usa_continental_grid = {
 }
 
 company_ffpa_usa_advanced_mobility = {
-	icon = "gfx/interface/icons/company_icons/ffpa_company_sumer_eti.dds"
+	icon = "gfx/interface/icons/company_icons/ffpa_company_usa_mobility.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
 	flavored_company = yes
 	building_types = {
@@ -81,7 +80,7 @@ company_ffpa_usa_advanced_mobility = {
 }
 
 company_ffpa_usa_frontier_computing = {
-	icon = "gfx/interface/icons/company_icons/ffpa_company_sumer_eti.dds"
+	icon = "gfx/interface/icons/company_icons/ffpa_company_usa_computing.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
 	flavored_company = yes
 	building_types = {

@@ -111,7 +111,7 @@ ffpa_usa_flavor.102 = {
  desc = ffpa_usa_flavor.102.desc
  flavor = ffpa_usa_flavor.102.flavor
  event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
- icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_regional_works.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
  trigger = {

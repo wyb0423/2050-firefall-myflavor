@@ -2,10 +2,9 @@
 # Each any_scope_state checks one owned state. Building checks and level sums stay inside
 # that state. On completion every_scope_state awards only the listed states, once.
 # Tech & Res includes telecom in power and gas/water in mining. They do not qualify here.
-# TODO(art): use existing North American journal icons until regional artwork ships.
 
 je_ffpa_usa_region_northeast_corridor = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_northeast_corridor.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_northeast_corridor_cmf_project" container = "custom_widget_container_4" }
 	should_be_pinned_by_default_uninvolved_or_context = no
@@ -128,7 +127,7 @@ je_ffpa_usa_region_northeast_corridor = {
 }
 
 je_ffpa_usa_region_great_lakes = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_great_lakes.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_great_lakes_cmf_project" container = "custom_widget_container_4" }
 	should_be_pinned_by_default_uninvolved_or_context = no
@@ -299,7 +298,7 @@ je_ffpa_usa_region_great_lakes = {
 }
 
 je_ffpa_usa_region_tva_grid = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_tva_grid.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_tva_grid_cmf_project" container = "custom_widget_container_4" }
 	should_be_pinned_by_default_uninvolved_or_context = no
@@ -447,7 +446,7 @@ je_ffpa_usa_region_tva_grid = {
 }
 
 je_ffpa_usa_region_gulf_energy = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_gulf_energy.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_gulf_energy_cmf_project" container = "custom_widget_container_4" }
 	should_be_pinned_by_default_uninvolved_or_context = no
@@ -553,7 +552,7 @@ je_ffpa_usa_region_gulf_energy = {
 }
 
 je_ffpa_usa_region_heartland_grain = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_state_lines.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_heartland_grain.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_heartland_grain_cmf_project" container = "custom_widget_container_4" }
 	should_be_pinned_by_default_uninvolved_or_context = no
@@ -693,7 +692,7 @@ je_ffpa_usa_region_heartland_grain = {
 }
 
 je_ffpa_usa_region_pacific_silicon = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_pacific_silicon.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_pacific_silicon_cmf_project" container = "custom_widget_container_4" }
 	should_be_pinned_by_default_uninvolved_or_context = no
@@ -815,7 +814,7 @@ je_ffpa_usa_region_pacific_silicon = {
 }
 
 je_ffpa_usa_region_sunbelt_aerospace = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_industrial_scale.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_sunbelt_aerospace.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_sunbelt_aerospace_cmf_project" container = "custom_widget_container_4" }
 	should_be_pinned_by_default_uninvolved_or_context = no
@@ -980,7 +979,7 @@ je_ffpa_usa_region_sunbelt_aerospace = {
 }
 
 je_ffpa_usa_region_rocky_minerals = {
-	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_rocky_minerals.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_rocky_minerals_cmf_project" container = "custom_widget_container_4" }
 	should_be_pinned_by_default_uninvolved_or_context = no

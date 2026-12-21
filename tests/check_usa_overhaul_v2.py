@@ -84,6 +84,12 @@ def check_dispatch():
     print('PASS: four native hooks, exclusive formation/monthly order, nine journals and retired dispatch.')
 
 
+def expect_art(block, path, field='icon'):
+    expected = 'gfx/interface/icons/' + path + '.dds'
+    actual = one(block, field).strip('"')
+    assert actual == expected and (ROOT / expected).is_file(), (actual, expected)
+
+
 def regions(firefall):
     founders = TRIGGERS['ffpa_na_is_predecessor_v2']
     tags = fields(one(founders, 'OR'), 'country_definition')
@@ -101,8 +107,13 @@ def regions(firefall):
     assert len(zones) == 6 and all(set(fields(b,'owns_entire_state_region')) <= mainland for b in zones)
     projects = read('journal_entries', 'ffpa_usa_regional_works')
     gui = (ROOT/'gui/ffpa_north_american_cmf.gui').read_text()
+    rewards = read('static_modifiers', 'ffpa_usa_regional_works_modifiers')
     all_regions, details = [], 0
     for key, block in projects.items():
+        region = key.removeprefix('je_ffpa_usa_region_')
+        art = 'ffpa_icons/ffpa_icon_usa_region_' + region
+        expect_art(block, art)
+        expect_art(rewards['ffpa_usa_reg_' + region], art)
         assert one(block,'group') == 'je_group_ffpa_usa_regional_works'
         name = key[3:] + '_cmf_project'
         widget = one(block,'widget')
@@ -140,6 +151,7 @@ def companies(game, tech, firefall):
     before = slots(source_files([p for p in roots if p != ROOT]))
     for name, base in goods.items():
         item = products[prefix + name]
+        expect_art(item, f'goods_icons/prestige_goods/ffpa_usa_{name}_prestige', 'texture')
         assert one(item,'base_good') == base and one(item,'possible') == ['has_dlc_feature','=','mp1_content']
         assert inventory[base] == before[base] + [prefix + name] and len(inventory[base]) <= 3
     ford = 'prestige_good_ford_automobiles'
@@ -156,6 +168,7 @@ def companies(game, tech, firefall):
     assert len(firms) == 3
     for firm, charter, types, output in expected:
         b = firms['company_ffpa_usa_'+firm]
+        expect_art(b, 'company_icons/ffpa_company_usa_' + charter)
         assert one(b,'potential') == ['country_definition','=','cd:USA']
         assert one(b,'attainable') == [f'ffpa_usa_{charter}_charter_v2','=','yes']
         assert set(one(b,'building_types')) == {'building_'+t for t in types.split()} <= buildings
@@ -244,7 +257,31 @@ def mandate():
     print('PASS: month 24/48, shutdown at 12, three timed actions and four unique ratifications.')
 
 
+def check_theme_icons():
+    prefix = 'ffpa_icons/ffpa_icon_usa_'
+    for journal, art in [('continental_grid', 'interstate_compact'),
+                         ('science_frontier', 'science_frontier'),
+                         ('federal_mandate', 'mandate_cycle')]:
+        expect_art(JOURNALS[f'je_ffpa_usa_{journal}_v2'], prefix + art)
+    for art, numbers in {
+        'regional_works': [102],
+        'interstate_compact': [120, 121, 122, 128],
+        'science_frontier': [130, 131, 132, 133, 135, 138],
+        'mandate_cycle': [150, 160, 165, 166, 167],
+        'amendment_seal': [161, 162, 163, 164],
+    }.items():
+        for number in numbers:
+            expect_art(EVENTS[f'ffpa_usa_flavor.{number}'], prefix + art)
+    modifiers = read('static_modifiers', 'ffpa_usa_consolidated_gen')
+    for slot, art in [('science_frontier', 'science_frontier'), ('amendments', 'amendment_seal')]:
+        variants = [block for key, block in modifiers.items() if key.startswith(f'ffpa_usa_cons_{slot}_')]
+        assert variants, slot
+        for variant in variants:
+            expect_art(variant, prefix + art)
+
+
 def presentation(roots):
+    check_theme_icons()
     gui = (ROOT/'gui/ffpa_usa_journal_presentation.gui').read_text()
     guards = read('scripted_guis','ffpa_usa_v2_presentation')
     banners = [one(w,'name').strip('"') for b in JOURNALS.values() for w in fields(b,'widget')
