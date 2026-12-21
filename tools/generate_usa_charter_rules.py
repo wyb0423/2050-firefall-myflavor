@@ -108,6 +108,19 @@ def render_version(laws, version):
             key = f'{prefix}{k}_{field}'
             reasons.append(f' text = {{ trigger = {{ {owner} NOT = {{ {condition} }} }} localization_key = {key} }}')
             label=f"[GetLawType('{k}').GetName]"
+            if version == 'v2':
+                names = [f"[GetLawType('{law}').GetName]" for law in data]
+                if len(names) == 1:
+                    zh, en = ('与{}冲突', 'conflicts with {}') if field == 'disallowing_laws' else ('须具备{}', 'requires {}')
+                elif field == 'disallowing_laws':
+                    zh, en = '与下列任一法律冲突（{}）', 'conflicts with any of the following laws ({})'
+                elif field == 'requires_law_and':
+                    zh, en = '须全部具备下列法律（{}）', 'requires all of the following laws ({})'
+                else:
+                    zh, en = '须至少具备下列法律中的一项（{}）', 'requires at least one of the following laws ({})'
+                localizations.append((key, label + zh.format('、'.join(names)) + '。',
+                                      label + ' ' + en.format(', '.join(names)) + '.'))
+                continue
             targets=', '.join(f"[GetLawType('{x}').GetName]" for x in data)
             en='incompatible with' if field=='disallowing_laws' else 'requires all of' if field=='requires_law_and' else 'requires at least one of'
             zh='不能同时保留' if field=='disallowing_laws' else '须同时具备' if field=='requires_law_and' else '须至少具备一项'

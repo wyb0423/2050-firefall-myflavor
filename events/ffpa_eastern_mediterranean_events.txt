@@ -2242,7 +2242,7 @@ ffpa_flavor.101 = {
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
 	desc = ffpa_byz_restoration_postwar_event_d
-	flavor = ffpa_byz_restoration_postwar_event_f
+	flavor = ffpa_byz_restoration_postwar_anatolia_f
 	event_image = { video = "unspecific_signed_contract" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2287,7 +2287,7 @@ ffpa_flavor.102 = {
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
 	desc = ffpa_byz_restoration_postwar_event_d
-	flavor = ffpa_byz_restoration_postwar_event_f
+	flavor = ffpa_byz_restoration_postwar_oriens_f
 	event_image = { video = "unspecific_signed_contract" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2332,7 +2332,7 @@ ffpa_flavor.103 = {
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
 	desc = ffpa_byz_restoration_postwar_event_d
-	flavor = ffpa_byz_restoration_postwar_event_f
+	flavor = ffpa_byz_restoration_postwar_aegyptus_f
 	event_image = { video = "unspecific_signed_contract" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2377,7 +2377,7 @@ ffpa_flavor.104 = {
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
 	desc = ffpa_byz_restoration_postwar_event_d
-	flavor = ffpa_byz_restoration_postwar_event_f
+	flavor = ffpa_byz_restoration_postwar_africa_f
 	event_image = { video = "unspecific_signed_contract" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2422,7 +2422,7 @@ ffpa_flavor.105 = {
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
 	desc = ffpa_byz_restoration_postwar_event_d
-	flavor = ffpa_byz_restoration_postwar_event_f
+	flavor = ffpa_byz_restoration_postwar_italia_f
 	event_image = { video = "unspecific_signed_contract" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -2467,7 +2467,7 @@ ffpa_flavor.106 = {
 	placement = ROOT
 	title = ffpa_byz_restoration_postwar_event_t
 	desc = ffpa_byz_restoration_postwar_event_d
-	flavor = ffpa_byz_restoration_postwar_event_f
+	flavor = ffpa_byz_restoration_postwar_spania_f
 	event_image = { video = "unspecific_signed_contract" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

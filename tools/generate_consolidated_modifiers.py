@@ -158,7 +158,7 @@ def frontier():
             slots = [
                 section(group, bits, 0, ("National Borders", "国民边疆"), label),
                 {has("tur_pact_complete_v2"): {
-                    choice("tur_route_terminal_v2", 2): group.reward(12, terminal, label, title=("Golden Order", "黄金秩序")),
+                    choice("tur_route_terminal_v2", 2): group.reward(12, terminal, label, title=("Ankara Peace Order", "安卡拉和平秩序")),
                     None: group.reward(4, pact, label, title=("Regional Pact", "区域协约")),
                 }},
             ]
@@ -321,11 +321,11 @@ LABELS = {
         "The Directorate coordinates land registration, industrial investment and technical training across the provinces.",
         "重建总署统筹各省的土地登记、产业投资和技术人员培训。"),
     "tur_frontier_hegemony_porte": (
-        10, "frontier_front", "Integration of the Two Seas", "两海边疆伟业",
+        10, "frontier_front", "Frontier Administration on the Two Seas", "两海边疆治理",
         "Provincial authorities coordinate border security and the return of public services along the two coasts.",
         "沿海各省协调边境防务，分区恢复交通和公共服务。"),
     "tur_frontier_hegemony_republic": (
-        4, "ankara_pact", "Republican Border Security System", "共和国边疆安全体系",
+        4, "ankara_pact", "Ankara’s Border Defenses", "安卡拉边防体系",
         "Ankara combines border security with regional diplomacy to keep trade routes open.",
         "安卡拉通过边境防务和地区协商保障跨境通商。"),
     "tur_frontier_hegemony_directorate": (
@@ -349,7 +349,7 @@ LABELS = {
         "National planners weigh the needs of inland producers against the demands of shipping through the Straits.",
         "国家投资规划既要考虑内陆生产企业的运输需求，也要为海峡航运留出运力。"),
     "byz_restoration_hegemony": (
-        7, "imperial_restoration", "Eastern Roman Restoration", "东罗马光复伟业",
+        7, "imperial_restoration", "Eastern Roman Restoration", "东罗马光复",
         "As each campaign ends, the government takes on responsibility for local security and economic recovery.",
         "每收复一地，东罗马政府就要接手当地的安全保障和经济重建。"),
     "byz_western_fiscal": (
@@ -361,7 +361,7 @@ LABELS = {
         "The charter defines the rights of western residents and how they can participate in national politics.",
         "宪章规定西方各省居民的公民权利和参与国家政治的途径。"),
     "byz_public_polity_intact": (
-        7, "public_polity", "Eastern Roman Civic Stability", "东罗马公共体稳态",
+        7, "public_polity", "Civic Stability in New Rome", "新罗马公共生活稳定",
         "Public confidence depends on the rule of law, living standards and a shared sense of citizenship.",
         "法治、民生和共同的公民认同支撑着公众对东罗马政府的信任。"),
 }

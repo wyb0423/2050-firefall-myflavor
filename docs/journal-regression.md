@@ -37,7 +37,7 @@
 
 1. 高门走黎凡特和埃及，共和国走西部誓约，总署走高加索。每次只结算一窗，不能再调度 `.170–179`。三线动员互斥。埃及直供测储备 30→55、89→100，悬浮第十行加 1，旧九行顺序不变。
 2. 《新奥斯曼共同体整合》并列 `ffpa_tur_commonwealth_consensus_bar_v3` 和 `ffpa_tur_commonwealth_backlash_bar_v3`，共识上升为绿，阻力上升为红。和平、高合法性、核心低动乱且有调解时阻力每月减 2.5。测阻力 34/35、69/70、100、社会缓冲、反扑和冷却。分别用前线完成、完整持有和三个稳定外围州完成跨区实证。结算后核对三项传统、两种痴迷、故土范围及 20% 转化。
-3. 中后期分别核对三条 TUR 路线和 BYZ 的永久国家修正，分别测试单项、分组和完整成果的即时换挂，对照悬浮数值、期限和同版读档。高门、共和国、总署、拜占庭的满额样本分别为 9、10、9、9 格，其他独立来源另计。检查行政八档、公共体七种健康组合、储备安全档无单独维护费。六矢常驻收益在国家栏查看，施工阵痛在日志显示。
+3. 中后期分别核对三条 TUR 路线和 BYZ 的永久国家修正，分别测试单项、分组和完整成果的即时换挂，对照悬浮数值、期限和同版读档。高门、共和国、总署、拜占庭的满额样本分别为 9、10、9、9 格，其他独立来源另计。检查行政八档、公共生活三项支柱的七种健康组合、储备安全档无单独维护费。六矢常驻收益在国家栏查看，施工阵痛在日志显示。
 4. 《重建安纳托利亚》《群岛与大陆》与三支柱无重复顶部说明。两条增长条保留完成百分比，悬浮区分实际涨幅与目标，GDP 和大额拨款用 `@money![…|D]`。检查不足百万、千万和十亿量级及中英文换行。
 5. 六矢未开工不推进，两项同时开工后第三项禁用。第 8 月留窗跨月，检查待选、违约暂停、失法暂停与完工卸载。陆桥四段逐一核对 12 月工期、第二和第三段第 6 月事件及第三段待选状态。再加冕的 `ffpa_byz_new_rome_consolidation_bar_v3` 从 0 到 24，测稳定 24 月、加速 16 月、失稳回退 0.5、巡视和读回 8.5。共同体另测三按钮各自的推进与财政成本。
 6. 新局、成立、同版保存读回与连续月度刷新分别核对。旧 TUR 行政、公民、稳定三条 `ffpa_tur_commonwealth_{administration,civic,stability}_bar` 保留定义和标题，既无挂载也不生成预测。核对双语 2050 用语和 `.133–135.d` 经工程完成详情转到 CMF 正文的两层引用，不能只按原键长度判断弹窗。
@@ -66,7 +66,7 @@
 | 十条边疆前线 | `je_ffpa_tur_front_<地区>` | `ffpa_tur_frontier_cmf_icons` | — |
 | 重建安纳托利亚 | `je_ffpa_tur_rebuild_anatolia` | `ffpa_tur_anatolia_postwar_disorder_v3`（原生） | — |
 | 新奥斯曼共同体整合 | `je_ffpa_tur_ottoman_commonwealth` | `ffpa_tur_commonwealth_cmf_icons` + 原生过渡负担 | — |
-| 现代共和国的六矢纲领 | `je_ffpa_tur_republic_modernization_v2` | `ffpa_tur_republic_modernization_cmf_icons` + 原生负担 | — |
+| 安卡拉的六矢纲领 | `je_ffpa_tur_republic_modernization_v2` | `ffpa_tur_republic_modernization_cmf_icons` + 原生负担 | — |
 | 两海与近东和平协约 | `je_ffpa_tur_republic_regional_pact_v2` | `ffpa_tur_republic_regional_pact_cmf_icons` + 原生负担 | — |
 | 欧亚大陆陆桥总纲 | `je_ffpa_tur_directorate_landbridge_v2` | `ffpa_tur_directorate_landbridge_cmf_icons` + 原生负担 | — |
 | 新罗马再加冕 | `je_ffpa_byz_new_rome` | `ffpa_byz_new_rome_consolidation_strain_v3`（原生） | — |
@@ -81,7 +81,7 @@
 | 重新缔结联邦 | `je_ffpa_usa_federal_settlement_v1` | `ffpa_usa_ui_politics_effects` | — |
 | 中枢与行省 | `je_ffpa_tur_imperial_registers_v1` | `ffpa_tur_register_cmf_icons` | `ffpa_tur_imperial_registers_v1_crisis_section` |
 | 面包与首都 | `je_ffpa_tur_bread_and_capital_v1` | `ffpa_tur_capital_cmf_icons` | `ffpa_tur_bread_and_capital_v1_crisis_section` |
-| 罗马人的公共体 | `je_ffpa_byz_public_polity_v1` | `ffpa_byz_public_cmf_icons` | `ffpa_byz_public_polity_v1_crisis_section` |
+| 新罗马的公共生活 | `je_ffpa_byz_public_polity_v1` | `ffpa_byz_public_cmf_icons` | `ffpa_byz_public_polity_v1_crisis_section` |
 | 军役户与权门 | `je_ffpa_byz_military_households_v1` | `ffpa_byz_pressure_cmf_icons` | `ffpa_byz_military_households_v1_crisis_section` |
 | 高门宪章 | `je_ffpa_tur_charter_of_the_porte` | `ffpa_tur_porte_charter_deliberations_active`（原生） | — |
 | 安卡拉的第二次建国 | `je_ffpa_tur_second_foundation_of_ankara` | `ffpa_tur_republic_foundation_convention_active`（原生） | — |

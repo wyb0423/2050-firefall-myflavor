@@ -619,6 +619,34 @@ def commonwealth_breakdowns():
     print('PASS: 192 commonwealth gate/acceleration cases; native reasons and generated forecast totals agree.')
 
 
+def postwar_dispatches(events):
+    """Keep each vignette with its theater and all four choices with the common rules."""
+    keys = []
+    for number, region in enumerate(REGIONS, 100):
+        event = events[f'ffpa_flavor.{number}']
+        prefix = 'ffpa_byz_restoration_postwar_'
+        key = prefix + ('event' if region == 'balkans' else region) + '_f'
+        assert fields(event, 'flavor') == [key], region
+        keys.append(key)
+        assert one(event, 'title') == prefix + 'event_t'
+        assert one(event, 'desc') == prefix + 'event_d'
+        options = fields(event, 'option')
+        assert [one(o, 'name') for o in options] == [
+            prefix + tier + '_option' for tier in ('weak', 'medium', 'strong', 'decline')
+        ], region
+        apply = f'ffpa_apply_byz_{region}_postwar_program_v1'
+        assert [fields(o, apply) for o in options] == [['yes'], ['yes'], ['yes'], []], region
+    for lang in ('simp_chinese', 'english'):
+        path = ROOT / 'localization' / lang / f'ffpa_l_{lang}.yml'
+        loc = path.read_text(encoding='utf-8-sig')
+        texts = set()
+        for key in keys:
+            matches = re.findall(rf'^\s*{key}:\d*\s+"(.+)"', loc, re.MULTILINE)
+            assert len(matches) == 1 and matches[0].strip(), (lang, key)
+            texts.add(matches[0].strip())
+        assert len(texts) == len(REGIONS), lang
+
+
 def campaigns(events):
     journals = read('journal_entries', 'ffpa_byzantine_restoration_campaigns')
     buttons = read('scripted_buttons', 'ffpa_byzantine_restoration_buttons')
@@ -1027,6 +1055,7 @@ if __name__ == '__main__':
     commonwealth()
     commonwealth_breakdowns()
     campaigns(events)
+    postwar_dispatches(events)
     western_rewards(events)
     public_rewards()
     refinement_recovery()

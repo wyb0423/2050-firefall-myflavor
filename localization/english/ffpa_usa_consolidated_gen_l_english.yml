@@ -93,7 +93,7 @@
  ffpa_usa_cons_science_frontier_222_v2: "$ffpa_usa_cons_science_frontier_name$"
  ffpa_usa_cons_science_frontier_222_v2_desc: "$ffpa_usa_cons_science_frontier_desc$"
  ffpa_usa_cons_amendments_name: "Amendments to the Federal Constitution"
- ffpa_usa_cons_amendments_desc: "#lore Each ratified amendment remains in force when the next administration takes office.#!"
+ ffpa_usa_cons_amendments_desc: "#lore Ratified amendments remain in force when a four-year federal program ends.#!"
  ffpa_usa_cons_amendments_4_v2: "$ffpa_usa_cons_amendments_name$"
  ffpa_usa_cons_amendments_4_v2_desc: "$ffpa_usa_cons_amendments_desc$"
  ffpa_usa_cons_amendments_8_v2: "$ffpa_usa_cons_amendments_name$"

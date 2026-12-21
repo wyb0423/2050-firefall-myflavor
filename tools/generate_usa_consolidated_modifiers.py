@@ -121,8 +121,8 @@ GROUPS = {
     "amendments": (
         Slot("amendments", "federal_promise",
              ("Amendments to the Federal Constitution", "联邦宪法修正案汇编"),
-             ("Each ratified amendment remains in force when the next administration takes office.",
-              "新一届政府就职后，历届批准的宪法修正案继续生效。"),
+             ("Ratified amendments remain in force when a four-year federal program ends.",
+              "四年施政期满后，已经批准的宪法修正案继续生效。"),
              15, (
                  flags(("amendment_commerce", "building_group_bg_infrastructure_throughput_add = 0.06 state_tax_capacity_mult = 0.06"),
                        ("amendment_fiscal", "country_loan_interest_rate_mult = -0.15 "
