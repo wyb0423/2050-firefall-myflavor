@@ -25,13 +25,13 @@
 
 ## 2. 新增美术资产需求规格
 
-全部新增资产须沿用 `2026-12-03` 基准规范：**19 世纪油画/水粉+轻版画笔触绘制 21 世纪重建场景**、**土耳其色板为主**（赭石 `#9C5B2E`、陶土红 `#A4442F`、高原橄榄 `#6B6B3A`、晨雾灰蓝 `#7E8C96` + 暖金/黄铜 `#A8873F`）、**禁止任何文字/伪文字、真实国旗国徽、可辨认面孔与赛博朋克/废土风格**。E1 按基准规范 §6.1 执行唯一短铭文例外，E1/E2 采用真实工业铭牌与商品实物风格，不套用日志暖金图标范式。
+横幅、场景和里程碑沿用地区色板。日志图标按 2026-12-21 修订的[通用美术规范](2026-12-03-ffpa-custom-art-assets-spec.md#4-b-类图标52-个)制作。原有 TUR 公司与商品继续按 §6.1 验收。
 
 ### 2.1 技术规格总表（按 V3 `1.15` 本地原版资产核对）
 
 | 类别 | 交付母图（PNG） | 游戏内目标路径与最终 DDS 规格 | 关键构图边界 |
 |---|---|---|---|
-| **B+ 日志图标** | `600×600` 透明 RGBA | `gfx/interface/icons/ffpa_icons/<id>.dds`<br>`150×150` 未压缩 BGRA32，带 mip，主体实心占比 25%–40% | 无自带圆框，24px 可辨认，暖金/黄铜金属 |
+| **B+ 日志图标** | `600×600` 透明 RGBA | `gfx/interface/icons/ffpa_icons/<id>.dds`<br>`150×150` 未压缩 BGRA32，带 mip，完整 mip 链 | 无自带圆框，24px 可辨认，材料本色 |
 | **C+ 事件场景图** | `2560×1440` 不透明 RGB | `gfx/event_pictures/ffpa/<id>_{event,wide}.dds`<br>`1700×1200` / `1920×756` DXT5，带 mip | 主体放 `x 230–1700`（避让宽屏右侧文字栏） |
 | **D 超事件里程碑大图** | `2560×1600` 不透明 RGB | `gfx/event_pictures/ffpa/ffpa_milestone_<id>.dds`<br>`1280×800` DXT5，带 mip | 右侧约 43% 被文字栏遮盖，**主体放 `x 0–1460`** |
 | **E1 公司徽章图标** | `512×512` 透明 RGBA | `gfx/interface/icons/company_icons/ffpa_company_<id>.dds`<br>**`256×256` 未压缩 BGRA32，完整 mip** | 做旧铸造金属/珐琅铭牌，极短准确铸字逐字母核对，深浅底均清晰 |
@@ -67,8 +67,8 @@
 
 - **日志图标（B+，4 件）**：
   - `ffpa_icon_anatolian_precursor`（破碎高原前身：石拱桥连接起伏高原剪影；`je_ffpa_pre_anatolian_unification_v2`）
-  - `ffpa_icon_six_arrows_reform`（共和国六矢纲领：六支汇聚向上的黄铜箭簇；`je_ffpa_tur_republic_modernization_v2`）
-  - `ffpa_icon_ankara_pact`（两海安全协约：橄榄枝环绕海峡双岸与盾徽；`je_ffpa_tur_republic_regional_pact_v2`）
+  - `ffpa_icon_six_arrows_reform`（共和国六矢纲领：六支汇聚向上的红色金属箭矢；`je_ffpa_tur_republic_modernization_v2`）
+  - `ffpa_icon_ankara_pact`（两海安全协约：盾面海峡双岸刻纹与橄榄枝；`je_ffpa_tur_republic_regional_pact_v2`）
   - `ffpa_icon_eurasian_bridge`（欧亚大陆陆桥：钢桁架大桥与输油管道；`je_ffpa_tur_directorate_landbridge_v2`）
 - **事件场景图（C+，4 件）**：
   - `ffpa_scene_ankara_summit`（安卡拉多边峰会：外交圆桌与高窗透光；`ffpa_tur_flavor.115/.117/.118`）
