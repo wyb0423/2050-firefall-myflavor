@@ -182,7 +182,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 | `advanced_mobility` | 制造完成 | 复用 `prestige_good_ford_automobiles` 0、新增 `industrial_robotics` 1 |
 | `frontier_computing` | 科研二期 | `frontier_ai` 0、`microchips` 0 |
 
-五个新键统一加 `prestige_good_ffpa_usa_` 前缀。名品检查 `mp1_content`。三家公司、五件商品、八区日志和工程分组四处暂用现有 DDS，换图时一并更新占位登记与资源检查。
+五个新键统一加 `prestige_good_ffpa_usa_` 前缀。名品检查 `mp1_content`。三家公司、五件商品和八区日志均已接入专图，工程分组仍复用北美横幅。`frontier_ai` 使用 ChatGPT 标志，仍由 `ffpa_usa_frontier_ai_prestige.dds` 提供。资源映射由 `tests/check_usa_overhaul_v2.py` 校验。
 
 文件名前缀 `00_`、`zzz_`、`zzzz_` 只是加载排序工具，不等于安全覆盖。不得仅通过改文件名解决冲突；必须记录目标顶层键、操作语义和后加载者。
 

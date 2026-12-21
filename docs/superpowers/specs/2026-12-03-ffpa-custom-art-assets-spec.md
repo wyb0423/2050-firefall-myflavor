@@ -18,7 +18,7 @@
 | E1 公司铭牌 | TUR 2 + USA 3 | 512×512 | **透明** RGBA | 256×256 BGRA32，完整 mip | P0 |
 | E2 名贵商品 | TUR 4 + USA 5 | 512×512 | **透明** RGBA | 256×256 BGRA32，完整 mip | P0 |
 
-三条硬性要求：**全部原创**、**图标用形状和材质传意，文书与铭文见 §4 和 §6.1**、**风格要和 Victoria 3 原版界面协调**。
+三条硬性要求：**除 §6.1 的联邦人工智能系统标志外均须原创**、**图标用形状和材质传意，文书与铭文见 §4 和 §6.1**、**风格要和 Victoria 3 原版界面协调**。
 
 ---
 
@@ -270,7 +270,9 @@
 
 ## 6.1 E 类：工业与商业专用图标
 
-E 类沿用 §4.1 的材质与年代要求，单独规定构图与尺寸。用本地 Victoria 3 1.15 原版公司和名贵商品图库作审美与技术参照，Tech & Res 等 Mod 作产业语境参照；只学习设计语言，不复制商标和官方/其他 Mod 图像。母图都是 512×512、8 位 RGBA、sRGB、透明背景，输出 256×256 未压缩 BGRA32。
+E 类沿用 §4.1 的材质与年代要求，单独规定构图与尺寸。用本地 Victoria 3 1.15 原版公司和名贵商品图库作审美与技术参照，Tech & Res 等 Mod 作产业语境参照。不复制其他游戏或 Mod 的图像。商标仅有下述一项例外。母图都是 512×512、8 位 RGBA、sRGB、透明背景，输出 256×256 未压缩 BGRA32。
+
+仅 `ffpa_usa_frontier_ai_prestige` 例外使用 ChatGPT 的白色独立图形，替代写实商品实物。取自 [OpenAI 品牌资源](https://openai.com/brand/) 的 `OAI_OpenAI-Blossom_White.svg`，标志归 OpenAI 所有。保留镂空结构，不附文字、底板或桂冠。其他图标仍遵循原创和禁用商标的要求。
 
 ### E1 公司徽标：真实工业铭牌
 
@@ -301,7 +303,7 @@ E 类沿用 §4.1 的材质与年代要求，单独规定构图与尺寸。用�
 | `ffpa_usa_grid_electricity_prestige` | 州际电网供电 | 青瓷绝缘子串和银色高压接头 |
 | `ffpa_usa_continental_transit_prestige` | 大陆干线快运 | 红银涂装的电力货运机车车头 |
 | `ffpa_usa_industrial_robotics_prestige` | 精密工业机器人 | 橙色六轴工业机械臂与夹具 |
-| `ffpa_usa_frontier_ai_prestige` | 联邦人工智能系统 | 深色机架式算力服务器与散热格栅 |
+| `ffpa_usa_frontier_ai_prestige` | 联邦人工智能系统 | ChatGPT 白色六环标志，透明背景 |
 | `ffpa_usa_microchips_prestige` | 大陆精密微电子元件 | 处理器正面，银色金属散热盖、绿色基板与侧面定位缺口 |
 
 ## 7. 打样
