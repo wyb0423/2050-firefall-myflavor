@@ -163,7 +163,7 @@ placement = ROOT
 title = ffpa_tur_flavor.146.t
 desc = ffpa_tur_flavor.146.d
 flavor = ffpa_tur_flavor.146.f
-event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_straits_passage_event.dds" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 duration = 3
 trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 }
@@ -177,7 +177,7 @@ placement = ROOT
 title = ffpa_tur_flavor.147.t
 desc = ffpa_tur_flavor.147.d
 flavor = ffpa_tur_flavor.147.f
-event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_bread_and_capital_event.dds" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 duration = 3
 trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 }
@@ -191,7 +191,7 @@ placement = ROOT
 title = ffpa_tur_flavor.148.t
 desc = ffpa_tur_flavor.148.d
 flavor = ffpa_tur_flavor.148.f
-event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_usa_power_grid_event.dds" }
 icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 duration = 3
 trigger = { country_definition = cd:TUR has_journal_entry = je_ffpa_tur_bread_and_capital_v1 }

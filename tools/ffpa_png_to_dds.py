@@ -2,11 +2,11 @@
 """Convert FFPA source art (PNG) into game DDS textures and preview sheets.
 
 Run: python3 tools/ffpa_png_to_dds.py [--src DIR] [--out DIR] [--preview DIR]
-                                      [--only banners,icons,scenes,milestones,companies,prestige_goods] [--check]
+                                      [--only banners,icons,scenes,milestones,companies,prestige_goods,company_backgrounds] [--check]
 
 - Source defaults to ../ffpa-art-src next to this repository (kept outside the
   mod so masters are never published). Only banners/ icons/ scenes/ milestones/ companies/
-  prestige_goods/ are read; previews/ (the artist's own sheets) is ignored.
+  prestige_goods/ and company_backgrounds/ are read; previews/ (the artist's own sheets) is ignored.
 - Output defaults to the repository root; paths follow the asset spec §9.
 - DDS files carry a full mip chain that Pillow does not generate on its own:
   every level is resampled from level 0, encoded separately and concatenated.
@@ -33,7 +33,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SRC = ROOT.parent / 'ffpa-art-src'
 CROPS = ROOT / 'tools' / 'ffpa_art_crops.json'
 
+COMPANY_BACKGROUNDS = {
+    'ffpa_bg_cleanroom': (1027, 496),
+    'ffpa_bg_electric_freight': (1027, 496),
+    'ffpa_bg_heavy_assembly': (1027, 495),
+}
+
 KINDS = {
+    'company_backgrounds': dict(prefix='ffpa_bg_', mode='RGB'),
     'banners': dict(prefix='ffpa_banner_', size=(2216, 400), mode='RGB'),
     'icons': dict(prefix='ffpa_icon_', size=(600, 600), mode='RGBA'),
     'scenes': dict(prefix='ffpa_scene_', size=(2560, 1440), mode='RGB'),
@@ -59,6 +66,7 @@ MILESTONE_PANEL = 0.43             # right share of the superevent image under t
 ALPHA_SNAP = 240                   # icon alpha >= this becomes 255 (spec §9)
 
 OUT_DIRS = {
+    'company_backgrounds': ('gfx/interface/icons/company_icons/company_backgrounds', 'ffpa_bg_*.dds'),
     'banners': ('gfx/interface/illustrations/journal', 'ffpa_je_group_illu_*.dds'),
     'icons': ('gfx/interface/icons/ffpa_icons', '*.dds'),
     'scenes': ('gfx/event_pictures/ffpa', 'ffpa_scene_*.dds'),
@@ -160,12 +168,20 @@ def scan(src, kinds):
                     or not f.stem.endswith(suffix) or not NAME.match(f.stem)):
                 problems.append(f'{kind}/{f.name}: expected {spec["prefix"]}<id>{suffix}.png in lowercase')
                 continue
+            expected = spec.get('size')
+            if kind == 'company_backgrounds':
+                if f.stem not in COMPANY_BACKGROUNDS:
+                    problems.append(f'{f.name}: unknown company background')
+                    continue
+                expected = tuple(2 * n for n in COMPANY_BACKGROUNDS[f.stem])
             with Image.open(f) as img:
-                if img.size != spec['size'] or img.mode != spec['mode']:
-                    problems.append(f'{kind}/{f.name}: {img.size[0]}x{img.size[1]} {img.mode}, '
-                                    f'expected {spec["size"][0]}x{spec["size"][1]} {spec["mode"]}')
+                if img.size != expected or img.mode != spec['mode']:
+                    problems.append(f'{kind}/{f.name}: {img.size} {img.mode}, expected {expected} {spec["mode"]}')
                     continue
             found[kind].append(f)
+        if kind == 'company_backgrounds':
+            for name in sorted(COMPANY_BACKGROUNDS.keys() - {f.stem for f in found[kind]}):
+                problems.append(f'{kind}/{name}.png missing')
     return found, problems
 
 
@@ -329,12 +345,22 @@ def build(found, crops):
             data = encode(base, 'BGRA')
             outputs[f'{OUT_DIRS[kind][0]}/{f.stem}.dds'] = data
             previews[kind].append((f.stem, icon_cell(decode(data, base))))
+    previews['company_backgrounds'] = []
+    for f in found.get('company_backgrounds', []):
+        with Image.open(f) as master:
+            base = resample(master, COMPANY_BACKGROUNDS[f.stem])
+        # Match the low contrast behind the white company text in the original UI.
+        base = base.point([round(22 + v * 0.53) for v in range(256)] * 3)
+        data = encode(base, 'BGRA')
+        outputs[f'{OUT_DIRS["company_backgrounds"][0]}/{f.stem}.dds'] = data
+        previews['company_backgrounds'].append((f.stem, decode(data, base).convert('RGBA')))
     return outputs, previews
 
 
 def write_previews(previews, folder):
     folder.mkdir(parents=True, exist_ok=True)
     layout = {
+        'company_backgrounds': (1, 1027, 496),
         'banners': (1, 1108, 200), 'icons': (5, 194, 232), 'scene_crops': (2, 640, 360),
         'scenes_wide': (2, 960, 378), 'scenes_event': (4, 425, 300),
         'milestones': (2, 640, 400), 'companies': (2, 194, 232), 'prestige_goods': (2, 194, 232),

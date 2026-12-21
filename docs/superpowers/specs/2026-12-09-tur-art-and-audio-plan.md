@@ -61,7 +61,7 @@
 | `ffpa_milestone_tur_formation` | `ffpa_tur_flavor.102`《安纳托利亚的再统一》 | 晨曦中的安纳托利亚高原古城与新立铁路栈桥，人群远景仰望泛化红白双色旗帜升起 |
 | `ffpa_milestone_tur_republic_peace` | `ffpa_tur_flavor.119`《安卡拉和平秩序》 | 晴朗日光下宏伟的安卡拉石砌现代议会广场与各国代表车队，远处高原连绵 |
 | `ffpa_milestone_tur_directorate_bridge` | `ffpa_tur_flavor.129`《欧亚动脉合龙》 | 跨越海峡的巨型公铁两用悬索桥与灯火通明的集装箱码头、高压电网绵延向远方山脉 |
-| `ffpa_milestone_tur_porte_sovereign` | `ffpa_tur_flavor.139`《两海与两陆之主》 | 海峡宫城下，现代渡轮、引航艇与岸电设施位于可见左半幅，傍晚以冷海面衬局部暖窗 |
+| `ffpa_milestone_tur_porte_sovereign` | `ffpa_tur_flavor.139`《两海与两陆之主》 | 海峡宫城下的客运岸线，现代渡轮位于可见左半幅。以引航艇、码头和建筑校准比例，傍晚以冷海面衬局部暖窗。岸边不设货场与近景人物 |
 
 #### P2：新增日志图标与关键场景图（8 件，已定稿）
 

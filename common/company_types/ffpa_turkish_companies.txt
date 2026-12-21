@@ -1,6 +1,6 @@
 company_ffpa_sumer_eti_combines = {
 	icon = "gfx/interface/icons/company_icons/ffpa_company_sumer_eti.dds"
-	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/ffpa_bg_heavy_assembly.dds"
 	flavored_company = yes
 	preferred_headquarters = { STATE_ANKARA }
 	building_types = { building_steel_mill building_alloys_plant building_iron_mine building_coal_mine }
@@ -17,7 +17,7 @@ company_ffpa_sumer_eti_combines = {
 
 company_ffpa_eurasian_corridor_power = {
 	icon = "gfx/interface/icons/company_icons/ffpa_company_eurasian_corridor.dds"
-	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_railways.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/ffpa_bg_electric_freight.dds"
 	flavored_company = yes
 	preferred_headquarters = { STATE_EASTERN_THRACE }
 	building_types = { building_railway building_power_plant building_oil_rig building_port }

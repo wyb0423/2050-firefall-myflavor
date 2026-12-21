@@ -574,7 +574,7 @@ ffpa_tur_flavor.61 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.61.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -691,7 +691,7 @@ ffpa_tur_flavor.62 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.62.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_caucasus_pipeline_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -803,7 +803,7 @@ ffpa_tur_flavor.63 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.63.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_eurasian_freight_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -931,7 +931,7 @@ ffpa_tur_flavor.64 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.64.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_straits_passage_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -1208,7 +1208,7 @@ ffpa_tur_flavor.66 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.66.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_waterworks_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -1469,7 +1469,7 @@ ffpa_tur_flavor.68 = {
 		}
 	}
 	flavor = ffpa_tur_flavor.68.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_frontier_reclaimed_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_port_and_trade_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3951,7 +3951,7 @@ ffpa_tur_flavor.120 = {
 	title = ffpa_tur_flavor.120.t
 	desc = ffpa_tur_flavor.120.d
 	flavor = ffpa_tur_flavor.120.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3970,7 +3970,7 @@ ffpa_tur_flavor.122 = {
 	title = ffpa_tur_flavor.122.t
 	desc = ffpa_tur_flavor.122.d
 	flavor = ffpa_tur_flavor.122.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_eurasian_freight_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3989,7 +3989,7 @@ ffpa_tur_flavor.121 = {
 	title = ffpa_tur_flavor.121.t
 	desc = ffpa_tur_flavor.121.d
 	flavor = ffpa_tur_flavor.121.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -4260,7 +4260,7 @@ ffpa_tur_flavor.132 = {
 	title = ffpa_tur_flavor.132.t
 	desc = ffpa_tur_flavor.132.d
 	flavor = ffpa_tur_flavor.132.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_eurasian_freight_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -4279,7 +4279,7 @@ ffpa_tur_flavor.133 = {
 	title = ffpa_tur_flavor.133.t
 	desc = ffpa_tur_flavor.133.d
 	flavor = ffpa_tur_flavor.133.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_caucasus_pipeline_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -4293,7 +4293,7 @@ ffpa_tur_flavor.134 = {
 	title = ffpa_tur_flavor.134.t
 	desc = ffpa_tur_flavor.134.d
 	flavor = ffpa_tur_flavor.134.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_land_survey_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -4307,7 +4307,7 @@ ffpa_tur_flavor.135 = {
 	title = ffpa_tur_flavor.135.t
 	desc = ffpa_tur_flavor.135.d
 	flavor = ffpa_tur_flavor.135.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_waterworks_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -4470,7 +4470,7 @@ ffpa_tur_flavor.183 = {
 	title = ffpa_tur_flavor.183.t
 	desc = ffpa_tur_flavor.183.d
 	flavor = ffpa_tur_flavor.183.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_public_address_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_six_arrows_reform.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -4526,7 +4526,7 @@ ffpa_tur_flavor.184 = {
 	title = ffpa_tur_flavor.184.t
 	desc = ffpa_tur_flavor.184.d
 	flavor = ffpa_tur_flavor.184.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_veterans_homestead_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_warehouse_audit_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_six_arrows_reform.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -4638,7 +4638,7 @@ ffpa_tur_flavor.186 = {
 	title = ffpa_tur_flavor.186.t
 	desc = ffpa_tur_flavor.186.d
 	flavor = ffpa_tur_flavor.186.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_ankara_summit_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_center_provinces_hall_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_six_arrows_reform.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3

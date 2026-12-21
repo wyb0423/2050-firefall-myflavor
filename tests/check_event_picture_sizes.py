@@ -15,6 +15,12 @@ SIZES = {'banner': (1108, 200), 'wide': (1920, 756), 'event': (1700, 1200), 'mil
 PICS = 'gfx/event_pictures/ffpa'
 ICONS = 'gfx/interface/icons'
 SCENE = re.compile(r'^ffpa_scene_([a-z0-9_]+)_(wide|event)[.]dds$')
+BACKGROUNDS = f'{ICONS}/company_icons/company_backgrounds'
+COMPANY_SIZES = {
+    'ffpa_bg_heavy_assembly.dds': (1027, 495),
+    'ffpa_bg_cleanroom.dds': (1027, 496),
+    'ffpa_bg_electric_freight.dds': (1027, 496),
+}
 ASSETS = {
     'banner': ('gfx/interface/illustrations/journal', 'ffpa_je_group_illu_*.dds'),
     'milestone': (PICS, 'ffpa_milestone_*.dds'),
@@ -24,7 +30,7 @@ ASSETS = {
 }
 REF = re.compile(
     r'(?:gfx/interface/illustrations/journal/ffpa_je_group_illu_|gfx/event_pictures/ffpa/|gfx/interface/icons/(?:ffpa_icons/|'
-    r'company_icons/ffpa_|goods_icons/prestige_goods/ffpa_))[A-Za-z0-9_.-]+[.]dds')
+    r'company_icons/company_backgrounds/ffpa_bg_|company_icons/ffpa_|goods_icons/prestige_goods/ffpa_))[A-Za-z0-9_.-]+[.]dds')
 SCAN = ('events', 'gui', 'common')
 
 
@@ -39,7 +45,7 @@ def check_file(path, kind, root, problems):
     if magic != b'DDS ' or size != 124:
         problems.append(f'{rel}: not a DDS header')
         return
-    want_w, want_h = SIZES[kind]
+    want_w, want_h = COMPANY_SIZES[path.name] if kind == 'background' else SIZES[kind]
     if (w, h) != (want_w, want_h):
         problems.append(f'{rel}: {w}x{h}, expected {want_w}x{want_h}')
     dxt5 = kind in ('banner', 'wide', 'event', 'milestone')
@@ -83,6 +89,11 @@ def main(argv=None):
         for p in sorted((root / folder).glob(pattern)):
             counts[kind] += 1
             check_file(p, kind, root, problems)
+    backgrounds = {p.name for p in (root / BACKGROUNDS).glob('ffpa_bg_*.dds')}
+    if backgrounds != set(COMPANY_SIZES):
+        problems.append(f'{BACKGROUNDS}: missing or unexpected backgrounds {sorted(backgrounds ^ set(COMPANY_SIZES))}')
+    for name in sorted(backgrounds & set(COMPANY_SIZES)):
+        check_file(root / BACKGROUNDS / name, 'background', root, problems)
     refs = set()
     for d in SCAN:
         base = root / d
@@ -107,7 +118,7 @@ def main(argv=None):
     n_refs = len({r for r, _ in refs})
     print('PASS: ' + ', '.join(f'{n} {kind} ({SIZES[kind][0]}x{SIZES[kind][1]})'
                                 for kind, n in counts.items())
-          + f' DDS assets with correct formats and full mip chains; {n_refs} referenced FFPA assets exist.')
+          + f', {len(backgrounds)} company backgrounds with correct formats and full mip chains; {n_refs} referenced FFPA assets exist.')
     print('NOT TESTED: in-game layout, cropping quality or which window type each event actually opens.')
     return 0
 

@@ -169,6 +169,8 @@ def companies(game, tech, firefall):
     for firm, charter, types, output in expected:
         b = firms['company_ffpa_usa_'+firm]
         expect_art(b, 'company_icons/ffpa_company_usa_' + charter)
+        background = {'grid': 'electric_freight', 'mobility': 'heavy_assembly', 'computing': 'cleanroom'}[charter]
+        expect_art(b, 'company_icons/company_backgrounds/ffpa_bg_' + background, 'background')
         assert one(b,'potential') == ['country_definition','=','cd:USA']
         assert one(b,'attainable') == [f'ffpa_usa_{charter}_charter_v2','=','yes']
         assert set(one(b,'building_types')) == {'building_'+t for t in types.split()} <= buildings

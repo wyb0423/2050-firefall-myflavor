@@ -283,7 +283,7 @@ ffpa_usa_flavor.130 = {
  title = ffpa_usa_flavor.130.t
  desc = ffpa_usa_flavor.130.d
  flavor = ffpa_usa_flavor.130.f
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_university_records_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -390,7 +390,7 @@ ffpa_usa_flavor.133 = {
  title = ffpa_usa_flavor.133.t
  desc = ffpa_usa_flavor.133.d
  flavor = ffpa_usa_flavor.133.f
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_community_hearing_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_science_frontier.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3

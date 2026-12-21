@@ -2523,7 +2523,7 @@ ffpa_flavor.65 = {
 	title = ffpa_flavor.65.t
 	desc = ffpa_flavor.65.d
 	flavor = ffpa_flavor.65.f
-	event_image = { video = "unspecific_signed_contract" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_milestone_byz_mediterranean.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3

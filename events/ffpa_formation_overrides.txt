@@ -14,7 +14,7 @@ formation.3 = {
 	flavor = ffpa_formation_byzantium.f
 
 	event_image = {
-		video = "unspecific_signed_contract"
+		texture = "gfx/event_pictures/ffpa/ffpa_milestone_byz_formation.dds"
 	}
 
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"

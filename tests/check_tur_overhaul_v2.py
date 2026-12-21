@@ -452,6 +452,10 @@ def check_route_pillars(events, game_root, firefall_root):
         assert fields(one(body, 'attainable'), 'custom_tooltip') and 'hidden_trigger' not in str(body)
         assert fields(body, 'ai_construction_targets') and fields(body, 'prosperity_modifier')
         assert_icon(body, f'gfx/interface/icons/company_icons/ffpa_company_{logo}.dds')
+        background = {'company_ffpa_sumer_eti_combines': 'heavy_assembly',
+                      'company_ffpa_eurasian_corridor_power': 'electric_freight'}[company]
+        path = f'gfx/interface/icons/company_icons/company_backgrounds/ffpa_bg_{background}.dds'
+        assert one(body, 'background').strip('"') == path and (ROOT / path).is_file(), company
         buildings = set(one(body, 'building_types') + one(body, 'extension_building_types'))
         for slug, base, building in products:
             assert building in buildings
@@ -459,7 +463,6 @@ def check_route_pillars(events, game_root, firefall_root):
                 assert one(goods['prestige_good_' + slug], 'base_good') == base
         if game_root:
             assert buildings - building_ids <= (set() if firefall_root else {'building_alloys_plant'})
-            assert (game_root / one(body, 'background').strip('"')).is_file()
             assert all(k in modifier_ids for k, _, _ in entries(one(body, 'prosperity_modifier')))
     assert 'building_tooling_workshop' in one(companies['company_ffpa_sumer_eti_combines'], 'extension_building_types')
     assert 'building_motor_industry' in one(companies['company_ffpa_eurasian_corridor_power'], 'extension_building_types')

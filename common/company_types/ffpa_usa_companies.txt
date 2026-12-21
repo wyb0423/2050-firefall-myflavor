@@ -1,7 +1,7 @@
 # Country -> owned mainland state -> a single qualifying building, then back to country.
 company_ffpa_usa_continental_grid = {
 	icon = "gfx/interface/icons/company_icons/ffpa_company_usa_grid.dds"
-	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_railways.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/ffpa_bg_electric_freight.dds"
 	flavored_company = yes
 	building_types = {
 		building_power_plant
@@ -44,7 +44,7 @@ company_ffpa_usa_continental_grid = {
 
 company_ffpa_usa_advanced_mobility = {
 	icon = "gfx/interface/icons/company_icons/ffpa_company_usa_mobility.dds"
-	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/ffpa_bg_heavy_assembly.dds"
 	flavored_company = yes
 	building_types = {
 		building_automotive_industry
@@ -81,7 +81,7 @@ company_ffpa_usa_advanced_mobility = {
 
 company_ffpa_usa_frontier_computing = {
 	icon = "gfx/interface/icons/company_icons/ffpa_company_usa_computing.dds"
-	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/ffpa_bg_cleanroom.dds"
 	flavored_company = yes
 	building_types = {
 		building_computer_assembly_plant

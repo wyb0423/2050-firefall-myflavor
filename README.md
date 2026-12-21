@@ -159,6 +159,10 @@ AI 专用战略仅增加登记目标的州价值与归还／征服评分；不�
 
 以上各包均可按各自需要启用。完整组合采用本文推荐顺序。
 
+## 场景与公司背景
+
+[美术规范](docs/superpowers/specs/2026-12-03-ffpa-custom-art-assets-spec.md)列出日志、事件、里程碑和三套公司背景的画面与尺寸。普通窗和宽屏各有裁切，两个东罗马里程碑用独立插画。公司背景由五家本地公司引用，保留原版共用素材。用 `python3 tests/check_event_picture_sizes.py` 检查贴图、格式与引用。有同级 `../ffpa-art-src/` 母图时，用 `python3 tools/ffpa_png_to_dds.py --check` 比对全部成品。
+
 ## 未来扩展约定
 
 - 新地区默认继续适配 Firefall 与 Tech & Res，不静默扩大整个合集的硬依赖。

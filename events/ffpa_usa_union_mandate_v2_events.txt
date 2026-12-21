@@ -266,7 +266,7 @@ ffpa_usa_flavor.151 = {
  title = ffpa_usa_flavor.151.t
  desc = ffpa_usa_flavor.151.desc
  flavor = ffpa_usa_flavor.151.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_community_hearing_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_promise.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -422,7 +422,7 @@ ffpa_usa_flavor.155 = {
  title = ffpa_usa_flavor.155.t
  desc = ffpa_usa_flavor.155.desc
  flavor = ffpa_usa_flavor.155.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_warehouse_audit_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_continental_market.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -567,7 +567,7 @@ ffpa_usa_flavor.163 = {
  title = ffpa_usa_flavor.163.t
  desc = ffpa_usa_flavor.163.desc
  flavor = ffpa_usa_flavor.163.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_university_records_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -586,7 +586,7 @@ ffpa_usa_flavor.164 = {
  title = ffpa_usa_flavor.164.t
  desc = ffpa_usa_flavor.164.desc
  flavor = ffpa_usa_flavor.164.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_main_street_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_community_hearing_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_amendment_seal.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -672,7 +672,7 @@ ffpa_usa_flavor.167 = {
  title = ffpa_usa_flavor.167.t
  desc = ffpa_usa_flavor.167.desc
  flavor = ffpa_usa_flavor.167.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_mandate_cycle.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
