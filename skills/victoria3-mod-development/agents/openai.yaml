@@ -1,4 +1,4 @@
 interface:
   display_name: "Victoria 3 Mod Development"
-  short_description: "Build and debug compatible Victoria 3 mods"
-  default_prompt: "Use $victoria3-mod-development to detect the host OS, select the matching local workflow, and research, implement, and verify this Victoria 3 mod change. On macOS, follow the skill's Darwin path and shell guidance first."
+  short_description: "按目标版本开发、适配和排查 Victoria 3 Mod"
+  default_prompt: "用 $victoria3-mod-development 处理这项 Mod 需求，按目标版本查找相关原版用法和依赖。"
