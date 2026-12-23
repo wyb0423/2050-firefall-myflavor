@@ -5,7 +5,7 @@
 > **与其他文档的分工**：
 > - 工程硬红线、模块所有权、上游覆盖表与存档 API 契约以 [AGENTS.md](../AGENTS.md) 为准；
 > - 创作方法论与国家风味设计卡模板见 [docs/flavor-design-toolkit.md](flavor-design-toolkit.md)；
-> - 写作起稿与润色工作流可配合仓库技能 [victoria3-victorian-century-flavor](../skills/victoria3-victorian-century-flavor/SKILL.md) 使用。
+> - 起稿、润色和双语审校参阅开发技能的[事件与日志写作](../skills/victoria3-mod-development/references/event-and-journal-writing.md)，涉及排版再查[视觉校准](../skills/victoria3-mod-development/references/visual-calibration.md)。
 
 ---
 
