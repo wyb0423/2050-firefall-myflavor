@@ -4,6 +4,8 @@
 
 ## 实机对照
 
+选布局先查真实内容。多日志总览看 VC18/VC24，第三插槽里的议程位于操作与进度之间。隐藏和禁用看 V06/V08 与 VC26/VC27。原生双条下的展开看 VC08/VC09，再与 J04/J04B 的 CMF 面板位置对照。单人、双人窗分别看 V11/V13、VC21/VC22，按调试关闭的画面估计可用空间。VC 样本只加载 Victorian Century，不能证明 CMF 兼容性。
+
 设计界面时沿[视觉校准](../../victoria3-mod-development/references/visual-calibration.md)查图。J01/J02 展示原生按钮与自定义插槽的关系，J04/J04B 展示真实折叠联动。E01–E41 可按 `gui_window` 名检索，E42–E48 用于核对长文、选项和画幅。
 
 CMF 1.68.2 的 J03A、J03B、J03 三种目标条配置均出现粉色纹理，原因未定。先对照 J01 或 C03，再核实目标项目的注入和材质。E36 的电报窗口可见，但记录了 `dynamicgridbox` 的 `direction` 属性错误。两者均保留作异常样本。

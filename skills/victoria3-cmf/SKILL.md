@@ -18,7 +18,7 @@ description: 在 Victoria 3 Mod 中选用、接入和排查 Community Mod Framew
 ## 按需读取
 
 - 不清楚框架能做什么或需要选型：读 [能力索引](references/capabilities.md)。
-- 日志进度条、阶段组件、侧栏、事件窗口、肖像见[日志和 UI 配方](references/journal-and-ui.md)。涉及视觉选择或显示异常时，先按[视觉校准](../victoria3-mod-development/references/visual-calibration.md)查样本并打开对应实机原图，对照组合前后和当前 CMF 的 GUI 定义。
+- 日志进度条、阶段组件、侧栏、事件窗口、肖像见[日志和 UI 配方](references/journal-and-ui.md)。涉及界面时先按[视觉校准](../victoria3-mod-development/references/visual-calibration.md)打开对应实机原图。对照原版与 Victorian Century 的实际内容密度，再核对 CMF 插槽、展开前后状态与当前 GUI 定义。
 - 国际组织、跨国局势或旧模型迁移：读 [组织和局势](references/organizations.md)。
 - 变量、每周调度、数组、结构体、字典：读 [脚本工具](references/scripting.md)。
 - 新增依赖、检测、法律/政治挂钩、公共覆盖或兼容排查：读 [兼容接入](references/compatibility.md)。
