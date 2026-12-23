@@ -3592,6 +3592,27 @@ ffpa_pre_anatolian_cleanup_v2 = { if = { limit = { has_modifier = ffpa_pre_midye
 
 ffpa_pre_aegean_cleanup_v2 = { if = { limit = { has_modifier = ffpa_pre_aegean_ports_v2 } remove_modifier = ffpa_pre_aegean_ports_v2 } if = { limit = { has_modifier = ffpa_pre_aegean_defence_v2 } remove_modifier = ffpa_pre_aegean_defence_v2 }  remove_variable = ffpa_pre_aegean_stage_scheduled_v2 }
 
+# The option already identifies the route before its choice variable exists in previews.
+# Startup and monthly recovery select the same helper from the saved choice.
+ffpa_ensure_midye_tur_journal_v2 = {
+    if = {
+        limit = {
+            NOT = { has_journal_entry = je_ffpa_pre_midye_tur_formation_v2 }
+            NOT = { has_inactive_journal_entry = je_ffpa_pre_midye_tur_formation_v2 }
+        }
+        add_journal_entry = { type = je_ffpa_pre_midye_tur_formation_v2 }
+    }
+}
+ffpa_ensure_midye_gre_journal_v2 = {
+    if = {
+        limit = {
+            NOT = { has_journal_entry = je_ffpa_pre_midye_gre_formation_v2 }
+            NOT = { has_inactive_journal_entry = je_ffpa_pre_midye_gre_formation_v2 }
+        }
+        add_journal_entry = { type = je_ffpa_pre_midye_gre_formation_v2 }
+    }
+}
+
 # Startup and save recovery share an idempotent country-scoped entry.
 ffpa_ensure_eastern_precursors_v2 = {
     if = {
@@ -3600,19 +3621,28 @@ ffpa_ensure_eastern_precursors_v2 = {
         set_variable = ffpa_pre_midye_scheduled_v2
         trigger_event = { id = ffpa_tur_flavor.100 days = 14 }
     }
+    if = { limit = { ffpa_pre_midye_tur_selected_v2 = yes } ffpa_ensure_midye_tur_journal_v2 = yes }
+    if = { limit = { ffpa_pre_midye_gre_selected_v2 = yes } ffpa_ensure_midye_gre_journal_v2 = yes }
     if = {
         limit = { ffpa_pre_anatolian_eligible_v2 = yes NOT = { has_variable = ffpa_pre_anatolian_initialized_v2 } }
         set_variable = ffpa_pre_anatolian_initialized_v2
-        if = { limit = { country_definition = cd:ZZZDIYARBAKIRCITY }
-            set_variable = { name = ffpa_tur_founder_origin_v2 value = 2 }
-            add_modifier = { name = ffpa_pre_highland_v2 years = 5 }
-        }
-        else = { add_modifier = { name = ffpa_pre_midye_trade_v2 years = 5 } }
+        set_variable = { name = ffpa_tur_founder_origin_v2 value = 2 }
+        add_modifier = { name = ffpa_pre_highland_v2 years = 5 }
     }
-    if = { limit = { ffpa_pre_anatolian_eligible_v2 = yes NOT = { has_journal_entry = je_ffpa_pre_anatolian_unification_v2 } }
+    if = {
+        limit = {
+            ffpa_pre_anatolian_eligible_v2 = yes
+            NOT = { has_journal_entry = je_ffpa_pre_anatolian_unification_v2 }
+            NOT = { has_inactive_journal_entry = je_ffpa_pre_anatolian_unification_v2 }
+        }
         add_journal_entry = { type = je_ffpa_pre_anatolian_unification_v2 }
     }
-    if = { limit = { ffpa_pre_aegean_eligible_v2 = yes NOT = { has_journal_entry = je_ffpa_pre_aegean_unification_v2 } }
+    if = {
+        limit = {
+            ffpa_pre_aegean_eligible_v2 = yes
+            NOT = { has_journal_entry = je_ffpa_pre_aegean_unification_v2 }
+            NOT = { has_inactive_journal_entry = je_ffpa_pre_aegean_unification_v2 }
+        }
         add_journal_entry = { type = je_ffpa_pre_aegean_unification_v2 }
     }
 }

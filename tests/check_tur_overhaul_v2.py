@@ -50,18 +50,116 @@ def country(tag='TUR', factory=Country):
     return s
 
 
-def check_precursors(eastern_events, events):
+def check_midye(event, firefall):
+    journals = read('journal_entries', 'ffpa_eastern_mediterranean_precursors')
+    bars = read('scripted_progress_bars', 'ffpa_eastern_mediterranean_progress_bars')
+    actions = read('on_actions', 'ffpa_eastern_mediterranean_on_actions')
+    formations = definitions(firefall / 'common/country_formation/tff_major_formables.txt') if firefall else None
+    ensure = 'ffpa_ensure_eastern_precursors_v2'
+    startup = one(actions['ffpa_eastern_precursors_start_v2'], 'effect')
+    monthly = actions['ffpa_pre_eastern_monthly_v2']
+    assert ('c:ZZZEASTERNTHRACEWOOD', '?=', [ensure, '=', 'yes']) in entries(startup)
+    assert one(monthly, 'effect') == [ensure, '=', 'yes']
+    choice = 'ffpa_pre_midye_choice_v2'
+    image = one(one(event, 'event_image'), 'texture')
+    assert image == '"gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds"'
+    assert not fields(event, 'gui_window') and (ROOT / image.strip('"')).is_file()
+    options = fields(event, 'option')
+    assert [one(o, 'name') for o in options] == ['ffpa_tur_flavor.100.a', 'ffpa_tur_flavor.100.b']
+    for index, (tag, size, old, cap) in enumerate([('tur', 11, 'anatolian', 8), ('gre', 9, 'aegean', 6)]):
+        s = country('ZZZEASTERNTHRACEWOOD')
+        c = s.country
+        assert s.cond(one(monthly, 'trigger'))
+        name = f'je_ffpa_pre_midye_{tag}_formation_v2'
+        je = journals[name]
+        bar = one(je, 'scripted_progress_bar')
+        count = f'ffpa_pre_{tag}_owned_regions_v2'
+        selected = s.triggers[f'ffpa_pre_midye_{tag}_selected_v2']
+        assert list(entries(one(selected, 'hidden_trigger'))) == [('var:' + choice, '?=', str(index + 1))]
+        s.run(ensure)
+        s.run(ensure)
+        assert not c['journals'] and choice not in c['variables'] and s.events == ['ffpa_tur_flavor.100']
+        assert s.cond(one(event, 'trigger')) and not s.cond(one(je, 'possible'))
+        s.run(options[index])
+        assert c['journals'] == {name} and c['variables'][choice] == index + 1
+        assert s.cond(one(je, 'possible')) and not s.cond(one(event, 'trigger'))
+        s.run(options[1 - index])
+        s.run(ensure)
+        assert c['journals'] == {name} and c['variables'][choice] == index + 1
+        assert not c['modifiers'] and s.events == ['ffpa_tur_flavor.100']
+        # An inactive registration blocks restore. A missing one must recover the chosen JE.
+        helper = s.effects[f'ffpa_ensure_midye_{tag}_journal_v2']
+        limit = one(one(helper, 'if'), 'limit')
+        assert not s.cond(limit)
+        c['journals'].clear()
+        c['has_inactive_journal_entry'] = name
+        s.run(ensure)
+        assert not c['journals']
+        del c['has_inactive_journal_entry']
+        s.run(ensure)
+        assert c['journals'] == {name} and not c['modifiers']
+
+        regions = [one(one(branch, 'limit'), 'owns_entire_state_region') for branch in fields(s.values[count], 'if')]
+        assert len(regions) == len(set(regions)) == size == int(one(bars[bar], 'max_value'))
+        if formations is not None:
+            formation = formations[tag.upper()]
+            assert set(regions) == set(one(formation, 'states'))
+            assert float(one(formation, 'required_states_fraction')) == 0.7
+        assert one(one(one(bars[bar], 'monthly_progress'), 'add'), 'value') == '0'
+        initial = one(je, 'immediate')
+        assert initial == one(one(je, 'on_monthly_pulse'), 'effect')
+        assert initial == ['scope:journal_entry', '=', ['set_bar_progress', '=',
+                           ['name', '=', bar, 'value', '=', 'root.' + count]]]
+        complete, invalid = (journal_outcome(je, kind) for kind in ('complete', 'invalid'))
+        assert all(not fields(outcome, 'effect') for outcome in (complete, invalid))
+        for n in [*range(size + 1), 2, 0]:
+            s.owned = set(regions[:n]) | {'STATE_NEW_YORK'}
+            assert s.value('root.' + count, c) == n
+            assert s.value(f'ffpa_pre_{old}_core_count_v2', c) == min(n, cap)
+            assert not any(s.cond(one(o, 'trigger')) for o in (complete, invalid))
+        c['journals'].clear()
+        for formed in ('TUR', 'GRE', 'BYZ'):
+            c['country_definition'] = 'cd:' + formed
+            assert not s.cond(one(monthly, 'trigger'))
+            assert s.cond(one(complete, 'trigger')) == (formed == tag.upper())
+            assert s.cond(one(invalid, 'trigger')) == (formed != tag.upper())
+            s.run(ensure)
+            assert not c['journals'] and not c['modifiers'] and s.events == ['ffpa_tur_flavor.100']
+
+
+def check_precursors(eastern_events, events, firefall):
+    check_midye(events['ffpa_tur_flavor.100'], firefall)
     tags = ('ZZZEASTERNTHRACEWOOD', 'ZZZDIYARBAKIRCITY', 'ZZZATTICAPORT',
             'ZZZTHESSALIAWOOD', 'ZZZWESTERNTHRACECITY', 'TUR', 'GRE', 'BYZ')
     for tag, choice in product(tags, (0, 1, 2)):
         s = country(tag)
         if choice:
             s.country['variables']['ffpa_pre_midye_choice_v2'] = choice
-        east = s.cond(s.triggers['ffpa_pre_anatolian_eligible_v2'])
-        west = s.cond(s.triggers['ffpa_pre_aegean_eligible_v2'])
+        anatolian = s.cond(s.triggers['ffpa_pre_anatolian_eligible_v2'])
+        aegean = s.cond(s.triggers['ffpa_pre_aegean_eligible_v2'])
+        assert anatolian == (tag == tags[1]) and aegean == (tag in tags[2:5])
+        east = anatolian or s.cond(s.triggers['ffpa_pre_midye_tur_selected_v2'])
+        west = aegean or s.cond(s.triggers['ffpa_pre_midye_gre_selected_v2'])
         assert east == (tag == tags[1] or tag == tags[0] and choice == 1)
         assert west == (tag in tags[2:5] or tag == tags[0] and choice == 2)
         assert not (east and west)
+    journals = read('journal_entries', 'ffpa_eastern_mediterranean_precursors')
+    for tag in tags[1:5]:
+        s = country(tag)
+        route, stage = ('anatolian', 'ffpa_tur_flavor.101') if tag == tags[1] else ('aegean', 'ffpa_flavor.67')
+        name = f'je_ffpa_pre_{route}_unification_v2'
+        s.run('ffpa_ensure_eastern_precursors_v2')
+        assert s.country['journals'] == {name}
+        assert set(s.country['modifiers']) == ({'ffpa_pre_highland_v2'} if tag == tags[1] else set())
+        pulse = one(one(journals[name], 'on_monthly_pulse'), 'effect')
+        stage_check = without(pulse, 'scope:journal_entry')
+        s.owned = {'STATE_ANKARA', 'STATE_KARS'} if tag == tags[1] else {'STATE_ATTICA', 'STATE_CRETE'}
+        s.run(stage_check)
+        assert not s.events
+        s.owned.add('STATE_ADANA' if tag == tags[1] else 'STATE_THESSALIA')
+        s.run(stage_check)
+        s.run(stage_check)
+        assert s.events == [stage]
     for legacy, origin in product((False, True), (0, 1, 2)):
         s = country()
         if legacy:
@@ -1260,7 +1358,7 @@ def main():
     args = ap.parse_args()
     events = definitions(ROOT / 'events/ffpa_turkish_flavor_events.txt')
     eastern_events = definitions(ROOT / 'events/ffpa_eastern_mediterranean_events.txt')
-    check_precursors(eastern_events, events)
+    check_precursors(eastern_events, events, args.firefall_root)
     check_constitutions(events)
     check_front_funding(events)
     check_frontiers(events, [p for p in (args.game_root, args.firefall_root) if p])

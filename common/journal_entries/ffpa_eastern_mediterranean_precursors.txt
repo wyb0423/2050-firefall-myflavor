@@ -61,3 +61,64 @@ je_ffpa_pre_aegean_unification_v2 = {
     weight = 120
     should_be_pinned_by_default_uninvolved_or_context = yes
 }
+
+# Midye only mirrors complete regions from the country into the JE bar.
+# The formation itself, never a full bar, closes the selected journal.
+
+je_ffpa_pre_midye_tur_formation_v2 = {
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_anatolian_precursor.dds"
+    group = je_group_historical_content
+    possible = { ffpa_pre_midye_tur_selected_v2 = yes }
+    scripted_progress_bar = ffpa_pre_midye_tur_cores_bar_v2
+    immediate = {
+        scope:journal_entry = { set_bar_progress = { name = ffpa_pre_midye_tur_cores_bar_v2 value = root.ffpa_pre_tur_owned_regions_v2 } }
+    }
+    on_monthly_pulse = {
+        effect = {
+            scope:journal_entry = { set_bar_progress = { name = ffpa_pre_midye_tur_cores_bar_v2 value = root.ffpa_pre_tur_owned_regions_v2 } }
+        }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { NOT = { OR = { ffpa_pre_midye_tur_selected_v2 = yes country_definition = cd:TUR } } }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:TUR }
+    }
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_ffpa_pre_midye_gre_formation_v2 = {
+    icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_islands_mainland.dds"
+    group = je_group_historical_content
+    possible = { ffpa_pre_midye_gre_selected_v2 = yes }
+    scripted_progress_bar = ffpa_pre_midye_gre_cores_bar_v2
+    immediate = {
+        scope:journal_entry = { set_bar_progress = { name = ffpa_pre_midye_gre_cores_bar_v2 value = root.ffpa_pre_gre_owned_regions_v2 } }
+    }
+    on_monthly_pulse = {
+        effect = {
+            scope:journal_entry = { set_bar_progress = { name = ffpa_pre_midye_gre_cores_bar_v2 value = root.ffpa_pre_gre_owned_regions_v2 } }
+        }
+    }
+    outcome = {
+        conclusion_desc = je_standard_failure_conclusion_desc
+        flags = { hidden invalid_outcome }
+        trigger = { NOT = { OR = { ffpa_pre_midye_gre_selected_v2 = yes country_definition = cd:GRE } } }
+    }
+    outcome = {
+        header = je_standard_completion_header
+        effect_header = je_standard_on_completion_header
+        color = "gold_positive"
+        conclusion_desc = je_standard_completion_conclusion_desc
+        trigger = { country_definition = cd:GRE }
+    }
+    weight = 120
+    should_be_pinned_by_default_uninvolved_or_context = yes
+}

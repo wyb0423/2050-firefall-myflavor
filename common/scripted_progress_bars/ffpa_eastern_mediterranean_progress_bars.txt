@@ -368,6 +368,26 @@ ffpa_byz_spania_campaign_elapsed_bar = {
  }
 }
 
+ffpa_pre_midye_tur_cores_bar_v2 = {
+    name = ffpa_pre_midye_tur_cores_bar_v2_name
+    desc = ffpa_pre_midye_tur_cores_bar_v2_caption
+    default_green = yes
+    start_value = 0
+    min_value = 0
+    max_value = 11
+    monthly_progress = { add = { desc = ffpa_pre_midye_tur_cores_bar_v2_name value = 0 } }
+}
+
+ffpa_pre_midye_gre_cores_bar_v2 = {
+    name = ffpa_pre_midye_gre_cores_bar_v2_name
+    desc = ffpa_pre_midye_gre_cores_bar_v2_caption
+    default_green = yes
+    start_value = 0
+    min_value = 0
+    max_value = 9
+    monthly_progress = { add = { desc = ffpa_pre_midye_gre_cores_bar_v2_name value = 0 } }
+}
+
 ffpa_pre_anatolian_cores_bar_v2 = {
     name = ffpa_pre_anatolian_cores_bar_v2_name
     desc = ffpa_pre_anatolian_cores_bar_v2_caption

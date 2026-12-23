@@ -419,7 +419,15 @@ def main():
         bar = 'ffpa_' + stem + '_bar_v2'
         assert journal in native_journals and one(journals[journal], 'scripted_progress_bar') == bar
         assert bar_modes[bar] == 'native' and journal in banners
-    assert len(native_journals) == 36 + len(usa) and len(bar_modes) == 42 + len(usa)
+    midye = {'tur': 11, 'gre': 9}
+    for tag, total in midye.items():
+        stem = f'ffpa_pre_midye_{tag}'
+        journal, bar = f'je_{stem}_formation_v2', f'{stem}_cores_bar_v2'
+        assert journal in native_journals and one(journals[journal], 'scripted_progress_bar') == bar
+        for catalog in loc.values():
+            assert f'|0]/{total}' in catalog[bar + '_caption']
+    assert len(native_journals) == 36 + len(usa) + len(midye)
+    assert len(bar_modes) == 42 + len(usa) + len(midye)
     strain = 'ffpa_usa_mandate_strain_bar_v2'
     assert strain not in bar_modes
     for journal, name, slot in [('federal_mandate', strain, '4'), ('science_frontier', 'ffpa_usa_science_phases_v2', '2')]:

@@ -22,7 +22,7 @@ ffpa_byz_commonwealth_stability_rate_v2 = {
 	}
 }
 
-ffpa_pre_anatolian_core_count_v2 = {
+ffpa_pre_tur_owned_regions_v2 = {
  value = 0
  if = { limit = { owns_entire_state_region = STATE_EASTERN_THRACE } add = 1 }
  if = { limit = { owns_entire_state_region = STATE_HUDAVENDIGAR } add = 1 }
@@ -35,10 +35,14 @@ ffpa_pre_anatolian_core_count_v2 = {
  if = { limit = { owns_entire_state_region = STATE_ERZURUM } add = 1 }
  if = { limit = { owns_entire_state_region = STATE_DIYARBAKIR } add = 1 }
  if = { limit = { owns_entire_state_region = STATE_KARS } add = 1 }
+}
+
+ffpa_pre_anatolian_core_count_v2 = {
+ value = ffpa_pre_tur_owned_regions_v2
  max = 8
 }
 
-ffpa_pre_aegean_core_count_v2 = {
+ffpa_pre_gre_owned_regions_v2 = {
  value = 0
  if = { limit = { owns_entire_state_region = STATE_ATTICA } add = 1 }
  if = { limit = { owns_entire_state_region = STATE_CRETE } add = 1 }
@@ -49,6 +53,10 @@ ffpa_pre_aegean_core_count_v2 = {
  if = { limit = { owns_entire_state_region = STATE_THESSALIA } add = 1 }
  if = { limit = { owns_entire_state_region = STATE_WESTERN_THRACE } add = 1 }
  if = { limit = { owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS } add = 1 }
+}
+
+ffpa_pre_aegean_core_count_v2 = {
+ value = ffpa_pre_gre_owned_regions_v2
  max = 6
 }
 

@@ -3073,15 +3073,32 @@ ffpa_tur_flavor.100 = {
     title = ffpa_tur_flavor.100.t
     desc = ffpa_tur_flavor.100.d
     flavor = ffpa_tur_flavor.100.f
-    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_straits_passage_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_council_debate_event.dds" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_assembly.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3
 
     trigger = { country_definition = cd:ZZZEASTERNTHRACEWOOD NOT = { has_variable = ffpa_pre_midye_choice_v2 } }
 
-    option = { name = ffpa_tur_flavor.100.a default_option = yes if = { limit = { country_definition = cd:ZZZEASTERNTHRACEWOOD NOT = { has_variable = ffpa_pre_midye_choice_v2 } } set_variable = { name = ffpa_pre_midye_choice_v2 value = 1 } ffpa_ensure_eastern_precursors_v2 = yes } ai_chance = { factor = 1 } }
-    option = { name = ffpa_tur_flavor.100.b if = { limit = { country_definition = cd:ZZZEASTERNTHRACEWOOD NOT = { has_variable = ffpa_pre_midye_choice_v2 } } set_variable = { name = ffpa_pre_midye_choice_v2 value = 2 } ffpa_ensure_eastern_precursors_v2 = yes } ai_chance = { factor = 1 } }
+    option = {
+        name = ffpa_tur_flavor.100.a
+        default_option = yes
+        if = {
+            limit = { country_definition = cd:ZZZEASTERNTHRACEWOOD NOT = { has_variable = ffpa_pre_midye_choice_v2 } }
+            set_variable = { name = ffpa_pre_midye_choice_v2 value = 1 }
+            ffpa_ensure_midye_tur_journal_v2 = yes
+        }
+        ai_chance = { factor = 1 }
+    }
+    option = {
+        name = ffpa_tur_flavor.100.b
+        if = {
+            limit = { country_definition = cd:ZZZEASTERNTHRACEWOOD NOT = { has_variable = ffpa_pre_midye_choice_v2 } }
+            set_variable = { name = ffpa_pre_midye_choice_v2 value = 2 }
+            ffpa_ensure_midye_gre_journal_v2 = yes
+        }
+        ai_chance = { factor = 1 }
+    }
 }
 
 ffpa_tur_flavor.101 = {

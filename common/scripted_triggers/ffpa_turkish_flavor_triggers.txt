@@ -445,18 +445,24 @@ ffpa_tur_ai_frontier_council_ready_v1 = {
 	gold_reserves > 0
 }
 
+# Midye tracks territory only. The other four towns retain their stage events.
+ffpa_pre_midye_tur_selected_v2 = {
+    country_definition = cd:ZZZEASTERNTHRACEWOOD
+    hidden_trigger = { var:ffpa_pre_midye_choice_v2 ?= 1 }
+}
+ffpa_pre_midye_gre_selected_v2 = {
+    country_definition = cd:ZZZEASTERNTHRACEWOOD
+    hidden_trigger = { var:ffpa_pre_midye_choice_v2 ?= 2 }
+}
+
 ffpa_pre_anatolian_eligible_v2 = {
-    OR = {
-        country_definition = cd:ZZZDIYARBAKIRCITY
-        AND = { country_definition = cd:ZZZEASTERNTHRACEWOOD hidden_trigger = { var:ffpa_pre_midye_choice_v2 = 1 } }
-    }
+    country_definition = cd:ZZZDIYARBAKIRCITY
 }
 ffpa_pre_aegean_eligible_v2 = {
     OR = {
         country_definition = cd:ZZZATTICAPORT
         country_definition = cd:ZZZTHESSALIAWOOD
         country_definition = cd:ZZZWESTERNTHRACECITY
-        AND = { country_definition = cd:ZZZEASTERNTHRACEWOOD hidden_trigger = { var:ffpa_pre_midye_choice_v2 = 2 } }
     }
 }
 
