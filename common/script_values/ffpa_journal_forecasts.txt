@@ -218,8 +218,6 @@ ffpa_byz_dynatoi_pressure_bar_v1_monthly_total = {
  add = ffpa_byz_dynatoi_pressure_bar_v1_delta_17
  min = 0
 }
-ffpa_na_homebase_progress_bar_v2_monthly_total = { value = ffpa_na_homebase_monthly_value_v2 }
-ffpa_na_readiness_bar_v2_monthly_total = { value = ffpa_na_readiness_monthly_value_v2 }
 ffpa_usa_settlement_bar_v2_monthly_total = { value = ffpa_usa_settlement_monthly_gain_v2 }
 ffpa_usa_grid_bar_v2_monthly_total = { value = ffpa_usa_grid_monthly_delta_v2 }
 ffpa_usa_industry_bar_v2_monthly_total = { value = ffpa_usa_industry_monthly_delta_v2 }

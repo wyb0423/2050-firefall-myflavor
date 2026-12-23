@@ -16,7 +16,7 @@ def main():
     }
     crops = json.loads((ROOT / 'tools/ffpa_art_crops.json').read_text(encoding='utf-8'))['scenes']
     events = {}
-    for name in ('north_american', 'na_predecessor_v2', 'eastern_mediterranean',
+    for name in ('north_american', 'na_zones_v2', 'eastern_mediterranean',
                  'american_political', 'usa_politics_v2'):
         events.update(definitions(ROOT / f'events/ffpa_{name}_events.txt'))
     for key, scene in expected.items():

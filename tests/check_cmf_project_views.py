@@ -112,9 +112,10 @@ def main():
     mounted = {bar for path in (ROOT / 'common/journal_entries').glob('*.txt')
                for body in definitions(path).values() for bar in fields(body, 'scripted_progress_bar')}
     from generate_cmf_project_widgets import USA_DELTAS
-    assert not dormant & mounted and len(forecasts) == 15 + 9
+    assert not dormant & mounted and len(forecasts) == 15 + len(USA_DELTAS)
     strain = 'ffpa_usa_mandate_strain_bar_v2'
-    assert strain not in mounted and len(USA_DELTAS) == 9
+    assert strain not in mounted and len(USA_DELTAS) == 7
+    assert not any(key.startswith('ffpa_na_') for key in USA_DELTAS)
     mounted.add(strain)  # separate crisis widget checked in crisis_views()
     for bar, delta in USA_DELTAS.items():
         assert one(values[bar + '_monthly_total'], 'value') == delta

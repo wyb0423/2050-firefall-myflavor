@@ -57,7 +57,7 @@
 
 ## 日志挂载和界面对照
 
-含停用定义，全仓 46 条日志使用原生进度展示，挂载的进度条共 52 条。米迪耶的两条建国统计日志只挂原生条。美国施政压力单列危机区。下列两表覆盖 42 个自定义修正横幅挂载和 12 个原生持续修正挂载，两类有 6 条日志重合。十条 TUR 前线和七个 BYZ 战区分别共用各自的横幅。
+含停用定义，全仓 44 条日志使用原生进度展示，挂载的进度条共 50 条。米迪耶的两条建国统计日志只挂原生条。美国施政压力单列危机区。下列两表覆盖 40 个自定义修正横幅挂载和 12 个原生持续修正挂载，两类有 6 条日志重合。十条 TUR 前线和七个 BYZ 战区分别共用各自的横幅。
 
 | 日志 | 技术 ID | 横幅组件或原生持续修正 | 第 4 槽危机组件 |
 |---|---|---|---|
@@ -94,12 +94,10 @@
 
 ### 北美 v2 专项
 
-上表六项北美 v1 仅供旧定义回归，新局不得激活。下表九项挂在 `je_group_ffpa_north_america`，横幅均占 `custom_widget_container_je_icon`。下表完整 ID 都以 `_v2` 收尾。前两行自动加 `ffpa_na_`，其余加 `ffpa_usa_`。日志还要在最前面加 `je_`。
+上表六项北美 v1 仅供旧定义回归，新局不得激活。下表七项挂在 `je_group_ffpa_north_america`，横幅均占 `custom_widget_container_je_icon`。下表完整 ID 都以 `_v2` 收尾。统一加 `ffpa_usa_`。日志还要在最前面加 `je_`。
 
 | 日志 | 横幅 | 原生条 | 预测与边界 |
 |---|---|---|---|
-| `frontier_foundation` | `ui_foundation_effects` | `homebase_progress_bar` | 工程州丢失、改选、未达标暂停，达标 +6，100 封顶 |
-| `interstate_compact` | `ui_compact_effects` | `readiness_bar` | 首府 +0.25，每份合格条约 +0.5，最多三份。核对 25/50/75 档与建国 40/70 档 |
 | `federal_settlement` | `ui_settlement_effects` | `settlement_bar` | 合法性 50 和官僚余额 0 的两侧，月增 2，四会与稳定度分别检查 |
 | `charter` | `ui_charter_effects` | 无 | 单按钮，普通立法中止、保留草案、签署前后冲突、修订计费 |
 | `continental_grid` | `grid_effects` | `grid_bar` | 人口加权覆盖与达标设施同时满足才加 3。验收时重查 owner |
@@ -108,16 +106,16 @@
 | `continental_union` | `ui_union_effects` | `mainland_bar` | 0–49，分裂州不计，周检不推进施政。40 区与统一后均可选方针 |
 | `federal_mandate` | `ui_mandate_effects` | `mandate_cycle_bar` | 0–48，签署后每月 +1，24 听证，48 验收。无在途法案或修复时暂停 |
 
-- 九条定义在 `common/scripted_progress_bars/ffpa_usa_v2_progress_bars.txt`。原生条用 `default_green`，由国家数值镜像，月增量为零。预测只读。中英文均由 `desc` 单行显示一次读数，省略 `second_desc`。核对 0、20、满值时分母完整，读档首帧与下月没有重复加点。
-- 原乡实业从日志按钮打开 `ffpa_na_flavor.100`，首次选业和零进度时不提示损失。选农牧与食品并拨款后再选，核对正文行业与 20 点进度，留在原行业或暂缓均保留 20 点，改选铁路与港运应先提示损失再归零，拨款冷却不变。
-- 大陆州际协约在建国前显示月增量、下一档和建国影响。检查没有“永不”和逐国资格列表，通商与标准按钮仍解释各自的伙伴条件和冷却。协调标准后在 `ffpa_na_flavor.123` 采用邻州标准，核对预备度增加 15 再加 5，建国后仍走原有结算。
+- 七条定义在 `common/scripted_progress_bars/ffpa_usa_v2_progress_bars.txt`。原生条用 `default_green`，由国家数值镜像，月增量为零。预测只读。中英文均由 `desc` 单行显示一次读数，省略 `second_desc`。核对 0、20、满值时分母完整，读档首帧与下月没有重复加点。
+- 15 个前身月检均不创建前身日志、出身修正或预备度。六区分别核对缺一州、完整持有、丢失后收回、成立美国再检查，确认不重复触发。未结算的地区在建国后仍可首次触发。
+- 无前身变量时成立美国，核对公报和三项中档制约。分别触发第二场制度大会、电网 50 点和科研一期，再完成政治、电网和科研二期。三项独立减轻和解除，读档或重复恢复不叠加、不回退。
 - 施政压力 `ffpa_usa_mandate_strain_bar_v2` 只挂 `custom_widget_container_4`，使用 `default_bad` 与反向语义。复用危机区和红条模板，标题无冒号，进度为压力除以 12。零值整区隐藏。依次复测审计抵消、连续风险、健康清零、12 停摆、修复每月减 1 与 48 个月原处罚期限。
 - `je_group_ffpa_usa_regional_works` 另列 `je_ffpa_usa_region_*` 八项。依次检查 `northeast_corridor`、`great_lakes`、`tva_grid`、`gulf_energy`、`heartland_grain`、`pacific_silicon`、`sunbelt_aerospace`、`rocky_minerals`。在 `gui/ffpa_north_american_cmf.gui` 的第 4 槽逐州跳转，缺州、缺建筑或归属变化均不得误发永久州修正。
 - 运行 `tests/check_usa_overhaul_v2.py` 和 `tests/check_cmf_presentation.py`。另按[北美细则](development/north-america.md)检查占位图片、财政支出隔离、按钮门槛和同版连续恢复。
 
 模板尺寸、位置、渐变、危机分割线与红条文字对齐集中在 [共用 GUI](../gui/ffpa_journal_layout.gui)。三个共用 type 为 `ffpa_journal_modifier_banner`、`ffpa_journal_crisis_section`、`ffpa_journal_crisis_bar`。
 
-两表的 27 个横幅 type 和 6 个危机 type 分布在[东地中海 GUI](../gui/ffpa_eastern_mediterranean_cmf.gui)、[三支柱 GUI](../gui/ffpa_turkish_route_pillars.gui) 和[北美 GUI](../gui/ffpa_usa_journal_presentation.gui)。六矢与陆桥占用阶段槽，在对应日志内单独显示原生持续修正。
+两表的 25 个横幅 type 和 6 个危机 type 分布在[东地中海 GUI](../gui/ffpa_eastern_mediterranean_cmf.gui)、[三支柱 GUI](../gui/ffpa_turkish_route_pillars.gui) 和[北美 GUI](../gui/ffpa_usa_journal_presentation.gui)。六矢与陆桥占用阶段槽，在对应日志内单独显示原生持续修正。
 
 - 横幅右侧图标全部隐藏时，渐变底框也要隐藏。检查 120 px 宽度下的换行、健康时第 4 槽留白及读档首帧。
 - 常规条仅名称打开预测悬浮。前置条件行只显示是否满足，金额行和每月合计保留。七个战区显示经过月数，三支柱显示状态和计数。

@@ -92,9 +92,9 @@ def main():
     assert wrapper not in actions
     assert one(actions['on_monthly_pulse_country'], 'on_actions') == ['ffpa_na_country_monthly_v2']
     pulse = one(actions['ffpa_na_country_monthly_v2'], 'effect')
-    assert one(one(pulse, 'else'), 'ffpa_na_ensure_all_v2') == 'yes'
+    assert not fields(pulse, 'else') and one(fields(pulse, 'if')[-1], 'ffpa_na_v2_monthly_zones') == 'yes'
     dispatch = definitions(ROOT/'common/scripted_effects/ffpa_usa_v2_dispatch.txt')
-    assert one(one(dispatch['ffpa_na_ensure_all_v2'], 'if'), 'ffpa_na_v2_ensure_journals') == 'yes'
+    assert set(dispatch) == {'ffpa_usa_ensure_all_v2', 'ffpa_usa_suspend_all_v2'}
     # Exercise the disconnected legacy recovery directly, retaining all old fixtures.
     recover = effects['ffpa_na_ensure_predecessor_journals_v2']
     for tag in EXPECTED_TAGS:
@@ -130,10 +130,11 @@ def main():
         reset(tag); country['is_revolutionary'] = revolutionary; execute(recover)
         assert not country['journals'] and not country['variables']
 
-    # Execute the actual formation cleanup branch even when the target reference has already vanished.
+    # Exercise the retired v1 cleanup directly even when the target reference has already vanished.
     reset('USA'); country['variables'].update({prefix+'months_v1': 5, prefix+'choice_pending_v1': 1, prefix+'complete_v1': 1, prefix+'progress_event_v1': 1})
     assert 'ffpa_na_on_country_formed_v1' not in actions
-    assert one(one(actions['ffpa_na_formed_v2'], 'effect'), 'ffpa_na_v2_on_country_formed') == 'yes'
+    formed = one(actions['ffpa_na_formed_v2'], 'effect')
+    assert one(one(formed, 'if'), 'ffpa_usa_sync_opening_strains_v2') == 'yes'
     execute(effects[prefix+'cleanup_v1'])
     assert country['variables'] == {prefix+'complete_v1': 1, prefix+'progress_event_v1': 1}
     # Every NA event dispatch requests a popup, and the old default options still clear pending tickets.
@@ -144,7 +145,7 @@ def main():
     for event, flag in [(1, prefix+'choice_pending_v1'), (3, 'ffpa_na_union_proposal_v1')]:
         option = next(o for o in fields(events[f'ffpa_na_flavor.{event}'], 'option') if fields(o, 'default_option'))
         assert flag in one(option, 'if'), 'Default option must keep its pending cleanup'
-    print('PASS: 15 predecessor identities, Georgia activation/recovery, preserved projects, empty/stale/fallback selection, lost-target cleanup, completion/revolution/USA exclusions and five explicit popups.')
+    print('PASS: live zone dispatch and disconnected v1 fixtures for 15 predecessor identities, Georgia activation/recovery, preserved projects, empty/stale/fallback selection, lost-target cleanup, completion/revolution/USA exclusions and five explicit popups.')
     print('NOT TESTED: native ordered selection, JE activation timing, event delivery/UI or save reload.')
 
 

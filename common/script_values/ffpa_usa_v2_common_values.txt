@@ -51,25 +51,3 @@ ffpa_usa_mainland_owned_count_v2 = {
  if = { limit = { owns_entire_state_region = STATE_WISCONSIN } add = 1 }
  if = { limit = { owns_entire_state_region = STATE_WYOMING } add = 1 }
 }
-
-# The founding callback reads the live value before retiring the compact.
-ffpa_na_readiness_value_v2 = {
- value = 0
- if = {
-  limit = { has_variable = ffpa_na_readiness_v2 }
-  value = var:ffpa_na_readiness_v2
- }
- min = 0
- max = 100
-}
-
-# A missing snapshot means full strains. Never fall back to a live compact.
-ffpa_usa_inherited_readiness_value_v2 = {
- value = 0
- if = {
-  limit = { has_variable = ffpa_usa_inherited_readiness_v2 }
-  value = var:ffpa_usa_inherited_readiness_v2
- }
- min = 0
- max = 100
-}

@@ -36,7 +36,7 @@ FFPA Firefall Flavor Pack
   │  ├─ TUR / BYZ 身份与成立链
   │  ├─ 日志、迁移与共同体状态机
   │  └─ 帝国地区建设 ──> 西方整合桥接 ──> 东地中海风味事件
-  ├─ 北美模块：大陆前身与州际协约 → 美国三支柱、八区工程、大陆统一与施政
+  ├─ 北美模块：前身与美国共享六区事件，美国独立推进三支柱、八区工程、大陆统一与施政
   └─ 未来国家或地区模块（共享相同依赖，内部状态相互隔离）
 ```
 
@@ -144,8 +144,8 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 | `common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt` | 风味、共同体、地区建设 | 技术 ID 前缀决定内部所有者；整理文件时按定义完整移动，不复制。 |
 | `common/scripted_triggers/ffpa_eastern_mediterranean_triggers.txt` | 风味与地区建设 | 地区模块导出查询 trigger，风味模块消费；禁止反向读取风味内部变量。 |
 | `events/ffpa_eastern_mediterranean_events.txt` | TUR/BYZ 风味与西方整合 | 共享 `ffpa_flavor` namespace；新增 ID 先搜索冲突，不重编号旧事件。 |
-| `common/on_actions/ffpa_north_american_on_actions.txt` | 前身与美国 | 只追加建国、国家月检和立法起止四个包装。恢复与推进分离，原乡和协约只由 JE 月检推进。 |
-| `gui/ffpa_usa_journal_presentation.gui`、`gui/ffpa_north_american_cmf.gui` | 九条主线与八区工程 | 横幅按持有修正显示。清单和月度预测从 `tools/generate_cmf_project_widgets.py` 生成。 |
+| `common/on_actions/ffpa_north_american_on_actions.txt` | 前身与美国 | 只追加建国、国家月检和立法起止四个包装。恢复与推进分离，前身只参与六区月检，建国和读档无前身状态依赖。 |
+| `gui/ffpa_usa_journal_presentation.gui`、`gui/ffpa_north_american_cmf.gui` | 七条主线与八区工程 | 横幅按持有修正显示。清单和月度预测从 `tools/generate_cmf_project_widgets.py` 生成。 |
 | `events/ffpa_turkish_flavor_events.txt` | TUR 三路线、工程与地区治理 | 独占 `ffpa_tur_flavor` namespace；不向未来地区模块开放，也不覆盖上游事件。 |
 | `localization/english/ffpa_l_english.yml` | 东地中海与未来地区模块 | 每组键归明确地区所有；改玩家可见技术对象时同步更新。 |
 | `localization/simp_chinese/ffpa_l_simp_chinese.yml` | 东地中海与未来地区模块 | 与英文保持键集合一致，不得只补一种语言。 |

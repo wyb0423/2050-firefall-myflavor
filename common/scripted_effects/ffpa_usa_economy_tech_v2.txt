@@ -1,4 +1,4 @@
-# Country scope, including on formation. Gate 2 must freeze readiness and set up identity first.
+# Country scope, including on formation. Formation sets up USA identity first.
 # No native JE pulse: only ffpa_usa_economy_tech_v2_monthly advances the simulation.
 ffpa_usa_grid_sync_bar_v2 = {
  # Country -> optional active JE. The authoritative value belongs to the country.

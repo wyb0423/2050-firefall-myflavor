@@ -1,0 +1,76 @@
+﻿# Country scope. Six milestones shared by the fifteen founders and the USA.
+ffpa_na_is_predecessor_v2 = {
+ is_revolutionary = no
+ OR = {
+  country_definition = cd:ZZZGEORGIA
+  country_definition = cd:ZZZCONNECTICUT
+  country_definition = cd:ZZZILLINOISCITY
+  country_definition = cd:ZZZFLORIDACITY
+  country_definition = cd:ZZZDELAWARECITY
+  country_definition = cd:ZZZIOWAFARM
+  country_definition = cd:ZZZNEWMEXICOFARM
+  country_definition = cd:ZZZNEWYORKFARM
+  country_definition = cd:ZZZIDAHOWOOD
+  country_definition = cd:ZZZILLINOISWOOD
+  country_definition = cd:ZZZNEWHAMPSHIREWOOD
+  country_definition = cd:ZZZOREGONMINE
+  country_definition = cd:ZZZSOUTHCAROLINAMINE
+  country_definition = cd:ZZZWISCONSINMINE
+  country_definition = cd:ZZZWYOMINGMINE
+ }
+}
+
+ffpa_na_zone_identity_v2 = {
+ is_revolutionary = no
+ OR = { ffpa_na_is_predecessor_v2 = yes country_definition = cd:USA }
+}
+
+# Milestones can be reached on either side of formation. Callers gate identity.
+ffpa_na_owns_zone_potomac_v2 = {
+ owns_entire_state_region = STATE_DISTRICT_OF_COLUMBIA
+ owns_entire_state_region = STATE_MARYLAND
+ owns_entire_state_region = STATE_VIRGINIA
+}
+
+ffpa_na_owns_zone_atlantic_v2 = {
+ owns_entire_state_region = STATE_NEW_YORK
+ owns_entire_state_region = STATE_MASSACHUSETTS
+ owns_entire_state_region = STATE_NEW_JERSEY
+ owns_entire_state_region = STATE_PENNSYLVANIA
+ owns_entire_state_region = STATE_CONNECTICUT
+ owns_entire_state_region = STATE_DELAWARE
+}
+
+ffpa_na_owns_zone_great_lakes_v2 = {
+ owns_entire_state_region = STATE_ILLINOIS
+ owns_entire_state_region = STATE_MICHIGAN
+ owns_entire_state_region = STATE_OHIO
+ owns_entire_state_region = STATE_INDIANA
+ owns_entire_state_region = STATE_WISCONSIN
+}
+
+ffpa_na_owns_zone_mississippi_south_v2 = {
+ owns_entire_state_region = STATE_GEORGIA
+ owns_entire_state_region = STATE_LOUISIANA
+ owns_entire_state_region = STATE_ALABAMA
+ owns_entire_state_region = STATE_MISSISSIPPI
+ owns_entire_state_region = STATE_TENNESSEE
+}
+
+ffpa_na_owns_zone_plains_texas_v2 = {
+ owns_entire_state_region = STATE_TEXAS
+ owns_entire_state_region = STATE_OKLAHOMA
+ owns_entire_state_region = STATE_KANSAS
+ owns_entire_state_region = STATE_NEBRASKA
+ owns_entire_state_region = STATE_IOWA
+ owns_entire_state_region = STATE_MISSOURI
+}
+
+ffpa_na_owns_zone_pacific_west_v2 = {
+ owns_entire_state_region = STATE_CALIFORNIA
+ owns_entire_state_region = STATE_OREGON
+ owns_entire_state_region = STATE_WASHINGTON
+ owns_entire_state_region = STATE_COLORADO
+ owns_entire_state_region = STATE_UTAH
+ owns_entire_state_region = STATE_NEVADA
+}

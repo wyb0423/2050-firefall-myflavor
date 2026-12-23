@@ -408,7 +408,6 @@ def main():
                 else:
                     journal_count+=1;bar_count+=len(bars)
     usa = {
-        'na_frontier_foundation': 'na_homebase_progress', 'na_interstate_compact': 'na_readiness',
         'usa_federal_settlement': 'usa_settlement', 'usa_continental_grid': 'usa_grid',
         'usa_advanced_industry': 'usa_industry', 'usa_science_frontier': 'usa_science',
         'usa_continental_union': 'usa_mainland', 'usa_federal_mandate': 'usa_mandate_cycle',
@@ -452,7 +451,7 @@ def main():
                'je_ffpa_tur_directorate_landbridge_v2'}
     assert native_modifiers == pillars | {'je_ffpa_' + j for j in burdens} | {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
                                           'je_ffpa_tur_reconstruction_directorate'}
-    assert len(banners) == 33 + 9 and native_modifiers & banners == pillars | {
+    assert len(banners) == 33 + 7 and native_modifiers & banners == pillars | {
         'je_ffpa_tur_ottoman_commonwealth', 'je_ffpa_tur_gate_of_two_continents', 'je_ffpa_byz_restore_new_rome'}
     assert (ROOT / 'gui/ffpa_turkish_route_pillars.gui').read_text().count('datamodel = "[JournalEntry.GetTimedModifiers]"') == 2
     pillar_gui = (ROOT / 'gui/ffpa_turkish_route_pillars.gui').read_text()
@@ -514,7 +513,7 @@ def main():
             for lang in loc:
                 caption = loc[lang][one(block, 'desc')]
                 assert '#tooltippable' not in caption and '|2]' not in caption, bar
-                if bar in ('ffpa_na_readiness_bar_v2', 'ffpa_usa_industry_bar_v2'):
+                if bar == 'ffpa_usa_industry_bar_v2':
                     assert 'GetCurrentBarValue(ScriptedProgressBar.Self)|1]' in caption
                 if 'pillar_bar' in bar:
                     # Pillar faces show the four-state label and its own counter instead of a raw value.

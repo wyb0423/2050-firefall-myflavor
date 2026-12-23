@@ -1,0 +1,61 @@
+﻿# No elapsed-time advancement here. Each immediate event locks its own
+# milestone before paying out. Locks survive lost territory and formation.
+ffpa_na_v2_monthly_zones = {
+ if = {
+  limit = { ffpa_na_zone_identity_v2 = yes }
+  if = {
+   limit = {
+    NOT = { has_variable = ffpa_na_zone_potomac_fired_v2 }
+    NOT = { has_variable = ffpa_na_zone_potomac_scheduled_v2 }
+    ffpa_na_owns_zone_potomac_v2 = yes
+   }
+   set_variable = { name = ffpa_na_zone_potomac_scheduled_v2 days = 7 }
+   trigger_event = { id = ffpa_na_flavor.110 popup = yes }
+  }
+  if = {
+   limit = {
+    NOT = { has_variable = ffpa_na_zone_atlantic_fired_v2 }
+    NOT = { has_variable = ffpa_na_zone_atlantic_scheduled_v2 }
+    ffpa_na_owns_zone_atlantic_v2 = yes
+   }
+   set_variable = { name = ffpa_na_zone_atlantic_scheduled_v2 days = 7 }
+   trigger_event = { id = ffpa_na_flavor.111 popup = yes }
+  }
+  if = {
+   limit = {
+    NOT = { has_variable = ffpa_na_zone_great_lakes_fired_v2 }
+    NOT = { has_variable = ffpa_na_zone_great_lakes_scheduled_v2 }
+    ffpa_na_owns_zone_great_lakes_v2 = yes
+   }
+   set_variable = { name = ffpa_na_zone_great_lakes_scheduled_v2 days = 7 }
+   trigger_event = { id = ffpa_na_flavor.112 popup = yes }
+  }
+  if = {
+   limit = {
+    NOT = { has_variable = ffpa_na_zone_mississippi_south_fired_v2 }
+    NOT = { has_variable = ffpa_na_zone_mississippi_south_scheduled_v2 }
+    ffpa_na_owns_zone_mississippi_south_v2 = yes
+   }
+   set_variable = { name = ffpa_na_zone_mississippi_south_scheduled_v2 days = 7 }
+   trigger_event = { id = ffpa_na_flavor.113 popup = yes }
+  }
+  if = {
+   limit = {
+    NOT = { has_variable = ffpa_na_zone_plains_texas_fired_v2 }
+    NOT = { has_variable = ffpa_na_zone_plains_texas_scheduled_v2 }
+    ffpa_na_owns_zone_plains_texas_v2 = yes
+   }
+   set_variable = { name = ffpa_na_zone_plains_texas_scheduled_v2 days = 7 }
+   trigger_event = { id = ffpa_na_flavor.114 popup = yes }
+  }
+  if = {
+   limit = {
+    NOT = { has_variable = ffpa_na_zone_pacific_west_fired_v2 }
+    NOT = { has_variable = ffpa_na_zone_pacific_west_scheduled_v2 }
+    ffpa_na_owns_zone_pacific_west_v2 = yes
+   }
+   set_variable = { name = ffpa_na_zone_pacific_west_scheduled_v2 days = 7 }
+   trigger_event = { id = ffpa_na_flavor.115 popup = yes }
+  }
+ }
+}

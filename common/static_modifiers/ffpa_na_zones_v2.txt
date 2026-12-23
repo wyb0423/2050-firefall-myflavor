@@ -1,0 +1,42 @@
+﻿ffpa_na_zone_potomac_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+ country_prestige_mult = 0.05
+ country_society_tech_research_speed_mult = 0.05
+}
+
+ffpa_na_zone_atlantic_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+ building_port_throughput_add = 0.15
+ state_infrastructure_mult = 0.15
+ state_tax_capacity_mult = 0.10
+}
+
+ffpa_na_zone_great_lakes_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+ building_group_bg_manufacturing_throughput_add = 0.12
+ state_construction_mult = 0.12
+}
+
+ffpa_na_zone_mississippi_south_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+ building_group_bg_agriculture_throughput_add = 0.12
+ building_group_bg_ranching_throughput_add = 0.12
+ state_infrastructure_mult = 0.12
+ state_incorporation_speed_mult = 0.25
+}
+
+ffpa_na_zone_plains_texas_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_explosion_positive.dds
+ building_group_bg_agriculture_throughput_add = 0.12
+ building_group_bg_ranching_throughput_add = 0.12
+ building_group_bg_oil_extraction_throughput_add = 0.12
+ building_natural_gas_rig_throughput_add = 0.12
+ state_construction_mult = 0.10
+}
+
+ffpa_na_zone_pacific_west_v2 = {
+ icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+ building_group_bg_mining_throughput_add = 0.12
+ building_port_throughput_add = 0.12
+ state_migration_pull_mult = 0.15
+}

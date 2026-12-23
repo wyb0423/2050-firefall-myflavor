@@ -28,7 +28,7 @@ ffpa_usa_settlement_sync_bar_v2 = {
  }
 }
 
-# Gate 1 freezes readiness before this entry. Recovery never starts an event or ticks a month.
+# Recovery never starts an event or ticks a month.
 ffpa_usa_politics_v2_ensure = {
  if = {
   limit = { ffpa_usa_politics_country_v2 = yes }

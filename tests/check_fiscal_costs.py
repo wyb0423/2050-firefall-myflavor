@@ -20,9 +20,10 @@ def main():
     for file in (ROOT/'common/static_modifiers').glob('*.txt'):
         mods.update({k:v for k,v in definitions(file).items() if k.startswith('ffpa_')})
     fiscal={k:v for k,v in mods.items() if fields(v,'country_expenses_add') or fields(v,'country_tax_income_add')}
+    assert not {'ffpa_na_homebase_expenses_v2', 'ffpa_na_standards_expenses_v2'} & mods.keys()
     costs = {
         'ffpa_' + name + '_v2': [('small', 12)] for name in (
-            'na_homebase_expenses', 'na_standards_expenses', 'usa_grid_intertie_cost',
+            'usa_grid_intertie_cost',
             'usa_grid_rail_cost', 'usa_grid_port_cost', 'usa_industry_standards_cost',
             'usa_science_grants_cost', 'usa_mandate_budget_cost')
     }

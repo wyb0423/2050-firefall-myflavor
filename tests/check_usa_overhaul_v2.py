@@ -23,7 +23,8 @@ def read(folder, stem):
     return definitions(ROOT / 'common' / folder / (stem + '.txt'))
 
 
-LANES = ['ffpa_na_predecessor_v2', 'ffpa_usa_politics_v2',
+ZONES = 'ffpa_na_zones_v2'
+LANES = ['ffpa_usa_politics_v2',
          'ffpa_usa_economy_tech_v2', 'ffpa_usa_union_mandate_v2']
 
 
@@ -38,11 +39,11 @@ def catalog(folder, *extra):
 
 JOURNALS = catalog('journal_entries')
 BUTTONS = catalog('scripted_buttons')
-TRIGGERS = catalog('scripted_triggers', 'ffpa_usa_v2_common_triggers')
-EFFECTS = catalog('scripted_effects', 'ffpa_usa_v2_common_effects', 'ffpa_usa_v2_dispatch',
+TRIGGERS = catalog('scripted_triggers', ZONES, 'ffpa_usa_v2_common_triggers')
+EFFECTS = catalog('scripted_effects', ZONES, 'ffpa_usa_v2_common_effects', 'ffpa_usa_v2_dispatch',
                   'ffpa_usa_consolidated_gen', 'ffpa_north_american_identity')
 ACTIONS = read('on_actions', 'ffpa_north_american_on_actions')
-EVENTS = {key: block for stem in LANES for key, block in
+EVENTS = {key: block for stem in [ZONES, *LANES] for key, block in
           definitions(ROOT / 'events' / (stem + '_events.txt')).items()}
 
 
@@ -54,23 +55,20 @@ def check_dispatch():
         assert ACTIONS[hook] == ['on_actions', '=', [wrapper]]
     formed = one(ACTIONS[hooks['on_country_formed']], 'effect')
     pulse = one(ACTIONS[hooks['on_monthly_pulse_country']], 'effect')
-    assert formed[:3] == ['ffpa_na_v2_on_country_formed', '=', 'yes']
+    assert [k for k, _, _ in entries(formed)] == ['if', 'else']
+    assert one(one(formed, 'else'), 'ffpa_usa_suspend_all_v2') == 'yes'
     for block, prefix, suffix in [
         (one(formed, 'if'), ['ffpa_usa_ensure_identity_v2', 'ffpa_usa_sync_opening_strains_v2'], '_on_formed'),
         (fields(pulse, 'if')[0], ['ffpa_usa_ensure_all_v2'], '_monthly')
     ]:
         assert one(block, 'limit') == parse('country_definition = cd:USA is_revolutionary = no')
-        assert [k for k, _, v in entries(block) if v == 'yes'] == prefix + [n + suffix for n in LANES[1:]]
+        assert [k for k, _, v in entries(block) if v == 'yes'] == prefix + [n + suffix for n in LANES]
     assert list(nested(pulse, 'ffpa_na_v2_monthly_zones')) == ['yes']
     assert not re.search(r'_v1\b|every_|history_|sol_month|union_p_\d+', str(ACTIONS))
     for key, block in JOURNALS.items():
         assert one(block, 'group') == 'je_group_ffpa_north_america'
-        if key.startswith('je_ffpa_usa'):
-            assert not fields(block, 'on_monthly_pulse')
-        else:
-            job = 'homebase' if 'foundation' in key else 'compact'
-            assert one(one(block, 'on_monthly_pulse'), 'effect') == [f'ffpa_na_monthly_{job}_v2', '=', 'yes']
-    assert len(JOURNALS) == 9
+        assert key.startswith('je_ffpa_usa_') and not fields(block, 'on_monthly_pulse')
+    assert len(JOURNALS) == 7
     legacy = [b for p in (ROOT/'common/journal_entries').glob('ffpa_north_american*.txt')
               for b in definitions(p).values()]
     assert len(legacy) == 6 and all(one(one(b, 'possible'), 'always') == 'no' for b in legacy)
@@ -81,7 +79,7 @@ def check_dispatch():
     for field in ('desc', 'flavor'):
         for key, event in EVENTS.items():
             assert one(event, field) not in [one(o, 'name') for o in fields(event, 'option')], key
-    print('PASS: four native hooks, exclusive formation/monthly order, nine journals and retired dispatch.')
+    print('PASS: four native hooks, exclusive formation/monthly order, seven journals and retired dispatch.')
 
 
 def expect_art(block, path, field='icon'):
@@ -95,10 +93,6 @@ def regions(firefall):
     tags = fields(one(founders, 'OR'), 'country_definition')
     assert len(tags) == 15 and set(tags) == {'cd:' + t for t in EXPECTED_TAGS}
     assert one(founders, 'is_revolutionary') == 'no' and not {'cd:WHY','cd:WAK'} & set(tags)
-    origins = [TRIGGERS[f'ffpa_na_origin_{s}_v2'] for s in ('state_authority','city_state','farm','resource_town')]
-    groups = [fields(one(o, 'OR'), 'country_definition') for o in origins]
-    assert [len(g) for g in groups] == [2,3,3,7] and sorted(sum(groups, [])) == sorted(tags)
-    assert all(one(o, 'is_revolutionary') == 'no' for o in origins)
     form = definitions(firefall/'common/country_formation/tff_major_formables.txt')['USA']
     mainland = set(one(form, 'states')) - {'STATE_PUERTO_RICO'}
     assert len(mainland) == 49 and not {'STATE_HAWAII','STATE_ALASKA'} & mainland
@@ -131,7 +125,7 @@ def regions(firefall):
         details += sum(len(list(entries(s))) - 1 for s in states)
     assert len(projects) == 8 and len(all_regions) == len(set(all_regions)) == 38
     assert details == 148, details
-    print('PASS: 15 founders in four origins, six zones, 49 mainland regions, 8 projects / 38 states / 148 details.')
+    print('PASS: 15 founders and six independent zones, 49 mainland regions, 8 projects / 38 states / 148 details.')
 
 
 def companies(game, tech, firefall):
@@ -326,7 +320,7 @@ def presentation(roots):
     guards = read('scripted_guis','ffpa_usa_v2_presentation')
     banners = [one(w,'name').strip('"') for b in JOURNALS.values() for w in fields(b,'widget')
                if one(w,'container') == '"custom_widget_container_je_icon"']
-    assert len(set(banners)) == len(banners) == 9
+    assert len(set(banners)) == len(banners) == 7
     for name in banners:
         body = gui.split('type '+name+' = ffpa_journal_modifier_banner {')[1].split(' type ',1)[0]
         tests = re.findall(r"GetScriptedGui\('(\w+)'\)", body)
@@ -336,7 +330,7 @@ def presentation(roots):
         assert len(icons) == len(set(icons)) == len(tests)-1 > 0, name
         assert wanted == sum((one(guards[key],'is_valid') for key in tests[1:]), []), name
     bars = read('scripted_progress_bars','ffpa_usa_v2_progress_bars')
-    assert len(bars) == 9 and not any('_crisis_bar' in n for n in bars)
+    assert len(bars) == 7 and not any('_crisis_bar' in n for n in bars)
     for name, bar in bars.items():
         assert one(bar, 'desc') == name + '_caption'
         assert not fields(bar, 'second_desc'), f'{name}: one counter, one caption'
@@ -355,7 +349,7 @@ def presentation(roots):
         with actual.open('rb') as stream:
             header = stream.read(128)
         assert len(header) == 128 and header[:4] == b'DDS ', actual
-    print('PASS: nine banners with matching guards, nine bars and', len(paths), 'DDS headers.')
+    print('PASS: seven banners with matching guards, seven bars and', len(paths), 'DDS headers.')
 
 
 def language():
@@ -389,13 +383,12 @@ def language():
 
 
 class Recovery(Script):
-    """Empty state list, optional IG scopes absent. Check actual JE immediates and bar writes."""
+    """Check regional payouts, JE immediates and bar writes with optional IG scopes absent."""
     def __init__(self):
         super().__init__()
         self.effects = EFFECTS
         self.triggers = TRIGGERS
         self.values = catalog('script_values', 'ffpa_usa_v2_common_values','ffpa_usa_v2_presentation')
-        self.tooltips = []
         self.country.update(inactive=set(), bars={}, owned=set(), capital=None, currently_enacting_law=None)
 
     def cond(self, block, c=None, p=None):
@@ -437,17 +430,13 @@ class Recovery(Script):
         for k, op, v in entries(block):
             if k == 'add_modifier' and isinstance(v,str):
                 v = ['name','=',v]
-            if not k.startswith(('je:', 'ig:')) and k not in ('add_journal_entry','ordered_scope_state','custom_tooltip'):
+            if not k.startswith(('je:', 'ig:')) and k != 'add_journal_entry':
                 pending.extend([k,op,v])
                 continue
             super().run(pending,c,p)
             pending = []
-            if k == 'custom_tooltip':
-                self.tooltips.append(v)
-            elif k.startswith('ig:'):
+            if k.startswith('ig:'):
                 assert op == '?='
-            elif k == 'ordered_scope_state':
-                assert not c['states']
             elif k == 'add_journal_entry':
                 journal = one(v,'type')
                 assert journal not in c['journals'] | c['inactive']
@@ -464,110 +453,119 @@ class Recovery(Script):
     def twice(self, name='ffpa_usa_ensure_all_v2'):
         self.run(name)
         first = deepcopy(self.country)
-        self.now += 1  # A renewed ten-year benefit would now have a different expiry.
+        self.now += 1  # Detect a renewed timed benefit on the next recovery.
         self.run(name)
         assert not self.events and first == self.country, (name,first,self.country,self.events)
 
 
-def predecessor_ui():
-    compact = JOURNALS['je_ffpa_na_interstate_compact_v2']
-    assert one(compact, 'possible') == parse('hidden_trigger = { ffpa_na_is_predecessor_v2 = yes }')
-    invalid, dormant = fields(compact, 'outcome')
-    assert one(invalid, 'flags') == ['hidden', 'invalid_outcome']
-    assert one(invalid, 'effect') == parse('ffpa_na_v2_on_country_formed = yes')
-    assert one(dormant, 'flags') == ['hidden'] and one(dormant, 'trigger') == parse('always = no')
-    for action, lane in [('propose_compact', 'trade'), ('coordinate_standards', 'standards')]:
-        gate = TRIGGERS[f'ffpa_na_can_{action}_v2']
-        assert one(gate, 'hidden_trigger') == parse('ffpa_na_is_predecessor_v2 = yes')
-        assert not fields(gate, 'ffpa_na_is_predecessor_v2')
-        assert [one(t, 'text') for t in fields(gate, 'custom_tooltip')] == [
-            f'ffpa_na_{lane}_cooldown_tt', f'ffpa_na_{lane}_partner_tt']
-
-    custom = read('customizable_localization', 'ffpa_na_predecessor_v2')
-    sim = Recovery()
-    def rendered(key):
-        return next(one(t, 'localization_key') for t in fields(custom[key], 'text')
-                    if sim.cond(one(t, 'trigger')))
-    for value in (0, 24.75, 25, 39.75, 40, 49.75, 50, 69.75, 70, 74.75, 75, 100):
-        sim.country['variables']['ffpa_na_readiness_v2'] = value
-        stage = sum(value >= n for n in (25, 50, 75))
-        assert rendered('ffpa_na_compact_stage_v2') == f'ffpa_na_compact_stage_{stage}_v2'
-        tier = 'full' if value < 40 else 'mid' if value < 70 else 'light'
-        assert rendered('ffpa_na_inheritance_band_v2') == f'ffpa_na_inheritance_{tier}_v2'
-
-    options = fields(EVENTS['ffpa_na_flavor.100'], 'option')
-    assert len(options) == 6
-    for route, option in enumerate(options[:5], 1):
-        assert one(option, 'ffpa_na_preview_route_v2') == one(
-            one(option, 'hidden_effect'), 'ffpa_na_select_route_v2') == parse(f'ROUTE = {route}')
-        assert one(option, 'custom_tooltip').endswith('_tt')
-        sim.country['variables']['ffpa_na_homebase_route_v2'] = route
-        assert rendered('ffpa_na_homebase_industry_v2') == one(option, 'name')
-    assert one(options[5], 'default_option') == 'yes'
-    assert one(options[5], 'ffpa_na_preview_route_v2') == parse('ROUTE = var:ffpa_na_homebase_route_v2')
-    assert not fields(options[5], 'custom_tooltip')
-    # Exercise the actual option, including its preview and hidden state changes.
-    sim.country['country_definition'] = 'cd:ZZZGEORGIA'
-    state = sim.scope(state_region='s:STATE_GEORGIA', owner=sim.country)
-    sim.scopes['ffpa_na_project_state'] = state
-    variables = sim.country['variables']
-    variables.update(ffpa_na_homebase_state_v2=state, ffpa_na_homebase_serial_v2=1)
-    for current, progress, ticket in [(None, 0, 1), (3, 0, 1), (3, 20, 0)] + [
-            (route, 20, 1) for route in range(1, 6)]:
-        for choice, option in enumerate(options, 1):
-            sim.scopes['ffpa_na_project_ticket'] = ticket
-            variables.update(ffpa_na_homebase_choosing_v2=1, ffpa_na_homebase_progress_v2=progress)
-            if current is None:
-                variables.pop('ffpa_na_homebase_route_v2', None)
-            else:
-                variables['ffpa_na_homebase_route_v2'] = current
-            intro = 'rebid' if progress else 'first_bid'
-            assert rendered('ffpa_na_homebase_orders_v2') == f'ffpa_na_homebase_{intro}_v2'
-            sim.tooltips.clear()
-            sim.run(option)
-            change = ticket == 1 and choice <= 5 and choice != current
-            hint = 'reset' if change else 'keep'
-            expected = [f'ffpa_na_homebase_{hint}_tt'] if progress and ticket == 1 else []
-            assert sim.tooltips == expected + fields(option, 'custom_tooltip'), (current, progress, ticket, choice, sim.tooltips)
-            assert variables.get('ffpa_na_homebase_route_v2') == (choice if change else current)
-            assert variables['ffpa_na_homebase_progress_v2'] == (0 if change else progress)
-    for lang in ('english', 'simp_chinese'):
-        path = ROOT / 'localization' / lang / f'ffpa_na_predecessor_v2_l_{lang}.yml'
-        loc = parse_loc(path.read_text(encoding='utf-8-sig'), lang)
-        for block in custom.values():
-            assert all(one(t, 'localization_key') in loc for t in fields(block, 'text'))
-        assert 'ffpa_na_compact_stage_v2' in loc['je_ffpa_na_interstate_compact_v2_reason']
-        assert 'ffpa_na_homebase_orders_v2' in loc['ffpa_na_flavor.100.desc']
-        for key in ('ffpa_na_homebase_reset_tt', 'ffpa_na_homebase_keep_tt'):
-            assert 'ffpa_na_homebase_progress_value_v2' in loc[key] and 'ffpa_na_homebase_industry_v2' in loc[key]
-    print('PASS: single captions, compact eligibility, 12 milestone cases and 48 order previews vs outcomes.')
-
-
-def recovery():
+def independent_zones():
+    retired = re.compile(
+        r'ffpa_na_(?:homebase|readiness|origin|legacy|interstate_compact|frontier_foundation|'
+        r'propose_compact|coordinate_standards|grant_readiness|trade_|standards_|mutual_aid)|'
+        r'ffpa_usa_inherited_readiness|ffpa_na_flavor\.(?:10|12)\d\b|'
+        r'ffpa_usa_strain_(?:politics|grid|science)_(?:full|light)_v2')
+    for folder in ('common', 'events', 'localization', 'gui'):
+        for path in (ROOT / folder).rglob('ffpa*.*'):
+            if path.suffix in ('.txt', '.gui', '.yml'):
+                match = retired.search(path.read_text(encoding='utf-8-sig'))
+                assert not match, (path, match[0])
+    pulse = ACTIONS['ffpa_na_country_monthly_v2']
+    formation = ACTIONS['ffpa_na_formed_v2']
     for tag in EXPECTED_TAGS:
         sim = Recovery()
         c = sim.country
-        c['country_definition'] = 'cd:'+tag
-        sim.twice('ffpa_na_ensure_all_v2')
-        assert c['journals'] == {'je_ffpa_na_interstate_compact_v2','je_ffpa_na_frontier_foundation_v2'}
-        assert c['variables']['ffpa_na_origin_v2'] in (1,2,3,4)
-    for points in (0,39,40,69,70,100):
+        c['country_definition'] = 'cd:' + tag
+        assert sim.cond(one(pulse, 'trigger')) and not sim.cond(one(formation, 'trigger'))
+        sim.run(one(pulse, 'effect'))
+        assert not (c['journals'] or c['variables'] or c['modifiers'] or sim.events)
+        c['is_revolutionary'] = 'yes'
+        assert not sim.cond(one(pulse, 'trigger'))
+
+    names = ('potomac', 'atlantic', 'great_lakes', 'mississippi_south', 'plains_texas', 'pacific_west')
+    assert set(read('static_modifiers', ZONES)) == {f'ffpa_na_zone_{name}_v2' for name in names}
+    assert {k for k in EVENTS if k.startswith('ffpa_na_')} == {f'ffpa_na_flavor.{i}' for i in range(110,116)}
+    for index, name in enumerate(names):
+        regions = fields(TRIGGERS[f'ffpa_na_owns_zone_{name}_v2'], 'owns_entire_state_region')
+        assert len(regions) == (3, 6, 5, 5, 6, 6)[index]
+        event_id = f'ffpa_na_flavor.{110 + index}'
+        event = EVENTS[event_id]
+        modifier = f'ffpa_na_zone_{name}_v2'
+        for tag in ('cd:ZZZGEORGIA', 'cd:USA'):
+            sim = Recovery()
+            c = sim.country
+            c['country_definition'] = tag
+            c['owned'].update(regions[:-1])
+            sim.run('ffpa_na_v2_monthly_zones')
+            assert not sim.events
+            c['owned'].add(regions[-1])
+            sim.run('ffpa_na_v2_monthly_zones')
+            sim.run('ffpa_na_v2_monthly_zones')
+            assert sim.events == [event_id] and sim.cond(one(event, 'trigger'))
+            c['states'] = [sim.scope(state_region='s:' + r) for r in [*regions, 'STATE_ALASKA']]
+            sim.run(one(event, 'immediate'))
+            assert not sim.cond(one(event, 'trigger'))
+            assert c['variables'] == {f'ffpa_na_zone_{name}_fired_v2': 1}
+            assert c['modifiers'] == ({modifier: (60, 1)} if index == 0 else {})
+            for state in c['states']:
+                rewarded = index > 0 and state['state_region'] != 's:STATE_ALASKA'
+                assert state['modifiers'] == ({modifier: (72, 1)} if rewarded else {})
+            c['states'] = []
+            if tag != 'cd:USA':
+                c['country_definition'] = 'cd:USA'
+                sim.run(one(formation, 'effect'))
+            sim.events.clear()
+            c['owned'].remove(regions[-1])
+            sim.run('ffpa_na_v2_monthly_zones')
+            c['owned'].add(regions[-1])
+            sim.run('ffpa_na_v2_monthly_zones')
+            assert not sim.events and not sim.cond(one(event, 'trigger'))
+    print('PASS: 15 founders without journals, six rewards before/after formation, partial ownership and replay.')
+
+
+def recovery():
+    layers = {
+        'politics': ('settlement_half', 'settlement_complete'),
+        'grid': ('grid_half', 'grid_complete'),
+        'science': ('science_stage1_complete', 'science_stage2_complete'),
+    }
+    modifiers = read('static_modifiers', 'ffpa_usa_v2_opening_modifiers')
+    assert set(modifiers) == {f'ffpa_usa_strain_{layer}_{tier}_v2'
+                              for layer in layers for tier in ('mid', 'half')}
+    for layer, field, initial, reduced in (
+        ('politics', 'country_legitimacy_base_add', -8, -5),
+        ('grid', 'state_infrastructure_mult', -0.12, -0.075),
+        ('science', 'country_tech_research_speed_mult', -0.12, -0.075),
+    ):
+        assert float(one(modifiers[f'ffpa_usa_strain_{layer}_mid_v2'], field)) == initial
+        assert float(one(modifiers[f'ffpa_usa_strain_{layer}_half_v2'], field)) == reduced
+    for phases in product(range(3), repeat=3):
         sim = Recovery()
         c = sim.country
-        values = c['variables']
-        values.update(ffpa_na_origin_v2=4, ffpa_na_readiness_v2=points, ffpa_usa_settlement_progress_v2=47,
-                      ffpa_usa_grid_progress_v2=23, ffpa_usa_science_progress_v2=8)
-        c['inactive'].add('je_ffpa_usa_charter_v2')
-        sim.twice()
-        assert values['ffpa_usa_inherited_readiness_v2'] == points
-        assert not {'ffpa_na_readiness_v2','ffpa_na_origin_v2'} & values.keys()
-        assert c['modifiers']['ffpa_na_legacy_resource_town_v2'][0] == 120
-        tier = 'full' if points < 40 else 'mid' if points < 70 else 'light'
-        assert {k for k in c['modifiers'] if k.startswith('ffpa_usa_strain_')} == {
-            f'ffpa_usa_strain_{layer}_{tier}_v2' for layer in ('politics','grid','science')}
-        assert not any('_choice_' in k or '_const_' in k or '_doctrine_' in k for k in values)
-        assert c['bars'] == {'ffpa_usa_settlement_bar_v2':47, 'ffpa_usa_grid_bar_v2':23,
-                             'ffpa_usa_science_bar_v2':8, 'ffpa_usa_mainland_bar_v2':0}
+        expected = set()
+        for (layer, milestones), phase in zip(layers.items(), phases):
+            for milestone in milestones[:phase]:
+                c['variables'][f'ffpa_usa_{milestone}_v2'] = 1
+            for index, tier in enumerate(('mid', 'half')):
+                # Seed conflicting modifiers to verify repair and milestone precedence.
+                key = f'ffpa_usa_strain_{layer}_{tier}_v2'
+                c['modifiers'][key] = (math.inf, 1)
+                if phase == index:
+                    expected.add(key)
+        sim.twice('ffpa_usa_sync_opening_strains_v2')
+        assert set(c['modifiers']) == expected, phases
+
+    sim = Recovery()
+    c = sim.country
+    values = c['variables']
+    values.update(ffpa_usa_settlement_progress_v2=47, ffpa_usa_grid_progress_v2=23, ffpa_usa_science_progress_v2=8)
+    c['inactive'].add('je_ffpa_usa_charter_v2')
+    sim.twice()
+    assert not any('readiness' in k or k.startswith('ffpa_na_') for k in values)
+    assert {k for k in c['modifiers'] if k.startswith('ffpa_usa_strain_')} == {
+        f'ffpa_usa_strain_{layer}_mid_v2' for layer in layers}
+    assert not any('_choice_' in k or '_const_' in k or '_doctrine_' in k for k in values)
+    assert c['bars'] == {'ffpa_usa_settlement_bar_v2':47, 'ffpa_usa_grid_bar_v2':23,
+                         'ffpa_usa_science_bar_v2':8, 'ffpa_usa_mainland_bar_v2':0}
     sim = Recovery()
     sim.country['variables'].update(ffpa_usa_grid_complete_v2=1, ffpa_usa_science_stage1_complete_v2=1,
                                     ffpa_usa_industry_baseline_v2=41)
@@ -594,7 +592,7 @@ def recovery():
         permanent = {m for m,(end,_) in c['modifiers'].items() if math.isinf(end)}
         assert len(permanent) == 6 and permanent <= slots_by_id.keys(), permanent
         assert sum(int(x) for m in permanent for x in fields(slots_by_id[m],'country_max_companies_add')) == 3-policy
-    print('PASS: repeated recovery for all founders, six readiness boundaries, industry and 12 end states, six slots and +1/+2.')
+    print('PASS: repeated recovery, 27 independent relief combinations, industry and 12 end states, six slots and +1/+2.')
     print('NOT TESTED: engine saves, native dispatch, production, AI, diplomacy, popups and rendering.')
 
 def lifecycle():
@@ -603,17 +601,21 @@ def lifecycle():
         sim = Recovery()
         c = sim.country
         c['owned'].add('STATE_DISTRICT_OF_COLUMBIA')
-        c['variables'].update(ffpa_na_origin_v2=1, ffpa_na_readiness_v2=70)
+        assert sim.cond(one(ACTIONS['ffpa_na_formed_v2'], 'trigger'))
         sim.run(formation)
         first = deepcopy(c)
         sim.run(formation)
         assert first == c and sim.events == ['ffpa_usa_flavor.100','ffpa_usa_flavor.101']
         assert c['bars']['ffpa_usa_mainland_bar_v2'] == 1
+        assert {k for k in c['modifiers'] if k.startswith('ffpa_usa_strain_')} == {
+            f'ffpa_usa_strain_{layer}_mid_v2' for layer in ('politics', 'grid', 'science')}
+        assert sim.cond(one(ACTIONS['ffpa_na_formed_v2'], 'trigger'))
         c.update(country_definition=tag, is_revolutionary=revolutionary)
+        assert sim.cond(one(ACTIONS['ffpa_na_formed_v2'], 'trigger'))
         sim.run(formation)
         assert not any(k.startswith(('ffpa_na_legacy_', 'ffpa_usa_strain_', 'ffpa_usa_union_')) for k in c['modifiers'])
         assert not {'ffpa_usa_union_mandate_active_v2','ffpa_usa_et_active_v2'} & c['variables'].keys()
-        assert c['variables']['ffpa_usa_inherited_readiness_v2'] == 70
+        assert 'ffpa_usa_inherited_readiness_v2' not in c['variables']
         assert not sim.cond(one(JOURNALS['je_ffpa_usa_continental_union_v2'],'possible'))
     sim = Recovery()
     sim.country['owned'].update(fields(TRIGGERS['ffpa_usa_owns_all_49_mainland_v2'],'owns_entire_state_region'))
@@ -665,6 +667,6 @@ if __name__ == '__main__':
     mandate()
     presentation([ROOT, args.firefall_root, args.techres_root, args.game_root])
     language()
-    predecessor_ui()
+    independent_zones()
     lifecycle()
     recovery()

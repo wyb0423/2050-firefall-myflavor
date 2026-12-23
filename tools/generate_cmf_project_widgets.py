@@ -316,11 +316,9 @@ ffpa_na_cmf_building_completed = { scope = building is_valid = { level > 0 } }
     bilingual('ffpa_north_american_projects_cmf')
 
 
-# These nine counters are mirrored by effects. Reading native monthly_progress
+# These seven counters are mirrored by effects. Reading native monthly_progress
 # would predict zero, while applying these deltas there would advance twice.
 USA_DELTAS = {
-    'ffpa_na_homebase_progress_bar_v2': 'ffpa_na_homebase_monthly_value_v2',
-    'ffpa_na_readiness_bar_v2': 'ffpa_na_readiness_monthly_value_v2',
     'ffpa_usa_settlement_bar_v2': 'ffpa_usa_settlement_monthly_gain_v2',
     'ffpa_usa_grid_bar_v2': 'ffpa_usa_grid_monthly_delta_v2',
     'ffpa_usa_industry_bar_v2': 'ffpa_usa_industry_monthly_delta_v2',
@@ -367,7 +365,7 @@ def progress_tooltips(result, header):
             fractional = (bar.startswith(('ffpa_byz_commonwealth_', 'ffpa_tur_commonwealth_')) or
                           bar in ('ffpa_byz_new_rome_consolidation_bar_v3', 'ffpa_tur_register_balance_bar_v1', 'ffpa_byz_dynatoi_pressure_bar_v1',
                                   'ffpa_usa_gov_credit_bar', 'ffpa_usa_gov_risk_bar',
-                                  'ffpa_na_readiness_bar_v2', 'ffpa_usa_industry_bar_v2'))
+                                  'ffpa_usa_industry_bar_v2'))
             precision = 1 if fractional else 0
             # Victorian Century face: name, highlighted percentage, then current/maximum; only the name opens the forecast.
             value = f"[JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|{precision}]/{maximum}"
@@ -382,9 +380,6 @@ def progress_tooltips(result, header):
             effect = [f'{tip} = {{ scope = country effect = {{\n']
             if bar in USA_DELTAS:
                 effect.append(f' custom_tooltip_no_bullet = {bar}_hint\n')
-                if bar == 'ffpa_na_readiness_bar_v2':
-                    for row in ('market', 'treaties'):
-                        amount_row(effect, f'ffpa_na_readiness_{row}_v2', f'ffpa_usa_ui_{row}_v2', False)
                 if bar == 'ffpa_usa_mandate_strain_bar_v2':
                     for lang in captions[bar + '_caption']:
                         captions[bar + '_caption'][lang] = f'{label}  {share} ({value})'

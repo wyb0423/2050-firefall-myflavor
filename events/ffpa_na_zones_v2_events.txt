@@ -1,0 +1,254 @@
+﻿namespace = ffpa_na_flavor
+
+ffpa_na_flavor.110 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_na_flavor.110.t
+ desc = ffpa_na_flavor.110.desc
+ flavor = ffpa_na_flavor.110.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_na_zone_identity_v2 = yes
+  has_variable = ffpa_na_zone_potomac_scheduled_v2
+  NOT = { has_variable = ffpa_na_zone_potomac_fired_v2 }
+  ffpa_na_owns_zone_potomac_v2 = yes
+ }
+ immediate = {
+  set_variable = ffpa_na_zone_potomac_fired_v2
+  remove_variable = ffpa_na_zone_potomac_scheduled_v2
+  # Temporary national archive access only. US politics owns all capital decisions.
+  add_modifier = { name = ffpa_na_zone_potomac_v2 years = 5 }
+ }
+ option = {
+  name = ffpa_na_flavor.110.a
+  default_option = yes
+  custom_tooltip = ffpa_na_zone_potomac_tt
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_na_flavor.111 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_na_flavor.111.t
+ desc = ffpa_na_flavor.111.desc
+ flavor = ffpa_na_flavor.111.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_atlantic_port_radio_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_na_zone_identity_v2 = yes
+  has_variable = ffpa_na_zone_atlantic_scheduled_v2
+  NOT = { has_variable = ffpa_na_zone_atlantic_fired_v2 }
+  ffpa_na_owns_zone_atlantic_v2 = yes
+ }
+ immediate = {
+  set_variable = ffpa_na_zone_atlantic_fired_v2
+  remove_variable = ffpa_na_zone_atlantic_scheduled_v2
+  # Country -> owned states in precisely the regions checked by the zone trigger.
+  every_scope_state = {
+   limit = {
+    OR = {
+     state_region = s:STATE_NEW_YORK
+     state_region = s:STATE_MASSACHUSETTS
+     state_region = s:STATE_NEW_JERSEY
+     state_region = s:STATE_PENNSYLVANIA
+     state_region = s:STATE_CONNECTICUT
+     state_region = s:STATE_DELAWARE
+    }
+   }
+   if = {
+    limit = { NOT = { has_modifier = ffpa_na_zone_atlantic_v2 } }
+    add_modifier = { name = ffpa_na_zone_atlantic_v2 years = 6 }
+   }
+  }
+ }
+ option = {
+  name = ffpa_na_flavor.111.a
+  default_option = yes
+  custom_tooltip = ffpa_na_zone_atlantic_tt
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_na_flavor.112 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_na_flavor.112.t
+ desc = ffpa_na_flavor.112.desc
+ flavor = ffpa_na_flavor.112.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_na_zone_identity_v2 = yes
+  has_variable = ffpa_na_zone_great_lakes_scheduled_v2
+  NOT = { has_variable = ffpa_na_zone_great_lakes_fired_v2 }
+  ffpa_na_owns_zone_great_lakes_v2 = yes
+ }
+ immediate = {
+  set_variable = ffpa_na_zone_great_lakes_fired_v2
+  remove_variable = ffpa_na_zone_great_lakes_scheduled_v2
+  # Country -> owned states in precisely the regions checked by the zone trigger.
+  every_scope_state = {
+   limit = {
+    OR = {
+     state_region = s:STATE_ILLINOIS
+     state_region = s:STATE_MICHIGAN
+     state_region = s:STATE_OHIO
+     state_region = s:STATE_INDIANA
+     state_region = s:STATE_WISCONSIN
+    }
+   }
+   if = {
+    limit = { NOT = { has_modifier = ffpa_na_zone_great_lakes_v2 } }
+    add_modifier = { name = ffpa_na_zone_great_lakes_v2 years = 6 }
+   }
+  }
+ }
+ option = {
+  name = ffpa_na_flavor.112.a
+  default_option = yes
+  custom_tooltip = ffpa_na_zone_great_lakes_tt
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_na_flavor.113 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_na_flavor.113.t
+ desc = ffpa_na_flavor.113.desc
+ flavor = ffpa_na_flavor.113.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_mississippi_ferry_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_na_zone_identity_v2 = yes
+  has_variable = ffpa_na_zone_mississippi_south_scheduled_v2
+  NOT = { has_variable = ffpa_na_zone_mississippi_south_fired_v2 }
+  ffpa_na_owns_zone_mississippi_south_v2 = yes
+ }
+ immediate = {
+  set_variable = ffpa_na_zone_mississippi_south_fired_v2
+  remove_variable = ffpa_na_zone_mississippi_south_scheduled_v2
+  # Country -> owned states in precisely the regions checked by the zone trigger.
+  every_scope_state = {
+   limit = {
+    OR = {
+     state_region = s:STATE_GEORGIA
+     state_region = s:STATE_LOUISIANA
+     state_region = s:STATE_ALABAMA
+     state_region = s:STATE_MISSISSIPPI
+     state_region = s:STATE_TENNESSEE
+    }
+   }
+   if = {
+    limit = { NOT = { has_modifier = ffpa_na_zone_mississippi_south_v2 } }
+    add_modifier = { name = ffpa_na_zone_mississippi_south_v2 years = 6 }
+   }
+  }
+ }
+ option = {
+  name = ffpa_na_flavor.113.a
+  default_option = yes
+  custom_tooltip = ffpa_na_zone_mississippi_south_tt
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_na_flavor.114 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_na_flavor.114.t
+ desc = ffpa_na_flavor.114.desc
+ flavor = ffpa_na_flavor.114.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_plains_mobile_service_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_na_zone_identity_v2 = yes
+  has_variable = ffpa_na_zone_plains_texas_scheduled_v2
+  NOT = { has_variable = ffpa_na_zone_plains_texas_fired_v2 }
+  ffpa_na_owns_zone_plains_texas_v2 = yes
+ }
+ immediate = {
+  set_variable = ffpa_na_zone_plains_texas_fired_v2
+  remove_variable = ffpa_na_zone_plains_texas_scheduled_v2
+  # Country -> owned states in precisely the regions checked by the zone trigger.
+  every_scope_state = {
+   limit = {
+    OR = {
+     state_region = s:STATE_TEXAS
+     state_region = s:STATE_OKLAHOMA
+     state_region = s:STATE_KANSAS
+     state_region = s:STATE_NEBRASKA
+     state_region = s:STATE_IOWA
+     state_region = s:STATE_MISSOURI
+    }
+   }
+   if = {
+    limit = { NOT = { has_modifier = ffpa_na_zone_plains_texas_v2 } }
+    add_modifier = { name = ffpa_na_zone_plains_texas_v2 years = 6 }
+   }
+  }
+ }
+ option = {
+  name = ffpa_na_flavor.114.a
+  default_option = yes
+  custom_tooltip = ffpa_na_zone_plains_texas_tt
+  ai_chance = { factor = 1 }
+ }
+}
+
+ffpa_na_flavor.115 = {
+ type = country_event
+ placement = ROOT
+ title = ffpa_na_flavor.115.t
+ desc = ffpa_na_flavor.115.desc
+ flavor = ffpa_na_flavor.115.flavor
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_engineering_works_event.dds" }
+ icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
+ on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+ duration = 3
+ trigger = {
+  ffpa_na_zone_identity_v2 = yes
+  has_variable = ffpa_na_zone_pacific_west_scheduled_v2
+  NOT = { has_variable = ffpa_na_zone_pacific_west_fired_v2 }
+  ffpa_na_owns_zone_pacific_west_v2 = yes
+ }
+ immediate = {
+  set_variable = ffpa_na_zone_pacific_west_fired_v2
+  remove_variable = ffpa_na_zone_pacific_west_scheduled_v2
+  # Country -> owned states in precisely the regions checked by the zone trigger.
+  every_scope_state = {
+   limit = {
+    OR = {
+     state_region = s:STATE_CALIFORNIA
+     state_region = s:STATE_OREGON
+     state_region = s:STATE_WASHINGTON
+     state_region = s:STATE_COLORADO
+     state_region = s:STATE_UTAH
+     state_region = s:STATE_NEVADA
+    }
+   }
+   if = {
+    limit = { NOT = { has_modifier = ffpa_na_zone_pacific_west_v2 } }
+    add_modifier = { name = ffpa_na_zone_pacific_west_v2 years = 6 }
+   }
+  }
+ }
+ option = {
+  name = ffpa_na_flavor.115.a
+  default_option = yes
+  custom_tooltip = ffpa_na_zone_pacific_west_tt
+  ai_chance = { factor = 1 }
+ }
+}

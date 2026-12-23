@@ -1,37 +1,5 @@
 # Country counters are authoritative. The JE mirror never accrues a second tick.
 
-ffpa_na_homebase_progress_bar_v2 = {
- name = ffpa_na_homebase_progress_bar_v2
- desc = ffpa_na_homebase_progress_bar_v2_caption
- default_green = yes
- start_value = 0
- min_value = 0
- max_value = 100
- monthly_progress = {
-  progress_condition = {
-   limit = { always = yes }
-   add = { desc = ffpa_usa_ui_snapshot_v2 value = 0 }
-   else = { add = { desc = ffpa_usa_ui_snapshot_v2 value = 0 } }
-  }
- }
-}
-
-ffpa_na_readiness_bar_v2 = {
- name = ffpa_na_readiness_bar_v2
- desc = ffpa_na_readiness_bar_v2_caption
- default_green = yes
- start_value = 0
- min_value = 0
- max_value = 100
- monthly_progress = {
-  progress_condition = {
-   limit = { always = yes }
-   add = { desc = ffpa_usa_ui_snapshot_v2 value = 0 }
-   else = { add = { desc = ffpa_usa_ui_snapshot_v2 value = 0 } }
-  }
- }
-}
-
 ffpa_usa_settlement_bar_v2 = {
  name = ffpa_usa_settlement_bar_v2
  desc = ffpa_usa_settlement_bar_v2_caption

@@ -1,10 +1,3 @@
-ffpa_usa_opening_report_v2 = {
- type = country
- text = { trigger = { ffpa_usa_inherited_readiness_value_v2 >= 70 } localization_key = ffpa_usa_opening_light_v2 }
- text = { trigger = { ffpa_usa_inherited_readiness_value_v2 >= 40 } localization_key = ffpa_usa_opening_mid_v2 }
- text = { trigger = { always = yes } localization_key = ffpa_usa_opening_full_v2 }
-}
-
 ffpa_usa_charter_governance_principles_name_v2 = {
  type = country
  text = { trigger = { has_variable = ffpa_usa_charter_governance_principles_v2 var:ffpa_usa_charter_governance_principles_v2 ?= 1 } localization_key = ffpa_usa_flavor.110.a }
