@@ -1,4 +1,4 @@
 interface:
   display_name: "Victoria 3 Mod Development"
-  short_description: "按目标版本开发、适配和排查 Victoria 3 Mod"
-  default_prompt: "用 $victoria3-mod-development 处理这项 Mod 需求，按目标版本查找相关原版用法和依赖。"
+  short_description: "开发与排查 Victoria 3 Mod，按实机图鉴设计日志和事件界面"
+  default_prompt: "用 $victoria3-mod-development 处理这项 Mod 需求，按目标版本核对原版用法和依赖，涉及界面时先查校准样本并查看实机截图。"

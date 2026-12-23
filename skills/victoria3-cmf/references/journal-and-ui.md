@@ -2,6 +2,12 @@
 
 基线：CMF 1.65.0，2026-09-09 本地源码核对。路径相对 CMF_ROOT；片段需嵌入自有定义，不是完整 Mod，也未实机验证。
 
+## 实机对照
+
+设计界面时沿[视觉校准](../../victoria3-mod-development/references/visual-calibration.md)查图。J01/J02 展示原生按钮与自定义插槽的关系，J04/J04B 展示真实折叠联动。E01–E41 可按 `gui_window` 名检索，E42–E48 用于核对长文、选项和画幅。
+
+CMF 1.68.2 的 J03A、J03B、J03 三种目标条配置均出现粉色纹理，原因未定。先对照 J01 或 C03，再核实目标项目的注入和材质。E36 的电报窗口可见，但记录了 `dynamicgridbox` 的 `direction` 属性错误。两者均保留作异常样本。
+
 ## 样式进度条
 
 适用：原生 scripted progress bar 需要颜色、趋势、目标线或分段。最小文件集合：自有 JE、scripted progress bar、本地化；动态目标/趋势再加 script values。直接读取 CMF 的 `common/journal_entries/com_progress_in_style.txt`、`common/scripted_progress_bars/com_progress_in_style_progress_bars.txt`、`common/scripted_effects/com_progressbar_effects.txt` 和 `gui/com_gui_progressbars.gui`。

@@ -1,6 +1,6 @@
 ---
 name: victoria3-mod-development
-description: 开发、审查和排查 Victoria 3（维多利亚 3）Mod，处理 Paradox Script、版本适配、Mod 冲突和游戏内异常。纯玩法讨论无需使用。
+description: 开发、审查和排查 Victoria 3（维多利亚 3）Mod，处理 Paradox Script、版本适配、Mod 冲突和游戏内异常。设计或审查日志条目、事件窗口、GUI 布局和富文本样式时，主动查阅视觉校准资料与实机截图。纯玩法讨论无需使用。
 ---
 
 # Victoria 3 Mod 开发
@@ -8,6 +8,8 @@ description: 开发、审查和排查 Victoria 3（维多利亚 3）Mod，处理
 以用户指定的版本和 Mod 组合为准。未指定版本时，查安装目录下 `launcher/launcher-settings.json` 的 `rawVersion`。下文示例按 **1.15.3** 核对。
 
 原版字段和用法从 `game/common/` 对应目录的 `.md` 和同类脚本查起。项目约定和测试入口看目标仓库的 `AGENTS.md`、`README.md`。只查与问题有关的部分。
+
+涉及界面设计、排版或显示异常时，先按[视觉校准](references/visual-calibration.md)定位样本，打开对应实机原图，结合控件源码判断。组合布局要对照相关状态，再决定尺寸、位置和样式。只改触发条件或数值时可跳过。
 
 | 遇到的问题 | 从哪里查 |
 | --- | --- |
