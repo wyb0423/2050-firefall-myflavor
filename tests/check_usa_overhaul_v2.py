@@ -337,6 +337,9 @@ def presentation(roots):
         assert wanted == sum((one(guards[key],'is_valid') for key in tests[1:]), []), name
     bars = read('scripted_progress_bars','ffpa_usa_v2_progress_bars')
     assert len(bars) == 9 and not any('_crisis_bar' in n for n in bars)
+    for name, bar in bars.items():
+        assert one(bar, 'desc') == name + '_caption'
+        assert not fields(bar, 'second_desc'), f'{name}: one counter, one caption'
     assert 'ffpa_usa_science_phases_v2' in gui and 'ffpa_usa_mandate_strain_bar_v2' in gui
     paths = set()
     for source in (read('journal_entry_groups','ffpa_usa_regional_works_group'),
@@ -392,6 +395,7 @@ class Recovery(Script):
         self.effects = EFFECTS
         self.triggers = TRIGGERS
         self.values = catalog('script_values', 'ffpa_usa_v2_common_values','ffpa_usa_v2_presentation')
+        self.tooltips = []
         self.country.update(inactive=set(), bars={}, owned=set(), capital=None, currently_enacting_law=None)
 
     def cond(self, block, c=None, p=None):
@@ -405,6 +409,9 @@ class Recovery(Script):
                 ok = v in c['inactive']
             elif k == 'exists' and v.startswith('var:'):
                 ok = v[4:] in c['variables']
+            elif k.startswith('var:') and op == '?=' and isinstance(v, list):
+                target = c['variables'].get(k[4:])
+                ok = target is not None and self.cond(v, target, c)
             elif k == 'NOR':
                 ok = not self.cond(['OR','=',v],c,p)
             else:
@@ -430,12 +437,14 @@ class Recovery(Script):
         for k, op, v in entries(block):
             if k == 'add_modifier' and isinstance(v,str):
                 v = ['name','=',v]
-            if not k.startswith(('je:', 'ig:')) and k not in ('add_journal_entry','ordered_scope_state'):
+            if not k.startswith(('je:', 'ig:')) and k not in ('add_journal_entry','ordered_scope_state','custom_tooltip'):
                 pending.extend([k,op,v])
                 continue
             super().run(pending,c,p)
             pending = []
-            if k.startswith('ig:'):
+            if k == 'custom_tooltip':
+                self.tooltips.append(v)
+            elif k.startswith('ig:'):
                 assert op == '?='
             elif k == 'ordered_scope_state':
                 assert not c['states']
@@ -458,6 +467,80 @@ class Recovery(Script):
         self.now += 1  # A renewed ten-year benefit would now have a different expiry.
         self.run(name)
         assert not self.events and first == self.country, (name,first,self.country,self.events)
+
+
+def predecessor_ui():
+    compact = JOURNALS['je_ffpa_na_interstate_compact_v2']
+    assert one(compact, 'possible') == parse('hidden_trigger = { ffpa_na_is_predecessor_v2 = yes }')
+    invalid, dormant = fields(compact, 'outcome')
+    assert one(invalid, 'flags') == ['hidden', 'invalid_outcome']
+    assert one(invalid, 'effect') == parse('ffpa_na_v2_on_country_formed = yes')
+    assert one(dormant, 'flags') == ['hidden'] and one(dormant, 'trigger') == parse('always = no')
+    for action, lane in [('propose_compact', 'trade'), ('coordinate_standards', 'standards')]:
+        gate = TRIGGERS[f'ffpa_na_can_{action}_v2']
+        assert one(gate, 'hidden_trigger') == parse('ffpa_na_is_predecessor_v2 = yes')
+        assert not fields(gate, 'ffpa_na_is_predecessor_v2')
+        assert [one(t, 'text') for t in fields(gate, 'custom_tooltip')] == [
+            f'ffpa_na_{lane}_cooldown_tt', f'ffpa_na_{lane}_partner_tt']
+
+    custom = read('customizable_localization', 'ffpa_na_predecessor_v2')
+    sim = Recovery()
+    def rendered(key):
+        return next(one(t, 'localization_key') for t in fields(custom[key], 'text')
+                    if sim.cond(one(t, 'trigger')))
+    for value in (0, 24.75, 25, 39.75, 40, 49.75, 50, 69.75, 70, 74.75, 75, 100):
+        sim.country['variables']['ffpa_na_readiness_v2'] = value
+        stage = sum(value >= n for n in (25, 50, 75))
+        assert rendered('ffpa_na_compact_stage_v2') == f'ffpa_na_compact_stage_{stage}_v2'
+        tier = 'full' if value < 40 else 'mid' if value < 70 else 'light'
+        assert rendered('ffpa_na_inheritance_band_v2') == f'ffpa_na_inheritance_{tier}_v2'
+
+    options = fields(EVENTS['ffpa_na_flavor.100'], 'option')
+    assert len(options) == 6
+    for route, option in enumerate(options[:5], 1):
+        assert one(option, 'ffpa_na_preview_route_v2') == one(
+            one(option, 'hidden_effect'), 'ffpa_na_select_route_v2') == parse(f'ROUTE = {route}')
+        assert one(option, 'custom_tooltip').endswith('_tt')
+        sim.country['variables']['ffpa_na_homebase_route_v2'] = route
+        assert rendered('ffpa_na_homebase_industry_v2') == one(option, 'name')
+    assert one(options[5], 'default_option') == 'yes'
+    assert one(options[5], 'ffpa_na_preview_route_v2') == parse('ROUTE = var:ffpa_na_homebase_route_v2')
+    assert not fields(options[5], 'custom_tooltip')
+    # Exercise the actual option, including its preview and hidden state changes.
+    sim.country['country_definition'] = 'cd:ZZZGEORGIA'
+    state = sim.scope(state_region='s:STATE_GEORGIA', owner=sim.country)
+    sim.scopes['ffpa_na_project_state'] = state
+    variables = sim.country['variables']
+    variables.update(ffpa_na_homebase_state_v2=state, ffpa_na_homebase_serial_v2=1)
+    for current, progress, ticket in [(None, 0, 1), (3, 0, 1), (3, 20, 0)] + [
+            (route, 20, 1) for route in range(1, 6)]:
+        for choice, option in enumerate(options, 1):
+            sim.scopes['ffpa_na_project_ticket'] = ticket
+            variables.update(ffpa_na_homebase_choosing_v2=1, ffpa_na_homebase_progress_v2=progress)
+            if current is None:
+                variables.pop('ffpa_na_homebase_route_v2', None)
+            else:
+                variables['ffpa_na_homebase_route_v2'] = current
+            intro = 'rebid' if progress else 'first_bid'
+            assert rendered('ffpa_na_homebase_orders_v2') == f'ffpa_na_homebase_{intro}_v2'
+            sim.tooltips.clear()
+            sim.run(option)
+            change = ticket == 1 and choice <= 5 and choice != current
+            hint = 'reset' if change else 'keep'
+            expected = [f'ffpa_na_homebase_{hint}_tt'] if progress and ticket == 1 else []
+            assert sim.tooltips == expected + fields(option, 'custom_tooltip'), (current, progress, ticket, choice, sim.tooltips)
+            assert variables.get('ffpa_na_homebase_route_v2') == (choice if change else current)
+            assert variables['ffpa_na_homebase_progress_v2'] == (0 if change else progress)
+    for lang in ('english', 'simp_chinese'):
+        path = ROOT / 'localization' / lang / f'ffpa_na_predecessor_v2_l_{lang}.yml'
+        loc = parse_loc(path.read_text(encoding='utf-8-sig'), lang)
+        for block in custom.values():
+            assert all(one(t, 'localization_key') in loc for t in fields(block, 'text'))
+        assert 'ffpa_na_compact_stage_v2' in loc['je_ffpa_na_interstate_compact_v2_reason']
+        assert 'ffpa_na_homebase_orders_v2' in loc['ffpa_na_flavor.100.desc']
+        for key in ('ffpa_na_homebase_reset_tt', 'ffpa_na_homebase_keep_tt'):
+            assert 'ffpa_na_homebase_progress_value_v2' in loc[key] and 'ffpa_na_homebase_industry_v2' in loc[key]
+    print('PASS: single captions, compact eligibility, 12 milestone cases and 48 order previews vs outcomes.')
 
 
 def recovery():
@@ -582,5 +665,6 @@ if __name__ == '__main__':
     mandate()
     presentation([ROOT, args.firefall_root, args.techres_root, args.game_root])
     language()
+    predecessor_ui()
     lifecycle()
     recovery()

@@ -155,13 +155,13 @@ ffpa_na_can_sign_transit_v2 = {
 }
 
 ffpa_na_can_propose_compact_v2 = {
- ffpa_na_is_predecessor_v2 = yes
+ hidden_trigger = { ffpa_na_is_predecessor_v2 = yes }
  custom_tooltip = { text = ffpa_na_trade_cooldown_tt NOT = { has_variable = ffpa_na_trade_cooldown_v2 } }
  custom_tooltip = { text = ffpa_na_trade_partner_tt any_country = { ffpa_na_trade_candidate_v2 = { ACTOR = root } } }
 }
 
 ffpa_na_can_coordinate_standards_v2 = {
- ffpa_na_is_predecessor_v2 = yes
+ hidden_trigger = { ffpa_na_is_predecessor_v2 = yes }
  custom_tooltip = { text = ffpa_na_standards_cooldown_tt NOT = { has_variable = ffpa_na_standards_cooldown_v2 } }
  in_default = no
  custom_tooltip = { text = ffpa_na_standards_partner_tt any_country = { ffpa_na_standards_partner_v2 = yes } }

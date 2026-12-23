@@ -135,6 +135,23 @@ ffpa_na_initialize_homebase_v2 = {
  }
 }
 
+# Country scope. Read the live order before selection. Deferral passes the current route.
+ffpa_na_preview_route_v2 = {
+ if = {
+  limit = {
+   ffpa_na_homebase_same_project_v2 = yes
+   has_variable = ffpa_na_homebase_choosing_v2
+   has_variable = ffpa_na_homebase_route_v2
+   ffpa_na_homebase_progress_value_v2 > 0
+  }
+  if = {
+   limit = { var:ffpa_na_homebase_route_v2 ?= $ROUTE$ }
+   custom_tooltip = ffpa_na_homebase_keep_tt
+  }
+  else = { custom_tooltip = ffpa_na_homebase_reset_tt }
+ }
+}
+
 ffpa_na_select_route_v2 = {
  if = {
   limit = { ffpa_na_homebase_same_project_v2 = yes has_variable = ffpa_na_homebase_choosing_v2 }

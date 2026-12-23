@@ -21,6 +21,7 @@ ffpa_na_flavor.100 = {
  }
  option = {
   name = ffpa_na_flavor.100.a
+  ffpa_na_preview_route_v2 = { ROUTE = 1 }
   custom_tooltip = ffpa_na_homebase_timber_tt
   hidden_effect = { ffpa_na_select_route_v2 = { ROUTE = 1 } }
   ai_chance = {
@@ -35,6 +36,7 @@ ffpa_na_flavor.100 = {
  }
  option = {
   name = ffpa_na_flavor.100.b
+  ffpa_na_preview_route_v2 = { ROUTE = 2 }
   custom_tooltip = ffpa_na_homebase_mining_tt
   hidden_effect = { ffpa_na_select_route_v2 = { ROUTE = 2 } }
   ai_chance = {
@@ -49,6 +51,7 @@ ffpa_na_flavor.100 = {
  }
  option = {
   name = ffpa_na_flavor.100.c
+  ffpa_na_preview_route_v2 = { ROUTE = 3 }
   custom_tooltip = ffpa_na_homebase_food_tt
   hidden_effect = { ffpa_na_select_route_v2 = { ROUTE = 3 } }
   ai_chance = {
@@ -63,6 +66,7 @@ ffpa_na_flavor.100 = {
  }
  option = {
   name = ffpa_na_flavor.100.d
+  ffpa_na_preview_route_v2 = { ROUTE = 4 }
   custom_tooltip = ffpa_na_homebase_manufacturing_tt
   hidden_effect = { ffpa_na_select_route_v2 = { ROUTE = 4 } }
   ai_chance = {
@@ -77,6 +81,7 @@ ffpa_na_flavor.100 = {
  }
  option = {
   name = ffpa_na_flavor.100.e
+  ffpa_na_preview_route_v2 = { ROUTE = 5 }
   custom_tooltip = ffpa_na_homebase_transport_tt
   hidden_effect = { ffpa_na_select_route_v2 = { ROUTE = 5 } }
   ai_chance = {
@@ -91,6 +96,7 @@ ffpa_na_flavor.100 = {
  }
  option = {
   name = ffpa_na_flavor.100.defer
+  ffpa_na_preview_route_v2 = { ROUTE = var:ffpa_na_homebase_route_v2 }
   default_option = yes
   if = { limit = { ffpa_na_homebase_same_project_v2 = yes } remove_variable = ffpa_na_homebase_choosing_v2 }
   ai_chance = { factor = 0 }

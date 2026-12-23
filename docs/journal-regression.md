@@ -108,7 +108,9 @@
 | `continental_union` | `ui_union_effects` | `mainland_bar` | 0–49，分裂州不计，周检不推进施政。40 区与统一后均可选方针 |
 | `federal_mandate` | `ui_mandate_effects` | `mandate_cycle_bar` | 0–48，签署后每月 +1，24 听证，48 验收。无在途法案或修复时暂停 |
 
-- 九条定义在 `common/scripted_progress_bars/ffpa_usa_v2_progress_bars.txt`。原生条用 `default_green`，由国家数值镜像，月增量为零。预测只读。检查双语 `desc`、`second_desc` 单行，读档首帧与下月没有重复加点。
+- 九条定义在 `common/scripted_progress_bars/ffpa_usa_v2_progress_bars.txt`。原生条用 `default_green`，由国家数值镜像，月增量为零。预测只读。中英文均由 `desc` 单行显示一次读数，省略 `second_desc`。核对 0、20、满值时分母完整，读档首帧与下月没有重复加点。
+- 原乡实业从日志按钮打开 `ffpa_na_flavor.100`，首次选业和零进度时不提示损失。选农牧与食品并拨款后再选，核对正文行业与 20 点进度，留在原行业或暂缓均保留 20 点，改选铁路与港运应先提示损失再归零，拨款冷却不变。
+- 大陆州际协约在建国前显示月增量、下一档和建国影响。检查没有“永不”和逐国资格列表，通商与标准按钮仍解释各自的伙伴条件和冷却。协调标准后在 `ffpa_na_flavor.123` 采用邻州标准，核对预备度增加 15 再加 5，建国后仍走原有结算。
 - 施政压力 `ffpa_usa_mandate_strain_bar_v2` 只挂 `custom_widget_container_4`，使用 `default_bad` 与反向语义。复用危机区和红条模板，标题无冒号，进度为压力除以 12。零值整区隐藏。依次复测审计抵消、连续风险、健康清零、12 停摆、修复每月减 1 与 48 个月原处罚期限。
 - `je_group_ffpa_usa_regional_works` 另列 `je_ffpa_usa_region_*` 八项。依次检查 `northeast_corridor`、`great_lakes`、`tva_grid`、`gulf_energy`、`heartland_grain`、`pacific_silicon`、`sunbelt_aerospace`、`rocky_minerals`。在 `gui/ffpa_north_american_cmf.gui` 的第 4 槽逐州跳转，缺州、缺建筑或归属变化均不得误发永久州修正。
 - 运行 `tests/check_usa_overhaul_v2.py` 和 `tests/check_cmf_presentation.py`。另按[北美细则](development/north-america.md)检查占位图片、财政支出隔离、按钮门槛和同版连续恢复。
