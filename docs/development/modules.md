@@ -74,6 +74,12 @@ FFPA Firefall Flavor Pack
 
 本项目不得重新定义、复制或调用该 Mod 的 `ffpa_refresh_innovation_cap`、统一战争对象、制度、贸易 PM、殖民评分或 define。双方只分别向原版启动/月度 on_action 登记唯一的模块包装入口。
 
+### 战后过渡法接口
+
+`tools/generate_postwar_compat.py` 读取实际播放集，以 Core Balance 的 Mod ID 判断六法是否启用。Core 必须先于本包加载。切换时按 [README](../../README.md#战后过渡法兼容) 同时重建理念和美国制宪文件。未启用 Core 时，理念补丁只含注释，制宪按其余依赖生成。
+
+`tools/postwar_ideologies.tsv` 管理 33 个理念的 55 处立场。生成的 `common/ideologies/zzzz_ffpa_postwar_ideologies.txt` 只对本包的 `ideology_ffpa_*` 做 `INJECT`，逐组保留源立场与顺序。52 组追加一项意见。新设三组仅含该过渡法意见，分别是共和保守主义的配给和医疗站、乡村自治主义的医疗站。小市民不新增军制立场。Core 管理其他来源的理念和法律，双方不互相重复注入。三国的 `00_ffpa_*_governments.txt` 在通用看守委员会政府之前匹配。
+
 ## 外部 Tech & Res Auto PM Adapter 接口
 
 Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-adapter`：

@@ -1,6 +1,6 @@
 """Execute the actual charter script subset and audit its installed-source rule generation.
 
-Requires --game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR
+Pass --game-root GAME --load-order LOAD, or --game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR
 --upstream FIREFALL --upstream FIREFALL_COMPAT.
 This does not emulate native law activation callbacks or engine event scheduling.
 """
@@ -8,7 +8,8 @@ import argparse
 import copy
 import itertools
 from pathlib import Path
-from script_support import ROOT, definitions, entries, fields, one
+from script_support import ROOT, definitions, entries, fields, one, parse
+from generate_postwar_compat import GROUPS, read_playset
 from generate_usa_charter_rules import CHOICES, CHOICES_V2, load_laws, render
 
 P='ffpa_usa_charter_'
@@ -17,9 +18,12 @@ P='ffpa_usa_charter_'
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--game-root',type=Path,required=True)
-    parser.add_argument('--upstream',type=Path,action='append',default=[])
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--upstream',type=Path,action='append',default=[])
+    group.add_argument('--load-order',type=Path)
     args=parser.parse_args()
-    laws=load_laws([args.game_root,*args.upstream,ROOT])
+    mods,core = read_playset(args.load_order) if args.load_order else ([*args.upstream,ROOT], None)
+    laws=load_laws([args.game_root,*mods])
     for path,text in render(laws).items():assert (ROOT/path).read_text()==text,path
     effects=definitions(ROOT/'common/scripted_effects/ffpa_north_american_charter.txt')
     effects.update(definitions(ROOT/'common/scripted_effects/ffpa_north_american_effects.txt'))
@@ -46,7 +50,12 @@ def main():
                 if law==k:return True
         return False
 
-    def subst(block,params):return [subst(v,params) if isinstance(v,list) else params.get(v[1:-1],v) if v.startswith('$') and v.endswith('$') else v for v in block]
+    def subst(token,params):
+        if isinstance(token, list):
+            return [subst(v, params) for v in token]
+        for key, value in params.items():
+            token = token.replace('$' + key + '$', value)
+        return token
 
     def cond(block):
         result=[]
@@ -109,6 +118,8 @@ def main():
             elif k=='activate_law':
                 law=v.removeprefix('law_type:');activated.append(law)
                 if law not in context['blocked_laws']:current[one(laws[law],'group')]=law
+                if context.get('v2'):
+                    continue  # Don't dispatch the retired v1 callback for v2 fixtures.
                 execute(effects[P+'enactment_ended_v1'])  # Even unexpected re-entry cannot renew a closed charter.
                 # A synchronous activation callback must not sign or charge a second time.
                 execute(effects[P+'sign_v1'])
@@ -179,22 +190,83 @@ def main():
         return next(one(r,'localization_key') for r in explanations if cond(one(r,'trigger')))
 
     assert not cond(rules) and reason() == P+'structure_incomplete_v2'
-    valid = 0
-    for draft_v2 in itertools.product(range(5), repeat=4):
-        final = current.copy()
-        for (chapter, candidates), index in zip(CHOICES_V2.items(), draft_v2):
-            state[P+chapter+'_v2'] = index
-            if index:
-                chosen = candidates[index-1]
-                if not has(chosen, True):
-                    final[one(laws[chosen],'group')] = chosen
-        expected = compatible(final)
-        assert cond(rules) == expected, (draft_v2,final,reason())
-        label = reason()
-        assert (label == P+'structure_ok_v2') if expected else label.startswith(P+'rule_v2_')
-        valid += expected
-    assert 0 < valid < 625
-    print(f'PASS: 625 v2 charter combinations and first conflict explanations ({valid} compatible in fixture).')
+    def matrix(label_set):
+        valid = 0
+        for draft_v2 in itertools.product(range(5), repeat=4):
+            final = current.copy()
+            for (chapter, candidates), index in zip(CHOICES_V2.items(), draft_v2):
+                state[P+chapter+'_v2'] = index
+                if index:
+                    chosen = candidates[index-1]
+                    if not has(chosen, True):
+                        final[one(laws[chosen],'group')] = chosen
+            expected = compatible(final)
+            assert cond(rules) == expected, (draft_v2,final,reason())
+            label = reason()
+            assert (label == P+'structure_ok_v2') if expected else label.startswith(P+'rule_v2_')
+            valid += expected
+        assert 0 < valid < 625
+        print(f'PASS: {label_set}: 625 v2 charter combinations and first conflict explanations ({valid} compatible in fixture).')
+
+    matrix('baseline')
+    if 'law_ffpa_provisional_council' in laws:
+        reset()
+        current['lawgroup_governance_principles'] = 'law_presidential_republic'
+        for law, group in GROUPS.items():
+            assert one(laws[law], 'group') == group and not fields(laws[law], 'parent')
+            current[group] = law
+        matrix('six temporary laws')
+
+        def check_draft(gov, power, economy, allowed):
+            for chapter, index in zip(CHOICES_V2, (gov, power, economy, 0)):
+                state[P+chapter+'_v2'] = index
+            assert cond(rules) == allowed, (gov, power, economy, reason())
+            assert (reason() == P+'structure_ok_v2') == allowed
+
+        check_draft(0, 0, 0, True)   # A unanimous vote to retain the six legal starting choices.
+        check_draft(2, 0, 0, False)  # Parliamentary republic with a retained caretaker council.
+        check_draft(0, 0, 3, False)  # Command economy with a retained caretaker council.
+        check_draft(0, 3, 3, True)   # Simultaneous switch to technocracy, command economy.
+        check_draft(3, 3, 4, True)   # Replacing the rationing system permits cooperative ownership.
+        current[one(laws['law_factory_councils'], 'group')] = 'law_factory_councils'
+        check_draft(0, 0, 0, False)
+        assert 'law_ffpa_emergency_rationing' in reason() or 'law_factory_councils' in reason()
+        # If the engine refuses command economy while the council is still in
+        # office, the next attempt must apply only the remaining economic law.
+        del current[one(laws['law_factory_councils'], 'group')]
+        check_draft(0, 3, 3, True)
+        v2 = definitions(ROOT/'common/scripted_effects/ffpa_usa_politics_v2.txt')
+        signing = one(v2[P+'sign_v2'], 'if')
+        applications = fields(signing, P+'apply_law_v2')
+        success = one(one(signing, 'if'), 'limit')
+        assert len(applications) == 16
+        context.update(v2=True, blocked_laws={'law_command_economy'})
+        for expected, accepted in ((['law_command_economy', 'law_technocracy'], False),
+                                   (['law_command_economy'], True), ([], True)):
+            activated.clear()
+            for application in applications:
+                params = {k: value for k, _, value in entries(application)}
+                execute(subst(v2[P+'apply_law_v2'], params))
+            assert activated == expected and cond(success) == accepted
+            assert (P+'changed_economic_system_v2' in state) == accepted
+            assert P+'changed_distribution_of_power_v2' in state
+            context['blocked_laws'].clear()
+        print('PASS: retained and replaced transition laws, factory council conflicts and partial v2 retry.')
+
+    if core:
+        # Replay the original 625 cases without the optional package. The loaded
+        # installation is never swapped to the other profile during the test.
+        active = laws, rules, explanations
+        laws = load_laws([args.game_root, *(root for root in mods if root != core)])
+        disabled = render(laws)
+        assert not any('law_ffpa_' in text for text in disabled.values())
+        rules = one(parse(disabled['common/scripted_triggers/ffpa_north_american_charter_rules.txt']),
+                    P+'structure_valid_v2')
+        messages = parse(disabled['common/customizable_localization/ffpa_north_american_charter_rules.txt'])
+        explanations = fields(one(messages, P+'structure_reason_v2'), 'text')
+        reset()
+        matrix('Core disabled')
+        laws, rules, explanations = active
 
     reset();execute(effects[P+'initialize_v1']);assert not queue and expiry[P+'deadline_v1']==60
     draft((2,1,1));assert cond(triggers[P+'can_sign_v1'])
@@ -263,7 +335,6 @@ def main():
         assert one(actions[hook], 'on_actions') == [wrapper]
         assert one(actions[wrapper], 'effect') == [P + 'v2_enactment_' + phase, '=', 'yes']
     # Exercise the dormant effects in their original order, without reconnecting them.
-    from script_support import parse
     formed = parse('''if = {
         limit = { country_definition = cd:USA NOT = { has_variable = ffpa_usa_charter_requested_v1 } }
         ffpa_usa_charter_initialize_v1 = yes ffpa_usa_charter_open_v1 = yes

@@ -2,7 +2,7 @@
 
 python3 tests/check_global_ig_positions.py --game-root GAME \
     --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR \
-    --upstream FIREFALL --upstream FIREFALL_COMPAT
+    --upstream FIREFALL --upstream FIREFALL_COMPAT [--load-order LOAD]
 """
 import argparse
 from copy import deepcopy
@@ -14,6 +14,7 @@ import re
 from script_support import ROOT, definitions, entries, fields, one, parse
 
 import generate_global_ig_compat as gen
+import generate_postwar_compat as postwar
 
 
 def source_checks(roots):
@@ -358,18 +359,76 @@ def existing_contracts():
     print('PASS: Rhomaic assertions and additive startup/formation/monthly registration.')
 
 
-def usa_definition_checks(roots):
+def postwar_checks(database, laws):
+    """Verify the optional group replacements against the unchanged IG fixtures."""
+    from collections import Counter
+    patches = definitions(ROOT / postwar.OUTPUT)
+    if not patches:
+        assert 'law_ffpa_provisional_council' not in laws
+        return
+    expected = postwar.stance_table()
+    actual = {}
+    additions = set()
+    for raw, patch in patches.items():
+        assert raw.startswith('INJECT:ideology_ffpa_'), raw
+        key = raw.removeprefix('INJECT:')
+        source = database['common/ideologies', key]
+        actual[key] = {}
+        for group, op, block in entries(patch):
+            assert op == '='
+            old = fields(source, group)
+            if not old:
+                additions.add((key, group))
+            assert len(old) <= 1 and block[:-3] == (old[0] if old else []), (key, group)
+            law, op, stance = block[-3:]
+            assert op == '=' and postwar.GROUPS[law] == group and law not in actual[key], (key, group)
+            if law in laws:
+                assert one(laws[law], 'group') == group
+            actual[key][law] = stance
+    assert actual == expected and len(actual) == 33 and additions == postwar.EXTRA
+    assert Counter(law for row in actual.values() for law in row) == dict(
+        zip(postwar.GROUPS, [18, 8, 5, 8, 9, 7]))
+    assert 'ideology_ffpa_global_ig_civil_patriotism' not in actual
+    assert actual['ideology_ffpa_usa_states_rights_v2']['law_ffpa_local_defense_corps'] == 'approve'
+    assert actual['ideology_ffpa_usa_defense_baseline_v2']['law_ffpa_local_defense_corps'] == 'disapprove'
+    print('PASS: 33 Flavor Pack ideologies, 52 intact law groups, three new opinions and 55 postwar stances.')
+
+
+def usa_definition_checks(roots, load_order=None):
+    playset = None
+    if load_order:
+        mods, core = postwar.read_playset(load_order)
+        playset = [roots[0], *mods]
     from itertools import product
     from generate_usa_charter_rules import load_laws
-    laws = load_laws([*roots, ROOT])
+    laws = load_laws([*roots, ROOT] if playset is None else playset)
+    if playset is not None:
+        outputs = postwar.build(playset, core is not None)
+        for path, generated in outputs.items():
+            assert (ROOT / path).read_bytes() == generated.encode('utf-8'), path
+        # Resolve the same other dependencies without Core, including both charter versions.
+        inactive = postwar.build([p for p in playset if p != core], False)
+        assert not any('law_ffpa_' in text for text in inactive.values())
+        assert not parse(inactive[postwar.OUTPUT])
+        for folder in ('common', 'events', 'localization'):
+            for path in (ROOT / folder).rglob('*'):
+                if path.suffix in ('.txt', '.yml') and path.relative_to(ROOT).as_posix() not in outputs:
+                    assert 'law_ffpa_' not in path.read_text(encoding='utf-8-sig'), path
+        print('PASS: active playset generated files and Core-disabled profile with no transitional references.')
     files = gen.source_files([*roots, ROOT])
     database = {}
     for rel, (_, _, path) in sorted(files.items(), key=lambda item: (item[1][0], item[0])):
         category = Path(rel).parent.as_posix()
         if category not in ('common/government_types', 'common/ideologies', 'common/scripted_effects', 'common/scripted_triggers'): continue
         for key, body in gen.objects(path.read_text(encoding='utf-8-sig')):
+            if rel == postwar.OUTPUT:
+                # This exact optional injection is validated against its unmodified
+                # pre-image below, before checking the regional source contracts.
+                assert key.startswith('INJECT:ideology_ffpa_'), (rel, key)
+                continue
             assert not key.startswith('INJECT:'), (rel, key)
             database[category, key.removeprefix('REPLACE:').removeprefix('REPLACE_OR_CREATE:')] = parse(body)[2]
+    postwar_checks(database, laws)
     ideologies = definitions(ROOT / 'common/ideologies/ffpa_north_american_ideologies.txt')
     governments = definitions(ROOT / 'common/government_types/00_ffpa_american_governments.txt')
     assert len(ideologies) == 22 and len(governments) == 15
@@ -412,6 +471,7 @@ def usa_definition_checks(roots):
                 children = [possible([k, o, v], tag, active, regency, domain) for k, o, v in entries(value)]
                 result = {'AND': all(children), 'OR': any(children), 'NOT': not all(children), 'NOR': not any(children)}[key]
             elif key == 'country_definition': result = value == 'cd:' + tag
+            elif key == 'has_law': result = value.removeprefix('law_type:') in active
             elif key == 'has_law_or_variant': result = has_law(active, value)
             elif key == 'country_has_voting_franchise': result = possible(franchise, tag, active, regency, domain) == (value == 'yes')
             elif key == 'has_gov_regency': result = regency == (value == 'yes')
@@ -478,6 +538,39 @@ def usa_definition_checks(roots):
             if expected in ('federal_government', 'federal_cabinet', 'single_party_federal', 'single_party_parliamentary'):
                 assert one(block, 'new_leader_on_reform_government') == ('yes' if governance == 'parliamentary_republic' else 'no')
     assert reached == governments.keys()
+    if 'law_ffpa_provisional_council' in laws:
+        active = {'law_presidential_republic', 'law_ffpa_provisional_council'}
+        assert not possible(franchise, 'USA', active)
+        # Earlier filenames win when a country-specific government and the
+        # generic council fallback both match the same constitutional setup.
+        gov_files = {p.name: p for root in (playset or [*roots, ROOT])
+                     for p in (root / 'common/government_types').glob('*.txt')}
+        general = gov_files['02_ffpa_provisional_council.txt']
+        generic = definitions(general)['gov_ffpa_provisional_council']
+        assert general.name < gov_files['02_presidential_republics.txt'].name
+        assert possible(one(generic, 'possible'), 'ZZZRHONE', active)
+        for tag, region, expected in (
+                ('USA', 'american', 'gov_ffpa_usa_presidential_directorate'),
+                ('TUR', 'turkish', 'gov_ffpa_turkish_presidential_state'),
+                ('BYZ', 'byzantine', 'gov_ffpa_byzantine_presidential_oligarchy')):
+            filename = f'00_ffpa_{region}_governments.txt'
+            assert filename < general.name and gov_files[filename] == ROOT / 'common/government_types' / filename
+            region_govs = definitions(gov_files[filename])
+            matches = [k for k, b in region_govs.items() if possible(one(b, 'possible'), tag, active)]
+            assert matches == [expected], (tag, matches)
+            assert one(region_govs[expected], 'transfer_of_power') == 'dictatorial'
+        tur = definitions(ROOT / 'common/scripted_triggers/ffpa_turkish_route_pillars.txt')
+        reform = tur['ffpa_tur_reform_defense_laws_v2']
+        for army, expected in [('law_ffpa_local_defense_corps', False), ('law_professional_army', True),
+                               ('law_mass_conscription', True)]:
+            assert possible(reform, 'TUR', {army}) == expected, army
+        byz = definitions(ROOT / 'common/scripted_effects/ffpa_permanent_governance_effects.txt')
+        reform = byz['ffpa_start_byz_military_register_professional_v1']
+        limit = one(one(reform, 'if'), 'limit')
+        assert not possible(limit, 'BYZ', {'law_ffpa_local_defense_corps'})
+        assert possible(limit, 'BYZ', {'law_professional_army'})
+        assert one(one(reform, 'else'), 'activate_law') == 'law_type:law_professional_army'
+        print('PASS: non-voting councils in USA, TUR and BYZ; local defense does not satisfy army reforms.')
 
     effect = (ROOT / 'common/scripted_effects/ffpa_north_american_identity.txt').read_text()
     # This is the contract permitting the charter check to isolate this call.
@@ -509,8 +602,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--game-root', type=Path, required=True)
     parser.add_argument('--upstream', type=Path, action='append', default=[])
+    parser.add_argument('--load-order', type=Path, help='also check the optional postwar overlay and governments')
     args = parser.parse_args()
     source_checks([args.game_root, *args.upstream])
     script_checks()
     existing_contracts()
-    usa_definition_checks([args.game_root, *args.upstream])
+    usa_definition_checks([args.game_root, *args.upstream], args.load_order)

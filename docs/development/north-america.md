@@ -36,7 +36,7 @@
 
 ## 生成与验收
 
-- `tools/generate_usa_consolidated_modifiers.py` 生成五组效果、修正和双语文本。`tools/generate_usa_charter_rules.py` 由终态法律库生成四编 16 法的结构检查和原因。第四编只换公民权、高教或电力其中一组。与 `tools/generate_global_ig_compat.py` 同用 `--game-root GAME`，依次传 `--upstream` CMF、KAI、Tech & Res、WWR、Firefall、兼容包。
+- `tools/generate_usa_consolidated_modifiers.py` 生成五组效果、修正和双语文本。`tools/generate_usa_charter_rules.py` 由终态法律库生成四编 16 法的结构检查和原因。第四编只换公民权、高教或电力其中一组。用 [过渡法兼容入口](../../README.md#战后过渡法兼容) 统一生成并检查，清单须包含本包。独立调用美国规则生成器时，按顺序传入 `--game-root GAME` 和各项 `--upstream`，含启用的 Core Balance。结构注入只接收 Core 在原有互斥表上增加的过渡法。四编的备选和顺序保持不变。
 - `common/scripted_progress_bars/ffpa_usa_v2_progress_bars.txt` 登记七条，原生月增量为零。`tools/generate_cmf_project_widgets.py` 生成逐州清单和只读预测。条、横幅及危机区见[回归清单](../journal-regression.md)。上述生成器均运行 `--check`。
 - 运行 `python3 tests/check_usa_overhaul_v2.py --game-root GAME --firefall-root FIREFALL --techres-root TECHRES`。`CONTENT_LOAD` 指向实际清单以核对全栈槽位。无清单时专项只核四个目录，仍须单跑 `tests/check_playset_guardrails.py`。保留 `tests/check_usa_governance.py` 的 `Script` 及旧专项覆盖。
 - 按[验收计划第 5 节](../superpowers/plans/2026-12-19-usa-overhaul-codex-execution-plan.md)复验全部五组。静态模拟不能证明原生激活、存档、外交、生产、政党选名、画面或弹窗顺序。

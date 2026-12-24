@@ -26,6 +26,23 @@ Community Mod Framework → Kuromi’s AI → Tech & Res → Auto-Apply PMs → 
 
 已通过定义差异、兼容副本等价性、分配脚本子集、国家接续及本地化检查。未启动游戏；实际立法支持、领袖优先级、AI、初始化时序和存读档仍待实机验证。
 
+## 战后过渡法兼容
+
+配合 Core Balance 使用时，33 个本包理念对六项过渡法有 55 处明确立场。美国的州权保守主义者支持地方护卫团，本土防卫派倾向保留常备军。小市民不额外支持该军制。看守委员会沿用非选举的总统共和政府。土耳其国防改革和东罗马职业军登记保留原有军制条件。
+
+美国制宪仍有四编、16 项候选法。已有过渡法可由保留票延续。签署前与实施后均检查整套法律，看守委员会要求总统共和，禁止与计划经济并存。应急配给与工厂委员会等制度冲突。实施部分失败后，已生效章节会保留，重试只补尚未通过的章节。
+
+当前产物按启用 Core Balance 的播放集生成。**启停 Core Balance 或更改法律来源后**，将 GAME 和 LOAD 分别换成游戏的 `game` 目录和新播放集的 `content_load.json`，在本仓库运行以下命令。若清单中没有 Core Balance，生成器会同时撤下过渡法理念和制宪引用。切换在新局前完成。
+
+```sh
+python3 tools/generate_postwar_compat.py --game-root GAME --load-order LOAD
+python3 tools/generate_postwar_compat.py --game-root GAME --load-order LOAD --check
+python3 tests/check_usa_charter.py --game-root GAME --load-order LOAD
+python3 tests/check_global_ig_positions.py --game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR --upstream FIREFALL --upstream FIREFALL_COMPAT --load-order LOAD
+```
+
+立场来源见[本包过渡法立场表](tools/postwar_ideologies.tsv)。`-` 表示该理念不增加相应意见。固定上游参数用于复核既有全球理念，法律和当前可选兼容使用实际播放集。检查覆盖启用和移除 Core Balance 时的生成差异、现有立场保留、三国政府与两项军制改革条件。原生立法支持率和最终接班人须在游戏内另验。
+
 ## CMF 日志与事件表现
 
 需要订阅并启用 CMF（Workshop `3385002128`；本次源码核对版本 1.68.2），在本合集之前加载。
@@ -138,7 +155,7 @@ USA 直接拥有48个大陆州及哥伦比亚特区的全部省份、且当前�
 
 AI 专用战略仅增加登记目标的州价值与归还／征服评分；不强制宣战或吞并。目标按省份追踪，活动检查限定目标州区域（当前地图最多 159 省）。仅清理本模块新增、未观察到外部来源且所在区域未取得领土的临时宣称；重复授予宣称的回调语义尚未实测，不能保证识别所有外部来源。
 
-本阶段仅完成脚本与静态核对；未启动游戏，日志激活、州选择器、宏展开、宣称回调、法律激活顺序及原生副作用、AI、读档和分裂州成果继承仍待实机验证。检查入口包括 `tests/check_north_america_local_recovery.py`、`tests/check_north_america_union.py`、`tests/check_north_america_preflight.py`、`tests/check_usa_politics.py` 与 `tests/check_usa_charter.py`。省份生成器为 `tools/generate_north_american_provinces.py`；法律结构及冲突说明由 `tools/generate_usa_charter_rules.py` 从原版、CMF、Tech & Res、Firefall 顺序生成，两者均支持 `--check`。完整设计及进度见 `docs/superpowers/`。
+本阶段仅完成脚本与静态核对；未启动游戏，日志激活、州选择器、宏展开、宣称回调、法律激活顺序及原生副作用、AI、读档和分裂州成果继承仍待实机验证。检查入口包括 `tests/check_north_america_local_recovery.py`、`tests/check_north_america_union.py`、`tests/check_north_america_preflight.py`、`tests/check_usa_politics.py` 与 `tests/check_usa_charter.py`。省份生成器为 `tools/generate_north_american_provinces.py`；法律结构及冲突说明由 `tools/generate_postwar_compat.py` 调用 `tools/generate_usa_charter_rules.py` 读取当前播放集生成，两者均支持 `--check`。完整设计及进度见 `docs/superpowers/`。
 
 </details>
 
@@ -154,7 +171,7 @@ AI 专用战略仅增加登记目标的州价值与归还／征服评分；不�
 
 以下功能已经拆分为彼此独立的同级 Mod，本合集不重新定义、复制或调用其运行时对象：
 
-- `2050 Firefall — Core Balance Adapter`（`com.wyb.2050-firefall-core-balance`）：人口恢复、创新上限与科技扩散、制度和贸易中心适配、统一战争恶名及殖民塑形。
+- `2050 Firefall — Core Balance Adapter`（`com.wyb.2050-firefall-core-balance`）提供开局与六项战后过渡法、人口恢复、创新上限与科技扩散、制度和贸易中心适配、统一战争恶名及殖民塑形。
 - `FFPA — Low-Workforce Building Pruning`（`com.wyb.ffpa-building-pruning`）及 Tech & Res 兼容包（`com.wyb.ffpa-building-pruning-techres`）：低人力亏损建筑清理。
 - `FFPA — Tech & Res Auto PM Adapter`（`com.wyb.ffpa-techres-auto-pm-adapter`）：Tech & Res 与两个 Auto-Apply Mod 的自动生产兼容。
 

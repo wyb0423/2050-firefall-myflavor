@@ -1,8 +1,10 @@
 """Generate charter structural checks from the installed law stack; never edit upstream."""
 import argparse
+import json
 from pathlib import Path
 from ffpa_script import ROOT, definitions, fields, one
 
+CORE_ID = 'com.wyb.2050-firefall-core-balance'
 CHOICES = {
  'governance_principles': ['law_presidential_republic','law_parliamentary_republic'],
  'distribution_of_power': ['law_universal_suffrage','law_census_voting','law_wealth_voting'],
@@ -20,12 +22,17 @@ STRUCTURAL=('disallowing_laws','unlocking_laws','requires_law_or','requires_law_
 
 def load_laws(roots):
     files={}
+    core = None
     for root in roots:
-        # Reject structural injections; unrelated injected effects do not alter this structural view.
-        import json
         meta=root/'.metadata/metadata.json'
         if meta.exists():
-            assert not any(str(x).rstrip('/') in ('common','common/laws') for x in json.loads(meta.read_text()).get('replace_paths',[]))
+            data = json.loads(meta.read_text(encoding='utf-8-sig'))
+            if data.get('id') == CORE_ID:
+                assert core is None, 'Repeated Core Balance root'
+                core = root
+            for section in (data, data.get('game_custom_data', {})):
+                assert not any(str(x).rstrip('/') in ('common','common/laws')
+                               for x in section.get('replace_paths', []))
         for p in sorted((root/'common/laws').glob('*.txt')):files[p.name]=p
     laws={}
     for filename,p in sorted(files.items()):
@@ -40,7 +47,23 @@ def load_laws(roots):
             if ':' in raw:
                 op,key=raw.split(':',1)
                 if op=='INJECT':
-                    assert not any(fields(block,f) for f in (*STRUCTURAL,'group','parent')), (p,raw)
+                    assert not any(fields(block,f) for f in ('group','parent')), (p,raw)
+                    # Core Balance adds reverse incompatibilities. Treat a list as
+                    # one replaced child table and reject loss of any prior entry.
+                    for field in STRUCTURAL:
+                        if not fields(block, field):
+                            continue
+                        assert p.parents[2] == core and field == 'disallowing_laws', (p, raw, field)
+                        additions = one(block, field)
+                        old = fields(laws[key], field)
+                        previous = {name for row in old for name in row}
+                        assert len(old) <= 1 and previous <= set(additions), (p,raw,field)
+                        added = set(additions) - previous
+                        assert added and all(name in laws and name.startswith('law_ffpa_') for name in added), (p, raw, added)
+                        if old:
+                            old[0][:] = additions
+                        else:
+                            laws[key].extend([field, '=', additions])
                     continue
                 if op=='REPLACE':assert key in laws,key
                 laws[key]=block
@@ -108,7 +131,7 @@ def render_version(laws, version):
             key = f'{prefix}{k}_{field}'
             reasons.append(f' text = {{ trigger = {{ {owner} NOT = {{ {condition} }} }} localization_key = {key} }}')
             label=f"[GetLawType('{k}').GetName]"
-            if version == 'v2':
+            if version == 'v2' or any(law.startswith('law_ffpa_') for law in [k, *data]):
                 names = [f"[GetLawType('{law}').GetName]" for law in data]
                 if len(names) == 1:
                     zh, en = ('与{}冲突', 'conflicts with {}') if field == 'disallowing_laws' else ('须具备{}', 'requires {}')
