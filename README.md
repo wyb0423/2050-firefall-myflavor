@@ -181,7 +181,7 @@ AI 专用战略仅增加登记目标的州价值与归还／征服评分；不�
 
 ## 场景与公司背景
 
-[美术规范](docs/superpowers/specs/2026-12-03-ffpa-custom-art-assets-spec.md)列出日志、事件、里程碑和三套公司背景的画面与尺寸。39 张场景母图按实际引用导出 38 份普通窗和 10 份宽屏图。在 `tools/ffpa_art_crops.json` 中用 `"wide": false` 或 `"event": false` 关闭不用的版本。`source_only` 列出的旧母图即使仍在源图库中也会跳过。两个东罗马里程碑用独立插画。公司背景由五家本地公司引用，保留原版共用素材。用 `python3 tests/check_event_picture_sizes.py` 检查贴图、格式与引用，用 `python3 tests/check_event_scene_bindings.py` 核对普通窗专用图与事件的对应关系。有同级 `../ffpa-art-src/` 母图时，用 `python3 tools/ffpa_png_to_dds.py --check` 比对全部成品。
+[美术规范](docs/superpowers/specs/2026-12-03-ffpa-custom-art-assets-spec.md)列出日志、事件、里程碑和三套公司背景的画面与尺寸。39 张场景母图按实际引用导出 38 份普通窗和 10 份宽屏图。普通窗按 `frame_ratio` 取景并预压至 1700×1200，复核时将 DDS 按目标宽高比展开。用 `python3 tests/test_event_crops.py` 检查普通窗和宽屏的裁框。在 `tools/ffpa_art_crops.json` 中用 `"wide": false` 或 `"event": false` 关闭不用的版本。`source_only` 列出的旧母图即使仍在源图库中也会跳过。两个东罗马里程碑用独立插画。公司背景由五家本地公司引用，保留原版共用素材。用 `python3 tests/check_event_picture_sizes.py` 检查贴图、格式与引用，用 `python3 tests/check_event_scene_bindings.py` 核对普通窗专用图与事件的对应关系。有同级 `../ffpa-art-src/` 母图时，用 `python3 tools/ffpa_png_to_dds.py --check` 比对全部成品。
 
 ## 未来扩展约定
 

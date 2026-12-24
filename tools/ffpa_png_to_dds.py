@@ -207,10 +207,23 @@ def load_crops(entries, scene_ids):
             if not isinstance(part, dict):
                 problems.append(f'{sid}.{name}: expected a crop box')
                 continue
-            if set(part) - {'x', 'y', 'w'}:
-                problems.append(f'{sid}.{name}: only x, y, w are allowed')
-            w = int(part.get('w', max_w))
-            h = round(w * size[1] / size[0])
+            allowed = {'x', 'y', 'w', 'frame_ratio'} if name == 'event' else {'x', 'y', 'w'}
+            if set(part) - allowed:
+                problems.append(f'{sid}.{name}: unknown crop keys {sorted(set(part) - allowed)}')
+            if 'frame_ratio' in part and name == 'event':
+                # Match the crop to the visible frame before storing it in a
+                # 1700x1200 texture. Leave wide and legacy crops unchanged.
+                ratio = part['frame_ratio']
+                if not isinstance(ratio, (int, float)) or not 1.5 <= ratio <= 1.8:
+                    problems.append(f'{sid}.event: expected frame_ratio in [1.5, 1.8]')
+                    continue
+                min_w = math.ceil(EVENT[1] * ratio)
+                max_w = min(SCENE_W, round(SCENE_H * ratio))
+                w = int(part.get('w', max_w))
+                h = round(w / ratio)
+            else:
+                w = int(part.get('w', max_w))
+                h = round(w * size[1] / size[0])
             x = int(part.get('x', (SCENE_W - w) // 2))
             y = int(part.get('y', (SCENE_H - h) // 2))
             if not (min_w <= w <= max_w and 0 <= x <= SCENE_W - w and 0 <= y <= SCENE_H - h):
@@ -298,9 +311,10 @@ def wide_cell(img):
     return overlay(small, lambda d: d.rectangle([px, 0, 959, 377], fill=(20, 18, 16, 235)))
 
 
-def event_cell(img):
-    # default event window: the whole 1700x1200 picture, shown at quarter size
-    return img.resize((425, 300), Image.LANCZOS).convert('RGBA')
+def event_cell(img, box):
+    # Undo the storage squeeze for the gallery, using the intended window shape.
+    _, _, w, h = box
+    return img.resize((425, round(425 * h / w)), Image.LANCZOS).convert('RGBA')
 
 
 def milestone_cell(img):
@@ -332,13 +346,15 @@ def build(found, crops):
             continue
         label = '  '.join(f'{kind} {x},{y} {w}x{h}' for kind, (x, y, w, h) in c.items())
         previews['scene_crops'].append((f'{sid}  {label}', crop_cell(master, c)))
-        for suffix, size, cell, key in (('wide', WIDE, wide_cell, 'scenes_wide'), ('event', EVENT, event_cell, 'scenes_event')):
+        for suffix, size in (('wide', WIDE), ('event', EVENT)):
             if suffix not in c:
                 continue
             base = resample(crop(master, c[suffix]), size)
             data = encode(base, 'DXT5')
             outputs[f'gfx/event_pictures/ffpa/ffpa_scene_{sid}_{suffix}.dds'] = data
-            previews[key].append((sid, cell(decode(data, base))))
+            decoded = decode(data, base)
+            cell = event_cell(decoded, c[suffix]) if suffix == 'event' else wide_cell(decoded)
+            previews[f'scenes_{suffix}'].append((sid, cell))
     for f in found.get('milestones', []):
         base = resample(Image.open(f).convert('RGB'), MILESTONE)
         data = encode(base, 'DXT5')
