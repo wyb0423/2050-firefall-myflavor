@@ -24,6 +24,8 @@ Community Mod Framework → Kuromi’s AI → Tech & Res → Auto-Apply PMs → 
 
 兼容副本由 `tools/generate_global_ig_compat.py` 从固定上游生成，八项 FFPA 自有理念沿用已批准立场。覆盖来源和摘要登记于 [兼容清单](docs/global-ig-compatibility.json)。上游更新后先运行 `--check`；参数为 `--game-root GAME --upstream CMF --upstream KAI --upstream TECHRES --upstream WWR --upstream FIREFALL --upstream FIREFALL_COMPAT`，使用同样参数运行 `tests/check_global_ig_positions.py`。只接续英文、简中内容，原版俄语语法名称选择器不在兼容范围。
 
+完整播放集隐藏殖民剥削。兼容生成器将原版 `colonial_administration_events.1` 的 a、b、e 选项直接授予的殖民法改为殖民安置。c 选项本来就授予该法。四个选项的其他授法、剧情和事件条件与原版保持一致，原有理念接续仍然生效。这三处改动随本包生成，不依赖 Core Balance 的脚本接口。
+
 已通过定义差异、兼容副本等价性、分配脚本子集、国家接续及本地化检查。未启动游戏；实际立法支持、领袖优先级、AI、初始化时序和存读档仍待实机验证。
 
 ## 战后过渡法兼容

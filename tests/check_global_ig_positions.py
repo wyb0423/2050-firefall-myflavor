@@ -17,11 +17,26 @@ import generate_global_ig_compat as gen
 import generate_postwar_compat as postwar
 
 
+def expected_colonial_events(original):
+    """Allow one law substitution in each of three designated option scopes only."""
+    event = one(original, 'colonial_administration_events.1')
+    options = {one(o, 'name'): o for o in fields(event, 'option')}
+    for letter in ('a', 'b', 'e'):
+        tooltip = one(options['colonial_administration_events.1.' + letter], 'custom_tooltip')
+        target = one(tooltip, 'scope:newly_formed_colonial_nation_scope')
+        law = 'law_type:law_colonial_exploitation'
+        assert fields(target, 'activate_law').count(law) == 1
+        target[target.index(law)] = 'law_type:law_colonial_resettlement'
+    return original
+
+
 def source_checks(roots):
     outputs = gen.build(roots)
     for rel, expected in outputs.items():
         assert (ROOT / rel).read_text(encoding='utf-8-sig') == expected, f'Drift: {rel}'
     manifest = json.loads(outputs[gen.REPORT])
+    colonial = 'events/colonial_administration_events.txt'
+    assert Path(colonial) in outputs
     # A generated upstream copy must not accidentally shadow our own content.
     covered = {(Path(item['output']).parent.as_posix(), item['key']) for item in manifest['objects']
                if item['key'] != '(whole file)'}
@@ -51,7 +66,11 @@ def source_checks(roots):
                 value = ('ideology:' if verb == 'has' else '') + 'ideology_' + source
                 actual = re.sub(r'\bffpa_global_ig_' + verb + '_' + source + r'\s*=\s*yes\b',
                                 verb + '_ideology = ' + value, actual)
-        assert parse(actual) == parse(original), f'Unrelated override change: {item["key"]}'
+        expected = parse(original)
+        if item['file'] == colonial:
+            assert item['commands']['redirect_colonial_exploitation'] == 3
+            expected = expected_colonial_events(expected)
+        assert parse(actual) == expected, f'Unrelated override change: {item["key"]}'
     sample = '# has_ideology = ideology:ideology_moralist\nx = "add_ideology = ideology_patriotic"'
     assert gen.adapt(sample) == (sample, {})
 
@@ -115,7 +134,7 @@ def source_checks(roots):
         assert len(keys) == 16 and set(keys) == {key + suffix for key in actual for suffix in ('', '_desc')}
     assert not list((ROOT / 'common/interest_groups').glob('*global*'))
     print(f'PASS: eight definitions, landowner monarchy preference, nine inherited law stances, '
-          f'bilingual keys/icons, {len(manifest["objects"])} source-equivalent compatibility copies.')
+          f'bilingual keys/icons, {len(manifest["objects"])} compatibility copies verified, including three colonial law redirects.')
 
 
 def script_checks():

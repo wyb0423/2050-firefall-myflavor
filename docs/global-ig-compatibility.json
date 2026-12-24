@@ -569,6 +569,7 @@
       "key": "(whole file)",
       "source_sha256": "f21cae0e39ce6814c525fd1b8ea13c227c2dc2c6097a2e9816d16f08aa36556c",
       "commands": {
+        "redirect_colonial_exploitation": 3,
         "has_ideology": 3,
         "remove_ideology": 3
       }

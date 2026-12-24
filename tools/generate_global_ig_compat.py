@@ -1,8 +1,8 @@
 """Generate fixed-stack identity compatibility copies.
 
 Pass --game-root GAME and the upstream directories in playset order.
-Only exact ideology reads/adds/removes change in compatibility objects. --check
-also detects source drift and stale generated files; it never updates sources.
+Adapt exact ideology commands and the three colonial administration law grants.
+--check detects source drift and stale generated files without writing outputs.
 """
 import argparse
 from collections import defaultdict
@@ -45,6 +45,7 @@ MAPPINGS = {
 PREFIX = 'zzzz_ffpa_global_ig_compat'
 DEFINITIONS = Path('common/ideologies/ffpa_global_ig_ideologies.txt')
 REPORT = Path('docs/global-ig-compatibility.json')
+COLONIAL_EVENTS = 'events/colonial_administration_events.txt'
 CATEGORIES = {'events', *('common/' + name for name in (
     'ideologies', 'amendments', 'customizable_localization', 'decisions',
     'journal_entries', 'on_actions', 'parties', 'political_lobbies',
@@ -89,13 +90,18 @@ def edits(text, replacements):
     return text
 
 
-def adapt(text):
+def adapt(text, *, colonial_events=False):
     """Only rewrite executable scalar commands, never comments or strings."""
     ts = tokens(text)
     changes = []
     counts = defaultdict(int)
     for a, eq, value in zip(ts, ts[1:], ts[2:]):
         command = a[0]
+        if (colonial_events and command == 'activate_law' and eq[0] == '='
+                and value[0] == 'law_type:law_colonial_exploitation'):
+            changes.append((value.start(), value.end(), 'law_type:law_colonial_resettlement'))
+            counts['redirect_colonial_exploitation'] += 1
+            continue
         if command not in ('has_ideology', 'add_ideology', 'remove_ideology') or eq[0] != '=':
             continue
         source = value[0].removeprefix('ideology:').removeprefix('ideology_')
@@ -104,6 +110,8 @@ def adapt(text):
         verb = command.split('_')[0]
         changes.append((a.start(), value.end(), f'ffpa_global_ig_{verb}_{source} = yes'))
         counts[command] += 1
+    if colonial_events:
+        assert counts['redirect_colonial_exploitation'] == 3, 'Review colonial administration options'
     return edits(text, changes), dict(counts)
 
 
@@ -193,7 +201,7 @@ def build(roots):
         # Event IDs are registered globally. Shadow the source file so that
         # unchanged siblings survive and no second namespace file registers a copy.
         if rel.startswith(('events/', 'common/coat_of_arms/template_lists/', 'common/on_actions/')):
-            adapted, counts = adapt(text)
+            adapted, counts = adapt(text, colonial_events=rel == COLONIAL_EVENTS)
             if counts:
                 special.append((rel, label, text, adapted, counts))
             continue
@@ -250,7 +258,10 @@ def build(roots):
     for rel, label, original, adapted, counts in special:
         # Template buckets merge; on_actions prohibit duplicate effect blocks
         # (_on_actions.md). Exact virtual paths preserve both native contracts.
-        outputs[Path(rel)] = '# Generated identity compatibility; same-path file shadow.\n' + adapted
+        header = '# Generated identity compatibility; same-path file shadow.\n'
+        if rel == COLONIAL_EVENTS:
+            header += '# Vanilla 1.15.3 event .1: options a, b and e grant Colonial Resettlement instead of Exploitation.\n'
+        outputs[Path(rel)] = header + adapted
         manifest['objects'].append({'output': rel, 'source': label, 'file': rel, 'key': '(whole file)',
                                     'source_sha256': hashlib.sha256(original.encode()).hexdigest(),
                                     'commands': counts})
