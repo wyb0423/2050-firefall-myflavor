@@ -59,7 +59,7 @@
  ffpa_usa_ui_union_propose: "可提出议程；另有合格目标时可考察下一处。"
  ffpa_usa_ui_union_empty: "暂无合格近邻；无目标时按钮禁用，局势改变后重新检查。"
  ffpa_usa_ui_union_rules: "每轮目标期限 #v 十年#!；完整取得后等待和平接收。\n成功冷却 #v 一年#!；撤回、超时或追踪失效冷却 #v 三年#!。"
- ffpa_usa_ui_union_original_reason: "#ffpa_epigraph “地理早已注定这些毗邻的河谷与铁路同属一个商业与安全命运体；人为竖起的州界哨卡，终究挡不住大陆重聚的潮流。”#!\n\n自二十一世纪中叶的核战与旧联邦解体以来，散落在北美大陆上的继承政权各自设立海关、签发通行证、守护地方税箱，将战前彼此依存的流域与干线切割得支离破碎。然而，日益壮大的跨州商队渴望冲破关卡组成统一的[concept_market]，边疆市镇呼吁建立联防与共同法度，而盘踞地方官署的既得利益者则对任何削弱本邦自主权的合并方案严加提防。\n\n[ROOT.GetCountry.GetName]唯有将毗邻的本土州域逐轮纳入正式的十年统一议程，并在真正收回全境后，于#V 共同市场贯通#!与#V 共同行政整编#!之间确立稳妥的接收善后之策，方能将一盘散沙的旧州县凝聚成真正的政治共同体。"
+ ffpa_usa_ui_union_original_reason: "旧联邦解体后，各州分设海关，原本跨州直达的货运列车也陆续停了。商人想让货物沿着同一条铁路进入更大的[concept_market]。地方官员则想知道，撤掉关卡以后，养路和办学的钱由谁来出。\n\n[ROOT.GetCountry.GetName]可以把相邻地区列入一轮为期十年的统一议程。等到全境都归本国管辖，再决定先#V 恢复货运#!，还是先#V 恢复地方行政#!，让税务所和法院重新开门。"
  ffpa_usa_ui_union_story: "#ffpa_epigraph “分裂之家必不能立——只要星条旗再度升起，从大西洋岸到太平洋岸的每一寸故土，便没有理由继续隔着铁丝网彼此相望。”#!\n\n重立“美利坚合众国”国号，向整片大陆昭示了[ROOT.GetCountry.GetName]终结漫长割据岁月的雄心；然而在四十八个大陆本土州与哥伦比亚特区的辽阔版图上，尚未归附的继承政权与设防边界仍将共和国的故土分割成数块碎片。#V $ffpa_ig_usa_federal_forces$#!与#V $ffpa_ig_usa_business_consortia$#!力主以十年一轮的明确国策逐州推进大陆重聚，彻底恢复横贯两洋的国家[concept_prestige]与地缘纵深。\n\n但武力与外交的收复只是重聚的上半场：每当一处近邻州域重归星条旗下，华盛顿都必须在优先打通跨州[concept_market]与优先整饬州县[concept_bureaucracy]之间作出抉择。唯有将全部本土省份尽数收回并妥善安置，大崩溃留下的分裂裂痕才算真正弥合。"
  ffpa_usa_ui_market_outcomes: "#bold 工程成果#!  大陆干线或地方支线 · 悬浮查看"
  ffpa_usa_ui_market_outcomes_tt: "$ffpa_usa_market_core_reward_tt$\n\n$ffpa_usa_market_branches_reward_tt$"

@@ -1,7 +1,7 @@
 ﻿l_simp_chinese:
  je_group_ffpa_north_america: "大陆与联邦"
  je_ffpa_na_local_recovery_v1: "州界之间"
- je_ffpa_na_local_recovery_v1_reason: "#ffpa_epigraph “旧联邦虽已折戟，但大河与铁轨从不因州界上的哨卡而改道；谁能率先重联百业，谁就握住了重塑大陆的基石。”#!\n\n自二十一世纪中叶的核战与大崩溃撕裂旧合众国以来，漫长的州邦割据岁月将北美腹地切碎成一座座各自求生的孤岛。在[ROOT.GetCountry.GetName]治下的城镇与河谷间，农牧场苦于粮畜积压无处外运，幸存的铁工坊与纺织厂缺乏稳定的原料与订单，而舟车商队更不敢在萧条的驿路上空载往返。\n\n零敲碎打的自救已不足以支撑现代国家的财政与民生。政府必须率先选定一处条件成熟的本土州县，集中有限的劳力与信贷打通#V 农产深加工#!、#V 基础制造业#!或#V 水陆交通集散#!的完整链条——唯有让稳定的[concept_throughput]与顺畅的[concept_market_access]重新扎根州县，分裂时代的荒芜才会真正退去。"
+ je_ffpa_na_local_recovery_v1_reason: "大崩溃后，许多地方的货车只在县内往返。农场的粮仓已经装满，州界另一边的面粉厂却在等粮。货车好不容易跑上一趟，回程又常常找不到货装。\n\n[ROOT.GetCountry.GetName]可以先在一个州集中投资，扶持#V 农产加工#!、恢复#V 基础工业#!，或修复#V 车站和码头#!。工厂能维持多大的[concept_throughput]，要看原料能否按时运到。沿线各县也盼着恢复货运，改善本地的[concept_market_access]。"
  je_ffpa_na_local_recovery_v1_goal: "在选定州连续12个月维持合格生产与市场接入。"
  ffpa_na_local_next_state_button_v1: "考察下一处工程州"
  ffpa_na_local_next_state_button_v1_desc: "#lore 派州务勘测专员巡视境内各处产业据点，判断哪一个州最有条件率先打通产销。#!\n\n候选州按人口轮换，已获专精的州不再入选。"
@@ -69,7 +69,7 @@
  ai_strategy_ffpa_na_union_v1_desc: "优先争取当前议程登记的近邻领土。"
 
  je_ffpa_usa_federal_settlement_v1: "重新缔结联邦"
- je_ffpa_usa_federal_settlement_v1_reason: "#ffpa_epigraph “我们合众国人民，为建立更完善的联邦，树立正义，保障国内安宁，提供共同防务，促进公共福利……特制定本宪法。”#!\n\n星条旗虽已重新飘扬在[ROOT.GetCountry.GetName]的议事厅上空，但经历二十一世纪中叶的核战与旧联邦解体之后，北美大陆早已不再是战前那个浑然一体的共和国。数十年的分裂自治，在各州之间留下了互不相通的路网标准、尖锐对立的地产归属纠纷，以及对中央权力根深蒂固的猜忌。\n\n若要让“美利坚合众国”真正超越一纸政治同盟，联邦政府就必须在四大根本议题上与各州代表正面摊牌：公共工程的财权归属、战前旧契据与战后拓荒产权的裁定、国会代表席位的产生方式，以及国库拨款的审查边界。唯有当四项宪政安排尽数落定并经受住稳定施政的考验，新联邦的[concept_legitimacy]才算真正扎下根基。"
+ je_ffpa_usa_federal_settlement_v1_reason: "#ffpa_epigraph “我们合众国人民，为建立更完善的联邦，树立正义，保障国内安宁，提供共同防务，促进公共福利……”#!\n\n[ROOT.GetCountry.GetName]重新成立后，各州代表带着各自的难题来开会。跨州铁路要修，哪一级政府出钱？大崩溃时把荒地开成农田的人，遇上带着战前地契回乡的业主，土地该判给谁？\n\n各州还得议定如何选派国会代表，谁来审查国库拨款。四项决议能否在各州得到执行，关系到新政府的[concept_legitimacy]。"
  ffpa_usa_political_months_bar_v1: "制度稳定期"
  ffpa_usa_political_months_bar_v1_cmf_value: "$ffpa_usa_political_months_bar_v1$  [JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/12"
  ffpa_usa_political_months_bar_v1_cmf_tooltip: "四场宪政会议完成后，[concept_legitimacy]至少40且[concept_bureaucracy]余额非负的月份累计；任一条件不满足则归零。当前：[JournalEntry.GetCurrentBarValue(ScriptedProgressBar.Self)|0]/12。"
