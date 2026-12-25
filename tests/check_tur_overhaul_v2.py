@@ -1138,14 +1138,18 @@ def check_projects_and_identity(events, eastern_events, game_root):
         assert one(one(b, 'event_image'), 'texture').endswith(f'ffpa_scene_{image}_wide.dds"')
     gov_events = definitions(ROOT / 'events/ffpa_turkish_permanent_governance_events.txt')
     for ids, image, source in [
-        ((21, 111), 'village_school', events),
-        ((1,), 'archive_registry', events),
+        ((21,), 'village_school_balanced', events),
+        ((111, 182), 'village_school', events),
+        ((1,), 'archive_registry_long', events),
         ((145,), 'archive_registry', gov_events),
+        ((51,), 'waterworks_long', events),
+        ((52,), 'port_and_trade_long', events),
         ((*range(77, 85), 165, 166), 'mandate_revoked', events),
     ]:
         for n in ids:
             path = one(one(source[f'ffpa_tur_flavor.{n}'], 'event_image'), 'texture').strip('"')
-            assert path.endswith(f'ffpa_scene_{image}_event.dds') and (ROOT / path).is_file()
+            assert path == f'gfx/event_pictures/ffpa/ffpa_scene_{image}_event.dds', n
+            assert (ROOT / path).is_file(), n
 
     # Current unlocked landbridge milestone and completed decision must not overlap.
     sguis = read('scripted_guis', 'ffpa_turkish_route_pillars')
@@ -1263,7 +1267,10 @@ def check_tur_art(events):
         for n in ids:
             b = source[f'ffpa_tur_flavor.{n}']
             assert not fields(b, 'gui_window'), n
-            assert one(one(b, 'event_image'), 'texture') == f'"{stem}_event.dds"', n
+            suffix = 'long_event' if n == 178 else 'event'
+            assert suffix in crops[f'ffpa_scene_{image}'], n
+            assert (ROOT / f'{stem}_{suffix}.dds').is_file(), n
+            assert one(one(b, 'event_image'), 'texture') == f'"{stem}_{suffix}.dds"', n
     # USA has an approved set of temporary, installed assets. All other
     # runtime files, including every TUR file, retain the no-placeholder rule.
     approved = {'common/company_types/ffpa_usa_companies.txt': 3,

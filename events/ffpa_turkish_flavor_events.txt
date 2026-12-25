@@ -8,7 +8,7 @@ ffpa_tur_flavor.1 = {
 	title = ffpa_tur_flavor.1.t
 	desc = ffpa_tur_flavor.1.d
 	flavor = ffpa_tur_flavor.1.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_archive_registry_long_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_registers.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -1954,7 +1954,7 @@ ffpa_tur_flavor.21 = {
 	title = ffpa_tur_flavor.21.t
 	desc = ffpa_tur_flavor.21.d
 	flavor = ffpa_tur_flavor.21.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_village_school_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_village_school_balanced_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_village_school.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -2785,7 +2785,7 @@ ffpa_tur_flavor.51 = {
 	title = ffpa_tur_flavor.51.t
 	desc = ffpa_tur_flavor.51.d
 	flavor = ffpa_tur_flavor.51.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_waterworks_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_waterworks_long_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_waterworks.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -2927,7 +2927,7 @@ ffpa_tur_flavor.52 = {
 	title = ffpa_tur_flavor.52.t
 	desc = ffpa_tur_flavor.52.d
 	flavor = ffpa_tur_flavor.52.f
-	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_port_and_trade_event.dds" }
+	event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_port_and_trade_long_event.dds" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_harbor.dds"
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	duration = 3
@@ -3404,7 +3404,7 @@ ffpa_tur_flavor.178 = {
     title = ffpa_tur_postwar_title_v2
     desc = ffpa_tur_postwar_desc_v2
     flavor = ffpa_tur_postwar_flavor_v2
-    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_caucasus_pipeline_event.dds" }
+    event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_caucasus_pipeline_long_event.dds" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
     on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
     duration = 3

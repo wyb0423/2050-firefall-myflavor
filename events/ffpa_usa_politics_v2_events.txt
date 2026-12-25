@@ -376,7 +376,7 @@ ffpa_usa_flavor.111 = {
  title = ffpa_usa_flavor.111.t
  desc = ffpa_usa_flavor.111.desc
  flavor = ffpa_usa_flavor.111.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_long_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -431,7 +431,7 @@ ffpa_usa_flavor.112 = {
  title = ffpa_usa_flavor.112.t
  desc = ffpa_usa_flavor.112.desc
  flavor = ffpa_usa_flavor.112.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_continental_rail_long_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -486,7 +486,7 @@ ffpa_usa_flavor.113 = {
  title = ffpa_usa_flavor.113.t
  desc = ffpa_usa_flavor.113.desc
  flavor = ffpa_usa_flavor.113.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_university_records_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_university_records_long_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3
@@ -541,7 +541,7 @@ ffpa_usa_flavor.114 = {
  title = ffpa_usa_flavor.114.t
  desc = ffpa_usa_flavor.114.desc
  flavor = ffpa_usa_flavor.114.flavor
- event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_event.dds" }
+ event_image = { texture = "gfx/event_pictures/ffpa/ffpa_scene_na_federal_hall_long_event.dds" }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
  on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
  duration = 3

@@ -11,7 +11,8 @@ Run: python3 tools/ffpa_png_to_dds.py [--src DIR] [--out DIR] [--preview DIR]
 - DDS files carry a full mip chain that Pillow does not generate on its own:
   every level is resampled from level 0, encoded separately and concatenated.
 - Per-scene crop boxes live in tools/ffpa_art_crops.json (asset spec §5.1).
-  Set "wide" or "event" to false to disable that export. The source_only
+  Set "wide" or "event" to false to disable that export. Optional long_event
+  and balanced_event boxes reuse the same ordinary scene master. The source_only
   list excludes retired masters that may still be present in older archives.
 - --check regenerates everything in memory and fails if any output is missing,
   different or stale. Nothing is written in that mode.
@@ -56,6 +57,7 @@ BANNER = (1108, 200)
 ICON = (150, 150)
 WIDE = (1920, 756)
 EVENT = (1700, 1200)               # default event window picture, vanilla eventwindow size
+EVENT_VARIANTS = ('long_event', 'balanced_event')
 MILESTONE = (1280, 800)
 COMMERCIAL_ICON = (256, 256)
 SCENE_W, SCENE_H = KINDS['scenes']['size']
@@ -192,36 +194,41 @@ def load_crops(entries, scene_ids):
     crops = {}
     for sid in scene_ids:
         e = entries.get(sid, {})
-        extra = set(e) - {'wide', 'event', 'skip'}
+        extra = set(e) - {'wide', 'event', 'skip', *EVENT_VARIANTS}
         if extra:
             problems.append(f'{sid}: unknown keys {sorted(extra)}')
         if 'skip' in e:
             crops[sid] = {'skip': str(e['skip'])}
             continue
         crops[sid] = {}
-        for name, size, min_w, max_w in (('wide', WIDE, WIDE_MIN_W, SCENE_W),
-                                         ('event', EVENT, EVENT_MIN_W, EVENT_MAX_W)):
-            part = e.get(name, {})
+        for name in ('wide', 'event', *EVENT_VARIANTS):
+            part = e.get(name, False if name in EVENT_VARIANTS else {})
             if part is False:
                 continue
             if not isinstance(part, dict):
                 problems.append(f'{sid}.{name}: expected a crop box')
                 continue
-            allowed = {'x', 'y', 'w', 'frame_ratio'} if name == 'event' else {'x', 'y', 'w'}
+            if name in EVENT_VARIANTS and ('event' not in crops[sid] or 'frame_ratio' not in part):
+                problems.append(f'{sid}.{name}: variant needs a base event and an explicit frame_ratio')
+                continue
+            wide = name == 'wide'
+            allowed = {'x', 'y', 'w'} if wide else {'x', 'y', 'w', 'frame_ratio'}
             if set(part) - allowed:
                 problems.append(f'{sid}.{name}: unknown crop keys {sorted(set(part) - allowed)}')
-            if 'frame_ratio' in part and name == 'event':
+            if 'frame_ratio' in part and not wide:
                 # Match the crop to the visible frame before storing it in a
                 # 1700x1200 texture. Leave wide and legacy crops unchanged.
                 ratio = part['frame_ratio']
                 if not isinstance(ratio, (int, float)) or not 1.5 <= ratio <= 1.8:
-                    problems.append(f'{sid}.event: expected frame_ratio in [1.5, 1.8]')
+                    problems.append(f'{sid}.{name}: expected frame_ratio in [1.5, 1.8]')
                     continue
                 min_w = math.ceil(EVENT[1] * ratio)
                 max_w = min(SCENE_W, round(SCENE_H * ratio))
                 w = int(part.get('w', max_w))
                 h = round(w / ratio)
             else:
+                size = WIDE if wide else EVENT
+                min_w, max_w = (WIDE_MIN_W, SCENE_W) if wide else (EVENT_MIN_W, EVENT_MAX_W)
                 w = int(part.get('w', max_w))
                 h = round(w * size[1] / size[0])
             x = int(part.get('x', (SCENE_W - w) // 2))
@@ -302,6 +309,9 @@ def crop_cell(master, c):
             d.rectangle(rect(c['wide']), outline=(230, 190, 90, 255), width=2)
         if 'event' in c:
             d.rectangle(rect(c['event']), outline=(120, 220, 120, 255), width=2)
+        for variant in EVENT_VARIANTS:
+            if variant in c:
+                d.rectangle(rect(c[variant]), outline=(98, 192, 255, 255), width=2)
     return overlay(master.resize((tw, th), Image.LANCZOS), draw)
 
 
@@ -346,15 +356,18 @@ def build(found, crops):
             continue
         label = '  '.join(f'{kind} {x},{y} {w}x{h}' for kind, (x, y, w, h) in c.items())
         previews['scene_crops'].append((f'{sid}  {label}', crop_cell(master, c)))
-        for suffix, size in (('wide', WIDE), ('event', EVENT)):
-            if suffix not in c:
-                continue
-            base = resample(crop(master, c[suffix]), size)
+        for suffix, box in c.items():
+            wide = suffix == 'wide'
+            base = resample(crop(master, box), WIDE if wide else EVENT)
             data = encode(base, 'DXT5')
-            outputs[f'gfx/event_pictures/ffpa/ffpa_scene_{sid}_{suffix}.dds'] = data
+            rel = f'gfx/event_pictures/ffpa/ffpa_scene_{sid}_{suffix}.dds'
+            if rel in outputs:
+                raise ValueError(f'duplicate scene output: {rel}')
+            outputs[rel] = data
             decoded = decode(data, base)
-            cell = event_cell(decoded, c[suffix]) if suffix == 'event' else wide_cell(decoded)
-            previews[f'scenes_{suffix}'].append((sid, cell))
+            cell = wide_cell(decoded) if wide else event_cell(decoded, box)
+            label = f'{sid}  {suffix}' if suffix in EVENT_VARIANTS else sid
+            previews['scenes_wide' if wide else 'scenes_event'].append((label, cell))
     for f in found.get('milestones', []):
         base = resample(Image.open(f).convert('RGB'), MILESTONE)
         data = encode(base, 'DXT5')
