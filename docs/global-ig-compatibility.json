@@ -32,7 +32,7 @@
     {
       "name": "2050 Firefall — Victoria 3 1.15 Compatibility",
       "id": "com.wyb.2050-firefall-v115-compat",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ],
   "objects": [
@@ -563,18 +563,6 @@
       }
     },
     {
-      "output": "events/colonial_administration_events.txt",
-      "source": "game",
-      "file": "events/colonial_administration_events.txt",
-      "key": "(whole file)",
-      "source_sha256": "f21cae0e39ce6814c525fd1b8ea13c227c2dc2c6097a2e9816d16f08aa36556c",
-      "commands": {
-        "redirect_colonial_exploitation": 3,
-        "has_ideology": 3,
-        "remove_ideology": 3
-      }
-    },
-    {
       "output": "events/dei_breakup.txt",
       "source": "game",
       "file": "events/dei_breakup.txt",
@@ -723,6 +711,17 @@
       "source_sha256": "72d9a8922503d341a7cf36869a0c51b26c9ab46fbcad3c319d95005f7d2cd9bb",
       "commands": {
         "has_ideology": 2
+      }
+    },
+    {
+      "output": "events/colonial_administration_events.txt",
+      "source": "com.wyb.2050-firefall-v115-compat",
+      "file": "events/colonial_administration_events.txt",
+      "key": "(whole file)",
+      "source_sha256": "48f457f409c2f70c62465a8112c9faa4c986aaa118808a03b0ea7ea1f47f1319",
+      "commands": {
+        "has_ideology": 3,
+        "remove_ideology": 3
       }
     }
   ],

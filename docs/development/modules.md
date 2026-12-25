@@ -171,7 +171,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 | `je_greek_nationalism` | 同路径单对象替换（静默停用） | 停用原版 19 世纪希腊民族主义及 `greece.5` 人口撤离，改由自有 `je_ffpa_gre_hellenic_destiny_v1` 承接 GRE → BYZ | 原版、Firefall |
 | `formation.3` | 同名事件完整替换 | 保留原版通知与威望流程（保持超事件窗），通过 `ffpa_grant_byzantine_core_claims_v3` 仅授予巴尔干与安纳托利亚核心永久宣称，外围五战区改为开线按需授临时宣称 | 原版、Firefall |
 | `je_ottoman_empire_collapse` | 同名日志完整替换 | 排除 FFPA 管理的 2050 TUR，并在旧活动实例失效时清理 T&R 崩溃运行状态；其余上游语义保持不变 | Tech & Res |
-| `events/colonial_administration_events.txt` | 全球理念兼容生成器的同路径副本 | 仅在事件 `.1` 的 a、b、e 选项向新殖民政府授予殖民安置，保留 c 及已有理念接续。逐选项核对其余脚本与上游一致 | 原版、Core Balance 的殖民法屏蔽 |
+| `events/colonial_administration_events.txt` | 全球理念兼容生成器的同路径副本 | 仅改六条理念命令。事件 `.1` 的 a、b、e 保留 `firefall_grant_colonial_exploitation`，c 保留直接授法。还原理念命令后逐项对比上游全文 | 基础兼容包 1.1.x 提供默认效果，故土拓殖可覆盖 |
 | 全球理念兼容清单中的对象与文件 | 生成的同键覆盖／四个同路径副本，详见 `docs/global-ig-compatibility.json` | 保持新旧理念在政党、事件、法律条件、后期转换及旗帜模板中的身份连续性；不新增这些内容 | 原版、CMF、Tech & Res、Firefall |
 | `je_greek_nationalism_reason`、`je_greek_nationalism_lobby`、`greece.1.t/d/f/a/b`、`greece.4.t/d1/d2/f/a/b/c`、`greece.5.t/d/f/a/b` | 同名本地化键替换 | 将原版十九世纪希腊叙事改写为核战与大崩溃后新兴希腊国家对旧世界纲领的再解释，并按克制、伟大理想与东罗马路线显示不同结局 | 原版及任何后加载的希腊事件/本地化 Mod |
 | `TUR_ADJ`、`GRE_ADJ` | 同名本地化键替换 | 将 Firefall 英文中误作国名的 `Turkey`、`Greece` 恢复为形容词 `Turkish`、`Greek`；简中同步登记同形词 | 原版、Firefall 及任何后加载的国家本地化 Mod |
@@ -193,7 +193,7 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 
 文件名前缀 `00_`、`zzz_`、`zzzz_` 只是加载排序工具，不等于安全覆盖。不得仅通过改文件名解决冲突；必须记录目标顶层键、操作语义和后加载者。
 
-统一战争、殖民、制度和贸易中心覆盖登记归外部 Core Balance Adapter；自动 PM 的 40 个上游 replacement 归外部 Auto PM Adapter。若本项目需要消费外部结果，只能通过稳定的最终数据库对象，不得复制覆盖。
+统一战争、开局殖民法分配、制度和贸易中心覆盖登记归外部 Core Balance Adapter。故土拓殖负责殖民剥削屏蔽。自动 PM 的 40 个上游 replacement 归外部 Auto PM Adapter。若本项目需要消费外部结果，只能通过稳定的最终数据库对象，不得复制覆盖。
 
 ## Auto PM Adapter 拆分集成验证
 
