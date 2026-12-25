@@ -11,10 +11,8 @@ import re
 import subprocess
 import sys
 
-from script_support import ROOT, definitions, entries, fields, journal_outcome, one, parse
-from check_north_america_preflight import EXPECTED_TAGS
+from script_support import EXPECTED_TAGS, ROOT, Script, definitions, entries, fields, journal_outcome, one, parse
 from check_playset_guardrails import nested, slots, source_files
-from check_usa_governance import Script
 from generate_usa_charter_rules import CHOICES_V2
 from validate_localization import parse as parse_loc
 
@@ -71,7 +69,7 @@ def check_dispatch():
     assert len(JOURNALS) == 7
     legacy = [b for p in (ROOT/'common/journal_entries').glob('ffpa_north_american*.txt')
               for b in definitions(p).values()]
-    assert len(legacy) == 6 and all(one(one(b, 'possible'), 'always') == 'no' for b in legacy)
+    assert not legacy
     assert not re.search(r'ffpa_usa_gov_|ffpa_na_union_p_|every_country|every_pop\b', str(EFFECTS))
     assert not any('state_colony_growth_speed_mult' in p.read_text()
                    for p in (ROOT / 'common/static_modifiers').glob('ffpa*.txt')
@@ -113,7 +111,7 @@ def regions(firefall):
         widget = one(block,'widget')
         assert one(widget,'name') == f'"{name}"' and one(widget,'container') == '"custom_widget_container_4"'
         body = gui.split('type ' + name + ' =', 1)[1].split(' type ', 1)[0]
-        assert 'Country.AccessStates' in body and 'State.ZoomToCapital' in body and '.Execute(' not in body
+        assert 'ffpa_cmf_state_project_view' in body and '.Execute(' not in body
         required = fields(one(block,'possible'),'owns_entire_state_region')
         outcome = journal_outcome(block,'complete')
         states = fields(one(outcome,'trigger'),'any_scope_state')

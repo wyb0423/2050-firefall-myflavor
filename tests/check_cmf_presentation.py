@@ -244,7 +244,7 @@ def tur_gate_banner_checks(loc):
     assert one(state, 'owner') == 'ROOT' and one(state, 'has_modifier') == mod
     modifiers = definitions(ROOT / 'common/static_modifiers/ffpa_eastern_mediterranean_modifiers.txt')
     icon = one(buffs, 'icon')
-    assert one(icon, 'size') == ['35', '35']
+    assert one(icon, 'using') == 'ffpa_banner_icon' or one(icon, 'size') == ['35', '35']
     assert one(icon, 'texture').strip('"') == one(modifiers[mod], 'icon')
     for strings in loc.values():
         tooltip = strings[one(icon, 'tooltip').strip('"')]
@@ -256,7 +256,7 @@ def check_state_icon(gui, loc, modifiers, guard, mod, tip):
     assert gui.count(f'tooltip = "{tip}"') == 1
     before = gui.split(f'tooltip = "{tip}"')[0]
     icon = before.rsplit('icon = {', 1)[1]
-    assert 'size = { 35 35 }' in icon and 'using = tooltip_se' in icon
+    assert 'using = ffpa_banner_icon' in icon or ('size = { 35 35 }' in icon and 'using = tooltip_se' in icon)
     assert f'texture = "{one(modifiers[mod], "icon")}"' in icon
     assert f"GetScriptedGui('{guard}')" in before.rsplit('blockoverride "buffs"', 1)[1]
     for catalog in loc.values():
@@ -268,7 +268,7 @@ def governance_effect_checks(loc):
     modifiers = definitions(ROOT / 'common/static_modifiers/ffpa_permanent_governance_modifiers.txt')
     guards = definitions(ROOT / 'common/scripted_guis/ffpa_permanent_governance_cmf.txt')
     covered = set()
-    for guard, mod in re.findall(r"GetScriptedGui\('([^']+)'\)[^\n]+\n\s+using = tooltip_se\n\s+size = \{ 35 35 \}\n\s+texture = \"\[JournalEntry.GetCountry.GetTimedModifier\('([^']+)'\).GetIcon", gui):
+    for guard, mod in re.findall(r"GetScriptedGui\('([^']+)'\)[^\n]+\n\s+(?:using = ffpa_banner_icon|using = tooltip_se\n\s+size = \{ 35 35 \})\n\s+texture = \"\[JournalEntry.GetCountry.GetTimedModifier\('([^']+)'\).GetIcon", gui):
         assert one(one(guards[guard], 'is_valid'), 'has_modifier') == mod
         assert f"GetTimedModifier('{mod}').GetTooltip" in gui
         covered.add(mod)
@@ -425,8 +425,8 @@ def main():
         assert journal in native_journals and one(journals[journal], 'scripted_progress_bar') == bar
         for catalog in loc.values():
             assert f'|0]/{total}' in catalog[bar + '_caption']
-    assert len(native_journals) == 36 + len(usa) + len(midye)
-    assert len(bar_modes) == 42 + len(usa) + len(midye)
+    assert len(native_journals) == 31 + len(usa) + len(midye)
+    assert len(bar_modes) == 36 + len(usa) + len(midye)
     strain = 'ffpa_usa_mandate_strain_bar_v2'
     assert strain not in bar_modes
     for journal, name, slot in [('federal_mandate', strain, '4'), ('science_frontier', 'ffpa_usa_science_phases_v2', '2')]:
@@ -451,7 +451,7 @@ def main():
                'je_ffpa_tur_directorate_landbridge_v2'}
     assert native_modifiers == pillars | {'je_ffpa_' + j for j in burdens} | {'je_ffpa_tur_charter_of_the_porte', 'je_ffpa_tur_second_foundation_of_ankara',
                                           'je_ffpa_tur_reconstruction_directorate'}
-    assert len(banners) == 33 + 7 and native_modifiers & banners == pillars | {
+    assert len(banners) == 27 + 7 and native_modifiers & banners == pillars | {
         'je_ffpa_tur_ottoman_commonwealth', 'je_ffpa_tur_gate_of_two_continents', 'je_ffpa_byz_restore_new_rome'}
     assert (ROOT / 'gui/ffpa_turkish_route_pillars.gui').read_text().count('datamodel = "[JournalEntry.GetTimedModifiers]"') == 2
     pillar_gui = (ROOT / 'gui/ffpa_turkish_route_pillars.gui').read_text()
@@ -490,8 +490,6 @@ def main():
               for k,b in definitions(path).items() if fields(b, 'gui_window')}
     assert actual == expected
     assert event_count == len(expected) + 1  # Upstream Meiji tabloid.
-    usa_events=definitions(ROOT/'events/ffpa_american_political_events.txt')
-    assert all(not fields(usa_events[f'ffpa_usa_flavor.{n}'],'gui_window') for n in range(6,10))
     for file in (ROOT/'gui').glob('*.gui'):
         text=file.read_text();parse(text)
         for asset in re.findall(r'(?:texture|progresstexture)\s*=\s*"(gfx/[^"\[]+)"',text):

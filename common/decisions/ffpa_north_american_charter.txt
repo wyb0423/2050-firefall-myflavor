@@ -1,7 +1,0 @@
-# Retired with the original federal settlement journal.
-ffpa_usa_charter_decision_v1 = {
- is_shown = { always = no }
- possible = { always = no }
- when_taken = { ffpa_usa_charter_open_v1 = yes }
- ai_chance = { value = 20 }
-}

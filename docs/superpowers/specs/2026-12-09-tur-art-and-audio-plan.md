@@ -3,7 +3,7 @@
 - 日期：2026-12-09
 - 配套文档：
   - 总设计规约：[2026-12-09 TUR 土耳其系统全面重铸设计规约](2026-12-09-tur-overhaul-design.md)
-  - 施工计划：[2026-12-09 TUR 重铸 Codex 分阶段施工说明书](../plans/2026-12-09-tur-overhaul-codex-execution-plan.md)
+  - 施工计划：已竣工归档（现行运行验证见 `tests/check_tur_overhaul_v2.py`）
   - 仓库美术基准规范：[2026-12-03 FFPA 自制美术资产需求与制作说明](2026-12-03-ffpa-custom-art-assets-spec.md)
 - 文档定位：明确新增美术资产的技术规格与主题边界、既有备用图启用方案，以及外部音乐音源的选曲规划与 Victoria 3 原生 `music/` 接入规约；构图细节、转换脚本优化与具体音频剪辑留给下游制作方与施工 Agent 适度发挥。
 

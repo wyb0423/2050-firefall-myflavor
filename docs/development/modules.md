@@ -104,16 +104,15 @@ Tech & Res 自动生产兼容已经完整迁移到同级 `ffpa-techres-auto-pm-a
 
 原有 `ffpa_private_building_pruning_active`、`ffpa_government_building_pruning_active` 等持久 ID 由主包原样保留；自动 PM 的初始化与 on_action 已与建筑清理完全解耦。
 
-## 开发技能与调研文档
+## 调研与设计文档
 
 **所有文件**
 
-- `skills/`
 - `docs/`
 
 **职责与边界**
 
-- `skills/` 是开发代理说明，不会被 Victoria 3 加载；修改它不等于修改 Mod 行为。
+- 开发代理技能统一维护在全局技能库（`victoria3-mod-development`、`victoria3-cmf`），不再在仓库内保存副本。
 - `docs/flavor-design-toolkit.md` 是新增国家或地区风味时的长期创作参考；其中组件均为可选项，不构成内容规模或栏目齐全度的验收门槛。
 - `docs/` 中的调研和拆分设计必须注明上游、版本、差异、有意排除项和验证限制。
 - 实际模块产生新的可复用风味要素时，可以继续扩展工具箱；不得要求既有模块为形式统一而反向补齐。

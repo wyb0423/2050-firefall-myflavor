@@ -727,7 +727,7 @@
   ],
   "excluded": [
     {
-      "source": "com.wyb.2050-firefall-v115-compat",
+      "source": "game",
       "file": "common/customizable_localization/99_ru_custom_loc_V3.txt",
       "reason": "Russian-only grammatical localization"
     },

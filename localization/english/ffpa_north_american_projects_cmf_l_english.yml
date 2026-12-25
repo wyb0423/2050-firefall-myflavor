@@ -1,12 +1,4 @@
 ﻿l_english:
- ffpa_na_cmf_project_heading: "Current project and buildings"
- ffpa_na_cmf_project_note: "Employment threshold: 60%. Use the location icon to inspect a building; hover for counting rules."
- ffpa_na_cmf_project_note_tt: "Only completed levels in the selected route with at least 60% employment count. Queued construction is excluded. Employment is checked per building before qualifying levels are added."
- ffpa_na_cmf_building_missing: "Not built: 0 levels; not counted"
- ffpa_na_cmf_building_empty: "No completed levels; not counted"
- ffpa_na_cmf_project_route: "Route: [JournalEntry.GetCountry.GetCustom('ffpa_na_local_route_name_v1')]"
- ffpa_na_cmf_project_ready: "#p Employment met#!  [Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0] completed levels; employment [Building.GetEmploymentPercentage|%1]"
- ffpa_na_cmf_project_understaffed: "#n Understaffed#!  [Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0] completed levels; employment [Building.GetEmploymentPercentage|%1]; not counted"
  ffpa_usa_region_cmf_empty: ""
  ffpa_usa_region_cmf_heading: "#ffpa_section_header State-by-State Construction#!"
  ffpa_usa_region_cmf_entry_heading: "#bold States Requiring Full Control#!"

@@ -1,7 +1,7 @@
 """Audit every owned direct fiscal modifier; no claim to emulate engine/UI scope setup."""
 import math
 from script_support import ROOT, definitions, entries, fields, one
-from check_usa_governance import Script
+from script_support import Script
 
 
 def walk(block):
@@ -29,16 +29,13 @@ def main():
     }
     costs['ffpa_usa_capital_expenses_v2'] = [('medium', 36), ('small', 24)]
     costs['ffpa_usa_mandate_relief_cost_v2'] = [('medium', 12)]
-    assert set(costs) <= fiscal.keys() and len(fiscal.keys() - costs.keys()) == 42, 'Review fiscal coverage when adding/removing an owned monetary modifier'
+    assert set(costs) <= fiscal.keys() and len(fiscal.keys() - costs.keys()) == 37, 'Review fiscal coverage when adding/removing an owned monetary modifier'
     for key,block in fiscal.items():
         assert [k for k,_,_ in entries(block) if k!='icon']==['country_expenses_add'], (key,'Do not scale nonfinancial effects by a money amount')
         assert one(block,'country_expenses_add')=='1',key
     s=Script()
     s.triggers.update(definitions(ROOT/'common/scripted_triggers/ffpa_turkish_flavor_triggers.txt'))
     for file in (ROOT/'common/script_values').glob('*.txt'):s.values.update(definitions(file))
-    assert one(s.values['ffpa_usa_economy_weekly_grant_v1'],'value')=='root.gdp'
-    for action in ('conference','credit_line','relief'):
-        assert one(s.values[f'ffpa_usa_gov_{action}_cost_v1'],'value')=='root.gdp'
     pairs={
         'ffpa_tur_register_audit_cost_v1':'ffpa_tur_register_audit_expenses_v2',
         'ffpa_tur_register_provincial_roll_cost_v1':'ffpa_tur_register_provincial_roll_expenses_v2',

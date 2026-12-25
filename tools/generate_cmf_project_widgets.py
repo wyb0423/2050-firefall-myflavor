@@ -186,38 +186,18 @@ def state_project_widgets(projects, text, stem):
         country_text = '\n   '.join(country_rows)
         state_text = '\n     '.join(state_rows)
         # CMF mounts these views in a flowcontainer, which rejects direct box children.
-        gui.append(f''' type {name} = flowcontainer {{
-  datacontext = "[JournalEntry.GetCountry]"
-  visible = "[JournalEntry.IsActive]"
-  direction = vertical
-  spacing = 8
-  flowcontainer = {{
-   direction = vertical
+        gui.append(f''' type {name} = ffpa_cmf_state_project_view {{
+  blockoverride "country_checks" {{
    textbox = {{ text = {stem}_heading autoresize = yes }}
    textbox = {{ text = {stem}_entry_heading autoresize = yes }}
    {country_text}
    textbox = {{ text = {stem}_note autoresize = yes multiline = yes max_width = 504 }}
   }}
-  flowcontainer = {{
-   direction = vertical
-   spacing = 10
-   ignoreinvisible = yes
-   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
-   datamodel = "[Country.AccessStates]"
-   item = {{
-    flowcontainer = {{
-     direction = vertical
-     visible = "[GetScriptedGui('{name}_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
-     spacing = 4
-     flowcontainer = {{
-      direction = horizontal
-      spacing = 8
-      button_icon_goto = {{ size = {{ 26 26 }} tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }}
-      textbox = {{ text = "[State.GetName]" autoresize = yes }}
-     }}
-     {state_text}
-    }}
-   }}
+  blockoverride "state_visibility" {{
+   visible = "[GetScriptedGui('{name}_visible').IsValid(GuiScope.SetRoot(State.MakeScope).End)]"
+  }}
+  blockoverride "state_rows" {{
+   {state_text}
   }}
  }}
 ''')
@@ -229,90 +209,17 @@ def state_project_widgets(projects, text, stem):
 
 
 def north_american_views(result, header):
-    """Read route whitelists against the live target state, never a cached building."""
+    """Generate the 8 active USA v2 regional project views."""
     text, bilingual = project_strings(result)
-    text('ffpa_na_cmf_project_heading','当前工程与建筑','Current project and buildings')
-    text('ffpa_na_cmf_project_note','就业门槛60%；点击定位图标打开建筑。悬浮查看验收口径。','Employment threshold: 60%. Use the location icon to inspect a building; hover for counting rules.')
-    text('ffpa_na_cmf_project_note_tt','只统计已选方向、已建成且就业达到60%的建筑等级；建设队列不计入。每座建筑分别判定就业，再累加合格等级。','Only completed levels in the selected route with at least 60% employment count. Queued construction is excluded. Employment is checked per building before qualifying levels are added.')
-    text('ffpa_na_cmf_building_missing','未建成：0级；不计入验收','Not built: 0 levels; not counted')
-    text('ffpa_na_cmf_building_empty','当前没有已建成等级；不计入验收','No completed levels; not counted')
-    text('ffpa_na_cmf_project_route',"工程方向：[JournalEntry.GetCountry.GetCustom('ffpa_na_local_route_name_v1')]","Route: [JournalEntry.GetCountry.GetCustom('ffpa_na_local_route_name_v1')]")
-    text('ffpa_na_cmf_project_ready',"#p 就业达标#!  已建成[Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0]级；就业[Building.GetEmploymentPercentage|%1]","#p Employment met#!  [Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0] completed levels; employment [Building.GetEmploymentPercentage|%1]")
-    text('ffpa_na_cmf_project_understaffed',"#n 就业不足#!  已建成[Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0]级；就业[Building.GetEmploymentPercentage|%1]；不计入验收","#n Understaffed#!  [Building.MakeScope.ScriptValue('ffpa_na_cmf_completed_levels')|0] completed levels; employment [Building.GetEmploymentPercentage|%1]; not counted")
-    sg=[header,'''ffpa_na_cmf_target_visible = { scope = country is_valid = { ffpa_na_local_target_valid_v1 = yes } }
-ffpa_na_cmf_building_staffed = { scope = building is_valid = { level > 0 occupancy >= 0.60 } }
-ffpa_na_cmf_building_completed = { scope = building is_valid = { level > 0 } }
-''']
-    gui=[header,'''types ffpa_na_cmf_project_widgets {
- type ffpa_na_cmf_project = flowcontainer {
-  direction = vertical
-  ignoreinvisible = yes
-  spacing = 8
-  textbox = { text = ffpa_na_cmf_project_heading autoresize = yes }
-  textbox = { text = ffpa_na_cmf_project_route autoresize = yes multiline = yes max_width = 504 }
-  textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_na_cmf_forecast')]" autoresize = yes multiline = yes max_width = 504 }
-  container = {
-   visible = "[GetScriptedGui('ffpa_na_cmf_target_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-   datacontext = "[JournalEntry.GetCountry.MakeScope.Var('ffpa_na_local_target_v1').GetState]"
-   flowcontainer = {
-    direction = vertical
-    ignoreinvisible = yes
-    spacing = 6
-    flowcontainer = {
-     direction = horizontal
-     spacing = 8
-     button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
-     textbox = { text = "[State.GetName]" autoresize = yes }
-    }
-    textbox = { text = "[JournalEntry.GetCountry.GetCustom('ffpa_na_cmf_target_details')]" autoresize = yes multiline = yes max_width = 504 }
-    textbox = { text = ffpa_na_cmf_project_note autoresize = yes multiline = yes max_width = 504 tooltip = ffpa_na_cmf_project_note_tt }
-''']
-    routes=definitions(ROOT/'common/scripted_triggers/ffpa_north_american_triggers.txt')
-    for route in range(1,4):
-        sg.append(f'ffpa_na_cmf_route_{route}_visible = {{ scope = country is_valid = {{ ffpa_na_local_target_valid_v1 = yes has_variable = ffpa_na_local_route_v1 var:ffpa_na_local_route_v1 = {route} }} }}\n')
-        gui.append(f'''    flowcontainer = {{
-     direction = vertical
-     ignoreinvisible = yes
-     spacing = 6
-     visible = "[GetScriptedGui('ffpa_na_cmf_route_{route}_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-''')
-        kinds=fields(one(routes[f'ffpa_na_local_building_{route}_v1'],'OR'),'is_building_type')
-        assert kinds
-        for kind in kinds:
-            gui.append(f'''     flowcontainer = {{
-      direction = vertical
-      ignoreinvisible = yes
-      spacing = 3
-      textbox = {{ text = {kind} autoresize = yes }}
-      textbox = {{ visible = "[Not(State.GetBuilding('{kind}').IsValid)]" text = ffpa_na_cmf_building_missing autoresize = yes }}
-      container = {{
-       visible = "[State.GetBuilding('{kind}').IsValid]"
-       datacontext = "[State.GetBuilding('{kind}')]"
-       flowcontainer = {{
-        direction = horizontal
-        spacing = 6
-        button_icon_goto = {{ size = {{ 26 26 }} tooltip = "[Building.GetName]" onclick = "[InformationPanelBar.OpenBuildingDetailsPanel(Building.AccessSelf)]" }}
-        flowcontainer = {{
-         direction = vertical
-         ignoreinvisible = yes
-         textbox = {{ visible = "[GetScriptedGui('ffpa_na_cmf_building_staffed').IsValid(GuiScope.SetRoot(Building.MakeScope).End)]" text = ffpa_na_cmf_project_ready autoresize = yes multiline = yes max_width = 468 }}
-         textbox = {{ visible = "[And(GetScriptedGui('ffpa_na_cmf_building_completed').IsValid(GuiScope.SetRoot(Building.MakeScope).End), Not(GetScriptedGui('ffpa_na_cmf_building_staffed').IsValid(GuiScope.SetRoot(Building.MakeScope).End)))]" text = ffpa_na_cmf_project_understaffed autoresize = yes multiline = yes max_width = 468 }}
-         textbox = {{ visible = "[Not(GetScriptedGui('ffpa_na_cmf_building_completed').IsValid(GuiScope.SetRoot(Building.MakeScope).End))]" text = ffpa_na_cmf_building_empty autoresize = yes }}
-        }}
-       }}
-      }}
-     }}
-''')
-        gui.append('    }\n')
-    projects = definitions(ROOT/'common/journal_entries/ffpa_usa_regional_works.txt')
+    projects = definitions(ROOT / 'common/journal_entries/ffpa_usa_regional_works.txt')
     assert len(projects) == 8 and all(j.startswith('je_ffpa_usa_region_') for j in projects)
     widgets, custom, guards, levels = state_project_widgets(projects, text, 'ffpa_usa_region_cmf')
-    gui.extend(['   }\n  }\n }\n', widgets, '}\nffpa_na_cmf_project = { name = "ffpa_na_cmf_project" }\n',
-                project_instances(projects)])
-    result['gui/ffpa_north_american_cmf.gui']=''.join(gui)
-    result['common/customizable_localization/ffpa_usa_regional_works_cmf.txt']=header+custom
-    result['common/scripted_guis/ffpa_north_american_cmf.txt']=''.join(sg)+guards
-    result['common/script_values/ffpa_north_american_cmf.txt']=header+'# Building scope: native completed level accessor, excluding the queue.\nffpa_na_cmf_completed_levels = { value = 0 add = this.level }\n'+levels
+    result['gui/ffpa_north_american_cmf.gui'] = (
+        header + 'types ffpa_na_cmf_project_widgets {\n' + widgets + '}\n' + project_instances(projects)
+    )
+    result['common/customizable_localization/ffpa_usa_regional_works_cmf.txt'] = header + custom
+    result['common/scripted_guis/ffpa_north_american_cmf.txt'] = header + guards
+    result['common/script_values/ffpa_north_american_cmf.txt'] = header + levels
     bilingual('ffpa_north_american_projects_cmf')
 
 

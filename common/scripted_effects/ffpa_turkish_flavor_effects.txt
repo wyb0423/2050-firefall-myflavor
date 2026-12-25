@@ -1395,1107 +1395,283 @@ ffpa_ensure_tur_formation_core_claims_v1 = {
 
 # STATE_WESTERN_THRACE: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_western_thrace_v1 = {
+ffpa_tur_temp_claim_add = {
 	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_WESTERN_THRACE }
-			NOT = { has_claim = s:STATE_WESTERN_THRACE }
-		}
-		s:STATE_WESTERN_THRACE = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_western_thrace_v1
+		limit = { NOT = { owns_entire_state_region = $STATE$ } NOT = { has_claim = s:$STATE$ } }
+		s:$STATE$ = { add_claim = ROOT }
+		set_variable = $MARKER$
 	}
 }
 
-ffpa_ensure_tur_temporary_claim_western_thrace_v1 = {
+ffpa_tur_temp_claim_add_pact = {
 	if = {
 		limit = {
-			has_variable = ffpa_tur_temporary_claim_western_thrace_v1
-			NOT = { owns_entire_state_region = STATE_WESTERN_THRACE }
-			NOT = { has_claim = s:STATE_WESTERN_THRACE }
+			NOT = { owns_entire_state_region = $STATE$ }
+			OR = { NOT = { has_claim = s:$STATE$ } has_variable = $PACT$ }
 		}
-		s:STATE_WESTERN_THRACE = { add_claim = ROOT }
+		if = { limit = { NOT = { has_claim = s:$STATE$ } } s:$STATE$ = { add_claim = ROOT } }
+		set_variable = $MARKER$
 	}
 }
 
-ffpa_cleanup_tur_temporary_claim_western_thrace_v1 = {
+ffpa_tur_temp_claim_ensure = {
 	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_western_thrace_v1 }
+		limit = { has_variable = $MARKER$ NOT = { owns_entire_state_region = $STATE$ } NOT = { has_claim = s:$STATE$ } }
+		s:$STATE$ = { add_claim = ROOT }
+	}
+}
+
+ffpa_tur_temp_claim_cleanup = {
+	if = {
+		limit = { has_variable = $MARKER$ }
 		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_WESTERN_THRACE }
-				has_claim = s:STATE_WESTERN_THRACE
-			}
-			s:STATE_WESTERN_THRACE = { remove_claim = ROOT }
+			limit = { NOT = { owns_entire_state_region = $STATE$ } has_claim = s:$STATE$ }
+			s:$STATE$ = { remove_claim = ROOT }
 		}
-		remove_variable = ffpa_tur_temporary_claim_western_thrace_v1
+		remove_variable = $MARKER$
 	}
 }
+
+ffpa_tur_temp_claim_cleanup_pact = {
+	if = {
+		limit = { has_variable = $MARKER$ }
+		if = {
+			limit = { NOT = { owns_entire_state_region = $STATE$ } has_claim = s:$STATE$ NOT = { has_variable = $PACT$ } }
+			s:$STATE$ = { remove_claim = ROOT }
+		}
+		remove_variable = $MARKER$
+	}
+}
+
+ffpa_add_tur_temporary_claim_western_thrace_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_WESTERN_THRACE MARKER = ffpa_tur_temporary_claim_western_thrace_v1 } }
+
+ffpa_ensure_tur_temporary_claim_western_thrace_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_WESTERN_THRACE MARKER = ffpa_tur_temporary_claim_western_thrace_v1 } }
+
+ffpa_cleanup_tur_temporary_claim_western_thrace_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_WESTERN_THRACE MARKER = ffpa_tur_temporary_claim_western_thrace_v1 } }
 
 # STATE_MOSUL: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_mosul_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_MOSUL }
-			NOT = { has_claim = s:STATE_MOSUL }
-		}
-		s:STATE_MOSUL = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_mosul_v1
-	}
-}
+ffpa_add_tur_temporary_claim_mosul_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_MOSUL MARKER = ffpa_tur_temporary_claim_mosul_v1 } }
 
-ffpa_ensure_tur_temporary_claim_mosul_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_mosul_v1
-			NOT = { owns_entire_state_region = STATE_MOSUL }
-			NOT = { has_claim = s:STATE_MOSUL }
-		}
-		s:STATE_MOSUL = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_mosul_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_MOSUL MARKER = ffpa_tur_temporary_claim_mosul_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_mosul_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_mosul_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_MOSUL }
-				has_claim = s:STATE_MOSUL
-			}
-			s:STATE_MOSUL = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_mosul_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_mosul_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_MOSUL MARKER = ffpa_tur_temporary_claim_mosul_v1 } }
 
 # STATE_ALBANIA: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_albania_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_ALBANIA }
-			NOT = { has_claim = s:STATE_ALBANIA }
-		}
-		s:STATE_ALBANIA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_albania_v1
-	}
-}
+ffpa_add_tur_temporary_claim_albania_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_ALBANIA MARKER = ffpa_tur_temporary_claim_albania_v1 } }
 
-ffpa_ensure_tur_temporary_claim_albania_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_albania_v1
-			NOT = { owns_entire_state_region = STATE_ALBANIA }
-			NOT = { has_claim = s:STATE_ALBANIA }
-		}
-		s:STATE_ALBANIA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_albania_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_ALBANIA MARKER = ffpa_tur_temporary_claim_albania_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_albania_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_albania_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_ALBANIA }
-				has_claim = s:STATE_ALBANIA
-			}
-			s:STATE_ALBANIA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_albania_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_albania_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_ALBANIA MARKER = ffpa_tur_temporary_claim_albania_v1 } }
 
 # STATE_MACEDONIA: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_macedonia_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_MACEDONIA }
-			NOT = { has_claim = s:STATE_MACEDONIA }
-		}
-		s:STATE_MACEDONIA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_macedonia_v1
-	}
-}
+ffpa_add_tur_temporary_claim_macedonia_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_MACEDONIA MARKER = ffpa_tur_temporary_claim_macedonia_v1 } }
 
-ffpa_ensure_tur_temporary_claim_macedonia_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_macedonia_v1
-			NOT = { owns_entire_state_region = STATE_MACEDONIA }
-			NOT = { has_claim = s:STATE_MACEDONIA }
-		}
-		s:STATE_MACEDONIA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_macedonia_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_MACEDONIA MARKER = ffpa_tur_temporary_claim_macedonia_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_macedonia_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_macedonia_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_MACEDONIA }
-				has_claim = s:STATE_MACEDONIA
-			}
-			s:STATE_MACEDONIA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_macedonia_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_macedonia_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_MACEDONIA MARKER = ffpa_tur_temporary_claim_macedonia_v1 } }
 
 # STATE_BULGARIA: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_bulgaria_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_BULGARIA }
-			NOT = { has_claim = s:STATE_BULGARIA }
-		}
-		s:STATE_BULGARIA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_bulgaria_v1
-	}
-}
+ffpa_add_tur_temporary_claim_bulgaria_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_BULGARIA MARKER = ffpa_tur_temporary_claim_bulgaria_v1 } }
 
-ffpa_ensure_tur_temporary_claim_bulgaria_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_bulgaria_v1
-			NOT = { owns_entire_state_region = STATE_BULGARIA }
-			NOT = { has_claim = s:STATE_BULGARIA }
-		}
-		s:STATE_BULGARIA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_bulgaria_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_BULGARIA MARKER = ffpa_tur_temporary_claim_bulgaria_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_bulgaria_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_bulgaria_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_BULGARIA }
-				has_claim = s:STATE_BULGARIA
-			}
-			s:STATE_BULGARIA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_bulgaria_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_bulgaria_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_BULGARIA MARKER = ffpa_tur_temporary_claim_bulgaria_v1 } }
 
 # STATE_DOBRUDJA: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_dobrudja_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_DOBRUDJA }
-			NOT = { has_claim = s:STATE_DOBRUDJA }
-		}
-		s:STATE_DOBRUDJA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_dobrudja_v1
-	}
-}
+ffpa_add_tur_temporary_claim_dobrudja_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_DOBRUDJA MARKER = ffpa_tur_temporary_claim_dobrudja_v1 } }
 
-ffpa_ensure_tur_temporary_claim_dobrudja_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_dobrudja_v1
-			NOT = { owns_entire_state_region = STATE_DOBRUDJA }
-			NOT = { has_claim = s:STATE_DOBRUDJA }
-		}
-		s:STATE_DOBRUDJA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_dobrudja_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_DOBRUDJA MARKER = ffpa_tur_temporary_claim_dobrudja_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_dobrudja_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_dobrudja_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_DOBRUDJA }
-				has_claim = s:STATE_DOBRUDJA
-			}
-			s:STATE_DOBRUDJA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_dobrudja_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_dobrudja_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_DOBRUDJA MARKER = ffpa_tur_temporary_claim_dobrudja_v1 } }
 
 # STATE_NORTHERN_THRACE: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_northern_thrace_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_NORTHERN_THRACE }
-			NOT = { has_claim = s:STATE_NORTHERN_THRACE }
-		}
-		s:STATE_NORTHERN_THRACE = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_northern_thrace_v1
-	}
-}
+ffpa_add_tur_temporary_claim_northern_thrace_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_NORTHERN_THRACE MARKER = ffpa_tur_temporary_claim_northern_thrace_v1 } }
 
-ffpa_ensure_tur_temporary_claim_northern_thrace_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_northern_thrace_v1
-			NOT = { owns_entire_state_region = STATE_NORTHERN_THRACE }
-			NOT = { has_claim = s:STATE_NORTHERN_THRACE }
-		}
-		s:STATE_NORTHERN_THRACE = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_northern_thrace_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_NORTHERN_THRACE MARKER = ffpa_tur_temporary_claim_northern_thrace_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_northern_thrace_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_northern_thrace_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_NORTHERN_THRACE }
-				has_claim = s:STATE_NORTHERN_THRACE
-			}
-			s:STATE_NORTHERN_THRACE = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_northern_thrace_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_northern_thrace_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_NORTHERN_THRACE MARKER = ffpa_tur_temporary_claim_northern_thrace_v1 } }
 
 # STATE_ATTICA: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_attica_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_ATTICA }
-			NOT = { has_claim = s:STATE_ATTICA }
-		}
-		s:STATE_ATTICA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_attica_v1
-	}
-}
+ffpa_add_tur_temporary_claim_attica_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_ATTICA MARKER = ffpa_tur_temporary_claim_attica_v1 } }
 
-ffpa_ensure_tur_temporary_claim_attica_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_attica_v1
-			NOT = { owns_entire_state_region = STATE_ATTICA }
-			NOT = { has_claim = s:STATE_ATTICA }
-		}
-		s:STATE_ATTICA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_attica_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_ATTICA MARKER = ffpa_tur_temporary_claim_attica_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_attica_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_attica_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_ATTICA }
-				has_claim = s:STATE_ATTICA
-			}
-			s:STATE_ATTICA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_attica_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_attica_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_ATTICA MARKER = ffpa_tur_temporary_claim_attica_v1 } }
 
 # STATE_CRETE: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_crete_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_CRETE }
-			NOT = { has_claim = s:STATE_CRETE }
-		}
-		s:STATE_CRETE = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_crete_v1
-	}
-}
+ffpa_add_tur_temporary_claim_crete_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_CRETE MARKER = ffpa_tur_temporary_claim_crete_v1 } }
 
-ffpa_ensure_tur_temporary_claim_crete_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_crete_v1
-			NOT = { owns_entire_state_region = STATE_CRETE }
-			NOT = { has_claim = s:STATE_CRETE }
-		}
-		s:STATE_CRETE = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_crete_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_CRETE MARKER = ffpa_tur_temporary_claim_crete_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_crete_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_crete_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_CRETE }
-				has_claim = s:STATE_CRETE
-			}
-			s:STATE_CRETE = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_crete_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_crete_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_CRETE MARKER = ffpa_tur_temporary_claim_crete_v1 } }
 
 # STATE_EAST_AEGEAN_ISLANDS: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_east_aegean_islands_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS }
-			NOT = { has_claim = s:STATE_EAST_AEGEAN_ISLANDS }
-		}
-		s:STATE_EAST_AEGEAN_ISLANDS = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_east_aegean_islands_v1
-	}
-}
+ffpa_add_tur_temporary_claim_east_aegean_islands_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_EAST_AEGEAN_ISLANDS MARKER = ffpa_tur_temporary_claim_east_aegean_islands_v1 } }
 
-ffpa_ensure_tur_temporary_claim_east_aegean_islands_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_east_aegean_islands_v1
-			NOT = { owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS }
-			NOT = { has_claim = s:STATE_EAST_AEGEAN_ISLANDS }
-		}
-		s:STATE_EAST_AEGEAN_ISLANDS = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_east_aegean_islands_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_EAST_AEGEAN_ISLANDS MARKER = ffpa_tur_temporary_claim_east_aegean_islands_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_east_aegean_islands_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_east_aegean_islands_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_EAST_AEGEAN_ISLANDS }
-				has_claim = s:STATE_EAST_AEGEAN_ISLANDS
-			}
-			s:STATE_EAST_AEGEAN_ISLANDS = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_east_aegean_islands_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_east_aegean_islands_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_EAST_AEGEAN_ISLANDS MARKER = ffpa_tur_temporary_claim_east_aegean_islands_v1 } }
 
 # STATE_WEST_AEGEAN_ISLANDS: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_west_aegean_islands_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS }
-			NOT = { has_claim = s:STATE_WEST_AEGEAN_ISLANDS }
-		}
-		s:STATE_WEST_AEGEAN_ISLANDS = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_west_aegean_islands_v1
-	}
-}
+ffpa_add_tur_temporary_claim_west_aegean_islands_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_WEST_AEGEAN_ISLANDS MARKER = ffpa_tur_temporary_claim_west_aegean_islands_v1 } }
 
-ffpa_ensure_tur_temporary_claim_west_aegean_islands_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_west_aegean_islands_v1
-			NOT = { owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS }
-			NOT = { has_claim = s:STATE_WEST_AEGEAN_ISLANDS }
-		}
-		s:STATE_WEST_AEGEAN_ISLANDS = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_west_aegean_islands_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_WEST_AEGEAN_ISLANDS MARKER = ffpa_tur_temporary_claim_west_aegean_islands_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_west_aegean_islands_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_west_aegean_islands_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_WEST_AEGEAN_ISLANDS }
-				has_claim = s:STATE_WEST_AEGEAN_ISLANDS
-			}
-			s:STATE_WEST_AEGEAN_ISLANDS = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_west_aegean_islands_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_west_aegean_islands_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_WEST_AEGEAN_ISLANDS MARKER = ffpa_tur_temporary_claim_west_aegean_islands_v1 } }
 
 # STATE_IONIAN_ISLANDS: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_ionian_islands_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_IONIAN_ISLANDS }
-			NOT = { has_claim = s:STATE_IONIAN_ISLANDS }
-		}
-		s:STATE_IONIAN_ISLANDS = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_ionian_islands_v1
-	}
-}
+ffpa_add_tur_temporary_claim_ionian_islands_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_IONIAN_ISLANDS MARKER = ffpa_tur_temporary_claim_ionian_islands_v1 } }
 
-ffpa_ensure_tur_temporary_claim_ionian_islands_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_ionian_islands_v1
-			NOT = { owns_entire_state_region = STATE_IONIAN_ISLANDS }
-			NOT = { has_claim = s:STATE_IONIAN_ISLANDS }
-		}
-		s:STATE_IONIAN_ISLANDS = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_ionian_islands_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_IONIAN_ISLANDS MARKER = ffpa_tur_temporary_claim_ionian_islands_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_ionian_islands_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_ionian_islands_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_IONIAN_ISLANDS }
-				has_claim = s:STATE_IONIAN_ISLANDS
-			}
-			s:STATE_IONIAN_ISLANDS = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_ionian_islands_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_ionian_islands_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_IONIAN_ISLANDS MARKER = ffpa_tur_temporary_claim_ionian_islands_v1 } }
 
 # STATE_CYPRUS: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_cyprus_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_CYPRUS }
-			OR = { NOT = { has_claim = s:STATE_CYPRUS } has_variable = ffpa_tur_pact_cyprus_claim_v2 }
-		}
-		if = { limit = { NOT = { has_claim = s:STATE_CYPRUS } } s:STATE_CYPRUS = { add_claim = ROOT } }
-		set_variable = ffpa_tur_temporary_claim_cyprus_v1
-	}
-}
+ffpa_add_tur_temporary_claim_cyprus_v1 = { ffpa_tur_temp_claim_add_pact = { STATE = STATE_CYPRUS MARKER = ffpa_tur_temporary_claim_cyprus_v1 PACT = ffpa_tur_pact_cyprus_claim_v2 } }
 
-ffpa_ensure_tur_temporary_claim_cyprus_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_cyprus_v1
-			NOT = { owns_entire_state_region = STATE_CYPRUS }
-			NOT = { has_claim = s:STATE_CYPRUS }
-		}
-		s:STATE_CYPRUS = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_cyprus_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_CYPRUS MARKER = ffpa_tur_temporary_claim_cyprus_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_cyprus_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_cyprus_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_CYPRUS }
-				has_claim = s:STATE_CYPRUS
-				NOT = { has_variable = ffpa_tur_pact_cyprus_claim_v2 }
-			}
-			s:STATE_CYPRUS = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_cyprus_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_cyprus_v1 = { ffpa_tur_temp_claim_cleanup_pact = { STATE = STATE_CYPRUS MARKER = ffpa_tur_temporary_claim_cyprus_v1 PACT = ffpa_tur_pact_cyprus_claim_v2 } }
 
 # STATE_ALEPPO: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_aleppo_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_ALEPPO }
-			OR = { NOT = { has_claim = s:STATE_ALEPPO } has_variable = ffpa_tur_pact_aleppo_claim_v2 }
-		}
-		if = { limit = { NOT = { has_claim = s:STATE_ALEPPO } } s:STATE_ALEPPO = { add_claim = ROOT } }
-		set_variable = ffpa_tur_temporary_claim_aleppo_v1
-	}
-}
+ffpa_add_tur_temporary_claim_aleppo_v1 = { ffpa_tur_temp_claim_add_pact = { STATE = STATE_ALEPPO MARKER = ffpa_tur_temporary_claim_aleppo_v1 PACT = ffpa_tur_pact_aleppo_claim_v2 } }
 
-ffpa_ensure_tur_temporary_claim_aleppo_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_aleppo_v1
-			NOT = { owns_entire_state_region = STATE_ALEPPO }
-			NOT = { has_claim = s:STATE_ALEPPO }
-		}
-		s:STATE_ALEPPO = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_aleppo_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_ALEPPO MARKER = ffpa_tur_temporary_claim_aleppo_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_aleppo_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_aleppo_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_ALEPPO }
-				has_claim = s:STATE_ALEPPO
-				NOT = { has_variable = ffpa_tur_pact_aleppo_claim_v2 }
-			}
-			s:STATE_ALEPPO = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_aleppo_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_aleppo_v1 = { ffpa_tur_temp_claim_cleanup_pact = { STATE = STATE_ALEPPO MARKER = ffpa_tur_temporary_claim_aleppo_v1 PACT = ffpa_tur_pact_aleppo_claim_v2 } }
 
 # STATE_SYRIA: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_syria_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_SYRIA }
-			NOT = { has_claim = s:STATE_SYRIA }
-		}
-		s:STATE_SYRIA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_syria_v1
-	}
-}
+ffpa_add_tur_temporary_claim_syria_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_SYRIA MARKER = ffpa_tur_temporary_claim_syria_v1 } }
 
-ffpa_ensure_tur_temporary_claim_syria_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_syria_v1
-			NOT = { owns_entire_state_region = STATE_SYRIA }
-			NOT = { has_claim = s:STATE_SYRIA }
-		}
-		s:STATE_SYRIA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_syria_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_SYRIA MARKER = ffpa_tur_temporary_claim_syria_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_syria_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_syria_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_SYRIA }
-				has_claim = s:STATE_SYRIA
-			}
-			s:STATE_SYRIA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_syria_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_syria_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_SYRIA MARKER = ffpa_tur_temporary_claim_syria_v1 } }
 
 # STATE_LEBANON: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_lebanon_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_LEBANON }
-			NOT = { has_claim = s:STATE_LEBANON }
-		}
-		s:STATE_LEBANON = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_lebanon_v1
-	}
-}
+ffpa_add_tur_temporary_claim_lebanon_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_LEBANON MARKER = ffpa_tur_temporary_claim_lebanon_v1 } }
 
-ffpa_ensure_tur_temporary_claim_lebanon_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_lebanon_v1
-			NOT = { owns_entire_state_region = STATE_LEBANON }
-			NOT = { has_claim = s:STATE_LEBANON }
-		}
-		s:STATE_LEBANON = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_lebanon_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_LEBANON MARKER = ffpa_tur_temporary_claim_lebanon_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_lebanon_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_lebanon_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_LEBANON }
-				has_claim = s:STATE_LEBANON
-			}
-			s:STATE_LEBANON = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_lebanon_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_lebanon_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_LEBANON MARKER = ffpa_tur_temporary_claim_lebanon_v1 } }
 
 # STATE_PALESTINE: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_palestine_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_PALESTINE }
-			NOT = { has_claim = s:STATE_PALESTINE }
-		}
-		s:STATE_PALESTINE = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_palestine_v1
-	}
-}
+ffpa_add_tur_temporary_claim_palestine_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_PALESTINE MARKER = ffpa_tur_temporary_claim_palestine_v1 } }
 
-ffpa_ensure_tur_temporary_claim_palestine_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_palestine_v1
-			NOT = { owns_entire_state_region = STATE_PALESTINE }
-			NOT = { has_claim = s:STATE_PALESTINE }
-		}
-		s:STATE_PALESTINE = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_palestine_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_PALESTINE MARKER = ffpa_tur_temporary_claim_palestine_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_palestine_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_palestine_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_PALESTINE }
-				has_claim = s:STATE_PALESTINE
-			}
-			s:STATE_PALESTINE = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_palestine_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_palestine_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_PALESTINE MARKER = ffpa_tur_temporary_claim_palestine_v1 } }
 
 # STATE_TRANSJORDAN: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_transjordan_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_TRANSJORDAN }
-			NOT = { has_claim = s:STATE_TRANSJORDAN }
-		}
-		s:STATE_TRANSJORDAN = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_transjordan_v1
-	}
-}
+ffpa_add_tur_temporary_claim_transjordan_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_TRANSJORDAN MARKER = ffpa_tur_temporary_claim_transjordan_v1 } }
 
-ffpa_ensure_tur_temporary_claim_transjordan_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_transjordan_v1
-			NOT = { owns_entire_state_region = STATE_TRANSJORDAN }
-			NOT = { has_claim = s:STATE_TRANSJORDAN }
-		}
-		s:STATE_TRANSJORDAN = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_transjordan_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_TRANSJORDAN MARKER = ffpa_tur_temporary_claim_transjordan_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_transjordan_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_transjordan_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_TRANSJORDAN }
-				has_claim = s:STATE_TRANSJORDAN
-			}
-			s:STATE_TRANSJORDAN = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_transjordan_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_transjordan_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_TRANSJORDAN MARKER = ffpa_tur_temporary_claim_transjordan_v1 } }
 
 # STATE_BAGHDAD: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_baghdad_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_BAGHDAD }
-			NOT = { has_claim = s:STATE_BAGHDAD }
-		}
-		s:STATE_BAGHDAD = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_baghdad_v1
-	}
-}
+ffpa_add_tur_temporary_claim_baghdad_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_BAGHDAD MARKER = ffpa_tur_temporary_claim_baghdad_v1 } }
 
-ffpa_ensure_tur_temporary_claim_baghdad_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_baghdad_v1
-			NOT = { owns_entire_state_region = STATE_BAGHDAD }
-			NOT = { has_claim = s:STATE_BAGHDAD }
-		}
-		s:STATE_BAGHDAD = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_baghdad_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_BAGHDAD MARKER = ffpa_tur_temporary_claim_baghdad_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_baghdad_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_baghdad_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_BAGHDAD }
-				has_claim = s:STATE_BAGHDAD
-			}
-			s:STATE_BAGHDAD = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_baghdad_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_baghdad_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_BAGHDAD MARKER = ffpa_tur_temporary_claim_baghdad_v1 } }
 
 # STATE_DEIR_EZ_ZOR: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_deir_ez_zor_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_DEIR_EZ_ZOR }
-			NOT = { has_claim = s:STATE_DEIR_EZ_ZOR }
-		}
-		s:STATE_DEIR_EZ_ZOR = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_deir_ez_zor_v1
-	}
-}
+ffpa_add_tur_temporary_claim_deir_ez_zor_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_DEIR_EZ_ZOR MARKER = ffpa_tur_temporary_claim_deir_ez_zor_v1 } }
 
-ffpa_ensure_tur_temporary_claim_deir_ez_zor_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_deir_ez_zor_v1
-			NOT = { owns_entire_state_region = STATE_DEIR_EZ_ZOR }
-			NOT = { has_claim = s:STATE_DEIR_EZ_ZOR }
-		}
-		s:STATE_DEIR_EZ_ZOR = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_deir_ez_zor_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_DEIR_EZ_ZOR MARKER = ffpa_tur_temporary_claim_deir_ez_zor_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_deir_ez_zor_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_deir_ez_zor_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_DEIR_EZ_ZOR }
-				has_claim = s:STATE_DEIR_EZ_ZOR
-			}
-			s:STATE_DEIR_EZ_ZOR = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_deir_ez_zor_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_deir_ez_zor_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_DEIR_EZ_ZOR MARKER = ffpa_tur_temporary_claim_deir_ez_zor_v1 } }
 
 # STATE_BASRA: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_basra_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_BASRA }
-			NOT = { has_claim = s:STATE_BASRA }
-		}
-		s:STATE_BASRA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_basra_v1
-	}
-}
+ffpa_add_tur_temporary_claim_basra_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_BASRA MARKER = ffpa_tur_temporary_claim_basra_v1 } }
 
-ffpa_ensure_tur_temporary_claim_basra_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_basra_v1
-			NOT = { owns_entire_state_region = STATE_BASRA }
-			NOT = { has_claim = s:STATE_BASRA }
-		}
-		s:STATE_BASRA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_basra_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_BASRA MARKER = ffpa_tur_temporary_claim_basra_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_basra_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_basra_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_BASRA }
-				has_claim = s:STATE_BASRA
-			}
-			s:STATE_BASRA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_basra_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_basra_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_BASRA MARKER = ffpa_tur_temporary_claim_basra_v1 } }
 
 # STATE_LOWER_EGYPT: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_lower_egypt_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_LOWER_EGYPT }
-			NOT = { has_claim = s:STATE_LOWER_EGYPT }
-		}
-		s:STATE_LOWER_EGYPT = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_lower_egypt_v1
-	}
-}
+ffpa_add_tur_temporary_claim_lower_egypt_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_LOWER_EGYPT MARKER = ffpa_tur_temporary_claim_lower_egypt_v1 } }
 
-ffpa_ensure_tur_temporary_claim_lower_egypt_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_lower_egypt_v1
-			NOT = { owns_entire_state_region = STATE_LOWER_EGYPT }
-			NOT = { has_claim = s:STATE_LOWER_EGYPT }
-		}
-		s:STATE_LOWER_EGYPT = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_lower_egypt_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_LOWER_EGYPT MARKER = ffpa_tur_temporary_claim_lower_egypt_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_lower_egypt_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_lower_egypt_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_LOWER_EGYPT }
-				has_claim = s:STATE_LOWER_EGYPT
-			}
-			s:STATE_LOWER_EGYPT = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_lower_egypt_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_lower_egypt_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_LOWER_EGYPT MARKER = ffpa_tur_temporary_claim_lower_egypt_v1 } }
 
 # STATE_MIDDLE_EGYPT: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_middle_egypt_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_MIDDLE_EGYPT }
-			NOT = { has_claim = s:STATE_MIDDLE_EGYPT }
-		}
-		s:STATE_MIDDLE_EGYPT = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_middle_egypt_v1
-	}
-}
+ffpa_add_tur_temporary_claim_middle_egypt_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_MIDDLE_EGYPT MARKER = ffpa_tur_temporary_claim_middle_egypt_v1 } }
 
-ffpa_ensure_tur_temporary_claim_middle_egypt_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_middle_egypt_v1
-			NOT = { owns_entire_state_region = STATE_MIDDLE_EGYPT }
-			NOT = { has_claim = s:STATE_MIDDLE_EGYPT }
-		}
-		s:STATE_MIDDLE_EGYPT = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_middle_egypt_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_MIDDLE_EGYPT MARKER = ffpa_tur_temporary_claim_middle_egypt_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_middle_egypt_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_middle_egypt_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_MIDDLE_EGYPT }
-				has_claim = s:STATE_MIDDLE_EGYPT
-			}
-			s:STATE_MIDDLE_EGYPT = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_middle_egypt_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_middle_egypt_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_MIDDLE_EGYPT MARKER = ffpa_tur_temporary_claim_middle_egypt_v1 } }
 
 # STATE_UPPER_EGYPT: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_upper_egypt_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_UPPER_EGYPT }
-			NOT = { has_claim = s:STATE_UPPER_EGYPT }
-		}
-		s:STATE_UPPER_EGYPT = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_upper_egypt_v1
-	}
-}
+ffpa_add_tur_temporary_claim_upper_egypt_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_UPPER_EGYPT MARKER = ffpa_tur_temporary_claim_upper_egypt_v1 } }
 
-ffpa_ensure_tur_temporary_claim_upper_egypt_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_upper_egypt_v1
-			NOT = { owns_entire_state_region = STATE_UPPER_EGYPT }
-			NOT = { has_claim = s:STATE_UPPER_EGYPT }
-		}
-		s:STATE_UPPER_EGYPT = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_upper_egypt_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_UPPER_EGYPT MARKER = ffpa_tur_temporary_claim_upper_egypt_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_upper_egypt_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_upper_egypt_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_UPPER_EGYPT }
-				has_claim = s:STATE_UPPER_EGYPT
-			}
-			s:STATE_UPPER_EGYPT = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_upper_egypt_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_upper_egypt_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_UPPER_EGYPT MARKER = ffpa_tur_temporary_claim_upper_egypt_v1 } }
 
 # STATE_SINAI: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_sinai_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_SINAI }
-			NOT = { has_claim = s:STATE_SINAI }
-		}
-		s:STATE_SINAI = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_sinai_v1
-	}
-}
+ffpa_add_tur_temporary_claim_sinai_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_SINAI MARKER = ffpa_tur_temporary_claim_sinai_v1 } }
 
-ffpa_ensure_tur_temporary_claim_sinai_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_sinai_v1
-			NOT = { owns_entire_state_region = STATE_SINAI }
-			NOT = { has_claim = s:STATE_SINAI }
-		}
-		s:STATE_SINAI = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_sinai_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_SINAI MARKER = ffpa_tur_temporary_claim_sinai_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_sinai_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_sinai_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_SINAI }
-				has_claim = s:STATE_SINAI
-			}
-			s:STATE_SINAI = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_sinai_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_sinai_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_SINAI MARKER = ffpa_tur_temporary_claim_sinai_v1 } }
 
 # STATE_MATRUH: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_matruh_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_MATRUH }
-			NOT = { has_claim = s:STATE_MATRUH }
-		}
-		s:STATE_MATRUH = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_matruh_v1
-	}
-}
+ffpa_add_tur_temporary_claim_matruh_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_MATRUH MARKER = ffpa_tur_temporary_claim_matruh_v1 } }
 
-ffpa_ensure_tur_temporary_claim_matruh_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_matruh_v1
-			NOT = { owns_entire_state_region = STATE_MATRUH }
-			NOT = { has_claim = s:STATE_MATRUH }
-		}
-		s:STATE_MATRUH = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_matruh_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_MATRUH MARKER = ffpa_tur_temporary_claim_matruh_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_matruh_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_matruh_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_MATRUH }
-				has_claim = s:STATE_MATRUH
-			}
-			s:STATE_MATRUH = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_matruh_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_matruh_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_MATRUH MARKER = ffpa_tur_temporary_claim_matruh_v1 } }
 
 # STATE_LIBYA: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_libya_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_LIBYA }
-			NOT = { has_claim = s:STATE_LIBYA }
-		}
-		s:STATE_LIBYA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_libya_v1
-	}
-}
+ffpa_add_tur_temporary_claim_libya_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_LIBYA MARKER = ffpa_tur_temporary_claim_libya_v1 } }
 
-ffpa_ensure_tur_temporary_claim_libya_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_libya_v1
-			NOT = { owns_entire_state_region = STATE_LIBYA }
-			NOT = { has_claim = s:STATE_LIBYA }
-		}
-		s:STATE_LIBYA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_libya_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_LIBYA MARKER = ffpa_tur_temporary_claim_libya_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_libya_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_libya_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_LIBYA }
-				has_claim = s:STATE_LIBYA
-			}
-			s:STATE_LIBYA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_libya_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_libya_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_LIBYA MARKER = ffpa_tur_temporary_claim_libya_v1 } }
 
 # STATE_TRIPOLI: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_tripoli_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_TRIPOLI }
-			NOT = { has_claim = s:STATE_TRIPOLI }
-		}
-		s:STATE_TRIPOLI = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_tripoli_v1
-	}
-}
+ffpa_add_tur_temporary_claim_tripoli_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_TRIPOLI MARKER = ffpa_tur_temporary_claim_tripoli_v1 } }
 
-ffpa_ensure_tur_temporary_claim_tripoli_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_tripoli_v1
-			NOT = { owns_entire_state_region = STATE_TRIPOLI }
-			NOT = { has_claim = s:STATE_TRIPOLI }
-		}
-		s:STATE_TRIPOLI = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_tripoli_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_TRIPOLI MARKER = ffpa_tur_temporary_claim_tripoli_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_tripoli_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_tripoli_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_TRIPOLI }
-				has_claim = s:STATE_TRIPOLI
-			}
-			s:STATE_TRIPOLI = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_tripoli_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_tripoli_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_TRIPOLI MARKER = ffpa_tur_temporary_claim_tripoli_v1 } }
 
 # STATE_TUNISIA: add only when FFPA is the first source, repair only while marked,
 # and remove only the claim whose provenance marker is still present.
-ffpa_add_tur_temporary_claim_tunisia_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_TUNISIA }
-			NOT = { has_claim = s:STATE_TUNISIA }
-		}
-		s:STATE_TUNISIA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_tunisia_v1
-	}
-}
+ffpa_add_tur_temporary_claim_tunisia_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_TUNISIA MARKER = ffpa_tur_temporary_claim_tunisia_v1 } }
 
-ffpa_ensure_tur_temporary_claim_tunisia_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_tunisia_v1
-			NOT = { owns_entire_state_region = STATE_TUNISIA }
-			NOT = { has_claim = s:STATE_TUNISIA }
-		}
-		s:STATE_TUNISIA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_tunisia_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_TUNISIA MARKER = ffpa_tur_temporary_claim_tunisia_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_tunisia_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_tunisia_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_TUNISIA }
-				has_claim = s:STATE_TUNISIA
-			}
-			s:STATE_TUNISIA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_tunisia_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_tunisia_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_TUNISIA MARKER = ffpa_tur_temporary_claim_tunisia_v1 } }
 
 ffpa_add_tur_front_western_pact_claims_v1 = {
 	ffpa_add_tur_temporary_claim_western_thrace_v1 = yes
@@ -3738,113 +2914,23 @@ if = { limit = { country_definition = cd:TUR NOT = { has_variable = ffpa_tur_ove
  ffpa_tur_migrate_governance_v2 = yes
 }
 
-ffpa_add_tur_temporary_claim_armenia_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_ARMENIA }
-			NOT = { has_claim = s:STATE_ARMENIA }
-		}
-		s:STATE_ARMENIA = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_armenia_v1
-	}
-}
+ffpa_add_tur_temporary_claim_armenia_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_ARMENIA MARKER = ffpa_tur_temporary_claim_armenia_v1 } }
 
-ffpa_ensure_tur_temporary_claim_armenia_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_armenia_v1
-			NOT = { owns_entire_state_region = STATE_ARMENIA }
-			NOT = { has_claim = s:STATE_ARMENIA }
-		}
-		s:STATE_ARMENIA = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_armenia_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_ARMENIA MARKER = ffpa_tur_temporary_claim_armenia_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_armenia_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_armenia_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_ARMENIA }
-				has_claim = s:STATE_ARMENIA
-			}
-			s:STATE_ARMENIA = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_armenia_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_armenia_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_ARMENIA MARKER = ffpa_tur_temporary_claim_armenia_v1 } }
 
-ffpa_add_tur_temporary_claim_azerbaijan_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_AZERBAIJAN }
-			NOT = { has_claim = s:STATE_AZERBAIJAN }
-		}
-		s:STATE_AZERBAIJAN = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_azerbaijan_v1
-	}
-}
+ffpa_add_tur_temporary_claim_azerbaijan_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_AZERBAIJAN MARKER = ffpa_tur_temporary_claim_azerbaijan_v1 } }
 
-ffpa_ensure_tur_temporary_claim_azerbaijan_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_azerbaijan_v1
-			NOT = { owns_entire_state_region = STATE_AZERBAIJAN }
-			NOT = { has_claim = s:STATE_AZERBAIJAN }
-		}
-		s:STATE_AZERBAIJAN = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_azerbaijan_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_AZERBAIJAN MARKER = ffpa_tur_temporary_claim_azerbaijan_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_azerbaijan_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_azerbaijan_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_AZERBAIJAN }
-				has_claim = s:STATE_AZERBAIJAN
-			}
-			s:STATE_AZERBAIJAN = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_azerbaijan_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_azerbaijan_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_AZERBAIJAN MARKER = ffpa_tur_temporary_claim_azerbaijan_v1 } }
 
-ffpa_add_tur_temporary_claim_greater_caucasus_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_GREATER_CAUCASUS }
-			NOT = { has_claim = s:STATE_GREATER_CAUCASUS }
-		}
-		s:STATE_GREATER_CAUCASUS = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_greater_caucasus_v1
-	}
-}
+ffpa_add_tur_temporary_claim_greater_caucasus_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_GREATER_CAUCASUS MARKER = ffpa_tur_temporary_claim_greater_caucasus_v1 } }
 
-ffpa_ensure_tur_temporary_claim_greater_caucasus_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_greater_caucasus_v1
-			NOT = { owns_entire_state_region = STATE_GREATER_CAUCASUS }
-			NOT = { has_claim = s:STATE_GREATER_CAUCASUS }
-		}
-		s:STATE_GREATER_CAUCASUS = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_greater_caucasus_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_GREATER_CAUCASUS MARKER = ffpa_tur_temporary_claim_greater_caucasus_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_greater_caucasus_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_greater_caucasus_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_GREATER_CAUCASUS }
-				has_claim = s:STATE_GREATER_CAUCASUS
-			}
-			s:STATE_GREATER_CAUCASUS = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_greater_caucasus_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_greater_caucasus_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_GREATER_CAUCASUS MARKER = ffpa_tur_temporary_claim_greater_caucasus_v1 } }
 
 ffpa_add_tur_front_caucasus_corridor_claims_v1 = { ffpa_add_tur_temporary_claim_armenia_v1 = yes ffpa_add_tur_temporary_claim_azerbaijan_v1 = yes ffpa_add_tur_temporary_claim_greater_caucasus_v1 = yes }
 
@@ -3944,77 +3030,17 @@ ffpa_withdraw_tur_front_caucasus_corridor_v1 = {
     }
 }
 
-ffpa_add_tur_temporary_claim_hedjaz_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_HEDJAZ }
-			NOT = { has_claim = s:STATE_HEDJAZ }
-		}
-		s:STATE_HEDJAZ = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_hedjaz_v1
-	}
-}
+ffpa_add_tur_temporary_claim_hedjaz_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_HEDJAZ MARKER = ffpa_tur_temporary_claim_hedjaz_v1 } }
 
-ffpa_ensure_tur_temporary_claim_hedjaz_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_hedjaz_v1
-			NOT = { owns_entire_state_region = STATE_HEDJAZ }
-			NOT = { has_claim = s:STATE_HEDJAZ }
-		}
-		s:STATE_HEDJAZ = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_hedjaz_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_HEDJAZ MARKER = ffpa_tur_temporary_claim_hedjaz_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_hedjaz_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_hedjaz_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_HEDJAZ }
-				has_claim = s:STATE_HEDJAZ
-			}
-			s:STATE_HEDJAZ = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_hedjaz_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_hedjaz_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_HEDJAZ MARKER = ffpa_tur_temporary_claim_hedjaz_v1 } }
 
-ffpa_add_tur_temporary_claim_yemen_v1 = {
-	if = {
-		limit = {
-			NOT = { owns_entire_state_region = STATE_YEMEN }
-			NOT = { has_claim = s:STATE_YEMEN }
-		}
-		s:STATE_YEMEN = { add_claim = ROOT }
-		set_variable = ffpa_tur_temporary_claim_yemen_v1
-	}
-}
+ffpa_add_tur_temporary_claim_yemen_v1 = { ffpa_tur_temp_claim_add = { STATE = STATE_YEMEN MARKER = ffpa_tur_temporary_claim_yemen_v1 } }
 
-ffpa_ensure_tur_temporary_claim_yemen_v1 = {
-	if = {
-		limit = {
-			has_variable = ffpa_tur_temporary_claim_yemen_v1
-			NOT = { owns_entire_state_region = STATE_YEMEN }
-			NOT = { has_claim = s:STATE_YEMEN }
-		}
-		s:STATE_YEMEN = { add_claim = ROOT }
-	}
-}
+ffpa_ensure_tur_temporary_claim_yemen_v1 = { ffpa_tur_temp_claim_ensure = { STATE = STATE_YEMEN MARKER = ffpa_tur_temporary_claim_yemen_v1 } }
 
-ffpa_cleanup_tur_temporary_claim_yemen_v1 = {
-	if = {
-		limit = { has_variable = ffpa_tur_temporary_claim_yemen_v1 }
-		if = {
-			limit = {
-				NOT = { owns_entire_state_region = STATE_YEMEN }
-				has_claim = s:STATE_YEMEN
-			}
-			s:STATE_YEMEN = { remove_claim = ROOT }
-		}
-		remove_variable = ffpa_tur_temporary_claim_yemen_v1
-	}
-}
+ffpa_cleanup_tur_temporary_claim_yemen_v1 = { ffpa_tur_temp_claim_cleanup = { STATE = STATE_YEMEN MARKER = ffpa_tur_temporary_claim_yemen_v1 } }
 
 ffpa_add_tur_front_hejaz_red_sea_claims_v1 = { ffpa_add_tur_temporary_claim_hedjaz_v1 = yes ffpa_add_tur_temporary_claim_yemen_v1 = yes }
 

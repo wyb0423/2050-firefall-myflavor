@@ -69,7 +69,7 @@
 ## 本地化与文件格式
 
 - 新增或审校风味文本、日志表现与事件窗口前，优先阅读统一风格总纲 [docs/agent-style-guide.md](docs/agent-style-guide.md)、[2026-12-05 日志表现层与事件弹窗统一设计规约](docs/superpowers/specs/2026-12-05-je-ui-and-event-window-standard-design.md) 与 [风味设计工具箱第 7 节](docs/flavor-design-toolkit.md#7-叙事与本地化原则)。用自然的现代书面语。大型工程可以写出历史分量，操作日志直接交代规则。允许虚构人物见闻，国家经历、政体和结果须有设定或脚本依据。按可游玩顺序连读，避免连续使用相同的引言、两方陈词、署名或反转。
-- 起草、润色或审校事件、JE、选项和提示时，使用 [Victoria 3 Mod 开发技能](skills/victoria3-mod-development/SKILL.md)的[事件与日志写作](skills/victoria3-mod-development/references/event-and-journal-writing.md)。原版与 Victorian Century 案例供取材，沿用本仓设定、色板和显示规则。
+- 起草、润色或审校事件、JE、选项和提示时，使用全局 `victoria3-mod-development` 技能的 `references/event-and-journal-writing.md`。原版与 Victorian Century 案例供取材，沿用本仓设定、色板和显示规则。
 - 样式、窗口与表现层遵循 [docs/agent-style-guide.md](docs/agent-style-guide.md) §3 及 `gui/ffpa_textformatting.gui`：全仓事件以 **V3 原版默认事件窗**为主力，统一使用深色底板语义色板；超事件与宽屏事件按该指南 §3.4 限量；`com_event_window_letter_paper` / `letter_image` / `telegram` 及浅色墨水色板 `#ffpa_ink_*` 已停用（本地化引用保持为 0，定义仅休眠保留）；日志正文不堆放文字效果墙、奖励剧透、失败全文或危机文字表，先核实同版本概念、图标与作用域安全再投入运行文件。
 - 新增任何玩家可见对象时，同步添加英文和简体中文键，并检查两份文件的键集合。
 - 保留现有文件的 BOM、换行符、缩进和编码；不要因小改动重写整份脚本或本地化文件。
@@ -110,7 +110,7 @@
 - 本仓库可能长期有用户未提交工作；开工和交付都运行 `git status --short --branch`。
 - 先获用户确认再改代码。验证后提交本次修改，生成器与变动的产物同批提交。仅按用户要求推送，禁止强推。
 - 新分支默认使用 `codex/` 前缀。
-- 不把 `.metadata/`、`localization/`、生成脚本、生成产物、覆盖报告、迁移文档或 `skills/` 加入 `.gitignore`。
+- 不把 `.metadata/`、`localization/`、生成脚本、生成产物、覆盖报告或迁移文档加入 `.gitignore`。
 - 大型生成文件是运行时产物，允许体积大；评审时重点看生成器差异、覆盖数字和哈希，而不是逐行阅读数十万行生成代码。
 - 不把本机游戏路径、Workshop 路径、日志、存档、崩溃转储、编辑器状态或发布压缩包提交进仓库。
 

@@ -6,14 +6,14 @@ from validate_localization import parse as parse_localization
 
 
 def crisis_views():
-    from check_usa_governance import Script
+    from script_support import Script
     sim = Script()
     sim.triggers.update({k: v for k, v in definitions(ROOT / 'common/scripted_triggers/ffpa_permanent_governance_triggers.txt').items() if k.startswith('ffpa_tur_center_')})
     guards = {}
     panels = ''
-    for stem in ('ffpa_permanent_governance_cmf', 'ffpa_usa_journal_presentation'):
+    for stem in ('ffpa_permanent_governance_cmf',):
         guards.update(definitions(ROOT / 'common/scripted_guis' / (stem + '.txt')))
-    for stem in ('ffpa_permanent_governance_values', 'ffpa_usa_journal_presentation'):
+    for stem in ('ffpa_permanent_governance_values',):
         sim.values.update(definitions(ROOT / 'common/script_values' / (stem + '.txt')))
     for stem in ('ffpa_eastern_mediterranean_cmf', 'ffpa_usa_journal_presentation'):
         panels += (ROOT / 'gui' / (stem + '.gui')).read_text()
@@ -27,8 +27,6 @@ def crisis_views():
         ('byz_public_two_broken', 'byz_public_broken_pillars', 1, 2, 12),
         ('byz_dynatoi_at_max', 'byz_dynatoi_pressure', 99, 100, 6),
         ('byz_dynatoi_high', 'byz_dynatoi_pressure', 89, 90, 18),
-        ('usa_gov_credit', 'usa_gov_credit', 20, 19, 12),
-        ('usa_gov_risk', 'usa_gov_risk', 84, 85, 12),
     )
     for short, metric, safe, danger, months in cases:
         bar = 'ffpa_' + short + '_crisis_bar'
@@ -54,8 +52,8 @@ def crisis_views():
             assert sim.cond(guard, c) and sim.calc(fraction, c) == min(count/months, 1)
         assert panels.count("GetScriptedGui('" + bar + "_visible')") == 2  # Section and individual row.
         assert f"ScriptValue('{bar}_fraction')" in panels and f'tooltip = {bar}_tt' in panels
-    assert panels.count(' = ffpa_journal_crisis_section {') == 6
-    assert panels.count('ffpa_journal_crisis_bar = {') == 11
+    assert panels.count(' = ffpa_journal_crisis_section {') == 5
+    assert panels.count('ffpa_journal_crisis_bar = {') == 9
     for stem in ('ffpa_usa_union_mandate_v2', 'ffpa_usa_v2_presentation'):
         sim.values.update(definitions(ROOT / 'common/script_values' / (stem + '.txt')))
     gates = definitions(ROOT / 'common/scripted_guis/ffpa_usa_v2_presentation.txt')
@@ -73,18 +71,21 @@ def crisis_views():
 def main():
     crisis_views()
     # AccessStates needs a Country context. A chained GetCountry promote is const.
-    for name, count in (('regional_development_cmf', 19), ('eastern_mediterranean_cmf', 0),
-                        ('usa_journal_presentation', 0)):
+    layout = (ROOT / 'gui/ffpa_journal_layout.gui').read_text(encoding='utf-8-sig')
+    assert 'type ffpa_cmf_state_project_view = flowcontainer' in layout
+    for binding in ('datacontext = "[JournalEntry.GetCountry]"', 'visible = "[JournalEntry.IsActive]"',
+                    'datamodel = "[Country.AccessStates]"',
+                    'Not(IsDataModelEmpty(Country.AccessStates))', 'State.ZoomToCapital'):
+        assert layout.count(binding) == 1, binding
+    for name, count in (('regional_development_cmf', 19), ('north_american_cmf', 8),
+                        ('eastern_mediterranean_cmf', 0), ('usa_journal_presentation', 0)):
         gui = (ROOT / f'gui/ffpa_{name}.gui').read_text(encoding='utf-8-sig')
         assert 'JournalEntry.GetCountry.AccessStates' not in gui
         assert 'MakeScope.AccessCountry.AccessStates' not in gui
-        assert gui.count('datamodel = "[Country.AccessStates]"') == count
-        if name == 'regional_development_cmf':
+        if name in ('regional_development_cmf', 'north_american_cmf'):
             assert not re.search(r'\btype\s+\w+\s*=\s*[hv]box\b', gui)
             assert '.ExecuteTooltip(' not in gui
-            for binding in ('datacontext = "[JournalEntry.GetCountry]"', 'visible = "[JournalEntry.IsActive]"',
-                            'Not(IsDataModelEmpty(Country.AccessStates))', 'State.ZoomToCapital'):
-                assert gui.count(binding) == count, binding
+            assert gui.count('= ffpa_cmf_state_project_view {') == count
         else:
             assert 'datamodel =' not in gui and 'State.GetTimedModifiers' not in gui
     generated = outputs()
@@ -112,7 +113,7 @@ def main():
     mounted = {bar for path in (ROOT / 'common/journal_entries').glob('*.txt')
                for body in definitions(path).values() for bar in fields(body, 'scripted_progress_bar')}
     from generate_cmf_project_widgets import USA_DELTAS
-    assert not dormant & mounted and len(forecasts) == 15 + len(USA_DELTAS)
+    assert not dormant & mounted and len(forecasts) == 9 + len(USA_DELTAS)
     strain = 'ffpa_usa_mandate_strain_bar_v2'
     assert strain not in mounted and len(USA_DELTAS) == 7
     assert not any(key.startswith('ffpa_na_') for key in USA_DELTAS)
@@ -214,13 +215,8 @@ def main():
         # Script-value min is a floor (max would cap the result at zero).
         assert one(block, 'value') == '0' and one(loop, 'min') == 'this.level'
         assert not fields(loop, 'add') and not fields(loop, 'max')
-    assert list(entries(one(sguis['ffpa_na_cmf_building_staffed'], 'is_valid'))) == [('level', '>', '0'), ('occupancy', '>=', '0.60')]
-    gui = generated['gui/ffpa_north_american_cmf.gui']
-    routes = definitions(ROOT / 'common/scripted_triggers/ffpa_north_american_triggers.txt')
-    kinds = [kind for route in range(1, 4) for kind in fields(one(routes[f'ffpa_na_local_building_{route}_v1'], 'OR'), 'is_building_type')]
-    assert len(kinds) == 16
-    assert re.findall(r'text = (building_\w+) autoresize', gui) == kinds
-    assert 'GetExpansionLevel' not in gui and '.Execute(' not in gui
+    assert 'GetExpansionLevel' not in generated['gui/ffpa_north_american_cmf.gui']
+    assert '.Execute(' not in generated['gui/ffpa_north_american_cmf.gui']
     values = definitions(ROOT / 'common/script_values/ffpa_permanent_governance_values.txt')
     counters = [k for k in values if k.endswith('_months_v1_display') and '_repair_' not in k]
     assert len(counters) == 8
@@ -232,7 +228,7 @@ def main():
         branch = one(block, 'if')
         assert one(one(branch, 'limit'), 'has_variable') == variable
         assert one(branch, 'value') == 'var:' + variable
-    print('PASS: 19 journals / 63 state requirements; 16 route building rows; 8 safe counters; 11 conditional crisis rows; generated consistency, GUI expressions and read-only scope contracts.')
+    print('PASS: 19 journals / 63 state requirements; 8 USA regional views; 8 safe counters; 9 conditional crisis rows; generated consistency, GUI expressions and read-only scope contracts.')
 
 
 if __name__ == '__main__':

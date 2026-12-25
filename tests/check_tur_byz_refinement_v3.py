@@ -10,7 +10,7 @@ import sys
 
 from check_byz_overhaul_v2 import REGIONS, GENERATED, installed_keys
 from check_tur_overhaul_v2 import FRONTS, TurJournalCountry, phase2_country, read, walk_assignments
-from check_usa_governance import without
+from script_support import without
 from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 from validate_localization import parse as parse_loc
 
@@ -476,8 +476,7 @@ def presentation():
     for lang in ('english', 'simp_chinese'):
         directory = ROOT / 'localization' / lang
         loc = {}
-        for stem in (*EAST_FILES, 'ffpa_north_american_economy', 'ffpa_north_american_governance',
-                     'ffpa_usa_journal_presentation'):
+        for stem in EAST_FILES:
             path = directory / f'{stem}_l_{lang}.yml'
             rows = parse_loc(path.read_text(encoding='utf-8-sig'), lang)
             if stem in EAST_FILES:
@@ -496,9 +495,7 @@ def presentation():
             assert '|0]%#!' in loc[base + '_growth_bar_caption']
             assert not re.search(r'完成.*ffpa_.*_growth|_growth.*%\s*complete', loc[base + '_growth_status'], re.I)
         money = {'ffpa_ui_gdp_growth_15_tt': 3, 'ffpa_ui_gdp_growth_20_tt': 3,
-                 'ffpa_usa_grant_cost_hover_tt': 1, 'ffpa_usa_ui_grants': 1, 'ffpa_usa_gov_costs_v1': 1,
-                 **{b + '_growth_status': 3 for b in growth}, **{b + '_growth_bar_caption': 2 for b in growth},
-                 **{f'ffpa_usa_gov_{k}_effects_v1': 1 for k in ('conference', 'credit_line', 'relief')}}
+                 **{b + '_growth_status': 3 for b in growth}, **{b + '_growth_bar_caption': 2 for b in growth}}
         for key, size in money.items():
             amounts = re.findall(r'@money!\[([^\]]+)\]', loc[key])
             assert len(amounts) == size and all(x.endswith('|D') for x in amounts), (key, amounts)

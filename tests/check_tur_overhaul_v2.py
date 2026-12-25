@@ -5,7 +5,7 @@ from itertools import product
 from pathlib import Path
 
 from check_byz_overhaul_v2 import Country, JournalCountry
-from check_usa_governance import without
+from script_support import without
 from script_support import ROOT, definitions, entries, fields, journal_outcome, one
 
 STEM = 'ffpa_turkish_flavor'

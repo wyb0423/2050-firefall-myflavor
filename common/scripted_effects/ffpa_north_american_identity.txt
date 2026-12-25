@@ -1,9 +1,3 @@
-# Country scope. Keep the old hook callable until the North America wrappers
-# switch to v2. Do not replay v1 allocation or repurpose its save markers.
-ffpa_usa_ensure_identity_v1 = {
-	ffpa_usa_ensure_identity_v2 = yes
-}
-
 # Formation and monthly recovery share these independent, one-time passes.
 # Optional IG scopes return to the country before each completion marker.
 ffpa_usa_ensure_identity_v2 = {

@@ -7,12 +7,13 @@
     "prestige_goods/ffpa_caucasus_refined_crude_prestige.png",
     "scenes/ffpa_scene_frontier_reclaimed.png",
     "scenes/ffpa_scene_railway_construction.png",
-    "scenes/ffpa_scene_veterans_homestead.png"
+    "scenes/ffpa_scene_veterans_homestead.png",
+    "scenes/ffpa_scene_border_medical_crossing.png",
+    "scenes/ffpa_scene_interstate_broadcast.png",
+    "scenes/ffpa_scene_shift_change.png"
   ],
   "scenes": {
-    "ffpa_scene_border_medical_crossing": {"wide": false, "event": {"x": 424, "y": 64, "w": 2136, "frame_ratio": 1.78}},
     "ffpa_scene_emergency_dispatch": {"wide": false, "event": {"x": 0, "y": 0, "w": 2390, "frame_ratio": 1.66}},
-    "ffpa_scene_interstate_broadcast": {"wide": false, "event": {"x": 0, "y": 1, "w": 2560, "frame_ratio": 1.78}},
     "ffpa_scene_joint_rescue_training": {"wide": false, "event": {"x": 60, "y": 0, "w": 2500, "frame_ratio": 1.78}},
     "ffpa_scene_plains_mobile_service": {"wide": false, "event": {"x": 390, "y": 22, "w": 2170, "frame_ratio": 1.78}},
     "ffpa_scene_atlantic_port_radio": {"wide": false, "event": {"x": 0, "y": 1, "w": 2560, "frame_ratio": 1.78}},
@@ -22,7 +23,6 @@
     "ffpa_scene_warehouse_audit": {"wide": false, "event": {"x": 60, "y": 15, "w": 2500, "frame_ratio": 1.78}},
     "ffpa_scene_community_hearing": {"wide": false, "event": {"x": 200, "y": 57, "w": 2360, "frame_ratio": 1.78}},
     "ffpa_scene_eurasian_freight": {"event": {"x": 295, "y": 96, "w": 2264, "frame_ratio": 1.78}, "wide": false},
-    "ffpa_scene_shift_change": {"event": {"x": 0, "y": 1, "w": 2560, "frame_ratio": 1.78}, "wide": false},
     "ffpa_scene_university_records": {"wide": false, "event": {"x": 424, "y": 58, "w": 2136, "frame_ratio": 1.78}, "long_event": {"x": 460, "y": 0, "w": 2100, "frame_ratio": 1.515}},
     "ffpa_scene_bread_and_capital": {"event": {"x": 120, "y": 28, "w": 2440, "frame_ratio": 1.78}, "wide": false},
     "ffpa_scene_coronation_dome": { "wide": { "x": 360, "w": 2200 }, "event": {"x": 416, "y": 90, "w": 2144, "frame_ratio": 1.78} },
@@ -32,7 +32,7 @@
     "ffpa_scene_land_survey": {"wide": false, "event": {"x": 100, "y": 0, "w": 2390, "frame_ratio": 1.66}},
     "ffpa_scene_na_continental_rail": {"wide": false, "event": {"x": 70, "y": 40, "w": 2418, "frame_ratio": 1.78}, "long_event": {"x": 178, "y": 0, "w": 2203, "frame_ratio": 1.53}},
     "ffpa_scene_na_federal_hall": { "wide": { "y": 118 }, "event": {"x": 424, "y": 0, "w": 2136, "frame_ratio": 1.78}, "long_event": {"x": 544, "y": 0, "w": 2016, "frame_ratio": 1.525} },
-    "ffpa_scene_na_main_street": {"wide": false, "event": {"x": 110, "y": 36, "w": 2432, "frame_ratio": 1.78}, "long_event": {"x": 228, "y": 0, "w": 2196, "frame_ratio": 1.525}},
+    "ffpa_scene_na_main_street": {"wide": false, "event": {"x": 110, "y": 36, "w": 2432, "frame_ratio": 1.78}},
     "ffpa_scene_port_and_trade": { "wide": { "y": 262 }, "event": {"x": 0, "y": 42, "w": 2304, "frame_ratio": 1.7}, "long_event": {"x": 72, "y": 0, "w": 2160, "frame_ratio": 1.5} },
     "ffpa_scene_public_address": {"wide": {"y": 145}, "event": false},
     "ffpa_scene_roman_assembly": { "wide": { "x": 360, "y": 286, "w": 2200 }, "event": {"x": 165, "y": 0, "w": 2390, "frame_ratio": 1.66} },

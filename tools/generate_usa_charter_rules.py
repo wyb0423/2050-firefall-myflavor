@@ -178,11 +178,7 @@ def render_version(laws, version):
 
 
 def render(laws):
-    # Keep the legacy names available for the dormant convention and its regression suite.
-    outputs = render_version(laws, 'v1')
-    for path, text in render_version(laws, 'v2').items():
-        outputs[path] += text.partition('\n')[2] if path.endswith('.yml') else '\n' + text
-    return outputs
+    return render_version(laws, 'v2')
 
 
 

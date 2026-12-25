@@ -6,18 +6,14 @@ from script_support import ROOT, definitions, fields, one
 
 def main():
     expected = {
-        'ffpa_na_flavor.3': 'border_medical_crossing',
         'ffpa_na_flavor.111': 'atlantic_port_radio',
         'ffpa_na_flavor.114': 'plains_mobile_service',
         'ffpa_flavor.15': 'joint_rescue_training',
-        'ffpa_usa_flavor.1': 'interstate_broadcast',
-        'ffpa_usa_flavor.5': 'emergency_dispatch',
         'ffpa_usa_flavor.105': 'emergency_dispatch',
     }
     crops = json.loads((ROOT / 'tools/ffpa_art_crops.json').read_text(encoding='utf-8'))['scenes']
     events = {}
-    for name in ('north_american', 'na_zones_v2', 'eastern_mediterranean',
-                 'american_political', 'usa_politics_v2'):
+    for name in ('na_zones_v2', 'eastern_mediterranean', 'usa_politics_v2'):
         events.update(definitions(ROOT / f'events/ffpa_{name}_events.txt'))
     for key, scene in expected.items():
         event = events[key]

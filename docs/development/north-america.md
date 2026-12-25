@@ -38,5 +38,36 @@
 
 - `tools/generate_usa_consolidated_modifiers.py` 生成五组效果、修正和双语文本。`tools/generate_usa_charter_rules.py` 由终态法律库生成四编 16 法的结构检查和原因。第四编只换公民权、高教或电力其中一组。用 [过渡法兼容入口](../../README.md#战后过渡法兼容) 统一生成并检查，清单须包含本包。独立调用美国规则生成器时，按顺序传入 `--game-root GAME` 和各项 `--upstream`，含启用的 Core Balance。结构注入只接收 Core 在原有互斥表上增加的过渡法。四编的备选和顺序保持不变。
 - `common/scripted_progress_bars/ffpa_usa_v2_progress_bars.txt` 登记七条，原生月增量为零。`tools/generate_cmf_project_widgets.py` 生成逐州清单和只读预测。条、横幅及危机区见[回归清单](../journal-regression.md)。上述生成器均运行 `--check`。
-- 运行 `python3 tests/check_usa_overhaul_v2.py --game-root GAME --firefall-root FIREFALL --techres-root TECHRES`。`CONTENT_LOAD` 指向实际清单以核对全栈槽位。无清单时专项只核四个目录，仍须单跑 `tests/check_playset_guardrails.py`。保留 `tests/check_usa_governance.py` 的 `Script` 及旧专项覆盖。
-- 按[验收计划第 5 节](../superpowers/plans/2026-12-19-usa-overhaul-codex-execution-plan.md)复验全部五组。静态模拟不能证明原生激活、存档、外交、生产、政党选名、画面或弹窗顺序。
+- 运行 `python3 tests/check_usa_overhaul_v2.py --game-root GAME --firefall-root FIREFALL --techres-root TECHRES`。`CONTENT_LOAD` 指向实际清单以核对全栈槽位。无清单时专项只核四个目录，仍须单跑 `tests/check_playset_guardrails.py`。共用脚本模拟器 `Script` 与 `EXPECTED_TAGS` 已迁至 `tests/script_support.py`。
+- 静态模拟不能证明原生激活、存档、外交、生产、政党选名、画面或弹窗顺序。
+
+### 验收命令与实机复核清单
+
+```bash
+python3 tools/generate_usa_consolidated_modifiers.py --check
+python3 tools/generate_global_ig_compat.py --check --game-root "$GAME" "${UPSTREAM_ARGS[@]}"
+python3 tools/generate_usa_charter_rules.py --check --game-root "$GAME" "${UPSTREAM_ARGS[@]}"
+python3 tools/generate_cmf_project_widgets.py --check
+python3 tools/generate_consolidated_modifiers.py --check
+python3 tools/generate_tur_claims.py --check
+python3 tests/validate_localization.py
+python3 tests/check_visible_variable_conditions.py
+python3 tests/check_cmf_presentation.py --game-root "$GAME" --cmf-root "$CMF" "${AFTER_CMF_ARGS[@]}"
+python3 tests/check_cmf_project_views.py
+python3 tests/check_fiscal_costs.py
+python3 tests/check_event_picture_sizes.py
+python3 tests/check_usa_overhaul_v2.py --game-root "$GAME" --firefall-root "$FIREFALL" --techres-root "$TECHRES"
+python3 tests/check_usa_charter.py --game-root "$GAME" --load-order "$CONTENT_LOAD"
+python3 tests/check_global_ig_positions.py --game-root "$GAME" "${UPSTREAM_ARGS[@]}"
+python3 tests/check_tur_byz_refinement_v3.py --game-root "$GAME" "${UPSTREAM_ARGS[@]}"
+python3 tests/check_grouped_rewards.py
+python3 tests/check_playset_guardrails.py --game-root "$GAME" --content-load "$CONTENT_LOAD" --list-prose
+```
+
+待实机复核：
+1. **统一前与六区**：15 个大陆前身完整收复 6 大废土区时自动弹窗且不重复；
+2. **开局制约、迁都与制宪**：成立 USA 弹出超事件、固定中档制约；收复特区迁都唯一结算；制宪四编阶梯改法与失败重试；
+3. **3 家美企与名贵商品实产**：电厂/变电站/水电/地热产出名贵电、铁路产出名贵运力、公司②/③正常产出名贵商品且 `error.log` 零溢出；
+4. **利益集团演进与政体政党**：8 集团名称与立场开局→演进正常，政体、政党名、动态国名与旗帜显示正常；
+5. **8 项大区工程与四年周期**：CMF 逐州跳转与永久州修正、48 月施政周期、第 24 月复议、修正案槽位及违约停摆危机；
+6. **同版读档幂等**：统一前与 USA 中后期分别存档读档，确认零重复发奖、零进度条重置、零新增报错。

@@ -3,7 +3,7 @@
 - 日期：2026-12-09
 - 状态：设计定稿，待交由 `/codex-executor` 按施工计划分阶段实施
 - 配套文档：
-  - 分阶段施工说明书：[2026-12-09 TUR 重铸 Codex 分阶段施工说明书](../plans/2026-12-09-tur-overhaul-codex-execution-plan.md)
+  - 分阶段施工说明书：已竣工归档（现行运行验证见 `tests/check_tur_overhaul_v2.py`）
   - 美术与外部音乐资产计划：[2026-12-09 TUR 美术与外部音乐资产接入计划](2026-12-09-tur-art-and-audio-plan.md)
   - 全仓表现层与事件弹窗统一标准：[2026-12-05 日志表现层与事件弹窗统一设计规约](2026-12-05-je-ui-and-event-window-standard-design.md)
   - 风格总纲：[docs/agent-style-guide.md](../../agent-style-guide.md)

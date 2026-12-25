@@ -17,69 +17,91 @@ PACT = {"cyprus", "aleppo"}
 # Match only complete, tab-indented trios. Comments and other effects are hand-written.
 NAME = r"ffpa_(?:add|ensure|cleanup)_tur_temporary_claim_([a-z0-9_]+)_v1"
 TRIO = re.compile(
-    r"^ffpa_add_tur_temporary_claim_([a-z0-9_]+)_v1 = \{\n(?:\t.*\n)+\}\n\n"
-    r"ffpa_ensure_tur_temporary_claim_\1_v1 = \{\n(?:\t.*\n)+\}\n\n"
-    r"ffpa_cleanup_tur_temporary_claim_\1_v1 = \{\n(?:\t.*\n)+\}$", re.MULTILINE
+    r"^ffpa_add_tur_temporary_claim_([a-z0-9_]+)_v1 = \{[^\n]*(?:\n\t.*)*\n?\}\n\n"
+    r"ffpa_ensure_tur_temporary_claim_\1_v1 = \{[^\n]*(?:\n\t.*)*\n?\}\n\n"
+    r"ffpa_cleanup_tur_temporary_claim_\1_v1 = \{[^\n]*(?:\n\t.*)*\n?\}$", re.MULTILINE
 )
-TEMPLATE = Template("""ffpa_add_tur_temporary_claim_$suffix = {
+HELPERS = """ffpa_tur_temp_claim_add = {
 	if = {
-		limit = {
-			NOT = { owns_entire_state_region = $state }
-			$eligible
-		}
-		$acquire
-		set_variable = $marker
+		limit = { NOT = { owns_entire_state_region = $STATE$ } NOT = { has_claim = s:$STATE$ } }
+		s:$STATE$ = { add_claim = ROOT }
+		set_variable = $MARKER$
 	}
 }
 
-ffpa_ensure_tur_temporary_claim_$suffix = {
+ffpa_tur_temp_claim_add_pact = {
 	if = {
 		limit = {
-			has_variable = $marker
-			NOT = { owns_entire_state_region = $state }
-			$missing
+			NOT = { owns_entire_state_region = $STATE$ }
+			OR = { NOT = { has_claim = s:$STATE$ } has_variable = $PACT$ }
 		}
-		$add
+		if = { limit = { NOT = { has_claim = s:$STATE$ } } s:$STATE$ = { add_claim = ROOT } }
+		set_variable = $MARKER$
 	}
 }
 
-ffpa_cleanup_tur_temporary_claim_$suffix = {
+ffpa_tur_temp_claim_ensure = {
 	if = {
-		limit = { has_variable = $marker }
+		limit = { has_variable = $MARKER$ NOT = { owns_entire_state_region = $STATE$ } NOT = { has_claim = s:$STATE$ } }
+		s:$STATE$ = { add_claim = ROOT }
+	}
+}
+
+ffpa_tur_temp_claim_cleanup = {
+	if = {
+		limit = { has_variable = $MARKER$ }
 		if = {
-			limit = {
-				NOT = { owns_entire_state_region = $state }
-				has_claim = s:$state$keep_pact
-			}
-			s:$state = { remove_claim = ROOT }
+			limit = { NOT = { owns_entire_state_region = $STATE$ } has_claim = s:$STATE$ }
+			s:$STATE$ = { remove_claim = ROOT }
 		}
-		remove_variable = $marker
+		remove_variable = $MARKER$
 	}
-}""")
+}
+
+ffpa_tur_temp_claim_cleanup_pact = {
+	if = {
+		limit = { has_variable = $MARKER$ }
+		if = {
+			limit = { NOT = { owns_entire_state_region = $STATE$ } has_claim = s:$STATE$ NOT = { has_variable = $PACT$ } }
+			s:$STATE$ = { remove_claim = ROOT }
+		}
+		remove_variable = $MARKER$
+	}
+}"""
+HELPER_BLOCK = re.compile(
+    r"^ffpa_tur_temp_claim_add = \{.*?^ffpa_tur_temp_claim_cleanup_pact = \{.*?\n\}",
+    re.MULTILINE | re.DOTALL,
+)
+TEMPLATE = Template("""ffpa_add_tur_temporary_claim_$suffix = { $add_call }
+
+ffpa_ensure_tur_temporary_claim_$suffix = { ffpa_tur_temp_claim_ensure = { STATE = $state MARKER = $marker } }
+
+ffpa_cleanup_tur_temporary_claim_$suffix = { $cleanup_call }""")
 
 
 def trio(key):
     state = "STATE_" + key.upper()
     suffix = key + "_v1"
-    missing = f"NOT = {{ has_claim = s:{state} }}"
-    add = f"s:{state} = {{ add_claim = ROOT }}"
-    eligible, acquire, keep_pact = missing, add, ""
+    marker = "ffpa_tur_temporary_claim_" + suffix
     if key in PACT:
-        # Both sources may own the claim. Release it only after the other one expires.
-        pact = f"has_variable = ffpa_tur_pact_{key}_claim_v2"
-        eligible = f"OR = {{ {missing} {pact} }}"
-        acquire = f"if = {{ limit = {{ {missing} }} {add} }}"
-        keep_pact = f"\n\t\t\t\tNOT = {{ {pact} }}"
-    return TEMPLATE.substitute(
-        state=state, suffix=suffix, marker="ffpa_tur_temporary_claim_" + suffix,
-        missing=missing, add=add, eligible=eligible, acquire=acquire, keep_pact=keep_pact,
-    )
+        pact = f"ffpa_tur_pact_{key}_claim_v2"
+        add_call = f"ffpa_tur_temp_claim_add_pact = {{ STATE = {state} MARKER = {marker} PACT = {pact} }}"
+        cleanup_call = f"ffpa_tur_temp_claim_cleanup_pact = {{ STATE = {state} MARKER = {marker} PACT = {pact} }}"
+    else:
+        add_call = f"ffpa_tur_temp_claim_add = {{ STATE = {state} MARKER = {marker} }}"
+        cleanup_call = f"ffpa_tur_temp_claim_cleanup = {{ STATE = {state} MARKER = {marker} }}"
+    return TEMPLATE.substitute(state=state, suffix=suffix, marker=marker, add_call=add_call, cleanup_call=cleanup_call)
 
 
 def render(source):
     keys = [match[1] for key, _, _ in entries(parse(source)) if (match := re.fullmatch(NAME, key))]
     if keys != [key for key in STATES for _ in range(3)] or TRIO.findall(source) != STATES:
         raise ValueError("Incomplete, duplicate or reordered Turkish claim definitions")
+    if HELPER_BLOCK.search(source):
+        source = HELPER_BLOCK.sub(HELPERS, source, count=1)
+    else:
+        source = TRIO.sub(lambda match: (HELPERS + "\n\n" if match[1] == STATES[0] else "") + trio(match[1]), source)
+        return source
     return TRIO.sub(lambda match: trio(match[1]), source)
 
 

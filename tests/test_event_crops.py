@@ -12,9 +12,9 @@ class EventCropTests(unittest.TestCase):
         crops, errors = load_crops(entries, entries)
         self.assertFalse(errors)
         self.assertEqual(EVENT, (1700, 1200))
-        self.assertEqual(sum('event' in c for c in crops.values()), 38)
+        self.assertEqual(sum('event' in c for c in crops.values()), 35)
         self.assertEqual(sum('wide' in c for c in crops.values()), 10)
-        self.assertEqual(sum('long_event' in c for c in crops.values()), 8)
+        self.assertEqual(sum('long_event' in c for c in crops.values()), 7)
         self.assertEqual(sum('balanced_event' in c for c in crops.values()), 1)
         for name, crop in crops.items():
             for suffix in ('event', *EVENT_VARIANTS):
@@ -34,9 +34,8 @@ class EventCropTests(unittest.TestCase):
         expected = {
             'archive_registry_long': {'ffpa_tur_flavor.1'},
             'caucasus_pipeline_long': {'ffpa_tur_flavor.178'},
-            'na_continental_rail_long': {'ffpa_na_flavor.4', 'ffpa_usa_flavor.112'},
+            'na_continental_rail_long': {'ffpa_usa_flavor.112'},
             'na_federal_hall_long': {'ffpa_usa_flavor.111', 'ffpa_usa_flavor.114', 'ffpa_usa_flavor.150'},
-            'na_main_street_long': {'ffpa_na_flavor.1'},
             'port_and_trade_long': {'ffpa_tur_flavor.52'},
             'university_records_long': {'ffpa_usa_flavor.113'},
             'village_school_balanced': {'ffpa_tur_flavor.21'},

@@ -2,7 +2,7 @@
 from copy import deepcopy
 from math import inf
 from script_support import ROOT, definitions, entries, fields, one
-from check_usa_governance import Script
+from script_support import Script
 
 
 class ReformScript(Script):

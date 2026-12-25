@@ -1,4 +1,0 @@
-interface:
-  display_name: "Victoria 3 Mod Development"
-  short_description: "开发与排查 Victoria 3 Mod，撰写和审校事件、日志文案，按实机图鉴设计界面"
-  default_prompt: "用 $victoria3-mod-development 处理这项 Mod 需求，按目标版本核对脚本与依赖，写作时核对叙事和实际后果，涉及界面时查看实机截图。"

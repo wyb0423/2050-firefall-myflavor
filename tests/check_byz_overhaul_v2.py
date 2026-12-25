@@ -10,7 +10,7 @@ from types import MappingProxyType
 
 from check_byz_reform_notification import ReformScript
 from script_support import ROOT, definitions, entries, fields, journal_outcome, one
-from check_usa_governance import without
+from script_support import without
 
 REGIONS = dict(balkans=180, anatolia=144, oriens=144, aegyptus=120,
                africa=144, italia=180, spania=120)

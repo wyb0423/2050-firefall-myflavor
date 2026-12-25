@@ -168,71 +168,61 @@ types ffpa_tur_route_banner_widgets {
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_civil_code_strain_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_civil_code_strain_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_literacy_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_literacy_strain_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_literacy_strain_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_equality_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_equality_strain_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_equality_strain_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_defense_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_defense_strain_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_defense_strain_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_tax_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_tax_strain_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_tax_strain_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_republicanism_strain_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_republicanism_strain_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_republicanism_strain_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_push_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_push_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_push_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_consultation_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_consultation_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_consultation_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_civil_code_transition_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_civil_code_transition_v2').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_civil_code_transition_v2').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_reform_equality_transition_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_equality_transition_v2').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_reform_equality_transition_v2').GetTooltip]"
    }
@@ -243,29 +233,25 @@ types ffpa_tur_route_banner_widgets {
    visible = "[GetScriptedGui('ffpa_tur_republic_regional_pact_cmf_icons_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_pact_summit_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_pact_summit_v2').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_pact_summit_v2').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_pact_advisers_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_pact_advisers_v2').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_pact_advisers_v2').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_pact_pressure_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_pact_pressure_v2').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_pact_pressure_v2').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_pact_adviser_expenses_v2_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_pact_adviser_expenses_v2').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_pact_adviser_expenses_v2').GetTooltip]"
    }
@@ -287,57 +273,49 @@ types ffpa_tur_route_banner_widgets {
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_landbridge_stage_works_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_landbridge_stage_works_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_landbridge_stage_works_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_tur_landbridge_procurement_expenses_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_landbridge_procurement_expenses_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_tur_landbridge_procurement_expenses_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_1_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_1_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_1_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_2_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_2_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_2_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_3_1_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_3_1_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_3_1_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_3_2_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_3_2_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_3_2_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_4_1_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_4_1_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_4_1_v3').GetTooltip]"
    }
    icon = {
     visible = "[GetScriptedGui('ffpa_cons_tur_landbridge_master_4_2_v3_pillar_visible').IsValid(GuiScope.SetRoot(JournalEntry.GetCountry.MakeScope).End)]"
-    using = tooltip_se
-    size = { 35 35 }
+    using = ffpa_banner_icon
     texture = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_4_2_v3').GetIcon]"
     tooltip = "[JournalEntry.GetCountry.GetTimedModifier('ffpa_cons_tur_landbridge_master_4_2_v3').GetTooltip]"
    }

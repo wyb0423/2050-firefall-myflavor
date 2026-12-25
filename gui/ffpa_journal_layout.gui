@@ -1,4 +1,8 @@
 types ffpa_journal_layout {
+ template ffpa_banner_icon {
+  using = tooltip_se
+  size = { 35 35 }
+ }
  type ffpa_journal_modifier_banner = widget {
   size = { 560 120 }
   parentanchor = hcenter
@@ -90,6 +94,38 @@ types ffpa_journal_layout {
    align = nobaseline
    autoresize = yes
    block "crisis_label" {}
+  }
+ }
+ # Shared read-only shell for state-by-state regional project checklists.
+ type ffpa_cmf_state_project_view = flowcontainer {
+  datacontext = "[JournalEntry.GetCountry]"
+  visible = "[JournalEntry.IsActive]"
+  direction = vertical
+  spacing = 8
+  flowcontainer = {
+   direction = vertical
+   block "country_checks" {}
+  }
+  flowcontainer = {
+   direction = vertical
+   spacing = 10
+   ignoreinvisible = yes
+   visible = "[Not(IsDataModelEmpty(Country.AccessStates))]"
+   datamodel = "[Country.AccessStates]"
+   item = {
+    flowcontainer = {
+     direction = vertical
+     block "state_visibility" {}
+     spacing = 4
+     flowcontainer = {
+      direction = horizontal
+      spacing = 8
+      button_icon_goto = { size = { 26 26 } tooltip = "ZOOM_TO_STATE" onclick = "[State.ZoomToCapital]" }
+      textbox = { text = "[State.GetName]" autoresize = yes }
+     }
+     block "state_rows" {}
+    }
+   }
   }
  }
 }
