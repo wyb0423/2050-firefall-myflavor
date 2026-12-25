@@ -19,11 +19,61 @@ def progress_presentation(key, block):
     return 'native'
 
 
+def gui_declarations(files):
+    """Resolve FFPA declarations and instances even when no journal mounts them."""
+    templates, bases, instances = {}, {}, {}
+    banners = {}
+    for file, root in files.items():
+        instances[file] = set()
+        for i, block in enumerate(root):
+            if not isinstance(block, list):
+                continue
+            key, name = root[i-2:i]
+            if key == 'template':
+                assert name not in templates, (file, name)
+                templates[name] = block
+            elif key == 'types':
+                # The types reader does not register templates in this scope.
+                for j, body in enumerate(block):
+                    if not isinstance(body, list):
+                        continue
+                    assert j >= 4 and block[j-4] == 'type' and block[j-2] == '=', (
+                        file, name, 'expected a type declaration', block[j-2:j])
+                    widget, parent = block[j-3], block[j-1]
+                    assert widget not in bases, (file, widget)
+                    bases[widget] = parent
+                    if parent == 'ffpa_journal_modifier_banner':
+                        banners[widget] = body
+            elif name == '=' and (key.startswith('ffpa_') or fields(block, 'name')):
+                assert one(block, 'name') == f'"{key}"', (file, key)
+                assert key not in instances[file], (file, key)
+                instances[file].add(key)
+
+    assert 'ffpa_banner_icon' in templates, 'Missing top-level ffpa_banner_icon template'
+    banner = templates['ffpa_banner_icon']
+    assert one(banner, 'using') == 'tooltip_se' and one(banner, 'size') == ['35', '35'], banner
+    icon_count = 0
+    for widget, body in banners.items():
+        assert body[:2] == ['blockoverride', '"buffs"'], widget
+        icons = fields(body[2], 'icon')
+        assert icons, widget
+        for icon in icons:
+            assert one(icon, 'using') == 'ffpa_banner_icon', widget
+            assert not fields(icon, 'size'), (widget, 'overrides template size')
+            assert one(icon, 'texture') != '""' and one(icon, 'tooltip') != '""', widget
+        icon_count += len(icons)
+    assert icon_count == 202, icon_count
+    for file, names in instances.items():
+        assert names <= bases.keys(), (file, 'undefined GUI types', names - bases.keys())
+    return bases, instances
+
+
 def gui_container_checks(journal_gui, phase_gui):
     """Check mounted root types and direct children, including inherited types."""
-    texts = {file.name: file.read_text() for file in (ROOT / 'gui').glob('*.gui')}
-    bases = dict(re.findall(r'\btype\s+(\w+)\s*=\s*(\w+)\s*\{',
-                            phase_gui + '\n' + '\n'.join(texts.values())))
+    files = {file.name: parse(file.read_text()) for file in (ROOT / 'gui').glob('*.gui')}
+    local_bases, instances = gui_declarations(files)
+    bases = dict(re.findall(r'\btype\s+(\w+)\s*=\s*(\w+)\s*\{', phase_gui))
+    bases.update(local_bases)
 
     def base(name):
         while name in bases:
@@ -54,6 +104,13 @@ def gui_container_checks(journal_gui, phase_gui):
     mounts = dict((name, kind) for kind, name in re.findall(
         r'\b(flowcontainer|container)\s*=\s*\{\s*name\s*=\s*"([^"]+)"', journal_gui))
     checked = set()
+    usa_file = 'ffpa_usa_journal_presentation.gui'
+    usa_banners = {
+        'federal_settlement': 'ui_settlement', 'charter': 'ui_charter', 'continental_grid': 'grid',
+        'advanced_industry': 'industry', 'science_frontier': 'science',
+        'continental_union': 'ui_union', 'federal_mandate': 'ui_mandate',
+    }
+    usa_widgets = []
     for file in (ROOT / 'common/journal_entries').glob('*.txt'):
         for journal, block in definitions(file).items():
             for widget in fields(block, 'widget'):
@@ -64,10 +121,19 @@ def gui_container_checks(journal_gui, phase_gui):
                 container = one(widget, 'container').strip('"')
                 assert container in mounts, (journal, container)
                 assert name in bases, (journal, name)
+                assert name in instances[gui.name], (journal, gui.name, name)
+                if gui.name == usa_file:
+                    usa_widgets.append(name)
+                    if container == 'custom_widget_container_je_icon':
+                        stem = journal.removeprefix('je_ffpa_usa_').removesuffix('_v2')
+                        assert name == f'ffpa_usa_{usa_banners[stem]}_effects_v2', (journal, name)
                 check(mounts[container], name, journal)
                 checked.add(name)
-    for name, content in texts.items():
-        walk(parse(content), '', name)
+    # Seven USA banners, the science phases and the mandate crisis row.
+    assert len(usa_widgets) == 9 and all(name.endswith('_v2') for name in usa_widgets), usa_widgets
+    assert sorted(usa_widgets) == sorted(instances[usa_file]), usa_widgets
+    for name, content in files.items():
+        walk(content, '', name)
     return len(checked)
 
 

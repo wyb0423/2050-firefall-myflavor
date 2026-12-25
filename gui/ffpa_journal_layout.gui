@@ -1,8 +1,9 @@
+template ffpa_banner_icon {
+ using = tooltip_se
+ size = { 35 35 }
+}
+
 types ffpa_journal_layout {
- template ffpa_banner_icon {
-  using = tooltip_se
-  size = { 35 35 }
- }
  type ffpa_journal_modifier_banner = widget {
   size = { 560 120 }
   parentanchor = hcenter

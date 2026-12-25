@@ -579,18 +579,6 @@ types ffpa_usa_journal_widgets {
  }
 
 }
-ffpa_usa_ui_market = { name = "ffpa_usa_ui_market" }
-ffpa_usa_ui_industry = { name = "ffpa_usa_ui_industry" }
-ffpa_usa_ui_politics = { name = "ffpa_usa_ui_politics" }
-ffpa_usa_ui_union = { name = "ffpa_usa_ui_union" }
-ffpa_usa_ui_governance = { name = "ffpa_usa_ui_governance" }
-ffpa_usa_ui_local_effects = { name = "ffpa_usa_ui_local_effects" }
-ffpa_usa_ui_union_effects = { name = "ffpa_usa_ui_union_effects" }
-ffpa_usa_ui_politics_effects = { name = "ffpa_usa_ui_politics_effects" }
-ffpa_usa_ui_market_effects = { name = "ffpa_usa_ui_market_effects" }
-ffpa_usa_ui_industry_effects = { name = "ffpa_usa_ui_industry_effects" }
-ffpa_usa_ui_governance_effects = { name = "ffpa_usa_ui_governance_effects" }
-ffpa_usa_federal_promise_v1_crisis_section = { name = "ffpa_usa_federal_promise_v1_crisis_section" }
 ffpa_usa_ui_settlement_effects_v2 = { name = "ffpa_usa_ui_settlement_effects_v2" }
 ffpa_usa_ui_charter_effects_v2 = { name = "ffpa_usa_ui_charter_effects_v2" }
 ffpa_usa_grid_effects_v2 = { name = "ffpa_usa_grid_effects_v2" }
