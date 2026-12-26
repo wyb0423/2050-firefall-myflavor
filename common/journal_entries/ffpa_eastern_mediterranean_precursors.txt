@@ -1,5 +1,6 @@
 
 je_ffpa_pre_anatolian_unification_v2 = {
+    activation_description = { always = yes }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_anatolian_precursor.dds"
     group = je_group_historical_content
     scripted_progress_bar = ffpa_pre_anatolian_cores_bar_v2
@@ -32,6 +33,7 @@ je_ffpa_pre_anatolian_unification_v2 = {
 }
 
 je_ffpa_pre_aegean_unification_v2 = {
+    activation_description = { always = yes }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_islands_mainland.dds"
     group = je_group_historical_content
     scripted_progress_bar = ffpa_pre_aegean_cores_bar_v2
@@ -66,6 +68,7 @@ je_ffpa_pre_aegean_unification_v2 = {
 # The formation itself, never a full bar, closes the selected journal.
 
 je_ffpa_pre_midye_tur_formation_v2 = {
+    activation_description = { always = yes }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_anatolian_precursor.dds"
     group = je_group_historical_content
     possible = { ffpa_pre_midye_tur_selected_v2 = yes }
@@ -95,6 +98,7 @@ je_ffpa_pre_midye_tur_formation_v2 = {
 }
 
 je_ffpa_pre_midye_gre_formation_v2 = {
+    activation_description = { always = yes }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_islands_mainland.dds"
     group = je_group_historical_content
     possible = { ffpa_pre_midye_gre_selected_v2 = yes }

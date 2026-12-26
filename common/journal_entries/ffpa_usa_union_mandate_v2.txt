@@ -1,5 +1,6 @@
 # USA country scope throughout. Keep the diplomatic desk accessible after reunification.
 je_ffpa_usa_continental_union_v2 = {
+ activation_description = { always = yes }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_union_agenda.dds"
  group = je_group_ffpa_north_america
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_union_effects_v2" container = "custom_widget_container_je_icon" }
@@ -32,6 +33,7 @@ je_ffpa_usa_continental_union_v2 = {
 # Gate 2 owns the single monthly country pulse. The red strip has its own
 # container so the cycle bar remains the only native row above that container.
 je_ffpa_usa_federal_mandate_v2 = {
+ activation_description = { always = yes }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_mandate_cycle.dds"
  group = je_group_ffpa_north_america
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_mandate_effects_v2" container = "custom_widget_container_je_icon" }

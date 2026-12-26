@@ -1,4 +1,5 @@
 je_ffpa_tur_rebuild_anatolia = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_directorate.dds"
 	group = je_group_historical_content
 
@@ -108,6 +109,7 @@ je_ffpa_tur_rebuild_anatolia = {
 }
 
 je_ffpa_tur_ottoman_commonwealth = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_ottoman_commonwealth.dds"
 	group = je_group_historical_content
 	modifiers_while_active = { ffpa_tur_commonwealth_transition_strain_v3 }
@@ -211,6 +213,7 @@ je_ffpa_tur_ottoman_commonwealth = {
 }
 
 je_ffpa_tur_gate_of_two_continents = {
+	activation_description = { always = yes }
 	modifiers_while_active = { ffpa_tur_straits_works_burden_v3 }
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_gate_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_straits.dds"
@@ -320,6 +323,7 @@ je_ffpa_tur_gate_of_two_continents = {
 }
 
 je_ffpa_gre_islands_and_mainland = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_islands_mainland.dds"
 	group = je_group_historical_content
 
@@ -410,6 +414,7 @@ je_ffpa_gre_islands_and_mainland = {
 }
 
 je_ffpa_byz_new_rome = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
 	group = je_group_historical_content
 
@@ -506,6 +511,7 @@ je_ffpa_byz_new_rome = {
 }
 
 je_ffpa_byz_rhomaic_commonwealth = {
+	activation_description = { always = yes }
 	# Legacy save interface. Journal instances created before scripted bars were
 	# introduced cannot acquire them from a changed definition. The monthly
 	# country ensure marks this instance for invalidation, then this branch
@@ -562,6 +568,7 @@ je_ffpa_byz_rhomaic_commonwealth = {
 }
 
 je_ffpa_byz_rhomaic_commonwealth_v2 = {
+	activation_description = { always = yes }
 	modifiers_while_active = { ffpa_byz_commonwealth_admin_cost_v3 }
 	scripted_button = ffpa_byz_cw_admin_code_button_v3
 	scripted_button = ffpa_byz_cw_civic_naturalization_button_v3
@@ -708,6 +715,7 @@ je_ffpa_byz_rhomaic_commonwealth_v2 = {
 }
 
 je_ffpa_byz_restore_new_rome = {
+	activation_description = { always = yes }
 	modifiers_while_active = { ffpa_byz_new_rome_works_burden_v3 }
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_restore_new_rome_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_imperial_crown.dds"
@@ -807,6 +815,7 @@ je_ffpa_byz_restore_new_rome = {
 }
 
 je_ffpa_gre_hellenic_destiny_v1 = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_islands_mainland.dds"
 	group = je_group_historical_content
 	is_shown_when_inactive = { ffpa_gre_destiny_eligible_v2 = yes }

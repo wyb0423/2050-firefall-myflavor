@@ -4,6 +4,7 @@
 # Tech & Res includes telecom in power and gas/water in mining. They do not qualify here.
 
 je_ffpa_usa_region_northeast_corridor = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_northeast_corridor.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_northeast_corridor_cmf_project" container = "custom_widget_container_4" }
@@ -127,6 +128,7 @@ je_ffpa_usa_region_northeast_corridor = {
 }
 
 je_ffpa_usa_region_great_lakes = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_great_lakes.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_great_lakes_cmf_project" container = "custom_widget_container_4" }
@@ -298,6 +300,7 @@ je_ffpa_usa_region_great_lakes = {
 }
 
 je_ffpa_usa_region_tva_grid = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_tva_grid.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_tva_grid_cmf_project" container = "custom_widget_container_4" }
@@ -446,6 +449,7 @@ je_ffpa_usa_region_tva_grid = {
 }
 
 je_ffpa_usa_region_gulf_energy = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_gulf_energy.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_gulf_energy_cmf_project" container = "custom_widget_container_4" }
@@ -552,6 +556,7 @@ je_ffpa_usa_region_gulf_energy = {
 }
 
 je_ffpa_usa_region_heartland_grain = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_heartland_grain.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_heartland_grain_cmf_project" container = "custom_widget_container_4" }
@@ -692,6 +697,7 @@ je_ffpa_usa_region_heartland_grain = {
 }
 
 je_ffpa_usa_region_pacific_silicon = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_pacific_silicon.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_pacific_silicon_cmf_project" container = "custom_widget_container_4" }
@@ -814,6 +820,7 @@ je_ffpa_usa_region_pacific_silicon = {
 }
 
 je_ffpa_usa_region_sunbelt_aerospace = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_sunbelt_aerospace.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_sunbelt_aerospace_cmf_project" container = "custom_widget_container_4" }
@@ -979,6 +986,7 @@ je_ffpa_usa_region_sunbelt_aerospace = {
 }
 
 je_ffpa_usa_region_rocky_minerals = {
+	activation_description = { always = yes }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_usa_region_rocky_minerals.dds"
 	group = je_group_ffpa_usa_regional_works
 	widget = { gui = "gui/ffpa_north_american_cmf.gui" name = "ffpa_usa_region_rocky_minerals_cmf_project" container = "custom_widget_container_4" }

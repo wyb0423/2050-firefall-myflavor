@@ -4,6 +4,7 @@
 # ratcheting structural pressure.
 
 je_ffpa_tur_imperial_registers_v1 = {
+	activation_description = { always = yes }
 widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_register_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_registers.dds"
 	group = je_group_ffpa_tur_permanent_governance
@@ -80,6 +81,7 @@ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_regis
 }
 
 je_ffpa_tur_bread_and_capital_v1 = {
+	activation_description = { always = yes }
 widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_capital_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_bread.dds"
 	group = je_group_ffpa_tur_permanent_governance
@@ -151,6 +153,7 @@ widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_capit
 }
 
 je_ffpa_byz_public_polity_v1 = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_public_cmf_icons" container = "custom_widget_container_je_icon" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_public_polity.dds"
 	group = je_group_ffpa_byz_permanent_governance
@@ -218,6 +221,7 @@ je_ffpa_byz_public_polity_v1 = {
 }
 
 je_ffpa_byz_military_households_v1 = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_pressure_cmf_icons" container = "custom_widget_container_je_icon" }
  widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_byz_cmf_reform_phases" container = "custom_widget_container_2" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_military_households.dds"

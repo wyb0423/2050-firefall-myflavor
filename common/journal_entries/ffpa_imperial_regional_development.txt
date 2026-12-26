@@ -2,6 +2,7 @@
 # Each reward is a permanent physical state modifier and is deliberately scoped to the route it represents.
 
 je_ffpa_via_egnatia = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_via_egnatia_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_road.dds"
 	group = je_group_ffpa_imperial_development
@@ -74,6 +75,7 @@ je_ffpa_via_egnatia = {
 }
 
 je_ffpa_danube_thrace_corridor = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_danube_thrace_corridor_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_rail_corridor.dds"
 	group = je_group_ffpa_imperial_development
@@ -146,6 +148,7 @@ je_ffpa_danube_thrace_corridor = {
 }
 
 je_ffpa_aegean_maritime_network = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_aegean_maritime_network_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_sea_lanes.dds"
 	group = je_group_ffpa_imperial_development
@@ -234,6 +237,7 @@ je_ffpa_aegean_maritime_network = {
 }
 
 je_ffpa_southern_italian_harbors = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_southern_italian_harbors_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_harbor.dds"
 	group = je_group_ffpa_imperial_development
@@ -317,6 +321,7 @@ je_ffpa_southern_italian_harbors = {
 }
 
 je_ffpa_nile_works = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_nile_works_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_waterworks.dds"
 	group = je_group_ffpa_imperial_development
@@ -390,6 +395,7 @@ je_ffpa_nile_works = {
 }
 
 je_ffpa_ifriqiya_coastal_network = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_ifriqiya_coastal_network_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_harbor.dds"
 	group = je_group_ffpa_imperial_development
@@ -462,6 +468,7 @@ je_ffpa_ifriqiya_coastal_network = {
 }
 
 je_ffpa_anatolian_trunk_lines = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_anatolian_trunk_lines_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_rail_corridor.dds"
 	group = je_group_ffpa_imperial_development
@@ -542,6 +549,7 @@ je_ffpa_anatolian_trunk_lines = {
 }
 
 je_ffpa_levant_trade_corridor = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_levant_trade_corridor_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_trade_corridor.dds"
 	group = je_group_ffpa_imperial_development
@@ -622,6 +630,7 @@ je_ffpa_levant_trade_corridor = {
 }
 
 je_ffpa_mesopotamian_waterworks = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_mesopotamian_waterworks_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_waterworks.dds"
 	group = je_group_ffpa_imperial_development
@@ -711,6 +720,7 @@ je_ffpa_mesopotamian_waterworks = {
 # --- Justinianic western restoration projects ---
 
 je_ffpa_italian_urban_axis = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_italian_urban_axis_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_urban_axis.dds"
 	group = je_group_ffpa_imperial_development
@@ -810,6 +820,7 @@ je_ffpa_italian_urban_axis = {
 }
 
 je_ffpa_adriatic_arsenals = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_adriatic_arsenals_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_naval_arsenal.dds"
 	group = je_group_ffpa_imperial_development
@@ -885,6 +896,7 @@ je_ffpa_adriatic_arsenals = {
 }
 
 je_ffpa_western_mediterranean_sea_lanes = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_western_mediterranean_sea_lanes_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_sea_lanes.dds"
 	group = je_group_ffpa_imperial_development
@@ -967,6 +979,7 @@ je_ffpa_western_mediterranean_sea_lanes = {
 }
 
 je_ffpa_spanian_littoral = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_spanian_littoral_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_harbor.dds"
 	group = je_group_ffpa_imperial_development
@@ -1049,6 +1062,7 @@ je_ffpa_spanian_littoral = {
 }
 
 je_ffpa_mauretanian_coastal_road = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_mauretanian_coastal_road_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_road.dds"
 	group = je_group_ffpa_imperial_development
@@ -1122,6 +1136,7 @@ je_ffpa_mauretanian_coastal_road = {
 }
 
 je_ffpa_alexandria_sinai_axis = {
+ activation_description = { always = yes }
  widget = { gui = "gui/ffpa_regional_development_cmf.gui" name = "ffpa_alexandria_sinai_axis_cmf_project" container = "custom_widget_container_4" }
 	icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_trade_corridor.dds"
 	group = je_group_ffpa_imperial_development

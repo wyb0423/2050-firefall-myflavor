@@ -1,6 +1,7 @@
 # Route-limited frontier programs. The JE owns the clock and all ending paths.
 
 je_ffpa_tur_front_western_pact = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery
@@ -54,6 +55,7 @@ je_ffpa_tur_front_western_pact = {
 }
 
 je_ffpa_tur_front_mosul = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery
@@ -107,6 +109,7 @@ je_ffpa_tur_front_mosul = {
 }
 
 je_ffpa_tur_front_rumelia = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery
@@ -160,6 +163,7 @@ je_ffpa_tur_front_rumelia = {
 }
 
 je_ffpa_tur_front_aegean_cyprus = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery
@@ -213,6 +217,7 @@ je_ffpa_tur_front_aegean_cyprus = {
 }
 
 je_ffpa_tur_front_levant = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery
@@ -266,6 +271,7 @@ je_ffpa_tur_front_levant = {
 }
 
 je_ffpa_tur_front_mesopotamia = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery
@@ -319,6 +325,7 @@ je_ffpa_tur_front_mesopotamia = {
 }
 
 je_ffpa_tur_front_egypt = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery
@@ -372,6 +379,7 @@ je_ffpa_tur_front_egypt = {
 }
 
 je_ffpa_tur_front_ifriqiya = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery
@@ -425,6 +433,7 @@ je_ffpa_tur_front_ifriqiya = {
 }
 
 je_ffpa_tur_front_caucasus_corridor = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery
@@ -478,6 +487,7 @@ je_ffpa_tur_front_caucasus_corridor = {
 }
 
 je_ffpa_tur_front_hejaz_red_sea = {
+    activation_description = { always = yes }
     widget = { gui = "gui/ffpa_eastern_mediterranean_cmf.gui" name = "ffpa_tur_frontier_cmf_icons" container = "custom_widget_container_je_icon" }
     icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_frontier_front.dds"
     group = je_group_ffpa_turkish_frontier_recovery

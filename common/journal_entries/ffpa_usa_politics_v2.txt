@@ -1,5 +1,6 @@
 # Country scope. Gate 2 supplies the native bar, both banners and the monthly pulse.
 je_ffpa_usa_federal_settlement_v2 = {
+ activation_description = { always = yes }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_federal_compact.dds"
  group = je_group_ffpa_north_america
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_settlement_effects_v2" container = "custom_widget_container_je_icon" }
@@ -27,6 +28,7 @@ je_ffpa_usa_federal_settlement_v2 = {
 }
 
 je_ffpa_usa_charter_v2 = {
+ activation_description = { always = yes }
  icon = "gfx/interface/icons/ffpa_icons/ffpa_icon_charter.dds"
  group = je_group_ffpa_north_america
  widget = { gui = "gui/ffpa_usa_journal_presentation.gui" name = "ffpa_usa_ui_charter_effects_v2" container = "custom_widget_container_je_icon" }
