@@ -875,7 +875,7 @@ def campaigns(events):
     core = s.effects['ffpa_grant_byzantine_core_claims_v3']
     actual = one(one(one(one(core, 'if'), 'every_state_region'), 'limit'), 'OR')
     assert set(fields(actual, 'this')) == expected_core
-    formation = definitions(ROOT / 'events/ffpa_formation_overrides.txt')['formation.3']
+    formation = definitions(ROOT / 'events/misc_unifications.txt')['formation.3']
     assert 'ffpa_grant_byzantine_core_claims_v3' in one(formation, 'option')
     settle = s.effects['ffpa_byz_settle_campaign_reward_v3']
     assert one(one(settle, 'if'), HEGEMONY) == 'yes'

@@ -165,6 +165,21 @@ def check_events(catalogs, verbose):
         print('\n'.join(sorted(warnings)))
 
 
+def check_formation(game, files):
+    rel = 'events/misc_unifications.txt'
+    path = ROOT / rel
+    assert files[rel][2] == path
+    vanilla, actual = definitions(game / rel), definitions(path)
+    assert vanilla.keys() == actual.keys()
+    assert {k for k in actual if vanilla[k] != actual[k]} == {'formation.3'}
+    matches = []
+    for name, (_, _, event) in files.items():
+        if name.startswith('events/'):
+            code = event.read_text(encoding='utf-8-sig', errors='replace')
+            matches.extend([name] * len(re.findall(r'(?m)^\s*formation\.3\s*=\s*\{', code)))
+    assert matches == [rel], matches
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--game-root', type=Path, required=True)
@@ -179,6 +194,7 @@ def main():
     files = source_files(roots)
     check_goods(source_files([path for path in roots if path != ROOT]), files)
     check_blocs(files)
+    check_formation(args.game_root, files)
     catalogs = [{key: value for path in (ROOT / 'localization' / language).rglob('*.yml')
                  for key, value in parse_loc(path.read_text(encoding='utf-8-sig'), language).items()}
                 for language in ('simp_chinese', 'english')]

@@ -552,7 +552,8 @@ def main():
     expected.update({f'ffpa_tur_flavor.{n}': 'event_window_widescreen_classic' for n in (40, 41, 60)})
     expected.update({f'ffpa_usa_flavor.{n}': 'event_window_superevent_modern' for n in (100, 140)})
     expected.update({f'ffpa_usa_flavor.{n}': 'event_window_widescreen_classic' for n in (110, 125, 135)})
-    actual = {k: one(b, 'gui_window') for path in (ROOT/'events').glob('ffpa*.txt')
+    event_files = [*(ROOT/'events').glob('ffpa*.txt'), ROOT/'events/misc_unifications.txt']
+    actual = {k: one(b, 'gui_window') for path in event_files
               for k,b in definitions(path).items() if fields(b, 'gui_window')}
     assert actual == expected
     assert event_count == len(expected) + 1  # Upstream Meiji tabloid.
